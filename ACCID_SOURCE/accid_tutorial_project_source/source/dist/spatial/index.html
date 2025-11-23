@@ -1799,14 +1799,23 @@
       return shared / unique;
     }
 
-    function getPhotoTerms(photo) {
-      if (!photo['sub-points']) return [];
+  function getPhotoTerms(photo) {
       const terms = [];
-      photo['sub-points'].forEach(wp => {
-        if (wp.infoTerms && Array.isArray(wp.infoTerms)) {
-          terms.push(...wp.infoTerms);
-        }
-      });
+
+      // First try to get terms from sub-points (waypoints)
+      if (photo['sub-points'] && photo['sub-points'].length > 0) {
+        photo['sub-points'].forEach(wp => {
+          if (wp.infoTerms && Array.isArray(wp.infoTerms)) {
+            terms.push(...wp.infoTerms);
+          }
+        });
+      }
+
+      // FALLBACK: If no waypoints, use asset info infoTerms
+      if (terms.length === 0 && photo.infoTerms && Array.isArray(photo.infoTerms)) {
+        terms.push(...photo.infoTerms);
+      }
+
       return [...new Set(terms)];
     }
 
