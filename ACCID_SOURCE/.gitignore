@@ -26,6 +26,7 @@ accid_pre_scripts/SMP-KEEP-appkeyforapp.txt
 ACCID_SOURCE/.accid/security/gitlab_service.json
 */webhook/
 **/fonts/
+library/*
 
 cat > .gitignore << 'EOF'
 # Python
