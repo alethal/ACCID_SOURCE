@@ -1,0 +1,1246 @@
+Microsoft Windows [Version 10.0.19045.3803]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\r-ai->cd C:\Users\Public\Documents\ACCID_SINGLE
+
+C:\Users\Public\Documents\ACCID_SINGLE>cd platform_builds
+
+C:\Users\Public\Documents\ACCID_SINGLE\platform_builds>./build_mac+executable.sh
+'.' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Public\Documents\ACCID_SINGLE\platform_builds>./build_windows_executable.bat
+'.' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Public\Documents\ACCID_SINGLE\platform_builds>build_windows_executable.bat
+========================================
+  ACCID Windows Executable Builder
+========================================
+
+Activating virtual environment...
+The system cannot find the path specified.
+Installing requirements...
+Requirement already satisfied: pip in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (25.3)
+Requirement already satisfied: wheel in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (0.45.1)
+Requirement already satisfied: setuptools in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (80.9.0)
+Requirement already satisfied: fastapi==0.116.1 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 1)) (0.116.1)
+Requirement already satisfied: uvicorn==0.33.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (0.33.0)
+Requirement already satisfied: jinja2==3.1.6 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 3)) (3.1.6)
+Requirement already satisfied: python-multipart==0.0.18 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 4)) (0.0.18)
+Requirement already satisfied: python-dotenv==1.0.1 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 5)) (1.0.1)
+Requirement already satisfied: requests==2.32.3 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 6)) (2.32.3)
+Requirement already satisfied: paramiko==3.4.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 7)) (3.4.0)
+Requirement already satisfied: httpx==0.27.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 8)) (0.27.0)
+Requirement already satisfied: starlette<0.48.0,>=0.40.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from fastapi==0.116.1->-r requirements.txt (line 1)) (0.47.3)
+Requirement already satisfied: pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from fastapi==0.116.1->-r requirements.txt (line 1)) (2.12.3)
+Requirement already satisfied: typing-extensions>=4.8.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from fastapi==0.116.1->-r requirements.txt (line 1)) (4.15.0)
+Requirement already satisfied: click>=7.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn==0.33.0->uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (8.3.0)
+Requirement already satisfied: h11>=0.8 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn==0.33.0->uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (0.16.0)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from jinja2==3.1.6->-r requirements.txt (line 3)) (3.0.3)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from requests==2.32.3->-r requirements.txt (line 6)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from requests==2.32.3->-r requirements.txt (line 6)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from requests==2.32.3->-r requirements.txt (line 6)) (2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from requests==2.32.3->-r requirements.txt (line 6)) (2025.10.5)
+Requirement already satisfied: bcrypt>=3.2 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from paramiko==3.4.0->-r requirements.txt (line 7)) (5.0.0)
+Requirement already satisfied: cryptography>=3.3 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from paramiko==3.4.0->-r requirements.txt (line 7)) (46.0.3)
+Requirement already satisfied: pynacl>=1.5 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from paramiko==3.4.0->-r requirements.txt (line 7)) (1.6.0)
+Requirement already satisfied: anyio in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from httpx==0.27.0->-r requirements.txt (line 8)) (4.11.0)
+Requirement already satisfied: httpcore==1.* in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from httpx==0.27.0->-r requirements.txt (line 8)) (1.0.9)
+Requirement already satisfied: sniffio in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from httpx==0.27.0->-r requirements.txt (line 8)) (1.3.1)
+Requirement already satisfied: colorama>=0.4 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (0.4.6)
+Requirement already satisfied: httptools>=0.6.3 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (0.7.1)
+Requirement already satisfied: pyyaml>=5.1 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (6.0.3)
+Requirement already satisfied: watchfiles>=0.13 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (1.1.1)
+Requirement already satisfied: websockets>=10.4 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (15.0.1)
+Requirement already satisfied: annotated-types>=0.6.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.116.1->-r requirements.txt (line 1)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.4 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.116.1->-r requirements.txt (line 1)) (2.41.4)
+Requirement already satisfied: typing-inspection>=0.4.2 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.116.1->-r requirements.txt (line 1)) (0.4.2)
+Requirement already satisfied: cffi>=2.0.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from cryptography>=3.3->paramiko==3.4.0->-r requirements.txt (line 7)) (2.0.0)
+Requirement already satisfied: pycparser in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from cffi>=2.0.0->cryptography>=3.3->paramiko==3.4.0->-r requirements.txt (line 7)) (2.23)
+
+Building Windows executable with PyInstaller...
+
+======================================================================
+ACCID Build Script - Production Mode
+======================================================================
+✓ PyInstaller 6.16.0
+✓ app.py found
+✓ templates/ found
+✓ static/ found
+
+📦 Building for: windows
+   Output: executables\windows/ACCID/
+   Mode: --onedir (folder with dependencies)
+
+======================================================================
+Running PyInstaller
+======================================================================
+Command: pyinstaller --onedir --name=ACCID --distpath=executables\windows --workpath=build\windows --specpath=build --clean --noconfirm --console app.py
+
+199 INFO: PyInstaller: 6.16.0, contrib hooks: 2025.9
+206 INFO: Python: 3.11.9
+206 INFO: Platform: Windows-10-10.0.19045-SP0
+206 INFO: Python environment: C:\Users\r-ai-\AppData\Local\Programs\Python\Python311
+206 INFO: wrote build\ACCID.spec
+206 INFO: Removing temporary files and cleaning cache in C:\Users\r-ai-\AppData\Local\pyinstaller
+222 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\pyinstaller.exe',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\python311.zip',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\DLLs',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\setuptools\\_vendor',
+ 'C:\\Users\\Public\\Documents\\ACCID_SINGLE']
+638 INFO: checking Analysis
+638 INFO: Building Analysis because Analysis-00.toc is non existent
+638 INFO: Looking for Python shared library...
+638 INFO: Using Python shared library: C:\Users\r-ai-\AppData\Local\Programs\Python\Python311\python311.dll
+638 INFO: Running Analysis Analysis-00.toc
+638 INFO: Target bytecode optimization level: 0
+638 INFO: Initializing module dependency graph...
+638 INFO: Initializing module graph hook caches...
+707 INFO: Analyzing modules for base_library.zip ...
+1568 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+2223 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+2802 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+7097 INFO: Caching module dependency graph...
+7135 INFO: Analyzing C:\Users\Public\Documents\ACCID_SINGLE\app.py
+7747 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+8017 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+8502 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+9251 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+9621 INFO: Processing standard module hook 'hook-pydantic.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+10191 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10191 INFO: SetuptoolsInfo: initializing cached setuptools info...
+14322 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+14422 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+16011 INFO: Processing standard module hook 'hook-anyio.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+18394 INFO: Processing standard module hook 'hook-jinja2.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+19663 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+21167 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+21552 INFO: Processing standard module hook 'hook-cryptography.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+22650 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
+23083 INFO: Processing standard module hook 'hook-bcrypt.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+23453 INFO: Processing standard module hook 'hook-nacl.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+24255 INFO: Processing standard module hook 'hook-uvicorn.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+25558 INFO: Processing standard module hook 'hook-websockets.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+26744 INFO: Processing module hooks (post-graph stage)...
+27146 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+27146 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+27162 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+27224 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+27224 INFO: Processing pre-find-module-path hook 'hook-distutils.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+27494 INFO: Processing standard module hook 'hook-distutils.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+27547 INFO: Processing standard module hook 'hook-distutils.util.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+27648 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+27711 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+28027 INFO: Processing pre-safe-import-module hook 'hook-jaraco.text.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+28027 INFO: Setuptools: 'jaraco.text' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.text'!
+28050 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+28050 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+28050 INFO: Processing pre-safe-import-module hook 'hook-jaraco.functools.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+28050 INFO: Setuptools: 'jaraco.functools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.functools'!
+28065 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+28065 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+28181 INFO: Processing pre-safe-import-module hook 'hook-jaraco.context.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+28181 INFO: Setuptools: 'jaraco.context' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.context'!
+28213 INFO: Processing pre-safe-import-module hook 'hook-backports.tarfile.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+28213 INFO: Setuptools: 'backports.tarfile' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.backports.tarfile'!
+28313 INFO: Processing standard module hook 'hook-backports.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+28467 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+28467 INFO: Setuptools: 'importlib_metadata' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.importlib_metadata'!
+28498 INFO: Processing standard module hook 'hook-setuptools._vendor.importlib_metadata.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+28514 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+28514 INFO: Setuptools: 'zipp' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.zipp'!
+29835 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+30707 WARNING: Hidden import "tzdata" not found!
+32346 INFO: Performing binary vs. data reclassification (19 entries)
+32446 INFO: Looking for ctypes DLLs
+32484 INFO: Analyzing run-time hooks ...
+32484 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+32500 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+32515 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+32531 INFO: Including run-time hook 'pyi_rth_cryptography_openssl.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+32547 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+32562 INFO: Creating base_library.zip...
+32584 INFO: Looking for dynamic libraries
+C:\Users\r-ai-\AppData\Local\Programs\Python\Python311\Lib\site-packages\paramiko\pkey.py:100: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  "cipher": algorithms.TripleDES,
+C:\Users\r-ai-\AppData\Local\Programs\Python\Python311\Lib\site-packages\paramiko\transport.py:259: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  "class": algorithms.TripleDES,
+33734 INFO: Extra DLL search directories (AddDllDirectory): []
+33734 INFO: Extra DLL search directories (PATH): []
+34104 INFO: Warnings written to C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\warn-ACCID.txt
+34206 INFO: Graph cross-reference written to C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\xref-ACCID.html
+34285 INFO: checking PYZ
+34285 INFO: Building PYZ because PYZ-00.toc is non existent
+34285 INFO: Building PYZ (ZlibArchive) C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\PYZ-00.pyz
+35049 INFO: Building PYZ (ZlibArchive) C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\PYZ-00.pyz completed successfully.
+35072 INFO: checking PKG
+35072 INFO: Building PKG because PKG-00.toc is non existent
+35072 INFO: Building PKG (CArchive) ACCID.pkg
+35252 INFO: Building PKG (CArchive) ACCID.pkg completed successfully.
+35252 INFO: Bootloader C:\Users\r-ai-\AppData\Local\Programs\Python\Python311\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+35252 INFO: checking EXE
+35252 INFO: Building EXE because EXE-00.toc is non existent
+35252 INFO: Building EXE from EXE-00.toc
+35252 INFO: Copying bootloader EXE to C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\ACCID.exe
+35337 INFO: Copying icon to EXE
+35390 INFO: Copying 0 resources to EXE
+35390 INFO: Embedding manifest in EXE
+35421 INFO: Appending PKG archive to EXE
+35491 INFO: Fixing EXE headers
+36911 INFO: Building EXE from EXE-00.toc completed successfully.
+36911 INFO: checking COLLECT
+36911 INFO: Building COLLECT because COLLECT-00.toc is non existent
+36911 INFO: Building COLLECT COLLECT-00.toc
+37400 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+37415 INFO: Build complete! The results are available in: C:\Users\Public\Documents\ACCID_SINGLE\executables\windows
+
+✓ PyInstaller completed successfully
+
+======================================================================
+✅ Build Successful!
+======================================================================
+
+Executable: executables\windows\ACCID\ACCID.exe
+
+Structure:
+  executables\windows/ACCID/
+  ├── ACCID.exe           # Main executable
+  └── _internal/                    # Python runtime + dependencies
+
+Size:
+  Executable: 7.9 MB
+  Total (with dependencies): 41.5 MB
+
+📋 Next Steps:
+  1. Test the executable directly:
+     executables\windows\ACCID\ACCID.exe
+
+  2. Create the launcher script (Phase 3)
+  3. Create ACCID.app bundle (Phase 4)
+  4. Sign with your Developer ID certificate
+
+======================================================================
+🎉 BUILD COMPLETE!
+======================================================================
+
+Your executable is ready to test.
+Remember: templates/ and static/ must be in the same
+folder as executables/ when you distribute.
+
+
+Copying executable to executables\windows...
+ERROR: dist\ACCID not found!
+Press any key to continue . . .
+
+C:\Users\Public\Documents\ACCID_SINGLE>ACCID.exe
+Traceback (most recent call last):
+  File "app.py", line 36, in <module>
+    from validation import ACCIDValidator
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "validation.py", line 16, in <module>
+    import resource
+ModuleNotFoundError: No module named 'resource'
+[PYI-7144:ERROR] Failed to execute script 'app' due to unhandled exception!
+
+C:\Users\Public\Documents\ACCID_SINGLE>build_windows_executable.bat
+'build_windows_executable.bat' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Public\Documents\ACCID_SINGLE>cd C:\Users\Public\Documents\ACCID_SINGLE
+
+C:\Users\Public\Documents\ACCID_SINGLE>cd platform_builds
+
+C:\Users\Public\Documents\ACCID_SINGLE\platform_builds>build_windows_executable.bat
+========================================
+  ACCID Windows Executable Builder
+========================================
+
+Activating virtual environment...
+The system cannot find the path specified.
+Installing requirements...
+Requirement already satisfied: pip in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (25.3)
+Requirement already satisfied: wheel in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (0.45.1)
+Requirement already satisfied: setuptools in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (80.9.0)
+Requirement already satisfied: fastapi==0.116.1 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 1)) (0.116.1)
+Requirement already satisfied: uvicorn==0.33.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (0.33.0)
+Requirement already satisfied: jinja2==3.1.6 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 3)) (3.1.6)
+Requirement already satisfied: python-multipart==0.0.18 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 4)) (0.0.18)
+Requirement already satisfied: python-dotenv==1.0.1 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 5)) (1.0.1)
+Requirement already satisfied: requests==2.32.3 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 6)) (2.32.3)
+Requirement already satisfied: paramiko==3.4.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 7)) (3.4.0)
+Requirement already satisfied: httpx==0.27.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 8)) (0.27.0)
+Requirement already satisfied: starlette<0.48.0,>=0.40.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from fastapi==0.116.1->-r requirements.txt (line 1)) (0.47.3)
+Requirement already satisfied: pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from fastapi==0.116.1->-r requirements.txt (line 1)) (2.12.3)
+Requirement already satisfied: typing-extensions>=4.8.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from fastapi==0.116.1->-r requirements.txt (line 1)) (4.15.0)
+Requirement already satisfied: click>=7.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn==0.33.0->uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (8.3.0)
+Requirement already satisfied: h11>=0.8 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn==0.33.0->uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (0.16.0)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from jinja2==3.1.6->-r requirements.txt (line 3)) (3.0.3)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from requests==2.32.3->-r requirements.txt (line 6)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from requests==2.32.3->-r requirements.txt (line 6)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from requests==2.32.3->-r requirements.txt (line 6)) (2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from requests==2.32.3->-r requirements.txt (line 6)) (2025.10.5)
+Requirement already satisfied: bcrypt>=3.2 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from paramiko==3.4.0->-r requirements.txt (line 7)) (5.0.0)
+Requirement already satisfied: cryptography>=3.3 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from paramiko==3.4.0->-r requirements.txt (line 7)) (46.0.3)
+Requirement already satisfied: pynacl>=1.5 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from paramiko==3.4.0->-r requirements.txt (line 7)) (1.6.0)
+Requirement already satisfied: anyio in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from httpx==0.27.0->-r requirements.txt (line 8)) (4.11.0)
+Requirement already satisfied: httpcore==1.* in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from httpx==0.27.0->-r requirements.txt (line 8)) (1.0.9)
+Requirement already satisfied: sniffio in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from httpx==0.27.0->-r requirements.txt (line 8)) (1.3.1)
+Requirement already satisfied: colorama>=0.4 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (0.4.6)
+Requirement already satisfied: httptools>=0.6.3 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (0.7.1)
+Requirement already satisfied: pyyaml>=5.1 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (6.0.3)
+Requirement already satisfied: watchfiles>=0.13 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (1.1.1)
+Requirement already satisfied: websockets>=10.4 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (15.0.1)
+Requirement already satisfied: annotated-types>=0.6.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.116.1->-r requirements.txt (line 1)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.4 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.116.1->-r requirements.txt (line 1)) (2.41.4)
+Requirement already satisfied: typing-inspection>=0.4.2 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.116.1->-r requirements.txt (line 1)) (0.4.2)
+Requirement already satisfied: cffi>=2.0.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from cryptography>=3.3->paramiko==3.4.0->-r requirements.txt (line 7)) (2.0.0)
+Requirement already satisfied: pycparser in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from cffi>=2.0.0->cryptography>=3.3->paramiko==3.4.0->-r requirements.txt (line 7)) (2.23)
+
+Building Windows executable with PyInstaller...
+
+======================================================================
+ACCID Build Script - Production Mode
+======================================================================
+✓ PyInstaller 6.16.0
+✓ app.py found
+✓ templates/ found
+✓ static/ found
+
+📦 Building for: windows
+   Output: executables\windows/ACCID/
+   Mode: --onedir (folder with dependencies)
+
+🧹 Cleaning old build: executables\windows
+
+======================================================================
+Running PyInstaller
+======================================================================
+Command: pyinstaller --onedir --name=ACCID --distpath=executables\windows --workpath=build\windows --specpath=build --clean --noconfirm --console app.py
+
+165 INFO: PyInstaller: 6.16.0, contrib hooks: 2025.9
+165 INFO: Python: 3.11.9
+172 INFO: Platform: Windows-10-10.0.19045-SP0
+172 INFO: Python environment: C:\Users\r-ai-\AppData\Local\Programs\Python\Python311
+173 INFO: wrote build\ACCID.spec
+175 INFO: Removing temporary files and cleaning cache in C:\Users\r-ai-\AppData\Local\pyinstaller
+183 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\pyinstaller.exe',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\python311.zip',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\DLLs',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\setuptools\\_vendor',
+ 'C:\\Users\\Public\\Documents\\ACCID_SINGLE']
+459 INFO: checking Analysis
+459 INFO: Building Analysis because Analysis-00.toc is non existent
+460 INFO: Looking for Python shared library...
+462 INFO: Using Python shared library: C:\Users\r-ai-\AppData\Local\Programs\Python\Python311\python311.dll
+462 INFO: Running Analysis Analysis-00.toc
+463 INFO: Target bytecode optimization level: 0
+463 INFO: Initializing module dependency graph...
+466 INFO: Initializing module graph hook caches...
+482 INFO: Analyzing modules for base_library.zip ...
+1461 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+1542 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+2979 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+4279 INFO: Caching module dependency graph...
+4316 INFO: Analyzing C:\Users\Public\Documents\ACCID_SINGLE\app.py
+4785 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+4933 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+5275 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+5655 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+5854 INFO: Processing standard module hook 'hook-pydantic.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+6252 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+6254 INFO: SetuptoolsInfo: initializing cached setuptools info...
+10330 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+10353 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+11218 INFO: Processing standard module hook 'hook-anyio.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+12710 INFO: Processing standard module hook 'hook-jinja2.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+13630 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+14239 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+14477 INFO: Processing standard module hook 'hook-cryptography.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+15263 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
+15396 INFO: Processing standard module hook 'hook-bcrypt.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+15604 INFO: Processing standard module hook 'hook-nacl.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+15878 INFO: Processing standard module hook 'hook-uvicorn.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+16757 INFO: Processing standard module hook 'hook-websockets.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+17407 INFO: Processing module hooks (post-graph stage)...
+17663 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17664 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+17670 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+17682 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17683 INFO: Processing pre-find-module-path hook 'hook-distutils.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+17940 INFO: Processing standard module hook 'hook-distutils.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+17962 INFO: Processing standard module hook 'hook-distutils.util.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+17997 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+18021 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+18171 INFO: Processing pre-safe-import-module hook 'hook-jaraco.text.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+18172 INFO: Setuptools: 'jaraco.text' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.text'!
+18182 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+18184 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+18186 INFO: Processing pre-safe-import-module hook 'hook-jaraco.functools.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+18187 INFO: Setuptools: 'jaraco.functools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.functools'!
+18195 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+18197 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+18285 INFO: Processing pre-safe-import-module hook 'hook-jaraco.context.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+18286 INFO: Setuptools: 'jaraco.context' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.context'!
+18294 INFO: Processing pre-safe-import-module hook 'hook-backports.tarfile.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+18296 INFO: Setuptools: 'backports.tarfile' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.backports.tarfile'!
+18375 INFO: Processing standard module hook 'hook-backports.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+18463 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+18466 INFO: Setuptools: 'importlib_metadata' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.importlib_metadata'!
+18488 INFO: Processing standard module hook 'hook-setuptools._vendor.importlib_metadata.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+18492 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+18493 INFO: Setuptools: 'zipp' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.zipp'!
+19147 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+19459 WARNING: Hidden import "tzdata" not found!
+20280 INFO: Performing binary vs. data reclassification (19 entries)
+20284 INFO: Looking for ctypes DLLs
+20336 INFO: Analyzing run-time hooks ...
+20341 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+20345 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+20348 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+20350 INFO: Including run-time hook 'pyi_rth_cryptography_openssl.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+20351 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+20367 INFO: Creating base_library.zip...
+20388 INFO: Looking for dynamic libraries
+C:\Users\r-ai-\AppData\Local\Programs\Python\Python311\Lib\site-packages\paramiko\pkey.py:100: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  "cipher": algorithms.TripleDES,
+C:\Users\r-ai-\AppData\Local\Programs\Python\Python311\Lib\site-packages\paramiko\transport.py:259: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  "class": algorithms.TripleDES,
+21325 INFO: Extra DLL search directories (AddDllDirectory): []
+21326 INFO: Extra DLL search directories (PATH): []
+21711 INFO: Warnings written to C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\warn-ACCID.txt
+21824 INFO: Graph cross-reference written to C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\xref-ACCID.html
+21863 INFO: checking PYZ
+21864 INFO: Building PYZ because PYZ-00.toc is non existent
+21865 INFO: Building PYZ (ZlibArchive) C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\PYZ-00.pyz
+22670 INFO: Building PYZ (ZlibArchive) C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\PYZ-00.pyz completed successfully.
+22693 INFO: checking PKG
+22693 INFO: Building PKG because PKG-00.toc is non existent
+22693 INFO: Building PKG (CArchive) ACCID.pkg
+22867 INFO: Building PKG (CArchive) ACCID.pkg completed successfully.
+22869 INFO: Bootloader C:\Users\r-ai-\AppData\Local\Programs\Python\Python311\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+22869 INFO: checking EXE
+22870 INFO: Building EXE because EXE-00.toc is non existent
+22870 INFO: Building EXE from EXE-00.toc
+22870 INFO: Copying bootloader EXE to C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\ACCID.exe
+22923 INFO: Copying icon to EXE
+22966 INFO: Copying 0 resources to EXE
+22966 INFO: Embedding manifest in EXE
+23011 INFO: Appending PKG archive to EXE
+23083 INFO: Fixing EXE headers
+23539 INFO: Building EXE from EXE-00.toc completed successfully.
+23544 INFO: checking COLLECT
+23545 INFO: Building COLLECT because COLLECT-00.toc is non existent
+23546 INFO: Building COLLECT COLLECT-00.toc
+23773 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+23776 INFO: Build complete! The results are available in: C:\Users\Public\Documents\ACCID_SINGLE\executables\windows
+
+✓ PyInstaller completed successfully
+
+======================================================================
+✅ Build Successful!
+======================================================================
+
+Executable: executables\windows\ACCID\ACCID.exe
+
+Structure:
+  executables\windows/ACCID/
+  ├── ACCID.exe           # Main executable
+  └── _internal/                    # Python runtime + dependencies
+
+Size:
+  Executable: 7.9 MB
+  Total (with dependencies): 41.5 MB
+
+📋 Next Steps:
+  1. Test the executable directly:
+     executables\windows\ACCID\ACCID.exe
+
+  2. Create the launcher script (Phase 3)
+  3. Create ACCID.app bundle (Phase 4)
+  4. Sign with your Developer ID certificate
+
+======================================================================
+🎉 BUILD COMPLETE!
+======================================================================
+
+Your executable is ready to test.
+Remember: templates/ and static/ must be in the same
+folder as executables/ when you distribute.
+
+
+Copying executable to executables\windows...
+ERROR: dist\ACCID not found!
+Press any key to continue . . .
+
+C:\Users\Public\Documents\ACCID_SINGLE>ACCID.exe
+✅ Tutorial builder integrated in main app
+✅ Waypoint Universe module loaded
+Traceback (most recent call last):
+  File "app.py", line 250, in <module>
+    DATA.mkdir(exist_ok=True)
+  File "pathlib.py", line 1116, in mkdir
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\data'
+[PYI-9548:ERROR] Failed to execute script 'app' due to unhandled exception!
+
+C:\Users\Public\Documents\ACCID_SINGLE>cd platform_builds
+
+C:\Users\Public\Documents\ACCID_SINGLE\platform_builds>build_windows_executable.bat
+========================================
+  ACCID Windows Executable Builder
+========================================
+
+Activating virtual environment...
+The system cannot find the path specified.
+Installing requirements...
+Requirement already satisfied: pip in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (25.3)
+Requirement already satisfied: wheel in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (0.45.1)
+Requirement already satisfied: setuptools in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (80.9.0)
+Requirement already satisfied: fastapi==0.116.1 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 1)) (0.116.1)
+Requirement already satisfied: uvicorn==0.33.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (0.33.0)
+Requirement already satisfied: jinja2==3.1.6 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 3)) (3.1.6)
+Requirement already satisfied: python-multipart==0.0.18 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 4)) (0.0.18)
+Requirement already satisfied: python-dotenv==1.0.1 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 5)) (1.0.1)
+Requirement already satisfied: requests==2.32.3 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 6)) (2.32.3)
+Requirement already satisfied: paramiko==3.4.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 7)) (3.4.0)
+Requirement already satisfied: httpx==0.27.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from -r requirements.txt (line 8)) (0.27.0)
+Requirement already satisfied: starlette<0.48.0,>=0.40.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from fastapi==0.116.1->-r requirements.txt (line 1)) (0.47.3)
+Requirement already satisfied: pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from fastapi==0.116.1->-r requirements.txt (line 1)) (2.12.3)
+Requirement already satisfied: typing-extensions>=4.8.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from fastapi==0.116.1->-r requirements.txt (line 1)) (4.15.0)
+Requirement already satisfied: click>=7.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn==0.33.0->uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (8.3.0)
+Requirement already satisfied: h11>=0.8 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn==0.33.0->uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (0.16.0)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from jinja2==3.1.6->-r requirements.txt (line 3)) (3.0.3)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from requests==2.32.3->-r requirements.txt (line 6)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from requests==2.32.3->-r requirements.txt (line 6)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from requests==2.32.3->-r requirements.txt (line 6)) (2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from requests==2.32.3->-r requirements.txt (line 6)) (2025.10.5)
+Requirement already satisfied: bcrypt>=3.2 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from paramiko==3.4.0->-r requirements.txt (line 7)) (5.0.0)
+Requirement already satisfied: cryptography>=3.3 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from paramiko==3.4.0->-r requirements.txt (line 7)) (46.0.3)
+Requirement already satisfied: pynacl>=1.5 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from paramiko==3.4.0->-r requirements.txt (line 7)) (1.6.0)
+Requirement already satisfied: anyio in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from httpx==0.27.0->-r requirements.txt (line 8)) (4.11.0)
+Requirement already satisfied: httpcore==1.* in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from httpx==0.27.0->-r requirements.txt (line 8)) (1.0.9)
+Requirement already satisfied: sniffio in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from httpx==0.27.0->-r requirements.txt (line 8)) (1.3.1)
+Requirement already satisfied: colorama>=0.4 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (0.4.6)
+Requirement already satisfied: httptools>=0.6.3 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (0.7.1)
+Requirement already satisfied: pyyaml>=5.1 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (6.0.3)
+Requirement already satisfied: watchfiles>=0.13 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (1.1.1)
+Requirement already satisfied: websockets>=10.4 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from uvicorn[standard]==0.33.0->-r requirements.txt (line 2)) (15.0.1)
+Requirement already satisfied: annotated-types>=0.6.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.116.1->-r requirements.txt (line 1)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.4 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.116.1->-r requirements.txt (line 1)) (2.41.4)
+Requirement already satisfied: typing-inspection>=0.4.2 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.116.1->-r requirements.txt (line 1)) (0.4.2)
+Requirement already satisfied: cffi>=2.0.0 in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from cryptography>=3.3->paramiko==3.4.0->-r requirements.txt (line 7)) (2.0.0)
+Requirement already satisfied: pycparser in c:\users\r-ai-\appdata\local\programs\python\python311\lib\site-packages (from cffi>=2.0.0->cryptography>=3.3->paramiko==3.4.0->-r requirements.txt (line 7)) (2.23)
+
+Building Windows executable with PyInstaller...
+
+======================================================================
+ACCID Build Script - Production Mode
+======================================================================
+✓ PyInstaller 6.16.0
+✓ app.py found
+✓ templates/ found
+✓ static/ found
+
+📦 Building for: windows
+   Output: executables\windows/ACCID/
+   Mode: --onedir (folder with dependencies)
+
+🧹 Cleaning old build: executables\windows
+
+======================================================================
+Running PyInstaller
+======================================================================
+Command: pyinstaller --onedir --name=ACCID --distpath=executables\windows --workpath=build\windows --specpath=build --clean --noconfirm --console app.py
+
+165 INFO: PyInstaller: 6.16.0, contrib hooks: 2025.9
+165 INFO: Python: 3.11.9
+173 INFO: Platform: Windows-10-10.0.19045-SP0
+173 INFO: Python environment: C:\Users\r-ai-\AppData\Local\Programs\Python\Python311
+174 INFO: wrote build\ACCID.spec
+177 INFO: Removing temporary files and cleaning cache in C:\Users\r-ai-\AppData\Local\pyinstaller
+184 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\pyinstaller.exe',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\python311.zip',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\DLLs',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages',
+ 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\setuptools\\_vendor',
+ 'C:\\Users\\Public\\Documents\\ACCID_SINGLE']
+464 INFO: checking Analysis
+465 INFO: Building Analysis because Analysis-00.toc is non existent
+466 INFO: Looking for Python shared library...
+467 INFO: Using Python shared library: C:\Users\r-ai-\AppData\Local\Programs\Python\Python311\python311.dll
+467 INFO: Running Analysis Analysis-00.toc
+468 INFO: Target bytecode optimization level: 0
+469 INFO: Initializing module dependency graph...
+471 INFO: Initializing module graph hook caches...
+487 INFO: Analyzing modules for base_library.zip ...
+1463 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+1539 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+2983 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+4081 INFO: Caching module dependency graph...
+4127 INFO: Analyzing C:\Users\Public\Documents\ACCID_SINGLE\app.py
+4569 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+4752 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+5040 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+5406 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+5596 INFO: Processing standard module hook 'hook-pydantic.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+5984 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+5986 INFO: SetuptoolsInfo: initializing cached setuptools info...
+9761 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+9784 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+10643 INFO: Processing standard module hook 'hook-anyio.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+12015 INFO: Processing standard module hook 'hook-jinja2.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+12839 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+13471 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+13661 INFO: Processing standard module hook 'hook-cryptography.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+14453 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
+14623 INFO: Processing standard module hook 'hook-bcrypt.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+14784 INFO: Processing standard module hook 'hook-nacl.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+15091 INFO: Processing standard module hook 'hook-uvicorn.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+15918 INFO: Processing standard module hook 'hook-websockets.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+16592 INFO: Processing module hooks (post-graph stage)...
+16822 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+16824 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+16830 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+16841 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+16844 INFO: Processing pre-find-module-path hook 'hook-distutils.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+17122 INFO: Processing standard module hook 'hook-distutils.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+17140 INFO: Processing standard module hook 'hook-distutils.util.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+17174 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+17197 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17333 INFO: Processing pre-safe-import-module hook 'hook-jaraco.text.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17334 INFO: Setuptools: 'jaraco.text' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.text'!
+17345 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+17347 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17349 INFO: Processing pre-safe-import-module hook 'hook-jaraco.functools.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17350 INFO: Setuptools: 'jaraco.functools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.functools'!
+17359 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17360 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+17441 INFO: Processing pre-safe-import-module hook 'hook-jaraco.context.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17443 INFO: Setuptools: 'jaraco.context' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.context'!
+17450 INFO: Processing pre-safe-import-module hook 'hook-backports.tarfile.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17451 INFO: Setuptools: 'backports.tarfile' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.backports.tarfile'!
+17526 INFO: Processing standard module hook 'hook-backports.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+17586 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17588 INFO: Setuptools: 'importlib_metadata' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.importlib_metadata'!
+17611 INFO: Processing standard module hook 'hook-setuptools._vendor.importlib_metadata.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks'
+17614 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17615 INFO: Setuptools: 'zipp' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.zipp'!
+18230 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+18552 WARNING: Hidden import "tzdata" not found!
+19290 INFO: Performing binary vs. data reclassification (19 entries)
+19293 INFO: Looking for ctypes DLLs
+19341 INFO: Analyzing run-time hooks ...
+19346 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+19349 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+19351 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+19354 INFO: Including run-time hook 'pyi_rth_cryptography_openssl.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+19355 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\r-ai-\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+19371 INFO: Creating base_library.zip...
+19391 INFO: Looking for dynamic libraries
+C:\Users\r-ai-\AppData\Local\Programs\Python\Python311\Lib\site-packages\paramiko\pkey.py:100: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  "cipher": algorithms.TripleDES,
+C:\Users\r-ai-\AppData\Local\Programs\Python\Python311\Lib\site-packages\paramiko\transport.py:259: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  "class": algorithms.TripleDES,
+20312 INFO: Extra DLL search directories (AddDllDirectory): []
+20313 INFO: Extra DLL search directories (PATH): []
+20691 INFO: Warnings written to C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\warn-ACCID.txt
+20796 INFO: Graph cross-reference written to C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\xref-ACCID.html
+20833 INFO: checking PYZ
+20834 INFO: Building PYZ because PYZ-00.toc is non existent
+20834 INFO: Building PYZ (ZlibArchive) C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\PYZ-00.pyz
+21592 INFO: Building PYZ (ZlibArchive) C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\PYZ-00.pyz completed successfully.
+21615 INFO: checking PKG
+21615 INFO: Building PKG because PKG-00.toc is non existent
+21615 INFO: Building PKG (CArchive) ACCID.pkg
+21784 INFO: Building PKG (CArchive) ACCID.pkg completed successfully.
+21785 INFO: Bootloader C:\Users\r-ai-\AppData\Local\Programs\Python\Python311\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+21785 INFO: checking EXE
+21786 INFO: Building EXE because EXE-00.toc is non existent
+21787 INFO: Building EXE from EXE-00.toc
+21788 INFO: Copying bootloader EXE to C:\Users\Public\Documents\ACCID_SINGLE\build\windows\ACCID\ACCID.exe
+21843 INFO: Copying icon to EXE
+21887 INFO: Copying 0 resources to EXE
+21887 INFO: Embedding manifest in EXE
+21934 INFO: Appending PKG archive to EXE
+22008 INFO: Fixing EXE headers
+22446 INFO: Building EXE from EXE-00.toc completed successfully.
+22447 INFO: checking COLLECT
+22448 INFO: Building COLLECT because COLLECT-00.toc is non existent
+22449 INFO: Building COLLECT COLLECT-00.toc
+22832 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+22836 INFO: Build complete! The results are available in: C:\Users\Public\Documents\ACCID_SINGLE\executables\windows
+
+✓ PyInstaller completed successfully
+
+======================================================================
+✅ Build Successful!
+======================================================================
+
+Executable: executables\windows\ACCID\ACCID.exe
+
+Structure:
+  executables\windows/ACCID/
+  ├── ACCID.exe           # Main executable
+  └── _internal/                    # Python runtime + dependencies
+
+Size:
+  Executable: 7.9 MB
+  Total (with dependencies): 41.5 MB
+
+📋 Next Steps:
+  1. Test the executable directly:
+     executables\windows\ACCID\ACCID.exe
+
+  2. Create the launcher script (Phase 3)
+  3. Create ACCID.app bundle (Phase 4)
+  4. Sign with your Developer ID certificate
+
+======================================================================
+🎉 BUILD COMPLETE!
+======================================================================
+
+Your executable is ready to test.
+Remember: templates/ and static/ must be in the same
+folder as executables/ when you distribute.
+
+
+Copying executable to executables\windows...
+ERROR: dist\ACCID not found!
+Press any key to continue . . .
+
+C:\Users\Public\Documents\ACCID_SINGLE>ACCID.exe
+✅ Tutorial builder integrated in main app
+✅ Waypoint Universe module loaded
+🏠 ACCID ROOT: C:\Users\Public\Documents\ACCID_SINGLE\_internal
+📁 DATA:       C:\Users\Public\Documents\ACCID_SINGLE\_internal\data
+🧩 TEMPLATES:  C:\Users\Public\Documents\ACCID_SINGLE\_internal\templates
+🗂️  STATIC:     C:\Users\Public\Documents\ACCID_SINGLE\_internal\static
+✅ Waypoint Universe initialized at C:\Users\Public\Documents\ACCID_SINGLE\_internal\data\waypoint-universe
+✅ Tutorial builder routes integrated in main app
+🔍 Checking if port 9847 is available...
+✅ Port 9847 is ready
+
+🔍 Validating system requirements...
+🔍 ACCID Pre-Flight Validation
+==============================
+Running comprehensive checks before project creation...
+
+1️⃣ System Requirements
+---------------------
+   ✅ Python 3.11 available
+   ❌ Windows may have compatibility issues
+   ✅ git available
+   ✅ ssh available
+   ✅ ssh-keygen available
+
+2️⃣ System Performance
+--------------------
+   ⚠️ Unable to track resources: 'NoneType' object has no attribute 'getrusage'
+   ⚠️ Cannot check processes: [WinError 2] The system cannot find the file specified
+   ✅ 711.7 GB free of 930.9 GB (23.5% used)
+
+3️⃣ Architecture Validation
+-------------------------
+   ✅ data directory exists
+   ✅ templates directory exists
+   ✅ static directory exists
+   ❌ app.py missing
+   ❌ build-and-deploy.js missing
+   ❌ Template index.html missing
+   ❌ Template project_success.html missing
+   ❌ Template dashboard.html missing
+
+4️⃣ Template Validation
+---------------------
+   ✅ No template files to validate
+
+5️⃣ Project Structure
+-------------------
+   ❌ React project template missing
+   ✅ Data directory exists
+   ✅ 1 projects, 0 trip deployments
+
+6️⃣ SSH Configuration
+-------------------
+   ❌ SSH directory missing
+   ❌ SSH agent not running or no keys loaded
+
+7️⃣ Node.js Environment
+---------------------
+   ❌ Node.js not found
+   ❌ npm not found
+
+🎯 ACCID Pre-Flight Report
+=========================
+
+❌ POOR! ACCID has significant issues
+   Score: 0/7 checks passed (0%)
+
+🎨 Your Development Environment Includes:
+   • 🌐 FastAPI server with modern UI
+   • 📁 Project structure with trip deployments
+   • 🔑 SSH key management system
+   • 📋 GitLab integration ready
+   • 📊 Project dashboard and monitoring
+   • ⚛️  React development environment
+   • 🚀 Universal build and deploy system
+
+
+⚠️  System validation score: 0% (several features unavailable)
+   ACCID will still work - you can use it now!
+📄 Using external template files
+📋 Loading existing projects...
+📋 Registry file missing - rebuilding from project blotters...
+🔨 Rebuilding registry from project blotter files...
+   ⚠️  No blotter found for waypoint-universe - skipping
+🎯 Rebuilt registry: 0 projects (0 active, 0 trashed)
+✅ Registry rebuilt and saved to C:\Users\Public\Documents\ACCID_SINGLE\_internal\data\project_registry.json
+📂 No existing projects found
+✅ Projects loaded successfully
+🗑️ Scanning trash directory...
+🔍 DEBUG: Found 0 trashed projects in registry
+✅ Trash scan complete: 0 items
+📊 Trash is empty
+🚀 Starting ACCID Project Generator on port 9847
+🎛️ Dashboard: http://localhost:9847/dashboard
+🔧 Initializing uvicorn server...
+←[32mINFO←[0m:     Started server process [←[36m6600←[0m]
+←[32mINFO←[0m:     Waiting for application startup.
+←[32mINFO←[0m:     Application startup complete.
+←[32mINFO←[0m:     Uvicorn running on ←[1mhttp://0.0.0.0:9847←[0m (Press CTRL+C to quit)
+←[32mINFO←[0m:     127.0.0.1:50461 - "←[1mGET / HTTP/1.1←[0m" ←[91m500 Internal Server Error←[0m
+←[31mERROR←[0m:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "starlette\_utils.py", line 79, in collapse_excgroups
+  |   File "starlette\middleware\base.py", line 183, in __call__
+  |   File "anyio\_backends\_asyncio.py", line 781, in __aexit__
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "uvicorn\protocols\http\httptools_impl.py", line 409, in run_asgi
+    |   File "uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    |   File "fastapi\applications.py", line 1054, in __call__
+    |   File "starlette\applications.py", line 113, in __call__
+    |   File "starlette\middleware\errors.py", line 186, in __call__
+    |   File "starlette\middleware\errors.py", line 164, in __call__
+    |   File "starlette\middleware\base.py", line 182, in __call__
+    |   File "contextlib.py", line 158, in __exit__
+    |   File "starlette\_utils.py", line 85, in collapse_excgroups
+    |   File "starlette\middleware\base.py", line 184, in __call__
+    |   File "app.py", line 1439, in rooted_preview
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "starlette\middleware\base.py", line 159, in call_next
+    |   File "starlette\middleware\base.py", line 144, in coro
+    |   File "starlette\middleware\base.py", line 182, in __call__
+    |   File "contextlib.py", line 158, in __exit__
+    |   File "starlette\_utils.py", line 85, in collapse_excgroups
+    |   File "starlette\middleware\base.py", line 184, in __call__
+    |   File "app.py", line 322, in add_no_cache_headers
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "starlette\middleware\base.py", line 159, in call_next
+    |   File "starlette\middleware\base.py", line 144, in coro
+    |   File "starlette\middleware\exceptions.py", line 63, in __call__
+    |   File "starlette\_exception_handler.py", line 53, in wrapped_app
+    |   File "starlette\_exception_handler.py", line 42, in wrapped_app
+    |   File "starlette\routing.py", line 716, in __call__
+    |   File "starlette\routing.py", line 736, in app
+    |   File "starlette\routing.py", line 290, in handle
+    |   File "starlette\routing.py", line 78, in app
+    |   File "starlette\_exception_handler.py", line 53, in wrapped_app
+    |   File "starlette\_exception_handler.py", line 42, in wrapped_app
+    |   File "starlette\routing.py", line 75, in app
+    |   File "fastapi\routing.py", line 302, in app
+    |   File "fastapi\routing.py", line 213, in run_endpoint_function
+    |   File "app.py", line 2306, in home
+    |     return templates.TemplateResponse("index.html", {"request": request})
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "starlette\templating.py", line 209, in TemplateResponse
+    |   File "starlette\templating.py", line 132, in get_template
+    |   File "jinja2\environment.py", line 1016, in get_template
+    |   File "jinja2\environment.py", line 975, in _load_template
+    |   File "jinja2\loaders.py", line 126, in load
+    |   File "jinja2\loaders.py", line 209, in get_source
+    | jinja2.exceptions.TemplateNotFound: 'index.html' not found in search path: 'C:\\Users\\Public\\Documents\\ACCID_SINGLE\\_internal\\templates'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "uvicorn\protocols\http\httptools_impl.py", line 409, in run_asgi
+  File "uvicorn\middleware\proxy_headers.py", line 60, in __call__
+  File "fastapi\applications.py", line 1054, in __call__
+  File "starlette\applications.py", line 113, in __call__
+  File "starlette\middleware\errors.py", line 186, in __call__
+  File "starlette\middleware\errors.py", line 164, in __call__
+  File "starlette\middleware\base.py", line 182, in __call__
+  File "contextlib.py", line 158, in __exit__
+  File "starlette\_utils.py", line 85, in collapse_excgroups
+  File "starlette\middleware\base.py", line 184, in __call__
+  File "app.py", line 1439, in rooted_preview
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "starlette\middleware\base.py", line 159, in call_next
+  File "starlette\middleware\base.py", line 144, in coro
+  File "starlette\middleware\base.py", line 182, in __call__
+  File "contextlib.py", line 158, in __exit__
+  File "starlette\_utils.py", line 85, in collapse_excgroups
+  File "starlette\middleware\base.py", line 184, in __call__
+  File "app.py", line 322, in add_no_cache_headers
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "starlette\middleware\base.py", line 159, in call_next
+  File "starlette\middleware\base.py", line 144, in coro
+  File "starlette\middleware\exceptions.py", line 63, in __call__
+  File "starlette\_exception_handler.py", line 53, in wrapped_app
+  File "starlette\_exception_handler.py", line 42, in wrapped_app
+  File "starlette\routing.py", line 716, in __call__
+  File "starlette\routing.py", line 736, in app
+  File "starlette\routing.py", line 290, in handle
+  File "starlette\routing.py", line 78, in app
+  File "starlette\_exception_handler.py", line 53, in wrapped_app
+  File "starlette\_exception_handler.py", line 42, in wrapped_app
+  File "starlette\routing.py", line 75, in app
+  File "fastapi\routing.py", line 302, in app
+  File "fastapi\routing.py", line 213, in run_endpoint_function
+  File "app.py", line 2306, in home
+    return templates.TemplateResponse("index.html", {"request": request})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "starlette\templating.py", line 209, in TemplateResponse
+  File "starlette\templating.py", line 132, in get_template
+  File "jinja2\environment.py", line 1016, in get_template
+  File "jinja2\environment.py", line 975, in _load_template
+  File "jinja2\loaders.py", line 126, in load
+  File "jinja2\loaders.py", line 209, in get_source
+jinja2.exceptions.TemplateNotFound: 'index.html' not found in search path: 'C:\\Users\\Public\\Documents\\ACCID_SINGLE\\_internal\\templates'
+←[32mINFO←[0m:     127.0.0.1:50463 - "←[1mGET /favicon.ico HTTP/1.1←[0m" ←[31m404 Not Found←[0m
+←[32mINFO←[0m:     Shutting down
+←[32mINFO←[0m:     Waiting for application shutdown.
+←[32mINFO←[0m:     Application shutdown complete.
+←[32mINFO←[0m:     Finished server process [←[36m6600←[0m]
+
+C:\Users\Public\Documents\ACCID_SINGLE>
+C:\Users\Public\Documents\ACCID_SINGLE>
+C:\Users\Public\Documents\ACCID_SINGLE>
+C:\Users\Public\Documents\ACCID_SINGLE>
+C:\Users\Public\Documents\ACCID_SINGLE>cd C:\Users\Public\Documents\ACCID_SINGLE\executables\windows
+
+C:\Users\Public\Documents\ACCID_SINGLE\executables\windows>cd ACCID
+
+C:\Users\Public\Documents\ACCID_SINGLE\executables\windows\ACCID>ls
+'ls' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Public\Documents\ACCID_SINGLE\executables\windows\ACCID>dir
+ Volume in drive C has no label.
+ Volume Serial Number is 4235-35FF
+
+ Directory of C:\Users\Public\Documents\ACCID_SINGLE\executables\windows\ACCID
+
+10/30/2025  05:52 PM    <DIR>          .
+10/30/2025  05:52 PM    <DIR>          ..
+10/30/2025  05:52 PM         8,240,101 ACCID.exe
+10/30/2025  05:52 PM    <DIR>          _internal
+               1 File(s)      8,240,101 bytes
+               3 Dir(s)  763,511,783,424 bytes free
+
+C:\Users\Public\Documents\ACCID_SINGLE\executables\windows\ACCID>ACCID.exe
+✅ Tutorial builder integrated in main app
+✅ Waypoint Universe module loaded
+🏠 ACCID ROOT: C:\Users\Public\Documents\ACCID_SINGLE\executables\windows\ACCID\_internal
+📁 DATA:       C:\Users\Public\Documents\ACCID_SINGLE\executables\windows\ACCID\_internal\data
+🧩 TEMPLATES:  C:\Users\Public\Documents\ACCID_SINGLE\executables\windows\ACCID\_internal\templates
+🗂️  STATIC:     C:\Users\Public\Documents\ACCID_SINGLE\executables\windows\ACCID\_internal\static
+✅ Waypoint Universe initialized at C:\Users\Public\Documents\ACCID_SINGLE\executables\windows\ACCID\_internal\data\waypoint-universe
+✅ Tutorial builder routes integrated in main app
+🔍 Checking if port 9847 is available...
+✅ Port 9847 is ready
+
+🔍 Validating system requirements...
+🔍 ACCID Pre-Flight Validation
+==============================
+Running comprehensive checks before project creation...
+
+1️⃣ System Requirements
+---------------------
+   ✅ Python 3.11 available
+   ❌ Windows may have compatibility issues
+   ✅ git available
+   ✅ ssh available
+   ✅ ssh-keygen available
+
+2️⃣ System Performance
+--------------------
+   ⚠️ Unable to track resources: 'NoneType' object has no attribute 'getrusage'
+   ⚠️ Cannot check processes: [WinError 2] The system cannot find the file specified
+   ✅ 711.1 GB free of 930.9 GB (23.6% used)
+
+3️⃣ Architecture Validation
+-------------------------
+   ✅ data directory exists
+   ✅ templates directory exists
+   ✅ static directory exists
+   ❌ app.py missing
+   ❌ build-and-deploy.js missing
+   ❌ Template index.html missing
+   ❌ Template project_success.html missing
+   ❌ Template dashboard.html missing
+
+4️⃣ Template Validation
+---------------------
+   ✅ No template files to validate
+
+5️⃣ Project Structure
+-------------------
+   ❌ React project template missing
+   ✅ Data directory exists
+   ✅ 1 projects, 0 trip deployments
+
+6️⃣ SSH Configuration
+-------------------
+   ❌ SSH directory missing
+   ❌ SSH agent not running or no keys loaded
+
+7️⃣ Node.js Environment
+---------------------
+   ❌ Node.js not found
+   ❌ npm not found
+
+🎯 ACCID Pre-Flight Report
+=========================
+
+❌ POOR! ACCID has significant issues
+   Score: 0/7 checks passed (0%)
+
+🎨 Your Development Environment Includes:
+   • 🌐 FastAPI server with modern UI
+   • 📁 Project structure with trip deployments
+   • 🔑 SSH key management system
+   • 📋 GitLab integration ready
+   • 📊 Project dashboard and monitoring
+   • ⚛️  React development environment
+   • 🚀 Universal build and deploy system
+
+
+⚠️  System validation score: 0% (several features unavailable)
+   ACCID will still work - you can use it now!
+📄 Using external template files
+📋 Loading existing projects...
+📋 Registry file missing - rebuilding from project blotters...
+🔨 Rebuilding registry from project blotter files...
+   ⚠️  No blotter found for waypoint-universe - skipping
+🎯 Rebuilt registry: 0 projects (0 active, 0 trashed)
+✅ Registry rebuilt and saved to C:\Users\Public\Documents\ACCID_SINGLE\executables\windows\ACCID\_internal\data\project_registry.json
+📂 No existing projects found
+✅ Projects loaded successfully
+🗑️ Scanning trash directory...
+🔍 DEBUG: Found 0 trashed projects in registry
+✅ Trash scan complete: 0 items
+📊 Trash is empty
+🚀 Starting ACCID Project Generator on port 9847
+🎛️ Dashboard: http://localhost:9847/dashboard
+🔧 Initializing uvicorn server...
+←[32mINFO←[0m:     Started server process [←[36m3540←[0m]
+←[32mINFO←[0m:     Waiting for application startup.
+←[32mINFO←[0m:     Application startup complete.
+←[32mINFO←[0m:     Uvicorn running on ←[1mhttp://0.0.0.0:9847←[0m (Press CTRL+C to quit)
+←[32mINFO←[0m:     127.0.0.1:50575 - "←[1mGET / HTTP/1.1←[0m" ←[91m500 Internal Server Error←[0m
+←[31mERROR←[0m:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "starlette\_utils.py", line 79, in collapse_excgroups
+  |   File "starlette\middleware\base.py", line 183, in __call__
+  |   File "anyio\_backends\_asyncio.py", line 781, in __aexit__
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "uvicorn\protocols\http\httptools_impl.py", line 409, in run_asgi
+    |   File "uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    |   File "fastapi\applications.py", line 1054, in __call__
+    |   File "starlette\applications.py", line 113, in __call__
+    |   File "starlette\middleware\errors.py", line 186, in __call__
+    |   File "starlette\middleware\errors.py", line 164, in __call__
+    |   File "starlette\middleware\base.py", line 182, in __call__
+    |   File "contextlib.py", line 158, in __exit__
+    |   File "starlette\_utils.py", line 85, in collapse_excgroups
+    |   File "starlette\middleware\base.py", line 184, in __call__
+    |   File "app.py", line 1439, in rooted_preview
+    |   File "starlette\middleware\base.py", line 159, in call_next
+    |   File "starlette\middleware\base.py", line 144, in coro
+    |   File "starlette\middleware\base.py", line 182, in __call__
+    |   File "contextlib.py", line 158, in __exit__
+    |   File "starlette\_utils.py", line 85, in collapse_excgroups
+    |   File "starlette\middleware\base.py", line 184, in __call__
+    |   File "app.py", line 322, in add_no_cache_headers
+    |   File "starlette\middleware\base.py", line 159, in call_next
+    |   File "starlette\middleware\base.py", line 144, in coro
+    |   File "starlette\middleware\exceptions.py", line 63, in __call__
+    |   File "starlette\_exception_handler.py", line 53, in wrapped_app
+    |   File "starlette\_exception_handler.py", line 42, in wrapped_app
+    |   File "starlette\routing.py", line 716, in __call__
+    |   File "starlette\routing.py", line 736, in app
+    |   File "starlette\routing.py", line 290, in handle
+    |   File "starlette\routing.py", line 78, in app
+    |   File "starlette\_exception_handler.py", line 53, in wrapped_app
+    |   File "starlette\_exception_handler.py", line 42, in wrapped_app
+    |   File "starlette\routing.py", line 75, in app
+    |   File "fastapi\routing.py", line 302, in app
+    |   File "fastapi\routing.py", line 213, in run_endpoint_function
+    |   File "app.py", line 2306, in home
+    |   File "starlette\templating.py", line 209, in TemplateResponse
+    |   File "starlette\templating.py", line 132, in get_template
+    |   File "jinja2\environment.py", line 1016, in get_template
+    |   File "jinja2\environment.py", line 975, in _load_template
+    |   File "jinja2\loaders.py", line 126, in load
+    |   File "jinja2\loaders.py", line 209, in get_source
+    | jinja2.exceptions.TemplateNotFound: 'index.html' not found in search path: 'C:\\Users\\Public\\Documents\\ACCID_SINGLE\\executables\\windows\\ACCID\\_internal\\templates'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "uvicorn\protocols\http\httptools_impl.py", line 409, in run_asgi
+  File "uvicorn\middleware\proxy_headers.py", line 60, in __call__
+  File "fastapi\applications.py", line 1054, in __call__
+  File "starlette\applications.py", line 113, in __call__
+  File "starlette\middleware\errors.py", line 186, in __call__
+  File "starlette\middleware\errors.py", line 164, in __call__
+  File "starlette\middleware\base.py", line 182, in __call__
+  File "contextlib.py", line 158, in __exit__
+  File "starlette\_utils.py", line 85, in collapse_excgroups
+  File "starlette\middleware\base.py", line 184, in __call__
+  File "app.py", line 1439, in rooted_preview
+  File "starlette\middleware\base.py", line 159, in call_next
+  File "starlette\middleware\base.py", line 144, in coro
+  File "starlette\middleware\base.py", line 182, in __call__
+  File "contextlib.py", line 158, in __exit__
+  File "starlette\_utils.py", line 85, in collapse_excgroups
+  File "starlette\middleware\base.py", line 184, in __call__
+  File "app.py", line 322, in add_no_cache_headers
+  File "starlette\middleware\base.py", line 159, in call_next
+  File "starlette\middleware\base.py", line 144, in coro
+  File "starlette\middleware\exceptions.py", line 63, in __call__
+  File "starlette\_exception_handler.py", line 53, in wrapped_app
+  File "starlette\_exception_handler.py", line 42, in wrapped_app
+  File "starlette\routing.py", line 716, in __call__
+  File "starlette\routing.py", line 736, in app
+  File "starlette\routing.py", line 290, in handle
+  File "starlette\routing.py", line 78, in app
+  File "starlette\_exception_handler.py", line 53, in wrapped_app
+  File "starlette\_exception_handler.py", line 42, in wrapped_app
+  File "starlette\routing.py", line 75, in app
+  File "fastapi\routing.py", line 302, in app
+  File "fastapi\routing.py", line 213, in run_endpoint_function
+  File "app.py", line 2306, in home
+  File "starlette\templating.py", line 209, in TemplateResponse
+  File "starlette\templating.py", line 132, in get_template
+  File "jinja2\environment.py", line 1016, in get_template
+  File "jinja2\environment.py", line 975, in _load_template
+  File "jinja2\loaders.py", line 126, in load
+  File "jinja2\loaders.py", line 209, in get_source
+jinja2.exceptions.TemplateNotFound: 'index.html' not found in search path: 'C:\\Users\\Public\\Documents\\ACCID_SINGLE\\executables\\windows\\ACCID\\_internal\\templates'
+←[32mINFO←[0m:     127.0.0.1:50576 - "←[1mGET / HTTP/1.1←[0m" ←[91m500 Internal Server Error←[0m
+←[31mERROR←[0m:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "starlette\_utils.py", line 79, in collapse_excgroups
+  |   File "starlette\middleware\base.py", line 183, in __call__
+  |   File "anyio\_backends\_asyncio.py", line 781, in __aexit__
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "uvicorn\protocols\http\httptools_impl.py", line 409, in run_asgi
+    |   File "uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    |   File "fastapi\applications.py", line 1054, in __call__
+    |   File "starlette\applications.py", line 113, in __call__
+    |   File "starlette\middleware\errors.py", line 186, in __call__
+    |   File "starlette\middleware\errors.py", line 164, in __call__
+    |   File "starlette\middleware\base.py", line 182, in __call__
+    |   File "contextlib.py", line 158, in __exit__
+    |   File "starlette\_utils.py", line 85, in collapse_excgroups
+    |   File "starlette\middleware\base.py", line 184, in __call__
+    |   File "app.py", line 1439, in rooted_preview
+    |   File "starlette\middleware\base.py", line 159, in call_next
+    |   File "starlette\middleware\base.py", line 144, in coro
+    |   File "starlette\middleware\base.py", line 182, in __call__
+    |   File "contextlib.py", line 158, in __exit__
+    |   File "starlette\_utils.py", line 85, in collapse_excgroups
+    |   File "starlette\middleware\base.py", line 184, in __call__
+    |   File "app.py", line 322, in add_no_cache_headers
+    |   File "starlette\middleware\base.py", line 159, in call_next
+    |   File "starlette\middleware\base.py", line 144, in coro
+    |   File "starlette\middleware\exceptions.py", line 63, in __call__
+    |   File "starlette\_exception_handler.py", line 53, in wrapped_app
+    |   File "starlette\_exception_handler.py", line 42, in wrapped_app
+    |   File "starlette\routing.py", line 716, in __call__
+    |   File "starlette\routing.py", line 736, in app
+    |   File "starlette\routing.py", line 290, in handle
+    |   File "starlette\routing.py", line 78, in app
+    |   File "starlette\_exception_handler.py", line 53, in wrapped_app
+    |   File "starlette\_exception_handler.py", line 42, in wrapped_app
+    |   File "starlette\routing.py", line 75, in app
+    |   File "fastapi\routing.py", line 302, in app
+    |   File "fastapi\routing.py", line 213, in run_endpoint_function
+    |   File "app.py", line 2306, in home
+    |   File "starlette\templating.py", line 209, in TemplateResponse
+    |   File "starlette\templating.py", line 132, in get_template
+    |   File "jinja2\environment.py", line 1016, in get_template
+    |   File "jinja2\environment.py", line 975, in _load_template
+    |   File "jinja2\loaders.py", line 126, in load
+    |   File "jinja2\loaders.py", line 209, in get_source
+    | jinja2.exceptions.TemplateNotFound: 'index.html' not found in search path: 'C:\\Users\\Public\\Documents\\ACCID_SINGLE\\executables\\windows\\ACCID\\_internal\\templates'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "uvicorn\protocols\http\httptools_impl.py", line 409, in run_asgi
+  File "uvicorn\middleware\proxy_headers.py", line 60, in __call__
+  File "fastapi\applications.py", line 1054, in __call__
+  File "starlette\applications.py", line 113, in __call__
+  File "starlette\middleware\errors.py", line 186, in __call__
+  File "starlette\middleware\errors.py", line 164, in __call__
+  File "starlette\middleware\base.py", line 182, in __call__
+  File "contextlib.py", line 158, in __exit__
+  File "starlette\_utils.py", line 85, in collapse_excgroups
+  File "starlette\middleware\base.py", line 184, in __call__
+  File "app.py", line 1439, in rooted_preview
+  File "starlette\middleware\base.py", line 159, in call_next
+  File "starlette\middleware\base.py", line 144, in coro
+  File "starlette\middleware\base.py", line 182, in __call__
+  File "contextlib.py", line 158, in __exit__
+  File "starlette\_utils.py", line 85, in collapse_excgroups
+  File "starlette\middleware\base.py", line 184, in __call__
+  File "app.py", line 322, in add_no_cache_headers
+  File "starlette\middleware\base.py", line 159, in call_next
+  File "starlette\middleware\base.py", line 144, in coro
+  File "starlette\middleware\exceptions.py", line 63, in __call__
+  File "starlette\_exception_handler.py", line 53, in wrapped_app
+  File "starlette\_exception_handler.py", line 42, in wrapped_app
+  File "starlette\routing.py", line 716, in __call__
+  File "starlette\routing.py", line 736, in app
+  File "starlette\routing.py", line 290, in handle
+  File "starlette\routing.py", line 78, in app
+  File "starlette\_exception_handler.py", line 53, in wrapped_app
+  File "starlette\_exception_handler.py", line 42, in wrapped_app
+  File "starlette\routing.py", line 75, in app
+  File "fastapi\routing.py", line 302, in app
+  File "fastapi\routing.py", line 213, in run_endpoint_function
+  File "app.py", line 2306, in home
+  File "starlette\templating.py", line 209, in TemplateResponse
+  File "starlette\templating.py", line 132, in get_template
+  File "jinja2\environment.py", line 1016, in get_template
+  File "jinja2\environment.py", line 975, in _load_template
+  File "jinja2\loaders.py", line 126, in load
+  File "jinja2\loaders.py", line 209, in get_source
+jinja2.exceptions.TemplateNotFound: 'index.html' not found in search path: 'C:\\Users\\Public\\Documents\\ACCID_SINGLE\\executables\\windows\\ACCID\\_internal\\templates'

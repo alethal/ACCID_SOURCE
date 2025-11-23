@@ -1,0 +1,493 @@
+       :root {
+            /* ACCID Color Palette Integration
+            --c1: #ff0066; --c1-100: #ff0066; --c1-75: #ff4d94; --c1-50: #ff99c2; --on-c1: #fff; --c1-a20: rgba(255, 0, 102, 0.20); --c1-a12: rgba(255, 0, 102, 0.12); --c1-a08: rgba(255, 0, 102, 0.08);
+            --c2: #ff6600; --c2-100: #ff6600; --c2-75: #ff944d; --c2-50: #ffc299; --on-c2: #000; --c2-a20: rgba(255, 102, 0, 0.20); --c2-a12: rgba(255, 102, 0, 0.12); --c2-a08: rgba(255, 102, 0, 0.08);
+            --c3: #66ff00; --c3-100: #66ff00; --c3-75: #94ff4d; --c3-50: #c2ff99; --on-c3: #000; --c3-a20: rgba(102, 255, 0, 0.20); --c3-a12: rgba(102, 255, 0, 0.12); --c3-a08: rgba(102, 255, 0, 0.08);
+            --c4: #00ff66; --c4-100: #00ff66; --c4-75: #4dff94; --c4-50: #99ffc2; --on-c4: #000; --c4-a20: rgba(0, 255, 102, 0.20); --c4-a12: rgba(0, 255, 102, 0.12); --c4-a08: rgba(0, 255, 102, 0.08);
+            --c5: #0066ff; --c5-100: #0066ff; --c5-75: #4d94ff; --c5-50: #99c2ff; --on-c5: #fff; --c5-a20: rgba(0, 102, 255, 0.20); --c5-a12: rgba(0, 102, 255, 0.12); --c5-a08: rgba(0, 102, 255, 0.08);
+            --c6: #6600ff; --c6-100: #6600ff; --c6-75: #944dff; --c6-50: #c299ff; --on-c6: #fff; --c6-a20: rgba(102, 0, 255, 0.20); --c6-a12: rgba(102, 0, 255, 0.12); --c6-a08: rgba(102, 0, 255, 0.08);
+*/
+            /* Semantic mappings
+            --brand: var(--c1); --brand-75: var(--c1-75); --brand-50: var(--c1-50); --on-brand: var(--on-c1); --brand-a20: var(--c1-a20); --brand-a12: var(--c1-a12);
+            --accent: var(--c5); --accent-75: var(--c5-75); --accent-50: var(--c5-50); --on-accent: var(--on-c5); --accent-a20: var(--c5-a20); --accent-a12: var(--c5-a12);
+*/
+            /* Legacy compatibility + ACCID integration
+            --primary-color: var(--c5);
+            --success-color: var(--c4);
+            --warning-color: var(--c2);
+            --danger-color: var(--c1);
+            */
+            /* Neutrals
+            --neutral-0: #ffffff; --neutral-50: #f7f7f8; --neutral-100: #eff1f3; --neutral-200: #e3e6ea; --neutral-300: #cfd5db; --neutral-400: #a9b2bc; --neutral-500: #7b8694; --neutral-600: #5a6470; --neutral-700: #404854; --neutral-800: #2b323b; --neutral-900: #151a1f;
+            --dk-light-grey: var(--neutral-100);
+            --border-radius: 8px;
+        }
+*/
+        body {
+            color: #333;
+            background: #ffffff;
+             margin: 0;
+            padding: 20px;
+        }
+
+        /* Animations for prerequisite alerts */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .macOSDeployUserOptions { display:block; gap:.5rem; align-items: space-around; margin: 0 auto; }
+
+
+
+
+        .form-container {
+            padding: 0rem;
+        }
+
+        .project-types {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0 2rem;
+        }
+
+        .project-type {
+            border: 2px solid #d1d2d3;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-type:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .project-type.selected {
+            border-color: var(--c1);
+            background: var(--c1-15);
+        }
+
+        .project-type-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-type h4 {
+            margin: 0 0 0.5rem;
+            color: #333;
+        }
+
+        .project-type-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-type-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto;
+
+        }
+
+        .project-type-features li {
+            padding: 0.25rem 0;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .project-type-features li::before {
+            content: "✓ ";
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .form-section {
+            margin:  0;
+            padding: .5rem;
+            border: 0 solid #e9ecef;
+            border-radius: var(--radius-md);
+        }
+/*
+        .form-section h3 {
+            margin: 0 0 1rem;
+            color: #333;
+            font-size: 1.3rem;
+        }
+*/
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--c1);
+        }
+
+        .required_field { border-color: var(--c1) !important; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #c5c5c5;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(31, 117, 203, 0.1);
+        }
+
+        .form-help {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+        .integration-toggles {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .toggle-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .integration-toggle {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--accent-75);
+            background: var(--neutral-300);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .integration-toggles h3 { text-align: left; }
+
+        .integration-toggle:hover {
+            border-color: var(--c2);
+            background-color: var(--c2-15)
+        }
+
+        .integration-toggle.disabled:hover {
+        border: 2px solid var(--accent-75);
+            background: var(--neutral-300);
+        }
+
+        .integration-toggle.active {
+            border-color: var(--brand);
+            background: var(--brand);
+            color: var(--accent);
+        }
+
+
+
+
+
+
+        #submitButton {
+    background-color: var(--success) !important;
+    background-size: 110% 100%;
+        border: 2px solid rgba(255, 255, 255, 0.65);
+        padding: 0 !important;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        text-decoration: none;
+        color: #fff;
+        font-size: 2rem;}
+
+
+#submitButton:hover {
+  background-position: right;
+  background-size: 110% 500%;
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+}
+        .submitButton:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .parse-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            background: #f8f9fa;
+            font-size: 0.9rem;
+        }
+
+        .parse-result.success {
+            border-color: var(--success-color);
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .parse-result.error {
+            border-color: var(--danger-color);
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .auto-filled {
+            background-color: #fff3cd !important;
+            border-color: var(--warning-color) !important;
+            transition: all 0.3s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e9ecef;
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .status-message {
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            .project-types {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toggle-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+.btn.macosInstructionBtn .linklook { text-decoration: none; color: var(--brand);}
+.btn.macosInstructionBtn { width: 100%; text-align: center; display:inline-block; margin: 5px 0; border: 0; background: var(--neutral-200); padding: 4px;}
+.btn.macosInstructionBtn:hover { filter: drop-shadow(0 0 0 transparent); box-shadow: 0 0 0 transparent}
+.btn.macosInstructionBtn:hover .linklook { text-decoration: underline; color: var(--accent);}
+                .deploy-user-button {
+                    background-color: rgba(255, 255, 255, 0.2);
+                    /* Semi-transparent white background */
+                    backdrop-filter: blur(10px);
+                    /* Apply a blur effect to the background content */
+                    border: 1px solid rgba(255, 255, 255, 0.3);
+                    /* Light, transparent border */
+                    border-radius: 10px;
+                    /* Rounded corners */
+                    padding: 15px 30px;
+                    /* Padding for content */
+                    color: #fff;
+                    /* Text color */
+                    font-size: 18px;
+                    /* Font size */
+                    font-weight: bold;
+                    /* Bold text */
+                    text-decoration: none;
+                    /* Remove underline for links */
+                    cursor: pointer;
+                    /* Indicate it's clickable */
+                    transition: background-color 0.3s ease, border-color 0.3s ease;
+                    /* Smooth transitions on hover */
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    /* Subtle shadow for depth */
+                }
+
+                .deploy-user-button:hover {
+                    background-color: rgba(255, 255, 255, 0.3);
+                    /* Slightly more opaque on hover */
+                    border-color: rgba(255, 255, 255, 0.5);
+                    /* Slightly more visible border on hover */
+                }
+
+                                .accid_form_actionbtn_wrap {
+                                    margin: 20px 0 40px 0;
+                                    text-align: center;
+                                    display: block;
+                                    background-color: var(--c6-a20);
+                                    border-radius: 10px;
+                                    padding: 20px;
+                                    margin: 20px;
+                                }
+  @media (max-width: 768px) {
+      #instructions {
+          font-size: .85em;
+      }
+  }
+
+  .macos-button,
+  .macos-button-bottom {
+      border: 0;
+      background: none;
+      color: #333333;
+      font-size: 1em;
+      cursor: pointer;
+      margin: 20px auto;
+      width: 100%;
+      transition: all 0.3s ease;
+  }
+
+  .macos-button span,
+  .macos-button:visited span,
+  .macos-button-bottom span,
+  .macos-button-bottom:visited span {
+      color: var(--dk-red);
+      font-weight: bold;
+      font-size: 1.2em;
+      transition: all 0.3s ease;
+  }
+
+  .macos-button:hover,
+  .macos-button-bottom:hover {
+      color: var(--dk-red);
+      font-weight: bold;
+      font-size: 1.2em;
+      margin: 10 auto;
+      transition: all 0.3s ease;
+  }
+
+  .macos-button:hover span,
+  .macos-button-bottom:hover span {
+      color: var(--black);
+      font-weight: bold;
+      font-size: 1.2em;
+      transition: all 0.3s ease;
+  }
+
+
+ .macos-button .optional { font-size: .85rem; margin-top: -2px;}
+  .macos-button:hover .optional {
+     margin-top: 4px;
+ }
+
+
+
+  /* Close button styles */
+  .close-btn {
+            position: absolute;
+            z-index: 1000;
+            top: 0px;
+            right: 0px;
+            margin: -10px -15px 0 0;
+            background: var(--c1);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+        }
+        .close-btn:hover {
+            background: var(--c6);
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+        }
+        .mac_sec { font-size: .85em; color: #333333;}
+        .macOS-header { font-size: 1em; color: var(--c2); font-weight: 200; text-align: left; padding: 0;}
+        .macOS-header span { font-size: 1.75em;}
+        .macOS-sub-header { font-size: 1.15em; color: var(--c6); font-weight: 200; text-align: left; padding: 0; margin: 5px 0 0 0;}
+        #instructions {margin: 20px auto; display: block; background: #efefef; width: 85%; position: absolute; z-index:1000; padding: 20px; top: -23vh;border: 3px solid var(--c2-25); border-radius: 10px; box-shadow: 0 8px 25px rgba(245, 245, 245, 0.5); max-width: 650px; }
+
+
+        #instructionsBtm {margin:-200px auto; display: block; max-width: 85%; width: 100%; position: absolute; z-index:1000;padding: 20px;border: 3px solid var(--green); border-radius: 10px; box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5); max-width: 600px; transform: translateX(40%);}
+
+        @media (max-width: 768px) {
+            #instructions { font-size: .85em;}
+        }
+.macos-button, .macos-button-bottom { border: 0; background: none; color: #333333; font-size:1em; cursor: pointer; margin: 20px auto; width: 100%;  transition: all 0.3s ease;}
+.macos-button span,.macos-button:visited span, .macos-button-bottom span, .macos-button-bottom:visited span { color: var(--dk-red); font-weight: bold; font-size: 1.2em;  transition: all 0.3s ease;}
+
+.macos-button:hover, .macos-button-bottom:hover { color: var(--dk-red); font-weight: bold; font-size: 1.2em; margin: 10 auto;  transition: all 0.3s ease;}
+.macos-button:hover span, .macos-button-bottom:hover span { color: var(--black); font-weight: bold; font-size: 1.2em; transition: all 0.3s ease; }
+
+.macos-inner {margin: 100px auto; display: block; max-width: 85%; width: 100%; position: relative; padding: 20px; border: 3px solid var(--green); background: var(--off-white); border-radius: 10px; box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5); max-width: 600px; }
+
+
+
+
+.lhrunRadioBtn { max-width: 50px; }
+
+

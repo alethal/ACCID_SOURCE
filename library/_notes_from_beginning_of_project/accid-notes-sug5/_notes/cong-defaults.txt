@@ -1,0 +1,34 @@
+
+
+git@spiffydesign.com:spiffy_set/flap-dev.git
+
+
+flap.shawneee-mini.com
+
+
+
+https://flap.shawns-machine.com
+
+https://flap-flap.ferociousbutterfly.com
+
+
+
+Staging Project Name (Optional)
+flap-stage
+
+https://flap.shawns-machine.com
+Your staging server URL
+
+flap-propd
+https://flap-flap.ferocioussbutterfly.com
+Your production server URL
+
+
+192.168.1.44 - janl tit
+
+stage
+spiffy-root@45.132.241.65
+
+
+
+45.132.241.65

@@ -1,0 +1,21 @@
+{
+  "proj": "on",
+  "PROJECT_TYPE": "standard",
+  "DEV_PROJECT": "smpsimple",
+  "PROJECT_NOTES": "",
+  "REPO_TYPE": "personal",
+  "GIT_REMOTE": "",
+  "GITLAB_HOST": "gitlab.com",
+  "GITLAB_USER": "spiffy",
+  "GITLAB_GROUP": "",
+  "STAGING_PROJECT": "",
+  "STAGING_URL": "",
+  "PROD_PROJECT": "",
+  "PROD_URL": "",
+  "LHRUN_CUSTOM_DOMAIN": "",
+  "LHRUN_SUB_DOMAIN": "",
+  "NODE_VERSION": "18",
+  "PACKAGE_MANAGER": "npm",
+  "OFFSITE_BACKUP_URL": "",
+  "localFolder": "smpsimple"
+}

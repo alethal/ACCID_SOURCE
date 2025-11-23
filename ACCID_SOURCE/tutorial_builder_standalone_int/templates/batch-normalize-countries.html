@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch Country Normalizer</title>
+  <script src="maps/country-paths_original.js"></script>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 12px;
+      background: #1a1a1a;
+      color: #fff;
+    }
+    
+    .controls {
+      background: #2a2a2a;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+    
+    button:hover {
+      background: #0056b3;
+    }
+    
+    .progress {
+      background: #333;
+      border-radius: 4px;
+      height: 20px;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+    
+    .progress-bar {
+      background: #28a745;
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    
+    .results {
+      background: #2a2a2a;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    
+    textarea {
+      width: 100%;
+      height: 400px;
+      background: #111;
+      color: #fff;
+      border: 1px solid #444;
+      border-radius: 4px;
+      padding: 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+    }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+    
+    .stat-card {
+      background: #333;
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-size: 24px;
+      font-weight: bold;
+      color: #28a745;
+    }
+    
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    .preview-item {
+      background: #333;
+      border-radius: 4px;
+      padding: 10px;
+      text-align: center;
+    }
+    
+    .preview-svg {
+      width: 100%;
+      height: 80px;
+      background: #1a1a1a;
+      border: 1px solid #444;
+      border-radius: 4px;
+    }
+    
+    .country-name {
+      font-size: 12px;
+      margin-top: 5px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>🗺️ Batch Country Normalizer</h1>
+  <p>Process all countries from country-paths.js and generate normalized SVGs with tight viewBoxes.</p>
+  
+  <div class="controls">
+    <button id="processAll">🚀 Process All Countries</button>
+    <button id="downloadJS">📥 Download Updated JS</button>
+    <button id="downloadJSON">📥 Download JSON</button>
+    <button id="showPreview">👀 Show Preview Grid</button>
+    
+    <div class="progress" style="display: none;">
+      <div class="progress-bar"></div>
+    </div>
+    <div id="status"></div>
+  </div>
+  
+  <div class="stats" id="stats" style="display: none;">
+    <div class="stat-card">
+      <div class="stat-number" id="totalCount">0</div>
+      <div>Total Countries</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="processedCount">0</div>
+      <div>Processed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="avgStroke">0</div>
+      <div>Avg Stroke Width</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="smallestCountry">-</div>
+      <div>Smallest Country</div>
+    </div>
+  </div>
+  
+  <div class="results" id="results" style="display: none;">
+    <h3>📋 Generated JavaScript (Copy this to replace country-paths.js)</h3>
+    <textarea id="outputJS" readonly></textarea>
+    
+    <h3>📋 Generated JSON (Alternative format)</h3>
+    <textarea id="outputJSON" readonly></textarea>
+  </div>
+  
+  <div id="previewGrid" class="preview-grid" style="display: none;"></div>
+
+  <script>
+    const NS = "http://www.w3.org/2000/svg";
+    let normalizedCountries = {};
+    let processingStats = {
+      total: 0,
+      processed: 0,
+      strokeWidths: [],
+      smallest: { name: '', area: Infinity }
+    };
+
+    function normalizePath(pathData, padding = 4) {
+      // Create temporary SVG to measure
+      const tmpSVG = document.createElementNS(NS, "svg");
+      tmpSVG.style.position = 'absolute';
+      tmpSVG.style.left = '-9999px';
+      document.body.appendChild(tmpSVG);
+
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", pathData);
+      tmpSVG.appendChild(path);
+
+      // Get bounding box
+      const bbox = path.getBBox();
+
+      // Clean up
+      tmpSVG.remove();
+
+      // Calculate normalized values with tight bounds
+      const x = bbox.x - padding;
+      const y = bbox.y - padding;
+      const w = bbox.width + (padding * 2);
+      const h = bbox.height + (padding * 2);
+
+      return {
+        viewBox: `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`,
+        transform: `translate(${(-x).toFixed(1)}, ${(-y).toFixed(1)})`,
+        strokeWidth: "2", // Fixed stroke width for consistency with vector-effect="non-scaling-stroke"
+        area: w * h,
+        originalBBox: { x: bbox.x, y: bbox.y, width: bbox.width, height: bbox.height }
+      };
+    }
+
+    async function processAllCountries() {
+      const countries = Object.entries(countryPaths);
+      processingStats.total = countries.length;
+      processingStats.processed = 0;
+      processingStats.strokeWidths = [];
+      processingStats.smallest = { name: '', area: Infinity };
+      
+      document.getElementById('stats').style.display = 'grid';
+      document.querySelector('.progress').style.display = 'block';
+      document.getElementById('totalCount').textContent = processingStats.total;
+      
+      const progressBar = document.querySelector('.progress-bar');
+      const status = document.getElementById('status');
+      
+      normalizedCountries = {};
+      
+      for (let i = 0; i < countries.length; i++) {
+        const [code, country] = countries[i];
+        
+        try {
+          const normalized = normalizePath(country.path);
+          
+          normalizedCountries[code] = {
+            name: country.name,
+            path: country.path,
+            viewBox: normalized.viewBox,
+            transform: normalized.transform,
+            strokeWidth: normalized.strokeWidth,
+            originalBBox: normalized.originalBBox
+          };
+          
+          // Update stats
+          processingStats.strokeWidths.push(parseFloat(normalized.strokeWidth));
+          if (normalized.area < processingStats.smallest.area) {
+            processingStats.smallest = { name: country.name, area: normalized.area };
+          }
+          
+          processingStats.processed++;
+          
+          // Update UI
+          const progress = (i + 1) / countries.length * 100;
+          progressBar.style.width = progress + '%';
+          status.textContent = `Processing ${country.name} (${i + 1}/${countries.length})`;
+          
+          document.getElementById('processedCount').textContent = processingStats.processed;
+          
+          // Small delay to prevent blocking
+          if (i % 10 === 0) {
+            await new Promise(resolve => setTimeout(resolve, 1));
+          }
+          
+        } catch (error) {
+          console.error(`Error processing ${country.name}:`, error);
+        }
+      }
+      
+      // Final stats
+      const avgStroke = processingStats.strokeWidths.reduce((a, b) => a + b, 0) / processingStats.strokeWidths.length;
+      document.getElementById('avgStroke').textContent = avgStroke.toFixed(2);
+      document.getElementById('smallestCountry').textContent = processingStats.smallest.name;
+      
+      status.textContent = `✅ Completed! Processed ${processingStats.processed} countries.`;
+      
+      generateOutput();
+      document.getElementById('results').style.display = 'block';
+    }
+
+    function generateOutput() {
+      // Convert normalized data to clean structure with pre-calculated paths
+      const cleanCountries = {};
+      Object.entries(normalizedCountries).forEach(([code, country]) => {
+        cleanCountries[code] = {
+          name: country.name,
+          normalized: {
+            viewBox: country.viewBox,
+            strokeWidth: country.strokeWidth,
+            path: country.path // Store the original path for clean rendering
+          }
+        };
+      });
+
+      // Generate clean, simple JavaScript output
+      const jsOutput = `// Clean Normalized Country Paths
+// Generated by batch-normalize-countries.html
+// Total countries: ${processingStats.total}
+
+const countryPaths = ${JSON.stringify(cleanCountries, null, 2)};
+
+function getCountry(id) {
+  const country = countryPaths[id.toLowerCase()];
+  if (country) return country;
+
+  for (const [code, country] of Object.entries(countryPaths)) {
+    if (country.name.toLowerCase() === id.toLowerCase()) {
+      return country;
+    }
+  }
+  return null;
+}
+
+function renderCountryMap(countryId, containerId, options = {}) {
+  const country = getCountry(countryId);
+  if (!country || !country.normalized) {
+    console.error(\`Country not found or not normalized: \${countryId}\`);
+    return null;
+  }
+
+  const container = document.getElementById(containerId);
+  if (!container) return null;
+
+  const opts = {
+    width: '100%',
+    height: '100%',
+    fill: 'rgba(100, 150, 255, 0.15)',
+    stroke: 'rgba(255, 255, 255, 0.8)',
+    strokeWidth: country.normalized.strokeWidth,
+    filter: 'drop-shadow(0 0 30px rgba(100,150,255,.6))',
+    ...options
+  };
+
+  const svg = \`
+    <svg viewBox="\${country.normalized.viewBox}" xmlns="http://www.w3.org/2000/svg"
+         width="\${opts.width}" height="\${opts.height}"
+         preserveAspectRatio="xMidYMid meet" overflow="visible">
+      <path d="\${country.normalized.path}"
+            fill="\${opts.fill}"
+            stroke="\${opts.stroke}"
+            stroke-width="\${opts.strokeWidth}"
+            vector-effect="non-scaling-stroke"
+            style="filter:\${opts.filter};" />
+    </svg>
+  \`;
+  container.innerHTML = svg;
+  return country;
+}
+
+// Export for use
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { countryPaths, getCountry, renderCountryMap };
+}
+`;
+
+      // Generate JSON output
+      const jsonOutput = JSON.stringify(normalizedCountries, null, 2);
+
+      document.getElementById('outputJS').value = jsOutput;
+      document.getElementById('outputJSON').value = jsonOutput;
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function showPreviewGrid() {
+      const grid = document.getElementById('previewGrid');
+      grid.innerHTML = '';
+
+      // Show first 20 countries as preview
+      const countries = Object.entries(normalizedCountries).slice(0, 20);
+
+      countries.forEach(([code, country]) => {
+        const item = document.createElement('div');
+        item.className = 'preview-item';
+
+        const svg = `
+          <svg class="preview-svg" viewBox="${country.viewBox}" xmlns="http://www.w3.org/2000/svg"
+               preserveAspectRatio="xMidYMid meet">
+            <g transform="${country.transform}">
+              <path d="${country.path}"
+                    fill="rgba(100, 150, 255, 0.5)"
+                    stroke="rgba(255, 255, 255, 0.8)"
+                    stroke-width="${country.strokeWidth}" />
+            </g>
+          </svg>
+          <div class="country-name">${country.name}</div>
+        `;
+
+        item.innerHTML = svg;
+        grid.appendChild(item);
+      });
+
+      grid.style.display = 'grid';
+    }
+
+    // Event listeners
+    document.getElementById('processAll').onclick = processAllCountries;
+
+    document.getElementById('downloadJS').onclick = () => {
+      if (Object.keys(normalizedCountries).length === 0) {
+        alert('Please process countries first!');
+        return;
+      }
+      downloadFile(document.getElementById('outputJS').value, 'normalized-country-paths.js', 'text/javascript');
+    };
+
+    document.getElementById('downloadJSON').onclick = () => {
+      if (Object.keys(normalizedCountries).length === 0) {
+        alert('Please process countries first!');
+        return;
+      }
+      downloadFile(document.getElementById('outputJSON').value, 'normalized-countries.json', 'application/json');
+    };
+
+    document.getElementById('showPreview').onclick = showPreviewGrid;
+
+    // Auto-load when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof countryPaths === 'undefined') {
+        document.getElementById('status').textContent = '❌ Error: country-paths.js not loaded!';
+        document.getElementById('status').style.color = '#dc3545';
+      } else {
+        document.getElementById('status').textContent = `✅ Ready! Found ${Object.keys(countryPaths).length} countries to process.`;
+        document.getElementById('status').style.color = '#28a745';
+      }
+    });
+  </script>
+</body>
+</html>

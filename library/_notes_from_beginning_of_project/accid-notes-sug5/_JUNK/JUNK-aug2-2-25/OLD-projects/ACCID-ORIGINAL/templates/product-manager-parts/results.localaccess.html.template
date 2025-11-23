@@ -1,0 +1,50 @@
+       <div id="localhost_access" class="server-info">
+            <!-- LOCALHOST SECTION -->
+            <div class="section-header">
+                🏠 LOCALHOST ACCESS
+            </div>
+
+            <div class="localhost-grid">
+                <div class="service-card">
+                    <h5>🎛️ ACCID Dashboard</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/" target="_blank" class="access-link">
+                        http://localhost:${ACCID_DASHBOARD_PORT}/
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        Main control panel
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h5>📊 Status Files</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/status/" target="_blank" class="access-link">
+                        http://localhost:${ACCID_DASHBOARD_PORT}/status/
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        System status & logs
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h5>📁 Project Source</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}/" target="_blank" class="access-link">
+                        Raw Project Files
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        Development workspace
+                    </p>
+                </div>
+
+                  <div class="service-card">
+                    <h5>🎬 ${DEV_PROJECT} Built-in-Preview</h5>
+            <p><a href="http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/" target="_blank" class="access-link">
+            Built in Preview</a></p>
+            <ol>
+            <li><strong>run:</strong> <code>npm run build</code></li>
+            <li><a href="http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/" target="_blank" class="txt-link">http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/</a> updates!</li>
+        </ol>
+                    </p>
+                </div>
+
+
+            </div>

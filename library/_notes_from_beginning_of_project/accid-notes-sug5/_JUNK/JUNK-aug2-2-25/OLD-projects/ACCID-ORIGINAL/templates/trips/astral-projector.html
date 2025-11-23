@@ -1,0 +1,651 @@
+<!-- ============================================================================
+ACCID MAGIC RADIO CONTROL PANEL
+Shows all available variables, how to call them, and their current values
+============================================================================ -->
+
+<div class="radio-control-panel">
+    <div class="panel-header">
+        <h2>📻 ACCID Magic Radio Control Panel</h2>
+        <p>Turn on radio stations, get magic variables!</p>
+
+        <div class="quick-controls">
+            <button onclick="radioPanel.startBasic()" class="btn-primary">🎯 Basic Setup</button>
+            <button onclick="radioPanel.startFull()" class="btn-success">🚀 Full Setup</button>
+            <button onclick="radioPanel.stopAll()" class="btn-danger">🛑 Stop All</button>
+            <button onclick="radioPanel.refresh()" class="btn-info">🔄 Refresh</button>
+        </div>
+    </div>
+
+    <!-- Station Controls -->
+    <div class="stations-section">
+        <h3>📡 Radio Stations</h3>
+        <div class="stations-grid">
+            <div class="station-card" id="station-blotter">
+                <div class="station-header">
+                    <h4>📋 Blotter Station</h4>
+                    <button onclick="radioPanel.toggleStation('blotter')" class="toggle-btn">Turn On</button>
+                </div>
+                <div class="station-info">
+                    <div class="station-path">📁 /projects/new-test_trip/sugarcube/.accid_blotter.json</div>
+                    <div class="station-desc">Current project configuration & settings</div>
+                </div>
+                <div class="station-variables">
+                    <strong>Variables you get:</strong>
+                    <div class="variable-list">
+                        <span class="var">PROJECT_NAME</span>
+                        <span class="var">PROJECT_TYPE</span>
+                        <span class="var">PROJECT_DIR</span>
+                        <span class="var">PROJECT_NOTES</span>
+                        <span class="var">BACKUP_URL</span>
+                        <span class="var">DASHBOARD_PORT</span>
+                        <span class="var">SSH_KEYS_DIR</span>
+                        <span class="var">GITLAB_USER</span>
+                        <span class="var">GITLAB_HOST</span>
+                        <span class="var">NODE_VERSION</span>
+                        <span class="var">PACKAGE_MANAGER</span>
+                        <span class="var">LAST_MODIFIED</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="station-card" id="station-projects">
+                <div class="station-header">
+                    <h4>📂 Projects Station</h4>
+                    <button onclick="radioPanel.toggleStation('projects')" class="toggle-btn">Turn On</button>
+                </div>
+                <div class="station-info">
+                    <div class="station-path">📁 /dashboard/private/accid_storage.json</div>
+                    <div class="station-desc">List of all available projects</div>
+                </div>
+                <div class="station-variables">
+                    <strong>Variables you get:</strong>
+                    <div class="variable-list">
+                        <span class="var">ALL_PROJECTS</span>
+                        <span class="var">PROJECT_COUNT</span>
+                        <span class="var">RECENT_PROJECT</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="station-card" id="station-live">
+                <div class="station-header">
+                    <h4>🌐 Live Station</h4>
+                    <button onclick="radioPanel.toggleStation('live')" class="toggle-btn">Turn On</button>
+                </div>
+                <div class="station-info">
+                    <div class="station-path">📁 /.live_project</div>
+                    <div class="station-desc">Currently active/live project</div>
+                </div>
+                <div class="station-variables">
+                    <strong>Variables you get:</strong>
+                    <div class="variable-list">
+                        <span class="var">LIVE_PROJECT</span>
+                        <span class="var">LIVE_URL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="station-card" id="station-status">
+                <div class="station-header">
+                    <h4>⚡ Status Station</h4>
+                    <button onclick="radioPanel.toggleStation('status')" class="toggle-btn">Turn On</button>
+                </div>
+                <div class="station-info">
+                    <div class="station-path">📁 /accid/status/setup_status.json</div>
+                    <div class="station-desc">System status & health info</div>
+                </div>
+                <div class="station-variables">
+                    <strong>Variables you get:</strong>
+                    <div class="variable-list">
+                        <span class="var">SERVER_STATUS</span>
+                        <span class="var">SETUP_COMPLETE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Variable Values Display -->
+    <div class="variables-section">
+        <h3>🎛️ Current Variable Values</h3>
+        <div class="variables-grid" id="variables-display">
+            <div class="no-variables">Turn on radio stations to see variables here!</div>
+        </div>
+    </div>
+
+    <!-- Code Examples -->
+    <div class="examples-section">
+        <h3>💻 How to Use in Your Code</h3>
+
+        <div class="example-tabs">
+            <button onclick="radioPanel.showExample('basic')" class="tab-btn active">Basic Usage</button>
+            <button onclick="radioPanel.showExample('template')" class="tab-btn">In Templates</button>
+            <button onclick="radioPanel.showExample('component')" class="tab-btn">In Components</button>
+        </div>
+
+        <div class="example-content">
+            <div id="example-basic" class="example-block">
+                <h4>🎯 Basic Usage</h4>
+                <pre><code>// Turn on what you need
+RADIO_ON('blotter');    // Get project info
+RADIO_ON('live');       // Get live project
+RADIO_BASIC();          // Or use preset
+
+// Use the variables
+console.log('Current project:', PROJECT_NAME);
+console.log('Project type:', PROJECT_TYPE);
+console.log('Live URL:', LIVE_URL);</code></pre>
+            </div>
+
+            <div id="example-template" class="example-block" style="display: none;">
+                <h4>📄 In Templates</h4>
+                <pre><code>&lt;script&gt;
+// Turn on radio in any template
+RADIO_BASIC();
+&lt;/script&gt;
+
+&lt;div class="project-info"&gt;
+    &lt;h1 id="project-title"&gt;Loading...&lt;/h1&gt;
+    &lt;p&gt;Type: &lt;span id="project-type"&gt;Loading...&lt;/span&gt;&lt;/p&gt;
+    &lt;a id="backup-link" href="#"&gt;Backup Repository&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+// Variables auto-update!
+document.addEventListener('radio-variable-updated', function(event) {
+    const { name, value } = event.detail;
+
+    if (name === 'PROJECT_NAME') {
+        document.getElementById('project-title').textContent = value;
+    } else if (name === 'PROJECT_TYPE') {
+        document.getElementById('project-type').textContent = value;
+    } else if (name === 'BACKUP_URL') {
+        document.getElementById('backup-link').href = value;
+    }
+});
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div id="example-component" class="example-block" style="display: none;">
+                <h4>🔧 In Components</h4>
+                <pre><code>class MyComponent {
+    constructor() {
+        this.setupRadio();
+    }
+
+    setupRadio() {
+        // Turn on what you need
+        RADIO_ON('blotter');
+        RADIO_ON('projects');
+
+        // Listen for updates
+        document.addEventListener('radio-variable-updated', (event) => {
+            const { name, value } = event.detail;
+            this.handleVariableUpdate(name, value);
+        });
+    }
+
+    handleVariableUpdate(name, value) {
+        switch(name) {
+            case 'PROJECT_NAME':
+                this.updateTitle(value);
+                break;
+            case 'ALL_PROJECTS':
+                this.updateProjectList(JSON.parse(value));
+                break;
+            case 'LIVE_PROJECT':
+                this.highlightLiveProject(value);
+                break;
+        }
+    }
+}</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Debug Section -->
+    <div class="debug-section">
+        <button onclick="radioPanel.toggleDebug()" class="debug-toggle">🔍 Show Debug Info</button>
+        <pre id="debug-output" style="display: none;"></pre>
+    </div>
+</div>
+
+<style>
+.radio-control-panel {
+    max-width: 1200px;
+    margin: 20px auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.panel-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.panel-header h2 {
+    color: #495057;
+    margin-bottom: 10px;
+}
+
+.quick-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-primary { background: #007bff; }
+.btn-success { background: #28a745; }
+.btn-danger { background: #dc3545; }
+.btn-info { background: #17a2b8; }
+
+.quick-controls button {
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quick-controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.stations-section {
+    margin-bottom: 30px;
+}
+
+.stations-section h3 {
+    color: #495057;
+    margin-bottom: 20px;
+}
+
+.stations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.station-card {
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.station-card:hover {
+    border-color: #007bff;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+}
+
+.station-card.active {
+    border-color: #28a745;
+    background: #f8fff9;
+}
+
+.station-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.station-header h4 {
+    margin: 0;
+    color: #495057;
+}
+
+.toggle-btn {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.toggle-btn.active {
+    background: #28a745;
+}
+
+.station-path {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85em;
+    color: #6c757d;
+    background: #f8f9fa;
+    padding: 8px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.station-desc {
+    color: #6c757d;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.variable-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.var {
+    background: #e9ecef;
+    color: #495057;
+    padding: 4px 8px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+.variables-section {
+    margin-bottom: 30px;
+}
+
+.variables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.variable-item {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.variable-name {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #007bff;
+    margin-bottom: 5px;
+}
+
+.variable-value {
+    color: #495057;
+    word-break: break-word;
+}
+
+.variable-station {
+    font-size: 0.8em;
+    color: #6c757d;
+    margin-top: 8px;
+}
+
+.no-variables {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 40px;
+}
+
+.examples-section {
+    margin-bottom: 30px;
+}
+
+.example-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    background: #e9ecef;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px 5px 0 0;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.tab-btn.active {
+    background: #007bff;
+    color: white;
+}
+
+.example-content {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 0 5px 5px 5px;
+    padding: 20px;
+}
+
+.example-block pre {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    overflow-x: auto;
+    margin: 10px 0;
+}
+
+.debug-section {
+    text-align: center;
+    border-top: 2px solid #dee2e6;
+    padding-top: 20px;
+}
+
+.debug-toggle {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#debug-output {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: left;
+    max-height: 400px;
+    overflow-y: auto;
+    margin-top: 15px;
+}
+</style>
+
+<script>
+class RadioControlPanel {
+    constructor() {
+        this.activeStations = new Set();
+        this.variables = new Map();
+        this.setupEventListeners();
+
+        console.log('📻 Radio Control Panel initialized');
+    }
+
+    setupEventListeners() {
+        // Listen for variable updates from the magic radio
+        document.addEventListener('radio-variable-updated', (event) => {
+            const { name, value, station } = event.detail;
+            this.variables.set(name, { value, station });
+            this.updateVariablesDisplay();
+        });
+    }
+
+    async toggleStation(stationName) {
+        const button = document.querySelector(`#station-${stationName} .toggle-btn`);
+        const card = document.getElementById(`station-${stationName}`);
+
+        if (this.activeStations.has(stationName)) {
+            // Turn off
+            if (window.MagicRadio) {
+                window.MagicRadio.tuneOut(stationName);
+            }
+            this.activeStations.delete(stationName);
+            button.textContent = 'Turn On';
+            button.classList.remove('active');
+            card.classList.remove('active');
+
+            console.log(`📻 Turned off ${stationName} station`);
+        } else {
+            // Turn on
+            if (window.RADIO_ON) {
+                const success = await window.RADIO_ON(stationName);
+                if (success) {
+                    this.activeStations.add(stationName);
+                    button.textContent = 'Turn Off';
+                    button.classList.add('active');
+                    card.classList.add('active');
+
+                    console.log(`📻 Turned on ${stationName} station`);
+                }
+            } else {
+                console.error('📻 Magic Radio not available');
+            }
+        }
+    }
+
+    async startBasic() {
+        if (window.RADIO_BASIC) {
+            await window.RADIO_BASIC();
+            this.activeStations.add('blotter');
+            this.activeStations.add('live');
+            this.updateStationButtons();
+            console.log('📻 Basic setup activated');
+        }
+    }
+
+    async startFull() {
+        if (window.RADIO_FULL) {
+            await window.RADIO_FULL();
+            this.activeStations.add('blotter');
+            this.activeStations.add('projects');
+            this.activeStations.add('live');
+            this.activeStations.add('status');
+            this.updateStationButtons();
+            console.log('📻 Full setup activated');
+        }
+    }
+
+    stopAll() {
+        ['blotter', 'projects', 'live', 'status'].forEach(station => {
+            if (window.MagicRadio) {
+                window.MagicRadio.tuneOut(station);
+            }
+        });
+
+        this.activeStations.clear();
+        this.variables.clear();
+        this.updateStationButtons();
+        this.updateVariablesDisplay();
+
+        console.log('📻 All stations turned off');
+    }
+
+    refresh() {
+        // Re-activate all currently active stations
+        const activeList = Array.from(this.activeStations);
+        activeList.forEach(async (station) => {
+            if (window.RADIO_ON) {
+                await window.RADIO_ON(station);
+            }
+        });
+
+        console.log('📻 Refreshed all active stations');
+    }
+
+    updateStationButtons() {
+        ['blotter', 'projects', 'live', 'status'].forEach(station => {
+            const button = document.querySelector(`#station-${station} .toggle-btn`);
+            const card = document.getElementById(`station-${station}`);
+
+            if (this.activeStations.has(station)) {
+                button.textContent = 'Turn Off';
+                button.classList.add('active');
+                card.classList.add('active');
+            } else {
+                button.textContent = 'Turn On';
+                button.classList.remove('active');
+                card.classList.remove('active');
+            }
+        });
+    }
+
+    updateVariablesDisplay() {
+        const container = document.getElementById('variables-display');
+
+        if (this.variables.size === 0) {
+            container.innerHTML = '<div class="no-variables">Turn on radio stations to see variables here!</div>';
+            return;
+        }
+
+        container.innerHTML = '';
+
+        this.variables.forEach((info, name) => {
+            const div = document.createElement('div');
+            div.className = 'variable-item';
+
+            // Truncate long values
+            let displayValue = info.value;
+            if (displayValue.length > 100) {
+                displayValue = displayValue.substring(0, 100) + '...';
+            }
+
+            div.innerHTML = `
+                <div class="variable-name">${name}</div>
+                <div class="variable-value">${displayValue}</div>
+                <div class="variable-station">From: ${info.station} station</div>
+            `;
+
+            container.appendChild(div);
+        });
+    }
+
+    showExample(type) {
+        // Update tab buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.querySelector(`[onclick="radioPanel.showExample('${type}')"]`).classList.add('active');
+
+        // Show example content
+        document.querySelectorAll('.example-block').forEach(block => {
+            block.style.display = 'none';
+        });
+        document.getElementById(`example-${type}`).style.display = 'block';
+    }
+
+    toggleDebug() {
+        const debugOutput = document.getElementById('debug-output');
+
+        if (debugOutput.style.display === 'none') {
+            const debugInfo = {
+                activeStations: Array.from(this.activeStations),
+                variableCount: this.variables.size,
+                variables: Object.fromEntries(this.variables),
+                magicRadioStatus: window.MagicRadio ? window.MagicRadio.debug() : 'Not available'
+            };
+
+            debugOutput.textContent = JSON.stringify(debugInfo, null, 2);
+            debugOutput.style.display = 'block';
+        } else {
+            debugOutput.style.display = 'none';
+        }
+    }
+}
+
+// Initialize the control panel
+const radioPanel = new RadioControlPanel();
+
+// Make it globally available
+window.radioPanel = radioPanel;
+</script>

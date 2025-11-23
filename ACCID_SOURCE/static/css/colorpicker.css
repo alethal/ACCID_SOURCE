@@ -1,0 +1,394 @@
+ 
+
+ .palette-section {
+    padding: .5rem 0 0 0;
+    margin-bottom: 0rem;
+    border-radius: 8px;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    display: inline-block;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0);
+}
+
+ .palette-section h2 { text-align: left; }
+
+    .palette {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: .5rem;
+      flex-wrap: wrap;
+      justify-content:center;
+    }
+
+
+.palette-sml { max-width: 48%; display: inline-block; }
+.palette-sml .swatch {
+    width: 50px;
+    height: 40px;
+     font-size: 0.5rem;
+}
+
+.palette-sml .pallette_explain { font-size: .8rem; }
+
+.palette-sml .apply-palette-btn {
+    margin-top: 0rem;
+    padding: 0.3rem .6rem;
+    font-size: 0.7rem;
+}
+.palette-sml .apply-palette-btn span { display: none; }
+    .swatch {
+      width: 100px;
+      height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      font-size: 0.7rem;
+      color: white;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      border-radius: 6px;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+
+    .swatch:hover {
+      transform: scale(1.05);
+    }
+
+    #colorBackground {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+    }
+
+    #gradientOverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right,
+              rgba(0, 0, 0, 0.8) 0%,
+              rgba(0, 0, 0, 0.6) 20%,
+              rgba(0, 0, 0, 0.3) 40%,
+              rgba(255, 255, 255, 0.1) 60%,
+              rgba(255, 255, 255, 0.4) 80%,
+              rgba(255, 255, 255, 0.7) 100%);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .controls {
+      background: #e8f4fd;
+      padding: .5rem 0 0 0;
+      border-radius: 8px;
+      margin-bottom: 0rem;
+    }
+
+    .mono-controls {
+      display: flex;
+      gap: 1rem;
+      margin-top: .25rem;
+      flex-wrap: wrap;
+          justify-content: center;
+    }
+
+    .mono-button {
+    padding: 0.4rem .6rem;
+    border: 1px solid #cccccc;
+    background: #dcdcdc;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+    .mono-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .mono-button.active {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      border: 1px solid #333333;
+    }
+
+    .rule-info {
+   background: transparent;
+    padding: .25rem;
+    border-radius: 0px;
+    margin-top: .15rem;
+    font-size: 0.8rem;
+    border-left: 0px solid #ffc107;
+    }
+
+ 
+
+    h2 {
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .color-picker {
+      margin: 1rem 0;
+    }
+
+   #ruleController {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(to right, #000, #fff);
+    border-radius: 8px;
+    position: relative;
+    margin: 0;
+    border: 2px solid #ddd;
+    cursor: crosshair;
+}
+
+    .rule-point {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      position: absolute;
+      cursor: grab;
+      border: 3px solid white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      transform: translate(-50%, -50%);
+    }
+
+    .rule-point:active {
+      cursor: grabbing;
+    }
+
+    .rule-point.high {
+      background: #ff4444;
+    }
+
+    .rule-point.mid {
+      background: #44ff44;
+    }
+
+    .rule-point.low {
+      background: #4444ff;
+    }
+
+    #currentColor {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: .5rem;
+      font-size: .8rem;
+    }
+
+.color-preview {
+    width: 80px;
+    height: 20px;
+    border-radius: 4px;
+    border: 0px solid #fff;
+    box-shadow: 0 0px 0px rgba(0, 0, 0, 0);
+}
+
+    .value-display {
+      font-family: monospace;
+      background: #f8f9fa;
+      padding: 0.25rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+  
+
+    #projectName {
+      font-family: monospace;
+    }
+
+    .success-message {
+      background: #d4eddab3;
+      padding: 1rem;
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+   .color-success {
+    background: #d4edda;
+      background-size: fill;
+      color: #155724;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+      border-left: 4px solid #28a745;
+      position: absolute;
+      z-index: 400;
+      top: 10px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.9rem;
+      line-height: 1.4;
+      max-width: 90%;
+      text-align: center;
+  
+   }
+
+/* Register the variable so the browser knows it's an <angle> */
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 45deg;
+}
+
+#resetToOriginal {
+  margin-top: .5rem;
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(
+    var(--angle),
+    #ff0066 0%,
+    #ff0066 16.66%,
+    #ff6600 16.66%, #ff6600 33.32%,
+    #66ff00 33.32%, #66ff00 48.98%,
+    #00ff66 48.98%, #00ff66 66.64%,
+    #0066ff 66.64%, #0066ff 88.3%,
+    #6600ff 88.3%,  #6600ff 100%
+  );
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.85);
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  border: .5px solid #efefef;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  transition: --angle 1s ease-in-out; /* animate the angle */
+}
+
+#resetToOriginal:hover {
+  --angle: -45deg; /* flip smoothly */
+}
+
+.applyColorsWrap { margin: .85rem 0; border-top: 0px solid #ddd; display: inline-block; width: 100%; text-align:center; }
+/* Register the angle so it animates */
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 45deg;
+}
+
+#applyColors {
+  --angle: 45deg;
+  margin-top: .5rem;
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(var(--angle), var(--c5) 0%, var(--c6) 100%);
+  color: #fff;
+  border: .5px solid #efefef;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1.5rem;
+  cursor: pointer;
+
+  /* Ambient shadow + a second shadow we’ll animate as the “stroke” */
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.5),
+    0 0 0 0 var(--c1);              /* stroke (spread=0) */
+
+  transition:
+    --angle 1s ease-in-out,
+    box-shadow .8s ease,
+    border-color .6s ease,
+    border-width .6s ease,
+    transform .2s ease;
+}
+
+#applyColors:hover {
+  --angle: -45deg;                  /* flip smoothly */
+  border-color: var(--c1);
+  border-width: 1px;
+
+   background: linear-gradient(
+    var(--angle),
+    var(--c1) 0%, var(--c1) 16.66%,
+    var(--c2) 16.66%, var(--c2) 33.32%,
+    var(--c3) 33.32%, var(--c3) 48.98%,
+    var(--c4) 48.98%, var(--c4) 66.64%,
+    var(--c5) 66.64%, var(--c5) 88.3%,
+    var(--c6) 88.3%, var(--c6) 100%
+  );
+  
+
+  /* grow the “stroke” by increasing the spread radius */ 
+    box-shadow: 0 0 0 2px var(--c2), 
+              0 0 0 3px var(--c3),
+              0 0 0 4px var(--c4),
+              0 0 0 5px var(--c5),
+              0 0 0 6px var(--c6); 
+
+  transform: translateY(-2px);
+}
+
+
+    .apply-palette-btn {
+      margin-top: 1rem;
+      padding: 0.6rem 1.2rem;
+      background: #007acc;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+
+  /* Close button styles */
+  .close-btn {
+            position: absolute;
+            z-index: 1000;
+            top: 0px;
+            right: 0px;
+            margin: -10px -15px 0 0;
+            background: var(--c1);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+        }
+        .close-btn:hover {
+            background: var(--c6);
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+        }
+
+        
+    .apply-palette-btn:hover {
+      background: #005a9e;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0, 122, 204, 0.3);
+    }
+    .howtochange-wrap { position: relative; display: flex; }
+.btn.howtochange-btn {
+    position: relative;
+    justify-content: flex-end;
+    align-self: flex-end;
+    margin-left: calc(100% - 315px);
+    min-width: 300px;
+    background: linear-gradient(30deg, #333, var(--c2));
+    color: #fff;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.btn.howtochange-btn:hover { background: linear-gradient(-30deg, var(--c5), var(--c6)); color: #fff; margin-bottom: -2px;}
+     #howtouse {margin: 20px auto; display: block; background: #efefef; max-width: 85%; width: 100%; position: absolute; z-index:1000;padding: 20px; top: 40px;border: 3px solid var(--c2-25); border-radius: 10px; box-shadow: 0 8px 25px rgba(245, 245, 245, 0.5); max-width: 600px; transform: translateX(40%);}
+     .controlfeedback-wrap { position: relative; display: flex; justify-content: space-around; align-items: center; flex-direction: row; }

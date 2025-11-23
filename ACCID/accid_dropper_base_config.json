@@ -1,0 +1,93 @@
+{
+  "project_name": "",
+  "project_type": "",
+  "accid_version": "2.0",
+  "created_at": "",
+  "last_modified": "",
+  "node_version": "20",
+  "package_manager": "npm",
+  "admin_modules": {
+    "seo-analyzer": {
+      "enabled": true,
+      "version": "1.0.0",
+      "name": "SEO Analyzer",
+      "description": "Edit page meta tags, social media tags, and responsive breakpoints"
+    },
+    "folder-size": {
+      "enabled": true,
+      "version": "1.0.0",
+      "name": "Folder Size Analyzer",
+      "description": "Track project storage usage and identify large folders"
+    },
+    "accid-health": {
+      "enabled": true,
+      "version": "1.0.0",
+      "name": "ACCID System Health",
+      "description": "Complete validation dashboard for ACCID system status"
+    },
+    "accid-health-helper": {
+      "enabled": true,
+      "version": "1.0.0",
+      "name": "ACCID Self-Service Helper",
+      "description": "Fix common problems yourself with guided diagnostics"
+    },
+    "dropbox-connector": {
+      "enabled": true,
+      "version": "1.0.0",
+      "name": "Dropbox Connector",
+      "description": "Import photos and files from Dropbox into your project"
+    },
+    "accid-next-steps": {
+      "enabled": true,
+      "version": "1.0.0",
+      "name": "ACCID Next Steps",
+      "description": "Helpful getting started guide and project links"
+    }
+  },
+  "flashback": {
+    "enabled": true,
+    "interval": 1000,
+    "visualFeedback": true,
+    "showStatus": true,
+    "debug": false,
+    "description": "Live reload for development - works even after export!"
+  },
+  "dropbox_config": {
+    "enabled": false,
+    "connected_folder": "",
+    "last_sync": "",
+    "connection_status": "disconnected",
+    "sync_enabled": false,
+    "auto_import": false
+  },
+  "tutorial_enabled": false,
+  "tutorial_title": "",
+  "tutorial_description": "",
+  "tutorial_steps": [],
+  "tutorial_progress_tracking": true,
+  "tutorial_completion_certificate": false,
+  "tutorial_estimated_duration": "",
+  "tutorial_difficulty_level": "beginner",
+  "tutorial_prerequisites": [],
+  "tutorial_learning_objectives": [],
+  "tutorial_resources": [],
+  "tutorial_quiz_enabled": false,
+  "tutorial_quiz_questions": [],
+  "tutorial_background_images": [],
+  "tutorial_theme": "default",
+  "tutorial_navigation_style": "linear",
+  "tutorial_auto_save": true,
+  "tutorial_export_options": {
+    "standalone": true,
+    "embed_code": true,
+    "pdf_export": false
+  },
+  "tutorial_node_types": ["info", "grouper", "general", "pooler"],
+  "tutorial_connection_types": ["next", "related", "parent", "child"],
+  "tutorial_zoom_levels": ["overview", "section", "detail", "focus"],
+  "tutorial_background_type": "none",
+  "tutorial_background_url": "",
+  "tutorial_background_filename": "",
+  "tutorial_max_backgrounds": 3,
+  "tutorial_current_backgrounds": 0
+}

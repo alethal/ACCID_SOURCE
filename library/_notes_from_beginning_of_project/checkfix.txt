@@ -1,0 +1,132 @@
+THINGS TO CHECK / FIX - 
+
+*** we still ahve to bet to the final project page again -********
+
+++++++++++++
+
+# Create SSH keys directory
+SSH_DIR="$ACCID_DIR/$TRIP_DIR_trip/$PROJECT_DIR/sugarcubes/ssh-keys/"
+mkdir -p "$SSH_DIR"
+echo "✅ SSH directory: $SSH_DIR"
+
+OR 
+
+
+# Create SSH keys directory
+SSH_DIR="$ACCID_DIR/$PROJECT_DIR/$TRIP_DIR_trip/"<!-- wit the /trip fodler appearing as root?
+mkdir -p "$SSH_DIR"
+echo "✅ SSH directory: $SSH_DIR"
+
+what is our FINAL FINAL project path?
+
+
+
+
++++++++++++++++
+
+we never got to the part where we updated individual pieces to use the assid_storage.json file 
+
+this is start_trippin.sh
+
+# ============================================================================
+# SECTION 6: READ USER CONFIGURATION
+# ============================================================================
+
+echo -e "${YELLOW}📖 Step 6: Reading Configuration${NC}"
+
+CONFIG_FILE="$ACCID_DIR/dashboard/private/accid_config.json"
+
+if [[ ! -f "$CONFIG_FILE" ]]; then
+    echo -e "${RED}❌ Configuration file not found: $CONFIG_FILE${NC}"
+    echo "Please complete the accid_taker.html configuration first"
+    exit 1
+fi
+# Parse configuration values
+GITLAB_USER=$(grep '"GITLAB_USER"' "$CONFIG_FILE" | cut -d'"' -f4)
+GITLAB_GROUP=$(grep '"GITLAB_GROUP"' "$CONFIG_FILE" | cut -d'"' -f4)
+GITLAB_HOST=$(grep '"GITLAB_HOST"' "$CONFIG_FILE" | cut -d'"' -f4)
+DEV_PROJECT=$(grep '"DEV_PROJECT"' "$CONFIG_FILE" | cut -d'"' -f4)
+STAGING_PROJECT=$(grep '"STAGING_PROJECT"' "$CONFIG_FILE" | cut -d'"' -f4)
+PROD_PROJECT=$(grep '"PROD_PROJECT"' "$CONFIG_FILE" | cut -d'"' -f4)
+PROJECT_TYPE=$(grep '"PROJECT_TYPE"' "$CONFIG_FILE" | cut -d'"' -f4)
+
+
+accid_drop.py 
+
+Has a LOT of SSH key config code - we mignt need to revmove?
+
+dancingbear.py 
+
+is trying to construst a simple proeject index for the landing page - but is also missing the accid_storeage.json file connection.
+
+IT DOES have some url rules for the _trip trick and does update and api with info.
+
+
+setup_accid_script.sh
+
+- this creates directories
+- keys 
+- ssh config files
+- accid_blotter and converts to .json
+- does the staging and prod server connections - 
+
+which we ahve to get it ot move to the new locatoin 
+# Create the complete static ACCID Blotter
+ACCID_BLOTTER="$PRIVATE_DIR/.accid_blotter.sh"
+
+it is still on the old system where we always made the current all teh current files - have the defulat names. Since this file is the default builder intigator - 
+
+we need to sro touw what we are exproing out of the accid_taker.html file - 
+
+if  we are  making an almose compelt .accid_blotter - then gettin to ove to thissetup script and then it finsishes it -a nd puts it awy wehre it belong - and update te accid_storage.json file - tha tmight make thje msot sense? BUT then we need another metod to kepe the accid_storage udated. I guess - 
+
+# ============================================================================
+# SECTION 6: READ USER CONFIGURATION
+# ============================================================================
+
+echo -e "${YELLOW}📖 Step 6: Reading Configuration${NC}"
+
+CONFIG_FILE="$ACCID_DIR/dashboard/private/accid_config.json"
+
+if [[ ! -f "$CONFIG_FILE" ]]; then
+    echo -e "${RED}❌ Configuration file not found: $CONFIG_FILE${NC}"
+    echo "Please complete the accid_taker.html configuration first"
+    exit 1
+fi
+# Parse configuration values
+GITLAB_USER=$(grep '"GITLAB_USER"' "$CONFIG_FILE" | cut -d'"' -f4)
+GITLAB_GROUP=$(grep '"GITLAB_GROUP"' "$CONFIG_FILE" | cut -d'"' -f4)
+GITLAB_HOST=$(grep '"GITLAB_HOST"' "$CONFIG_FILE" | cut -d'"' -f4)
+DEV_PROJECT=$(grep '"DEV_PROJECT"' "$CONFIG_FILE" | cut -d'"' -f4)
+STAGING_PROJECT=$(grep '"STAGING_PROJECT"' "$CONFIG_FILE" | cut -d'"' -f4)
+PROD_PROJECT=$(grep '"PROD_PROJECT"' "$CONFIG_FILE" | cut -d'"' -f4)
+PROJECT_TYPE=$(grep '"PROJECT_TYPE"' "$CONFIG_FILE" | cut -d'"' -f4)
+
+# Parse localhost.run configuration
+LHRUN_CUSTOM_DOMAIN=$(grep '"LHRUN_CUSTOM_DOMAIN"' "$CONFIG_FILE" | cut -d'"' -f4)
+LHRUN_SUB_DOMAIN=$(grep '"LHRUN_SUB_DOMAIN"' "$CONFIG_FILE" | cut -d'"' -f4)
+
+
+
+IT also creates directores
+
+eate project directory
+#PROJECT_DIR="$ACCID_DIR/$TRIP_DIR_trip/${DEV_PROJECT}"
+#mkdir -p "$ACCID_DIR/$PROJECT_DIR"
+#echo "✅ Project directory: $PROJECT_DIR"
+
+PROJECT_DIR="${DEV_PROJECT}"
+
+# Create SSH keys directory
+SSH_DIR="$ACCID_DIR/$TRIP_DIR_trip/$PROJECT_DIR/sugarcubes/ssh-keys/"
+mkdir -p "$SSH_DIR"
+echo "✅ SSH directory: $SSH_DIR"
+
+
+
+# Create dashboard private directory (if needed)
+PRIVATE_DIR="$ACCID_DIR/dashboard/private"
+mkdir -p "$PRIVATE_DIR"
+echo "✅ Private directory: $PRIVATE_DIR"
+
+

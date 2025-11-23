@@ -1,0 +1,33 @@
+<!-- ACCID Flashback.js Integration -->
+<script id="accid-dropper-config">
+(function(){
+    // Load accid_dropper.json configuration
+    fetch('/accid_dropper.json', { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : {})
+        .then(config => {
+            // Expose config globally for flashback.js
+            window.accidDropper = {
+                flashbackEnabled: config.flashback?.enabled || false,
+                flashbackInterval: config.flashback?.interval || 1000,
+                flashbackVisualFeedback: config.flashback?.visualFeedback || true,
+                flashbackShowStatus: config.flashback?.showStatus || true,
+                flashbackDebug: config.flashback?.debug || false,
+                projectName: config.project_name || '',
+                projectType: config.project_type || '',
+                accidVersion: config.accid_version || '2.0'
+            };
+
+            // Load flashback.js if enabled
+            if (window.accidDropper.flashbackEnabled) {
+                const script = document.createElement('script');
+                script.src = '/static/flashback.js';
+                script.async = true;
+                document.head.appendChild(script);
+            }
+        })
+        .catch(err => {
+            console.warn('ACCID config not found, flashback.js disabled');
+        });
+})();
+</script>
+<!-- END ACCID Flashback.js Integration -->

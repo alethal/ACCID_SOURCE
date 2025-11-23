@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCID Validation</title>
+   <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+  
+    <style>
+    
+
+        .validation-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .status-excellent { border-left: 4px solid var(--success); }
+        .status-good { border-left: 4px solid var(--primary); }
+        .status-fair { border-left: 4px solid var(--warning); }
+        .status-poor { border-left: 4px solid var(--danger); }
+
+        .score-display {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .score-excellent { background: var(--success); }
+        .score-good { background: var(--primary); }
+        .score-fair { background: var(--warning); }
+        .score-poor { background: var(--danger); }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .check-item.passed {
+            background: #d4edda;
+            border-left: 4px solid var(--success);
+        }
+
+        .check-item.failed {
+            background: #f8d7da;
+            border-left: 4px solid var(--danger);
+        }
+
+        .check-icon {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .check-content {
+            flex: 1;
+        }
+
+        .check-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .check-message {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /*
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #15803d;
+            transform: translateY(-1px);
+        }
+*/
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .actions .btn {
+            margin: 0 0.5rem;
+        }
+    </style>
+</head>
+
+<body id="validationPage">
+    <!-- Header Include -->
+    <div id="header-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+    (function(){
+        const ensureOnce = () => {
+            const mount = document.getElementById('header-mount');
+            if (!mount || mount.dataset.loaded) return;
+            fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+                .then(r => r.ok ? r.text() : '')
+                .then(html => {
+                    if (!html) return;
+                    mount.innerHTML = html;
+                    mount.dataset.loaded = '1';
+                    if (!document.getElementById('accid-header-css')) {
+                        const link = document.createElement('link');
+                        link.id = 'accid-header-css';
+                        link.rel = 'stylesheet';
+                        link.href = '/static/components/header_logo_nav.css';
+                        document.head.appendChild(link);
+                    }
+                    /*if (!document.getElementById('accid-pm-js')) {
+                        const s = document.createElement('script');
+                        s.id = 'accid-pm-js';
+                        s.src = '/static/components/project-manager.js';
+                        document.body.appendChild(s);
+                    }*/
+                })
+                .catch(()=>{});
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', ensureOnce);
+        } else {
+            ensureOnce();
+        }
+    })();
+    </script>
+    <h1>🔍 <span>A.C.C.I.D. Validation</span></h1>
+<div class="container">
+  
+    
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <h3>Running validation checks...</h3>
+            <p>This may take a few moments</p>
+        </div>
+
+        <div id="results" style="display: none;">
+            <!-- Results will be populated by JavaScript -->
+        </div>
+
+        <div class="actions">
+            <a href="/" class="btn btn-primary">
+                🏠 Back to Home
+            </a>
+            <a href="/dashboard" class="btn btn-success">
+                📊 View Dashboard
+            </a>
+            <button onclick="runValidation()" class="btn btn-primary">
+                🔄 Run Again
+            </button>
+        </div>
+    </div>
+
+
+
+    <script>
+        async function runValidation() {
+            const loadingDiv = document.getElementById('loading');
+            const resultsDiv = document.getElementById('results');
+
+            loadingDiv.style.display = 'block';
+            resultsDiv.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/validation/run');
+                const data = await response.json();
+
+                if (response.ok) {
+                    displayResults(data);
+                } else {
+                    displayError(data.error || 'Validation failed');
+                }
+            } catch (error) {
+                displayError(`Network error: ${error.message}`);
+            }
+
+            loadingDiv.style.display = 'none';
+            resultsDiv.style.display = 'block';
+        }
+
+        function displayResults(data) {
+            const resultsDiv = document.getElementById('results');
+
+            const statusClass = `status-${data.status}`;
+            const scoreClass = `score-${data.status}`;
+
+            let statusEmoji = '✅';
+            let statusText = 'Good';
+
+            switch(data.status) {
+                case 'excellent':
+                    statusEmoji = '🏆';
+                    statusText = 'Excellent';
+                    break;
+                case 'good':
+                    statusEmoji = '✅';
+                    statusText = 'Good';
+                    break;
+                case 'fair':
+                    statusEmoji = '⚠️';
+                    statusText = 'Fair';
+                    break;
+                case 'poor':
+                    statusEmoji = '❌';
+                    statusText = 'Poor';
+                    break;
+            }
+
+            resultsDiv.innerHTML = `
+                <div class="validation-card ${statusClass}">
+                    <div class="score-display">
+                        <div class="score-circle ${scoreClass}">
+                            ${data.score}%
+                        </div>
+                        <h2>${statusEmoji} ${statusText}</h2>
+                        <p>${data.passed_checks}/${data.total_checks} checks passed</p>
+                    </div>
+                </div>
+
+                <div class="validation-card">
+                    <h3>📋 Detailed Results</h3>
+
+
+                    <div class="checks-list">
+                        ${data.results.map(result => `
+                            <div class="check-item ${result.passed ? 'passed' : 'failed'}">
+                                <div class="check-icon">
+                                    ${result.passed ? '✅' : '❌'}
+                                </div>
+                                <div class="check-content">
+                                    <div class="check-name">${result.name}</div>
+                                    <div class="check-message">${result.message}</div>
+                                    ${result.details ? `<div class="check-details">${result.details}</div>` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function displayError(error) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `
+                <div class="validation-card status-poor">
+                    <h2>❌ Validation Error</h2>
+                    <p>${error}</p>
+                </div>
+            `;
+        }
+
+        // Run validation on page load
+        document.addEventListener('DOMContentLoaded', runValidation);
+    </script>
+
+
+    <!-- Footer Include -->
+    <div id="footer-mount" style="margin-top: 2rem;"></div>
+    <script>
+    (function(){
+      const ensureOnce=()=>{
+        const m=document.getElementById('footer-mount');
+        if(!m||m.dataset.loaded) return;
+        fetch('/static/components/footer.html',{cache:'no-cache'})
+          .then(r=>r.ok?r.text():'')
+          .then(html=>{ if(!html) return; m.innerHTML=html; m.dataset.loaded='1'; })
+          .catch(()=>{});
+      };
+      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ensureOnce); else ensureOnce();
+    })();
+    </script>
+</body>
+</html>

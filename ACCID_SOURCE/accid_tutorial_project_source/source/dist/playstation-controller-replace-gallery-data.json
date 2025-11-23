@@ -1,0 +1,286 @@
+{
+  "metadata": {
+    "title": "PlayStation Controller Ports Replacement",
+    "author": "Craig Lloyd",
+    "difficulty": "Moderate",
+    "time_required": "10h",
+    "source": "https://www.ifixit.com/Guide/1597",
+    "type": "replacement",
+    "category": "PlayStation"
+  },
+  "trip": {
+    "title": "PlayStation Controller Ports Replacement",
+    "subtitle": "Moderate - 10h",
+    "duration": "10h",
+    "tools": [
+      "Phillips #1 Screwdriver"
+    ]
+  },
+  "photos": [
+    {
+      "filename": "step-1.jpg",
+      "location": "PlayStation",
+      "day": 1,
+      "title": "Open the Console",
+      "notes": "Before you begin, make sure the console is turned off and unplugged. Turn the console upside down and remove the five 15.8 mm-long Phillips #1 screws.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔩",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/IqaSJZ4KVmvNouFi.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/IqaSJZ4KVmvNouFi.standard",
+      "localPath": "./images/step-1.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:44.435Z",
+      "caption": "Open the Console",
+      "order": 0,
+      "waypoints": [
+        {
+          "id": "zoom-1761497504435-0",
+          "type": "zoom",
+          "title": "🔍 Screw",
+          "emoji": "🔍",
+          "description": "Click to zoom: screw detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/IqaSJZ4KVmvNouFi.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "screw",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-2.jpg",
+      "location": "PlayStation",
+      "day": 1,
+      "title": "Step 2",
+      "notes": "While holding the top and bottom halves of the console together, flip the console back over. Lift the top cover straight up to remove it.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/Ai23JydcmDHAJSKG.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/Ai23JydcmDHAJSKG.standard",
+      "localPath": "./images/step-2.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:44.435Z",
+      "caption": "Step 2",
+      "order": 1,
+      "waypoints": []
+    },
+    {
+      "filename": "step-3.jpg",
+      "location": "PlayStation",
+      "day": 1,
+      "title": "Remove the Controller Ports",
+      "notes": "Remove five Phillips #1 screws securing the metal shield to the controller ports: Two 14 mm screws Three 8 mm screws",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔩",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/aSEFLMD5sYlEJhDJ.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/aSEFLMD5sYlEJhDJ.standard",
+      "localPath": "./images/step-3.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:44.435Z",
+      "caption": "Remove the Controller Ports",
+      "order": 2,
+      "waypoints": [
+        {
+          "id": "zoom-1761497504435-0",
+          "type": "zoom",
+          "title": "🔍 Screw",
+          "emoji": "🔍",
+          "description": "Click to zoom: screw detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/aSEFLMD5sYlEJhDJ.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "screw",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497504435-1",
+          "type": "zoom",
+          "title": "🔍 Port",
+          "emoji": "🔍",
+          "description": "Click to zoom: port detail",
+          "x": 50,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/aSEFLMD5sYlEJhDJ.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "port",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-4.jpg",
+      "location": "PlayStation",
+      "day": 1,
+      "title": "Step 4",
+      "notes": "Lift the metal shield straight up to remove it.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/ScldZAXnOwW2YLKZ.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/ScldZAXnOwW2YLKZ.standard",
+      "localPath": "./images/step-4.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:44.435Z",
+      "caption": "Step 4",
+      "order": 3,
+      "waypoints": []
+    },
+    {
+      "filename": "step-5.jpg",
+      "location": "PlayStation",
+      "day": 1,
+      "title": "Step 5",
+      "notes": "Pull the controller port's ribbon cable straight up and out of its socket on the motherboard to disconnect it.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔌",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/NNaOTODD1MjZgXIB.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/NNaOTODD1MjZgXIB.standard",
+      "localPath": "./images/step-5.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:44.435Z",
+      "caption": "Step 5",
+      "order": 4,
+      "waypoints": [
+        {
+          "id": "zoom-1761497504435-0",
+          "type": "zoom",
+          "title": "🔍 Cable",
+          "emoji": "🔍",
+          "description": "Click to zoom: cable detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/CVBMlvl3KGZS5Egn.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "cable",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497504435-1",
+          "type": "zoom",
+          "title": "🔍 Ribbon",
+          "emoji": "🔍",
+          "description": "Click to zoom: ribbon detail",
+          "x": 50,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/NNaOTODD1MjZgXIB.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "ribbon",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497504435-2",
+          "type": "zoom",
+          "title": "🔍 Socket",
+          "emoji": "🔍",
+          "description": "Click to zoom: socket detail",
+          "x": 70,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/NNaOTODD1MjZgXIB.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "socket",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497504435-3",
+          "type": "zoom",
+          "title": "🔍 Port",
+          "emoji": "🔍",
+          "description": "Click to zoom: port detail",
+          "x": 90,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/NNaOTODD1MjZgXIB.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "port",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-6.jpg",
+      "location": "PlayStation",
+      "day": 1,
+      "title": "Step 6",
+      "notes": "Lift the controller ports straight up and out of the bottom case.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "↗️",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/LBgi6hwKLa4JORYD.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/LBgi6hwKLa4JORYD.standard",
+      "localPath": "./images/step-6.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:44.435Z",
+      "caption": "Step 6",
+      "order": 5,
+      "waypoints": [
+        {
+          "id": "zoom-1761497504435-0",
+          "type": "zoom",
+          "title": "🔍 Port",
+          "emoji": "🔍",
+          "description": "Click to zoom: port detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/PXDxUgsUpjsFo1es.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "port",
+            "small-part"
+          ]
+        }
+      ]
+    }
+  ],
+  "last_modified": "2025-10-26T16:51:44.435Z"
+}

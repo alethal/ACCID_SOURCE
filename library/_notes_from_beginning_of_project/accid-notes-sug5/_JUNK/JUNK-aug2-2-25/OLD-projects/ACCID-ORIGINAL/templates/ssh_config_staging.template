@@ -1,0 +1,6 @@
+# A.C.C.I.D. Staging Server for ${STAGING_PROJECT}
+Host ${STAGING_HOST}
+    HostName ${STAGING_HOST}
+    User deploy
+    IdentityFile ${STAGING_SERVER_KEY_PATH}
+    IdentitiesOnly yes

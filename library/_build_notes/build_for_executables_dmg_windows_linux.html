@@ -1,0 +1,244 @@
+<h2 id='recommended-build-steps'>Recommended Build Steps</h2>
+<p>&nbsp;</p>
+<h2 id='buildexecutablespy--buildexecutablespec'>build_executables.py + build_executable.spec</h2>
+<hr>
+<h2 id='🔨-buildexecutablespy'>🔨 build_executables.py</h2>
+<ul>
+<li><p><strong>Main function (<code>build_executable</code>)</strong></p>
+<ul>
+<li>Correctly checks for dependencies and required files.</li>
+<li>Cleans old builds before starting.</li>
+<li>Calls PyInstaller with the correct <code>--onedir</code> flag (so dependencies are in a folder, not bundled).</li>
+
+</ul>
+</li>
+<li><p><strong>Platform detection</strong></p>
+<ul>
+<li>Correctly sets paths and executable names per platform.</li>
+
+</ul>
+</li>
+<li><p><strong>Logging and feedback</strong></p>
+<ul>
+<li>Gives clear output and instructions for next steps.</li>
+
+</ul>
+</li>
+<li><p><strong>File structure</strong></p>
+<ul>
+<li>Builds to <code>executables/{platform}/</code> and uses <code>build/{platform}/</code> for build cache.</li>
+
+</ul>
+</li>
+<li><p><strong>Permissions</strong></p>
+<ul>
+<li>Applies <code>chmod +x</code> on Unix systems.</li>
+
+</ul>
+</li>
+<li><p><strong>Separation of concerns</strong></p>
+<ul>
+<li>Does not bundle <code>templates</code>/<code>static</code> (you mention they should remain outside so users can modify them, which is appropriate).</li>
+
+</ul>
+</li>
+
+</ul>
+<hr />
+<h3 id='✅-no-confusion-with-steps'>✅ No Confusion with Steps</h3>
+<ul>
+<li><p><strong><code>build_executable.py</code></strong> does <strong>not</strong> bundle your app logic or assets — it’s just a build wrapper.</p>
+</li>
+<li><p><strong><code>ACCID.spec</code></strong> is where you define your app bundle, assets, and icons.</p>
+</li>
+<li><p><strong>This is the correct way</strong> to do it:</p>
+<ul>
+<li><code>build_executable.py</code> builds your <em>executable</em>, but <strong>does not</strong> bundle extras.</li>
+<li><code>ACCID.spec</code> is used to bundle your app, templates, static, and icons.</li>
+
+</ul>
+</li>
+
+</ul>
+<hr />
+<h3 id='✅-when-will-you-use-each'>✅ When Will You Use Each?</h3>
+<ul>
+<li><p><strong><code>build_executable.py</code></strong></p>
+<ul>
+<li>Run this to build your platform-specific executable folder (for development or distribution, with <code>--onedir</code> mode).</li>
+<li>Handles all platform logic, directory creation, and PyInstaller commands.</li>
+
+</ul>
+</li>
+<li><p><strong><code>ACCID.spec</code></strong></p>
+<ul>
+<li>Use this when you want to build a <strong>self-contained app</strong> with everything bundled (for DMG, app bundle, single-file executable, or for distribution where users should not modify <code>templates</code>/<code>static</code>).</li>
+
+</ul>
+</li>
+
+</ul>
+<hr />
+<h3 id='✅-your-plan-is-correct'>✅ Your Plan is Correct</h3>
+<ul>
+<li>Run <code>build_executable.py</code> if you want a <strong>build script</strong> that creates a platform folder with your executable.</li>
+<li>Use <code>ACCID.spec</code> if you want to build a <strong>self-contained app</strong> (bundled) for distribution.</li>
+
+</ul>
+<hr />
+<h3 id='✅-summary'>✅ Summary</h3>
+<p>Your script is <strong>not only fine, but it’s a best practice</strong> for maintainable, cross-platform builds.</p>
+<ul>
+<li>No confusion with steps — you’re doing it right.</li>
+<li>Your separation is clear and logical.</li>
+<li>You can use either method depending on your distribution needs.</li>
+
+</ul>
+<h2 id='spec-files'>.spec files</h2>
+<ul>
+<li><p><strong><code>build_executable.spec</code></strong></p>
+<ul>
+<li>Handles building your <em>build script</em> (<code>build_executable.py</code>) if needed.</li>
+<li>Minimal, just enough to create a tool or helper.</li>
+<li>Used for utilities, not your main app.</li>
+
+</ul>
+</li>
+<li><p><strong><code>ACCID.spec</code></strong></p>
+<ul>
+<li>Handles building your <em>main app</em> (<code>app.py</code>).</li>
+<li>Includes all your customizations: icons, templates, static files.</li>
+<li>Used for your cross-platform releases.</li>
+
+</ul>
+</li>
+
+</ul>
+<h3 id='why-this-is-great'>Why This Is Great</h3>
+<ul>
+<li><p><strong>Separation of concerns</strong></p>
+<ul>
+<li><code>build_executable.spec</code> builds your build tool.</li>
+<li><code>ACCID.spec</code> builds your main app with assets and icons.</li>
+
+</ul>
+</li>
+<li><p><strong>Flexibility</strong></p>
+<ul>
+<li>You can maintain/build your build tool independently.</li>
+<li>You can customize your app spec for each platform.</li>
+
+</ul>
+</li>
+<li><p><strong>Clarity</strong></p>
+<ul>
+<li>It’s clear what each spec file does.</li>
+<li>New team members can understand the structure.</li>
+
+</ul>
+</li>
+
+</ul>
+<h3 id='typical-workflow'>Typical Workflow</h3>
+<ol start='' >
+<li><p><strong>Build your build script</strong> (optional, if you want a compiled helper):</p>
+<pre><code>bash
+pyinstaller build_executable.spec
+</code></pre>
+</li>
+<li><p><strong>Build your main app</strong> (for each platform):</p>
+<pre><code>bash
+pyinstaller ACCID.spec
+</code></pre>
+</li>
+
+</ol>
+<hr />
+<h3 id='summary'>Summary</h3>
+<ul>
+<li>Your setup is <strong>correct and ideal</strong>.</li>
+<li>Use <code>build_executable.spec</code> for build scripts/helpers.</li>
+<li>Use <code>ACCID.spec</code> for your main app, with all your assets and icons.</li>
+
+</ul>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h1 id='buildfordmgsh--buildwindowsbat--buildlinuxsh--accidspec'>build_for_dmg.sh / build_windows.bat / build_linux.sh / ACCID.spec</h1>
+<h2 id='🔨-buildfordmgsh'>🔨 build_for_dmg.sh</h2>
+<ol start='' >
+<li><p><strong>Start with a “clean” release folder</strong>: Only the <code>.py</code>, templates, and static resources you want in the final app. </p>
+<ol start='' >
+<li>USE: /Volumes/SpiffyMagic/ACCID_MANAGEMENT/accid_pre_scripts/sync_to_clean.sh</li>
+
+</ol>
+</li>
+<li><p>Run build_for_dmg.sh on the clean folder - </p>
+<ol start='' >
+<li>/Volumes/SpiffyMagic/ACCID_MANAGEMENT/ACCID_SOURCE/build_for_dmg.sh</li>
+<li>/Volumes/SpiffyMagic/ACCID_MANAGEMENT/ACCID -  (on Mac) (really it is  <strong>Run PyInstaller</strong>:)</li>
+<li>Compiles and bundles into .app
+It turns your <code>.py</code> into a compiled binary inside the <code>.app</code>.</li>
+<li>adds AppIcon.icns</li>
+
+</ol>
+</li>
+<li><p><strong>Remove all <code>.py</code> files</strong>: </p>
+<ol start='' >
+<li>After successful build, delete <code>.py</code> scripts and unnecessary files from your release build/output.</li>
+<li>Remove Templates and Static as well - they are bunled into PYInstaller</li>
+
+</ol>
+</li>
+<li><p>Run build_windows.bat on the “clean” ACCID folder on Windows:</p>
+<ol start='' >
+<li>/Volumes/SpiffyMagic/ACCID_MANAGEMENT/ACCID_SOURCE/build_windows.bat</li>
+<li>/Volumes/SpiffyMagic/ACCID_MANAGEMENT/ACCID_SOURCE/build_windows.bat</li>
+<li>This gets you your Windows executable and all packaged resources.</li>
+
+</ol>
+</li>
+<li><p>Run build_linux.sh on the “clean” ACCID folder on Linux:</p>
+<ol start='' >
+<li>/Volumes/SpiffyMagic/ACCID_MANAGEMENT/ACCID_SOURCE/build_linux.sh</li>
+<li>/Volumes/SpiffyMagic/ACCID_MANAGEMENT/ACCID_SOURCE/build_linux.sh
+This gets you the Linux executable and resources.</li>
+
+</ol>
+</li>
+
+</ol>
+<h4 id='extra-mac-steps'>EXTRA MAC STEPS</h4>
+<ol start='4' >
+<li><p>/Volumes/SpiffyMagic/ACCID_MANAGEMENT/accid_pre_scripts/4a_sign_scripts_also_dmg_mac.sh</p>
+</li>
+<li><p><strong>Sign the <code>.app</code></strong>: Only sign the final cleaned <code>.app</code> bundle.</p>
+</li>
+<li><p><strong>Build your DMG</strong>: Package only the <code>.app</code> and any minimal docs/readme.\</p>
+<ol start='' >
+<li><pre><code class='language-shell' lang='shell'># Create a DMG
+hdiutil create -volname &quot;ACCID&quot; -srcfolder _Mac_User_START_HERE.app -ov -format UDZO ACCID_Mac.dmg
+
+# Sign the DMG too
+codesign --sign &quot;Developer ID Application: Your Name&quot; ACCID_Mac.dmg
+
+# Notarize the DMG
+xcrun notarytool submit ACCID_Mac.dmg ...
+
+# Staple to DMG
+xcrun stapler staple ACCID_Mac.dmg
+</code></pre>
+</li>
+
+</ol>
+</li>
+<li><p><strong>Notarize/Distribute.</strong></p>
+</li>
+
+</ol>
+<ul>
+<li>Mac users get DMG/APP</li>
+<li>Windows users get ZIP/Installer</li>
+<li>Linux users get tar.gz (or optional .deb/.rpm)</li>
+
+</ul>

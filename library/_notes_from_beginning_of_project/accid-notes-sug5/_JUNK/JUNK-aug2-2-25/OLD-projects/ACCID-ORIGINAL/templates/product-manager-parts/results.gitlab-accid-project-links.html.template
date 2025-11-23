@@ -1,0 +1,16 @@
+
+
+
+
+        <div class="project-card">
+            <h3>🚀 Server Info</h3>
+            <p><strong>GitLab:</strong> <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" target="_blank">${GITLAB_PATH}/${DEV_PROJECT}</a></p>
+            <p><strong>ACCID Path:</strong> ${ACCID_DIR}</p>
+            <p><strong>Project Path:</strong> ${PROJECT_DIR}</p>
+
+            <div class="project-links">
+                <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" class="btn btn-success">🚀 Open Project</a>
+                <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" target="_blank" class="btn">🦊 GitLab Repo</a>
+                <a href="status/" class="btn btn-danger">📊 Status Files</a>
+            </div>
+        </div>

@@ -1,0 +1,73 @@
+<h2 id='accid-unified-build-system'>ACCID Unified Build System</h2>
+<h2 id='the-problem-you-had'>The Problem You Had</h2>
+<ul>
+<li>Multiple folders (platform_builds, user_launchers)</li>
+<li>Multiple steps (build, then create launcher)</li>
+<li>Folder hopping bullshit</li>
+<li>eGPU + tablet + Bluetooth keyboard hell</li>
+
+</ul>
+<h2 id='the-solution'>The Solution</h2>
+<p><strong>ONE script per platform. Does EVERYTHING.</strong></p>
+<pre><code class="language-javascript">
+    ACCID_SINGLE/
+└── build/
+    ├── build_mac.sh          ← Run this on Mac
+    ├── build_windows.bat     ← Run this on Windows
+    └── build_linux.sh        ← Run this on Linux
+</code></pre>
+<h2 id='usage'>Usage</h2>
+<h3 id='mac'>Mac:</h3>
+<pre><code class="language-javascript">
+cd ACCID_SINGLE/build
+./build_mac.sh
+# Test: cd .. &amp;&amp; ./_MacOs_User_START_HERE.app.sh
+</code></pre>
+<h3 id='windows'>Windows:</h3>
+<pre><code class='language-batch' lang='batch'>
+cd ACCID_SINGLE\build
+build_windows.bat
+REM Test: cd .. &amp;&amp; _Windows_User_START_HERE.bat
+</code></pre>
+<h3 id='linux'>Linux:</h3>
+<pre><code class="language-javascript">
+cd ACCID_SINGLE/build
+./build_linux.sh
+# Test: cd .. &amp;&amp; ./_Linux_User_START_HERE.sh
+</code></pre>
+<h2 id='what-each-script-does'>What Each Script Does</h2>
+<ol start='' >
+<li><strong>Builds the PyInstaller executable</strong> for that platform</li>
+<li><strong>Creates the launcher</strong> at root level</li>
+<li><strong>Sets all permissions</strong> correctly</li>
+<li><strong>Tells you how to test it</strong></li>
+
+</ol>
+<h2 id='output-structure'>Output Structure</h2>
+<pre><code class="language-javascript">
+    ACCID_SINGLE/
+├── _MacOs_User_START_HERE.app.sh      ← Mac launcher
+├── _Windows_User_START_HERE.bat       ← Windows launcher
+├── _Linux_User_START_HERE.sh          ← Linux launcher
+├── executables/
+│   ├── mac/ACCID/ACCID                ← Mac executable
+│   ├── windows/ACCID/ACCID.exe        ← Windows executable
+│   └── linux/ACCID/ACCID              ← Linux executable
+└── build/
+    └── [these scripts]
+</code></pre>
+<h2 id='sync-to-distribution'>Sync to Distribution</h2>
+<p>When ready to distribute:</p>
+<ol start='' >
+<li>Run your sync script to copy to ACCID_Distribution/</li>
+<li>Sign the Mac .app (only needed once)</li>
+<li>Ship it</li>
+
+</ol>
+<h2 id='why-this-works'>Why This Works</h2>
+<p><strong>No folder hopping</strong>
+<strong>No multi-step bullshit</strong>
+<strong>One command = everything done</strong>
+<strong>Simple beats clean when you&#39;re fighting hardware</strong></p>
+<hr />
+<p>Made by someone who gets that &quot;clean architecture&quot; doesn&#39;t matter when you&#39;re using a tablet as a second screen with a Mac keyboard on a PC with an eGPU on a 3-foot Thunderbolt cable. 🤘</p>

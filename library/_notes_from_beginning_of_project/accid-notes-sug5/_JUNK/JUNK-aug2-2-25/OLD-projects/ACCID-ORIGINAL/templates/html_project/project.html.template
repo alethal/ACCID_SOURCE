@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${DEV_PROJECT} - A.C.C.I.D. Test Site</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🚀 ${DEV_PROJECT}</h1>
+            <p class="subtitle">Powered by A.C.C.I.D.</p>
+        </header>
+
+        <div class="status-banner" id="statusBanner">
+            ✅ DEVELOPMENT SITE ACTIVE (Python Server)
+        </div>
+
+        <div class="content-grid">
+            <div class="card">
+                <h2>🎯 Environment Detection</h2>
+                <div id="environmentInfo">
+                    <div class="env-item">
+                        <strong>Environment:</strong> <span id="currentEnv">Development</span>
+                    </div>
+                    <div class="env-item">
+                        <strong>URL:</strong> <span id="currentUrl">Loading...</span>
+                    </div>
+                    <div class="env-item">
+                        <strong>Server:</strong> <span id="serverInfo">Python Built-in Server</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🧮 Interactive Counter</h2>
+                <div class="counter-container">
+                    <div class="counter-display" id="counterDisplay">0</div>
+                    <div class="counter-controls">
+                        <button onclick="updateCounter(-1)" class="btn btn-secondary">-</button>
+                        <button onclick="resetCounter()" class="btn btn-primary">Reset</button>
+                        <button onclick="updateCounter(1)" class="btn btn-secondary">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📊 Project Info</h2>
+                <div class="project-info">
+                    <div class="info-item">
+                        <strong>GitLab:</strong>
+                        <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" target="_blank">
+                            ${GITLAB_PATH}/${DEV_PROJECT}
+                        </a>
+                    </div>
+                    <div class="info-item">
+                        <strong>Local Path:</strong> ${PROJECT_DIR}
+                    </div>
+                    <div class="info-item">
+                        <strong>ACCID Path:</strong> ${ACCID_DIR}
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🔧 Development Tools</h2>
+                <div class="tools-grid">
+                    <button onclick="testDeployment()" class="btn btn-primary">
+                        🧪 Test Project
+                    </button>
+                    <button onclick="showEnvironmentDetails()" class="btn btn-secondary">
+                        📋 Environment Details
+                    </button>
+                    <button onclick="openGitLab()" class="btn btn-secondary">
+                        🦊 Open GitLab
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="deployment-status" id="deploymentStatus" style="display: none;">
+            <h3>🚀 Project Test Results</h3>
+            <div id="deploymentResults"></div>
+        </div>
+
+        <footer class="footer">
+            <p>Built with A.C.C.I.D. • Accessible Cross-Cloud Infrastructure & Deployment</p>
+            <p>Python Server • Ready for multi-stage deployment</p>
+        </footer>
+    </div>
+
+    <script src="project.js"></script>
+</body>
+</html>

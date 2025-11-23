@@ -1,0 +1,446 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>PLATFORM_BUILD_SYSTEM</title>
+</head>
+<body><h1 id='accid-platform-build--distribution-system'>ACCID Platform Build &amp; Distribution System</h1>
+<h2 id='overview'>Overview</h2>
+<p>Complete system for building cross-platform executables and creating user-friendly distribution packages. This structure is reusable for any Python application.</p>
+<hr />
+<h2 id='📁-directory-structure'>📁 Directory Structure</h2>
+<pre><code>ACCID_SINGLE/                           # Development root
+├── app.py                              # Main Python application
+├── build_executable.py                 # Shared PyInstaller build script (cross-platform)
+├── requirements.txt                    # Python dependencies
+├── utilities.py                        # Core utilities
+├── validation.py                       # Validation logic
+├── change-tracker-internal-v1.py       # Internal change tracking
+├── favicon.ico                         # App icon
+├── .venv/                              # Python virtual environment (86MB, includes PyInstaller)
+│
+├── platform_builds/                    # Build system for all platforms
+│   ├── build_mac_executable.sh         # Mac: Builds PyInstaller bundle → executables/mac/
+│   ├── build_windows_executable.bat    # Windows: Builds .exe → executables/windows/
+│   ├── build_linux_executable.sh       # Linux: Builds binary → executables/linux/
+│   │
+│   └── user_launchers/                 # Creates user-friendly &quot;click me&quot; launchers
+│       ├── create_macos_launcher.sh    # Creates ACCID.app (later renamed to _MACos_User_START_HERE.app)
+│       ├── create_windows_launcher.bat # Creates _Windows_User_START_HERE.bat
+│       └── create_linux_launcher.sh    # Creates _Linux_User_START_HERE.sh
+│
+├── executables/                        # Compiled executables (hidden from end users)
+│   ├── mac/ACCID/                      # Mac PyInstaller bundle
+│   │   ├── ACCID                       # Mac executable binary
+│   │   └── [supporting files]          # Dependencies, libraries
+│   ├── windows/ACCID/                  # Windows PyInstaller bundle
+│   │   ├── ACCID.exe                   # Windows executable
+│   │   └── [supporting DLLs]           # Dependencies, libraries
+│   └── linux/ACCID/                    # Linux PyInstaller bundle
+│       ├── ACCID                       # Linux executable binary
+│       └── [supporting files]          # Dependencies, libraries
+│
+├── accid_gallery_multi_project_source/ # Source template: Gallery/Map project type
+├── accid_html_project_source/          # Source template: HTML/Waypoint project type
+├── accid_react_project_source/         # Source template: React project type
+├── accid_tutorial_project_source/      # Source template: Tutorial project type
+│
+├── templates/                          # Jinja2 HTML templates
+├── static/                             # CSS, JS, images
+├── data/                               # User project data (excluded from distribution)
+│
+└── _pyinstaller_temp_build/            # Temporary PyInstaller build artifacts (excluded)
+
+---
+
+ACCID_Distribution/                     # Clean package for users (NO dev files)
+├── _MACos_User_START_HERE.app          # Mac launcher (users click this!)
+├── _Windows_User_START_HERE.bat        # Windows launcher (users double-click this!)
+├── _Linux_User_START_HERE.sh           # Linux launcher (users run this!)
+│
+├── executables/                        # Platform-specific executables (hidden from users)
+│   ├── mac/ACCID/                      # Mac executable bundle
+│   ├── windows/ACCID/                  # Windows executable + DLLs
+│   └── linux/ACCID/                    # Linux executable bundle
+│
+├── .venv/                              # Python dependencies (86MB - no Python install needed!)
+├── accid_*_project_source/             # Project templates (4 types)
+├── templates/                          # HTML templates
+├── static/                             # Assets
+├── security/                           # Empty folder (users add their imgBB API key)
+├── .accid/security/                    # Has dropbox_app_key.txt (default Dropbox option)
+├── .env.template                       # Clean config template (no personal tokens)
+│
+└── [Core Python files: app.py, utilities.py, validation.py, etc.]
+</code></pre>
+<hr />
+<h2 id='🔄-build-workflow'>🔄 Build Workflow</h2>
+<h3 id='development-machine-accidsingle'>Development Machine (ACCID_SINGLE)</h3>
+<pre><code>┌─────────────────────────────────────────────┐
+│ 1. Develop code in ACCID_SINGLE/           │
+│ 2. Test with Python directly               │
+│ 3. Ready to distribute? → Build process... │
+└─────────────────────────────────────────────┘
+</code></pre>
+<h3 id='step-1-build-platform-executables'>Step 1: Build Platform Executables</h3>
+<p><strong>On Mac:</strong></p>
+<pre><code class='language-shell' lang='shell'>cd ACCID_SINGLE/platform_builds
+./build_mac_executable.sh
+</code></pre>
+<ul>
+<li>Activates <code>.venv</code></li>
+<li>Runs <code>build_executable.py</code> (PyInstaller)</li>
+<li>Creates <code>executables/mac/ACCID/</code></li>
+
+</ul>
+<p><strong>On Windows:</strong></p>
+<pre><code class='language-cmd' lang='cmd'>cd ACCID_SINGLE\platform_builds
+build_windows_executable.bat
+</code></pre>
+<ul>
+<li>Activates <code>.venv</code></li>
+<li>Runs <code>build_executable.py</code> (PyInstaller)</li>
+<li>Creates <code>executables\windows\ACCID\</code></li>
+
+</ul>
+<p><strong>On Linux:</strong></p>
+<pre><code class='language-shell' lang='shell'>cd ACCID_SINGLE/platform_builds
+./build_linux_executable.sh
+</code></pre>
+<ul>
+<li>Activates <code>.venv</code></li>
+<li>Runs <code>build_executable.py</code> (PyInstaller)</li>
+<li>Creates <code>executables/linux/ACCID/</code></li>
+
+</ul>
+<h3 id='step-2-create-user-launchers'>Step 2: Create User Launchers</h3>
+<p><strong>On Mac:</strong></p>
+<pre><code class='language-shell' lang='shell'>cd ACCID_SINGLE/platform_builds/user_launchers
+./create_macos_launcher.sh
+</code></pre>
+<ul>
+<li>Creates <code>ACCID.app</code> in root</li>
+<li>Manually rename to <code>_MACos_User_START_HERE.app</code></li>
+<li>Launcher script points to <code>executables/mac/ACCID/ACCID</code></li>
+
+</ul>
+<p><strong>On Windows:</strong></p>
+<pre><code class='language-cmd' lang='cmd'>cd ACCID_SINGLE\platform_builds\user_launchers
+create_windows_launcher.bat
+</code></pre>
+<ul>
+<li>Creates <code>_Windows_User_START_HERE.bat</code> in root</li>
+<li>Launcher points to <code>executables\windows\ACCID\ACCID.exe</code></li>
+
+</ul>
+<p><strong>On Linux:</strong></p>
+<pre><code class='language-shell' lang='shell'>cd ACCID_SINGLE/platform_builds/user_launchers
+./create_linux_launcher.sh
+</code></pre>
+<ul>
+<li>Creates <code>_Linux_User_START_HERE.sh</code> in root</li>
+<li>Launcher points to <code>executables/linux/ACCID/ACCID</code></li>
+
+</ul>
+<h3 id='step-3-sync-to-distribution'>Step 3: Sync to Distribution</h3>
+<pre><code class='language-shell' lang='shell'>cd /Volumes/SpiffyMagic/ACCID
+./sync_to_distribution.sh
+</code></pre>
+<p><strong>What gets synced:</strong></p>
+<ul>
+<li>✅ All executables (mac, windows, linux)</li>
+<li>✅ User launchers</li>
+<li>✅ Source project templates</li>
+<li>✅ Core Python files</li>
+<li>✅ .venv (86MB - users don&#39;t need Python!)</li>
+<li>✅ Templates, static assets</li>
+<li>✅ Config files</li>
+
+</ul>
+<p><strong>What gets excluded:</strong></p>
+<ul>
+<li>❌ Personal tokens (.env with GitLab/Linear API keys)</li>
+<li>❌ Your imgBB key</li>
+<li>❌ gitlab_service.json</li>
+<li>❌ Dev folders (linear_vault, webhook, _OLD_FILES_BACKUP)</li>
+<li>❌ Dev launchers (ACCID_dev_launcher.sh, etc.)</li>
+<li>❌ User data (data/ folder)</li>
+<li>❌ Build artifacts (_pyinstaller_temp_build/)</li>
+<li>❌ Internal folders (*_int/)</li>
+
+</ul>
+<p><strong>Sync is FAST after first run</strong> - rsync only copies changed files!</p>
+<h3 id='step-4-sign--package-mac-only'>Step 4: Sign &amp; Package (Mac only)</h3>
+<pre><code class='language-shell' lang='shell'>cd /Volumes/SpiffyMagic/ACCID
+./_sign_ACCID_app_reminder.sh
+</code></pre>
+<ul>
+<li>Guides you through code signing ACCID.app</li>
+<li>Must re-sign if ACCID.app changes</li>
+
+</ul>
+<hr />
+<h2 id='🎯-user-experience'>🎯 User Experience</h2>
+<h3 id='what-users-see-in-distribution'>What Users See in Distribution:</h3>
+<p><strong>Mac Users:</strong></p>
+<pre><code>_MACos_User_START_HERE.app  ← Double-click this!
+(other files hidden in folders)
+</code></pre>
+<p><strong>Windows Users:</strong></p>
+<pre><code>_Windows_User_START_HERE.bat  ← Double-click this!
+(other files hidden in folders)
+</code></pre>
+<p><strong>Linux Users:</strong></p>
+<pre><code>_Linux_User_START_HERE.sh  ← Run this!
+(other files hidden in folders)
+</code></pre>
+<h3 id='what-happens-when-users-click'>What Happens When Users Click:</h3>
+<ol start='' >
+<li><strong>Launcher removes quarantine</strong> (Mac/Windows download restrictions)</li>
+<li><strong>Checks if executable exists</strong> in <code>executables/[platform]/ACCID/</code></li>
+<li><strong>Starts the executable</strong> in background</li>
+<li><strong>Opens browser</strong> to <code>http://localhost:9847</code></li>
+<li><strong>Shows logs</strong> and keeps running until user closes</li>
+
+</ol>
+<p><strong>Users never touch:</strong></p>
+<ul>
+<li>The actual executable in <code>executables/</code></li>
+<li>Python files</li>
+<li>Config files</li>
+<li>The <code>.venv</code> folder</li>
+
+</ul>
+<hr />
+<h2 id='🔧-how-the-launcher-works'>🔧 How the Launcher Works</h2>
+<h3 id='mac-accidapp-structure'>Mac: ACCID.app Structure</h3>
+<pre><code>_MACos_User_START_HERE.app/
+└── Contents/
+    ├── Info.plist                 # Bundle metadata
+    ├── MacOS/
+    │   └── ACCID                  # Bash launcher script (175 lines)
+    └── Resources/
+        └── [empty for now]
+</code></pre>
+<p><strong>Launcher script does:</strong></p>
+<ol start='' >
+<li>Goes 3 levels up to find ACCID_Distribution root</li>
+<li>Removes <code>com.apple.quarantine</code> attribute</li>
+<li>Checks if already running (prevents duplicates)</li>
+<li>Starts <code>executables/mac/ACCID/ACCID</code></li>
+<li>Waits for server (polls <code>http://localhost:9847</code>)</li>
+<li>Opens browser</li>
+<li>Handles Ctrl+C cleanup</li>
+
+</ol>
+<h3 id='windows-windowsuserstartherebat'>Windows: _Windows_User_START_HERE.bat</h3>
+<p>Simple batch script that:</p>
+<ol start='' >
+<li>Changes to distribution root</li>
+<li>Removes Zone.Identifier (download restriction)</li>
+<li>Checks if <code>executables\windows\ACCID\ACCID.exe</code> exists</li>
+<li>Starts ACCID.exe in background</li>
+<li>Shows success message</li>
+
+</ol>
+<h3 id='linux-linuxuserstartheresh'>Linux: _Linux_User_START_HERE.sh</h3>
+<p>Bash script that:</p>
+<ol start='' >
+<li>Changes to distribution root</li>
+<li>Makes executable executable (<code>chmod +x</code>)</li>
+<li>Starts <code>executables/linux/ACCID/ACCID</code> in background</li>
+<li>Tries to open browser (xdg-open, firefox, chrome)</li>
+<li>Shows PID and URL</li>
+<li>Waits for Ctrl+C</li>
+
+</ol>
+<hr />
+<h2 id='📦-what-gets-distributed'>📦 What Gets Distributed</h2>
+<h3 id='file-size-breakdown'>File Size Breakdown:</h3>
+<ul>
+<li><code>.venv/</code>: ~86MB (Python + PyInstaller + dependencies)</li>
+<li><code>executables/mac/</code>: ~[size]MB (Mac bundle)</li>
+<li><code>executables/windows/</code>: ~[size]MB (Windows .exe + DLLs)</li>
+<li><code>executables/linux/</code>: ~[size]MB (Linux binary)</li>
+<li>Source projects: ~15MB total</li>
+<li>Core files: ~1MB</li>
+<li><strong>Total: ~[estimate]MB per platform</strong></li>
+
+</ul>
+<h3 id='why-include-venv'>Why Include .venv?</h3>
+<p>✅ Users don&#39;t need Python installed
+✅ Consistent Python version across all users
+✅ All dependencies pre-installed
+✅ No &quot;pip install&quot; needed
+✅ Worth the 86MB for simplicity!</p>
+<hr />
+<h2 id='🔄-updating-distribution'>🔄 Updating Distribution</h2>
+<p>When code changes in ACCID_SINGLE:</p>
+<ol start='' >
+<li><strong>Rebuild executables</strong> on affected platforms</li>
+<li><strong>Recreate launchers</strong> if launcher logic changed</li>
+<li><strong>Run sync script</strong> - only changed files copy (fast!)</li>
+<li><strong>Re-sign ACCID.app</strong> if it changed (Mac only)</li>
+
+</ol>
+<p><strong>Note:</strong> If only Python code changed (app.py, utilities.py, etc.), rebuild executables on all platforms. The launchers don&#39;t need to change unless the launch logic changes.</p>
+<hr />
+<h2 id='🔐-security--code-signing'>🔐 Security &amp; Code Signing</h2>
+<h3 id='mac-code-signing'>Mac Code Signing</h3>
+<p><strong>Why sign?</strong></p>
+<ul>
+<li>Users see &quot;Developer verified&quot; instead of &quot;Unknown developer&quot;</li>
+<li>Required for distribution outside App Store</li>
+<li>Prevents security warnings</li>
+
+</ul>
+<p><strong>How to sign:</strong></p>
+<pre><code class='language-shell' lang='shell'>./_sign_ACCID_app_reminder.sh
+</code></pre>
+<p><strong>When to re-sign:</strong></p>
+<ul>
+<li>ACCID.app bundle modified</li>
+<li>Any file inside ACCID.app changed</li>
+<li>After copying ACCID.app to new location</li>
+
+</ul>
+<p><strong>Bundle ID:</strong> <code>com.accid.app</code></p>
+<ul>
+<li>Can change to <code>com.be-origo.accid</code> when rebranding</li>
+<li>This ID is used for Mac preferences storage</li>
+
+</ul>
+<h3 id='windowslinux'>Windows/Linux</h3>
+<p>No code signing implemented yet. Users may see:</p>
+<ul>
+<li>Windows: &quot;Windows protected your PC&quot; (SmartScreen)</li>
+<li>Linux: No warnings (already executable)</li>
+
+</ul>
+<hr />
+<h2 id='🔑-security-files'>🔑 Security Files</h2>
+<h3 id='env-file-excluded-from-distribution'>.env File (Excluded from Distribution)</h3>
+<p>Contains <strong>developer tokens</strong> (NOT for users):</p>
+<ul>
+<li>GitLab admin token</li>
+<li>Linear API token</li>
+<li>Dropbox app key</li>
+<li>Master encryption keys</li>
+
+</ul>
+<p><strong>Users get:</strong> <code>.env.template</code> with empty placeholders</p>
+<h3 id='dropbox-integration'>Dropbox Integration</h3>
+<ul>
+<li><code>.accid/security/dropbox_app_key.txt</code> → Copied to distribution</li>
+<li>Users can use default Dropbox app key for &quot;easy mode&quot;</li>
+
+</ul>
+<h3 id='imgbb-api-key'>imgBB API Key</h3>
+<ul>
+<li><code>security/imgbb_api_key.txt</code> → NOT copied (your personal key)</li>
+<li>Users add their own key via ACCID UI</li>
+<li>Folder structure created empty</li>
+
+</ul>
+<hr />
+<h2 id='🚀-reusing-this-system'>🚀 Reusing This System</h2>
+<h3 id='for-new-projects'>For New Projects:</h3>
+<ol start='' >
+<li><strong>Copy structure:</strong></li>
+
+</ol>
+<pre><code class='language-shell' lang='shell'>cp -r ACCID_SINGLE/platform_builds/ NewProject/
+cp ACCID_SINGLE/build_executable.py NewProject/
+cp ACCID_SINGLE/sync_to_distribution.sh NewProject/
+</code></pre>
+<ol start='2' >
+<li><strong>Update scripts:</strong></li>
+
+</ol>
+<ul>
+<li>Change <code>APP_NAME</code> in launcher creators</li>
+<li>Update paths if folder structure differs</li>
+<li>Adjust <code>BUNDLE_ID</code> for Mac</li>
+
+</ul>
+<ol start='3' >
+<li><strong>Build process stays the same:</strong></li>
+
+</ol>
+<ul>
+<li>Build executables on each platform</li>
+<li>Create launchers</li>
+<li>Sync to distribution</li>
+<li>Done!</li>
+
+</ul>
+<hr />
+<h2 id='📝-notes-&-best-practices'>📝 Notes &amp; Best Practices</h2>
+<h3 id='development-workflow'>Development Workflow:</h3>
+<ol start='' >
+<li><strong>Work in ACCID_SINGLE</strong> - full dev environment</li>
+<li><strong>Test changes</strong> with Python directly</li>
+<li><strong>Build executables</strong> when ready to distribute</li>
+<li><strong>Sync to Distribution</strong> - users never see dev files</li>
+
+</ol>
+<h3 id='version-control'>Version Control:</h3>
+<ul>
+<li>✅ Commit: <code>platform_builds/</code>, <code>build_executable.py</code>, <code>sync_to_distribution.sh</code></li>
+<li>❌ Ignore: <code>.venv/</code>, <code>executables/</code>, <code>data/</code>, <code>*.pyc</code>, <code>.env</code></li>
+
+</ul>
+<h3 id='platform-notes'>Platform Notes:</h3>
+<ul>
+<li><strong>Mac:</strong> Requires code signing for distribution</li>
+<li><strong>Windows:</strong> Build on Windows (PyInstaller needs native platform)</li>
+<li><strong>Linux:</strong> Build on Linux (same reason)</li>
+<li><strong>Can&#39;t cross-compile</strong> PyInstaller bundles!</li>
+
+</ul>
+<h3 id='troubleshooting'>Troubleshooting:</h3>
+<ul>
+<li><strong>Executable won&#39;t run:</strong> Check permissions (<code>chmod +x</code>)</li>
+<li><strong>Quarantine issues:</strong> Launchers handle this automatically</li>
+<li><strong>Missing dependencies:</strong> Rebuild .venv and executables</li>
+<li><strong>Sync taking forever:</strong> First sync is slow, subsequent ones are fast (rsync)</li>
+
+</ul>
+<hr />
+<h2 id='🎓-key-concepts'>🎓 Key Concepts</h2>
+<h3 id='executable-vs-launcher'>Executable vs Launcher</h3>
+<ul>
+<li><strong>Executable</strong> = PyInstaller bundle (complex, many files)</li>
+<li><strong>Launcher</strong> = Simple script users click (calls executable)</li>
+
+</ul>
+<h3 id='why-two-layers'>Why Two Layers?</h3>
+<ol start='' >
+<li>Executables are <strong>buried</strong> in folders (users shouldn&#39;t see them)</li>
+<li>Launchers are <strong>prominent</strong> in root (users know what to click)</li>
+<li>Launchers handle <strong>platform quirks</strong> (quarantine, paths, browser opening)</li>
+
+</ol>
+<h3 id='why-venv-in-distribution'>Why .venv in Distribution?</h3>
+<ul>
+<li>Ensures Python version consistency</li>
+<li>No user setup required</li>
+<li>&quot;Just click and go&quot; experience</li>
+<li>Trade-off: 86MB for massive UX improvement</li>
+
+</ul>
+<hr />
+<h2 id='📚-related-documentation'>📚 Related Documentation</h2>
+<ul>
+<li><code>MAC_LAUNCHER_README.md</code> - Mac-specific launcher details</li>
+<li><code>MAC_SECURE_LAUNCH_GUIDE.md</code> - Code signing guide</li>
+<li><code>IMPLEMENTATION_SUMMARY.md</code> - Overall ACCID architecture</li>
+<li><code>VERIFICATION_CHECKLIST.md</code> - Pre-flight checks</li>
+<li><code>TROUBLESHOOTING.md</code> - Common issues</li>
+
+</ul>
+<hr />
+<p><strong>Last Updated:</strong> October 30, 2024
+<strong>System Version:</strong> v1.0 (ACCID Distribution System)</p>
+</body>
+</html>

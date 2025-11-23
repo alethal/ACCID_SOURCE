@@ -1,0 +1,50 @@
+
+
+
+            <!-- REMOTE ACCESS SECTION -->
+            <div id="localhostrun_tunnel" class="section-header">
+                🌐 REMOTE ACCESS (Localhost.run Tunneling)
+            </div>
+
+
+            <div class="remote-option">
+                <h5>💎 Custom Domain (Recommended)</h5>
+                <p style="color: #666; margin-bottom: 15px;">Professional URLs using your registered domain</p>
+
+ <div class="command-group-grid">
+ <div class="command-group">
+                    <strong>ACCID Dashboard:</strong>
+                    <div class="command-line">ssh -R ${LHRUN_CUSTOM_DOMAIN}:80:localhost:${ACCID_DASHBOARD_PORT} ssh.localhost.run</div>
+                    <p>Access at: <a href="https://${LHRUN_CUSTOM_DOMAIN}" target="_blank" class="access-link">https://${LHRUN_CUSTOM_DOMAIN}</a></p>
+                    <p>Check out the /dist build preview at:<a href="https://${LHRUN_CUSTOM_DOMAIN}/${DEV_PROJECT}-built-in-preview/" target="_blank">https://${LHRUN_CUSTOM_DOMAIN}/${DEV_PROJECT}-built-in-preview/</a></p>
+                </div>
+
+
+                <div class="command-group">
+                    <strong>React Dev Server:</strong>
+                    <div class="command-line">ssh -R ${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}:80:localhost:${PROJECT_DEV_SERVER_PORT} ssh.localhost.run</div>
+                    <p>Access at: <a href="https://${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}" target="_blank" class="access-link">https://${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}</a></p>
+                </div>
+            </div>
+            </div>
+
+            <div class="remote-option">
+                <h5>🆓 Free Tier (Random Subdomains)</h5>
+                <p style="color: #666; margin-bottom: 15px;">Quick sharing with auto-generated URLs</p>
+
+ <div class="command-group-grid">
+                <div class="command-group">
+                    <strong>ACCID Dashboard:</strong>
+                    <div class="command-line">ssh -R 80:localhost:${ACCID_DASHBOARD_PORT} localhost.run</div>
+                </div>
+
+              <div class="command-group">
+                    <strong>React Development (Port 5173):</strong>
+                    <div class="command-line">ssh -R 80:localhost:5173 localhost.run</div>
+                </div>
+            </div>
+
+        </div>
+
+
+</div>

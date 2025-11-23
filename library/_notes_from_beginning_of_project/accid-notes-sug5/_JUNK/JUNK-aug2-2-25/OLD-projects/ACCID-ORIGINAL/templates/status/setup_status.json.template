@@ -1,0 +1,76 @@
+{
+  "project": "${DEV_PROJECT}",
+  "accid_version": "1.0.0",
+  "last_build": "${DATE}",
+  "last_update": "${DATE}",
+  "config": {
+    "gitlab": {
+      "host": "${GITLAB_HOST}",
+      "path": "${GITLAB_PATH}",
+      "user": "${GITLAB_USER}",
+      "group": "${GITLAB_GROUP}",
+      "repo_url": "https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}"
+    },
+    "local": {
+      "folder": "${DEV_PROJECT}",
+      "project_dir": "${PROJECT_DIR}",
+      "accid_dir": "${ACCID_DIR}"
+    },
+    "urls": {
+      "dev_tunnel": "${DEV_TUNNEL}",
+      "staging": "${STAGING_URL}",
+      "production": "${PROD_URL}"
+    }
+  },
+  "system": {
+    "user": "${CURRENT_USER}",
+    "os": "${OS_TYPE}",
+    "python_server": true,
+    "port": 8000
+  },
+  "status": {
+    "setup_complete": true,
+    "ssh_keys_generated": true,
+    "templates_built": true,
+    "server_ready": true
+  },
+  "deployment": {
+    "environments": {
+      "development": {
+        "url": "http://localhost:8000/${DEV_PROJECT}/",
+        "status": "active",
+        "last_deploy": "${DATE}"
+      },
+      "staging": {
+        "url": "${STAGING_URL}",
+        "status": "configured",
+        "last_deploy": null
+      },
+      "production": {
+        "url": "${PROD_URL}",
+        "status": "configured",
+        "last_deploy": null
+      }
+    }
+  },
+  "health": {
+    "status": "healthy",
+    "checks": {
+      "templates": "ok",
+      "ssh_keys": "ok",
+      "project_files": "ok",
+      "server": "ok"
+    }
+  },
+  "stats": {
+    "total_builds": 1,
+    "files_generated": [
+      "index.html",
+      "${DEV_PROJECT}/index.html",
+      "${DEV_PROJECT}/styles.css",
+      "${DEV_PROJECT}/app.js",
+      ".htaccess",
+      "${DEV_PROJECT}/.htaccess"
+    ]
+  }
+}

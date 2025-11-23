@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Matomo -->
+    <script>
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function () {
+            var u = "https://tracker.ferociousbutterfly.com/";
+            _paq.push(['setTrackerUrl', u + 'matomo.php']);
+            _paq.push(['setSiteId', '2']);
+            var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+            g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
+        })();
+    </script>
+    <!-- End Matomo Code -->
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to A.C.C.I.D. - Color Theme Generator</title>
+    <!-- 1️⃣ SVG first so modern browsers prefer it -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- 2️⃣ PNG fallback for SVG-incompatible modern browsers -->
+    <link rel="icon" type="image/png" href="favicon.png" sizes="32x32">
+    <!-- 3️⃣ .ico for legacy support (e.g. old Safari, Windows) -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <!-- Announcement System CSS -->
+    <!--link rel="stylesheet" href="style.css"-->
+  <style>
+    :root {
+      --primary: #ff0066;
+      --secondary: #66ff00;
+      --tertiary: #0066ff;
+      --highlight: #ff6600;
+      --accent: #6600ff;
+      --neutral-light: #efefef;
+      --neutral-dark: #333333;
+    }
+
+    body {
+      font-family: sans-serif;
+      background-color: var(--neutral-light);
+      color: var(--neutral-dark);
+      padding: 2rem;
+    }
+
+    .preview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .swatch {
+      height: 80px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 0.9rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    label, select, input[type="color"] {
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 Color Theme Generator</h1>
+  <p>Select a base color to generate your theme palette:</p>
+
+  <label for="baseColor">Base Color:</label>
+  <input type="color" id="baseColor" value="#ff0066" />
+
+  <div class="preview" id="palettePreview"></div>
+
+  <script>
+    function hexToRgb(hex) {
+      const parsed = hex.replace('#','');
+      const bigint = parseInt(parsed, 16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return {r, g, b};
+    }
+
+    function rgbToHex(r, g, b) {
+      return `#${[r, g, b].map(x => x.toString(16).padStart(2,'0')).join('')}`;
+    }
+
+    function rotateHue(hex, degrees) {
+      const {r, g, b} = hexToRgb(hex);
+      const hsl = rgbToHsl(r, g, b);
+      hsl.h = (hsl.h + degrees) % 360;
+      const {r: nr, g: ng, b: nb} = hslToRgb(hsl.h, hsl.s, hsl.l);
+      return rgbToHex(nr, ng, nb);
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h, s, l = (max + min) / 2;
+      if (max === min) {
+        h = s = 0;
+      } else {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch(max){
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h *= 60;
+      }
+      return {h, s, l};
+    }
+
+    function hslToRgb(h, s, l){
+      let r, g, b;
+      const c = (1 - Math.abs(2 * l - 1)) * s;
+      const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+      const m = l - c/2;
+      if (0 <= h && h < 60) [r,g,b] = [c,x,0];
+      else if (60 <= h && h < 120) [r,g,b] = [x,c,0];
+      else if (120 <= h && h < 180) [r,g,b] = [0,c,x];
+      else if (180 <= h && h < 240) [r,g,b] = [0,x,c];
+      else if (240 <= h && h < 300) [r,g,b] = [x,0,c];
+      else [r,g,b] = [c,0,x];
+      return {
+        r: Math.round((r + m) * 255),
+        g: Math.round((g + m) * 255),
+        b: Math.round((b + m) * 255)
+      };
+    }
+
+    function generatePalette(hex) {
+      const palette = [
+        { name: 'Base', color: hex },
+        { name: 'Complementary', color: rotateHue(hex, 180) },
+        { name: 'Analogous 1', color: rotateHue(hex, -30) },
+        { name: 'Analogous 2', color: rotateHue(hex, 30) },
+        { name: 'Split Complementary 1', color: rotateHue(hex, 150) },
+        { name: 'Split Complementary 2', color: rotateHue(hex, 210) },
+        { name: 'Triadic', color: rotateHue(hex, 120) }
+      ];
+      return palette;
+    }
+
+    function renderPalette(palette) {
+      const preview = document.getElementById('palettePreview');
+      preview.innerHTML = '';
+      palette.forEach(entry => {
+        const div = document.createElement('div');
+        div.className = 'swatch';
+        div.style.backgroundColor = entry.color;
+        div.textContent = entry.name;
+        preview.appendChild(div);
+      });
+    }
+
+    document.getElementById('baseColor').addEventListener('input', (e) => {
+      const color = e.target.value;
+      const palette = generatePalette(color);
+      renderPalette(palette);
+    });
+
+    // Initial render
+    renderPalette(generatePalette('#ff0066'));
+  </script>
+</body>
+</html>

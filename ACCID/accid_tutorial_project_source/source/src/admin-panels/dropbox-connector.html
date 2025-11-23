@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropbox Connector - ACCID Admin Panel</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: #f8f9fa;
+            color: #212529;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        
+        .header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 2rem;
+        }
+        
+        .status-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .status-connected {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .status-disconnected {
+            border-color: #ffc107;
+            background: #fff3cd;
+        }
+        
+        .status-error {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 0.25rem;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        
+        .info-banner {
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .info-banner-shared {
+            background: #e3f2fd;
+            border-left: 4px solid #0a84ff;
+            color: #555;
+        }
+        
+        .info-banner-personal {
+            background: #e8f5e8;
+            border-left: 4px solid #28a745;
+            color: #555;
+        }
+        
+        .limit-display {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        
+        .limit-warning {
+            color: #dc3545;
+        }
+        
+        .limit-ok {
+            color: #28a745;
+        }
+        
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .folder-card {
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 1rem;
+            text-align: center;
+            background: white;
+            transition: box-shadow 0.2s;
+        }
+        
+        .folder-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .folder-card.selected {
+            border-color: #007bff;
+            background: #f8f9ff;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📦 Dropbox Connector</h1>
+            <p>Manage your Dropbox integration and photo storage</p>
+        </div>
+        
+        <div class="content">
+            <!-- Connection Status -->
+            <div id="connection-status" class="status-card">
+                <div class="loading">Checking Dropbox connection...</div>
+            </div>
+            
+            <!-- Key Information -->
+            <div id="key-info" style="display: none;">
+                <!-- Key info will be loaded here -->
+            </div>
+            
+            <!-- Folder Browser -->
+            <div id="folder-browser" style="display: none;">
+                <h3>📁 Your Dropbox Photo Folders</h3>
+                <button onclick="loadFolders()" class="btn btn-secondary">🔄 Refresh Folders</button>
+                <div id="folder-list" class="folder-grid">
+                    <!-- Folders will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get project from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const PROJECT = urlParams.get('project') || '5toolshtml';
+        const ACCID_PORT = '9847';
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            checkConnectionStatus();
+            checkKeyInfo();
+        });
+
+        async function checkConnectionStatus() {
+            const statusEl = document.getElementById('connection-status');
+            
+            try {
+                const response = await fetch(`http://localhost:${ACCID_PORT}/api/project/${PROJECT}/dropbox/status`);
+                const data = await response.json();
+                
+                if (data.connected) {
+                    statusEl.className = 'status-card status-connected';
+                    statusEl.innerHTML = `
+                        <h3>✅ Dropbox Connected</h3>
+                        <p>Your Dropbox account is connected and ready to use.</p>
+                        <button onclick="disconnectDropbox()" class="btn btn-danger">Disconnect Dropbox</button>
+                        <button onclick="loadFolders()" class="btn btn-secondary">Browse Folders</button>
+                    `;
+                    document.getElementById('folder-browser').style.display = 'block';
+                } else {
+                    statusEl.className = 'status-card status-disconnected';
+                    statusEl.innerHTML = `
+                        <h3>📦 Dropbox Not Connected</h3>
+                        <p>Connect your Dropbox account to manage photos and files.</p>
+                        <a href="http://localhost:${ACCID_PORT}/auth/dropbox/start/${PROJECT}" class="btn btn-primary">
+                            Connect Dropbox
+                        </a>
+                    `;
+                }
+            } catch (error) {
+                statusEl.className = 'status-card status-error';
+                statusEl.innerHTML = `
+                    <h3>❌ Connection Error</h3>
+                    <p>Could not check Dropbox status: ${error.message}</p>
+                    <button onclick="checkConnectionStatus()" class="btn btn-secondary">Retry</button>
+                `;
+            }
+        }
+
+        async function checkKeyInfo() {
+            const keyInfoEl = document.getElementById('key-info');
+            
+            try {
+                const response = await fetch(`http://localhost:${ACCID_PORT}/api/project/${PROJECT}/dropbox/key-info`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    keyInfoEl.style.display = 'block';
+                    
+                    if (data.using_shared_key) {
+                        const limitClass = data.limit_reached ? 'limit-warning' : 'limit-ok';
+                        keyInfoEl.innerHTML = `
+                            <div class="info-banner info-banner-shared">
+                                <strong>🔐 Using Shared Dropbox Key</strong><br>
+                                <div class="limit-display ${limitClass}">
+                                    ${data.current_photos || 0}/${data.max_photos} photos used
+                                </div>
+                                <p>For unlimited photos and full control, 
+                                <a href="http://localhost:${ACCID_PORT}/static/Dropbox_Setup_Guide.md" target="_blank" style="color: #0a84ff;">
+                                    set up your own Dropbox app
+                                </a> (5 min, free).</p>
+                            </div>
+                        `;
+                    } else {
+                        keyInfoEl.innerHTML = `
+                            <div class="info-banner info-banner-personal">
+                                <strong>✅ Using Personal Dropbox Key</strong><br>
+                                <div class="limit-display limit-ok">
+                                    Add up to 999 photos - personal key accepted
+                                </div>
+                                <p>You have full control with your own Dropbox app.</p>
+                            </div>
+                        `;
+                    }
+                }
+            } catch (error) {
+                console.log('Could not load key info:', error);
+            }
+        }
+
+        async function loadFolders() {
+            const folderList = document.getElementById('folder-list');
+            folderList.innerHTML = '<div class="loading">Loading folders...</div>';
+            
+            try {
+                const response = await fetch(`http://localhost:${ACCID_PORT}/api/project/${PROJECT}/dropbox/list?path=/`);
+                const data = await response.json();
+                
+                if (data.success && data.folders) {
+                    let html = '';
+                    data.folders.forEach(folder => {
+                        const isSelected = data.current_folder === folder.path;
+                        const selectedClass = isSelected ? 'selected' : '';
+                        
+                        html += `
+                            <div class="folder-card ${selectedClass}" onclick="selectFolder('${folder.path}', '${folder.name}')">
+                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📁</div>
+                                <div style="font-weight: 600; margin-bottom: 0.25rem;">${folder.name}</div>
+                                <div style="color: #6c757d; font-size: 0.875rem;">${folder.file_count} photos</div>
+                                ${isSelected ? '<div style="color: #28a745; font-size: 0.75rem; margin-top: 0.25rem;">✓ Selected</div>' : ''}
+                            </div>
+                        `;
+                    });
+                    
+                    folderList.innerHTML = html || '<div class="loading">No folders found</div>';
+                } else {
+                    folderList.innerHTML = '<div class="loading">No folders found in your Dropbox</div>';
+                }
+            } catch (error) {
+                folderList.innerHTML = '<div class="loading">Error loading folders</div>';
+            }
+        }
+
+        async function selectFolder(path, name) {
+            try {
+                const response = await fetch(`http://localhost:${ACCID_PORT}/api/project/${PROJECT}/dropbox/select-folder`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        folder_path: path
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert(`✅ Selected folder: ${name}\n\nPhotos from this folder will be available in your gallery.`);
+                    loadFolders(); // Refresh to show selection
+                } else {
+                    alert(`❌ Failed to select folder: ${result.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                alert(`❌ Error selecting folder: ${error.message}`);
+            }
+        }
+
+        async function disconnectDropbox() {
+            if (!confirm('⚠️ Disconnect Dropbox?\n\nThis will remove the connection but keep your imported photo data.\n\nYou can reconnect anytime.')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`http://localhost:${ACCID_PORT}/api/project/${PROJECT}/dropbox/disconnect`, {
+                    method: 'POST'
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('✅ Dropbox disconnected successfully!');
+                    checkConnectionStatus();
+                    document.getElementById('folder-browser').style.display = 'none';
+                } else {
+                    alert(`❌ Failed to disconnect: ${result.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                alert(`❌ Error disconnecting: ${error.message}`);
+            }
+        }
+    </script>
+</body>
+</html>

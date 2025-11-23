@@ -1,0 +1,30 @@
+
+
+
+    <!-- HTML COMMANDS -->
+<div class="html-dashboard-section">
+        <h4>🌐 HTML Development</h4>
+
+    <div class="command-group-grid">
+
+
+
+        <div class="command-group">
+            <h5>⚡ Live Server (Auto-refresh)</h5>
+            <div class="command-line">npx live-server --port=8080</div>
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Auto-refresh on file changes • <a href="http://localhost:8080" target="_blank">http://localhost:8080</a>
+            </p>
+        </div>
+
+        <div class="command-group">
+            <h5>📁 Simple HTTP Server</h5>
+            <div class="command-line">python3 -m http.server 8081</div>
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Basic file serving • <a href="http://localhost:8081" target="_blank">http://localhost:8081</a>
+            </p>
+        </div>
+    </div>
+
+
+ </div>

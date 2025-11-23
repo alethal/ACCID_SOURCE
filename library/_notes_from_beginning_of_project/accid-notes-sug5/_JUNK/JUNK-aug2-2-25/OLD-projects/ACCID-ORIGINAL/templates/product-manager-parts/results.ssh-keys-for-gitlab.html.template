@@ -1,0 +1,90 @@
+
+
+        <div id="current_project_ssh_keys" class="gitlab-setup">
+            <h3>🔑 GitLab SSH Keys Setup</h3>
+            <p>Copy these keys to GitLab for automatic deployment across all environments:</p>
+
+            <!-- Personal Key (shared across all environments) -->
+            <div class="key-section">
+                <h4>👤 Personal Key (Your GitLab Profile)</h4>
+                <div class="key-links">
+                    <a href="status/personal_key.txt" target="_blank" class="btn">
+                        🔑 GET PERSONAL KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/-/user_settings/ssh_keys" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO GITLAB PROFILE
+                    </a>
+                </div>
+            </div>
+
+            <!-- Development Environment -->
+            <div class="key-section">
+                <h4>🚀 Development Environment</h4>
+                <div class="key-links">
+                    <a href="status/dev_deploy_key.txt" target="_blank" class="btn">
+                        🔑 GET DEV DEPLOY KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO DEV REPOSITORY
+                    </a>
+                </div>
+            </div>
+
+            <!-- Staging Environment  -->
+            <div class="key-section">
+                <h4>🎭 Staging Environment</h4>
+                <div class="key-links">
+                    <a href="status/staging_personal_key.txt" target="_blank" class="btn">
+                        🔑 GET STAGING PERSONAL KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/-/user_settings/ssh_keys" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO GITLAB PROFILE
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/staging_deploy_key.txt" target="_blank" class="btn">
+                        🔑 GET STAGING DEPLOY KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${STAGING_PROJECT}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO STAGING REPOSITORY
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/staging_server_key.txt" target="_blank" class="btn">
+                        🔑 GET STAGING SERVER KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${STAGING_PROJECT}/-/settings/ci_cd#js-cicd-variables-settings" target="_blank" class="btn btn-warning">
+                        ⚙️ ADD TO STAGING CI/CD VARIABLES
+                    </a>
+                </div>
+            </div>
+
+            <!-- Production Environment -->
+            <div class="key-section">
+                <h4>🏭 Production Environment</h4>
+                <div class="key-links">
+                    <a href="status/prod_personal_key.txt" target="_blank" class="btn">
+                        🔑 GET PROD PERSONAL KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/-/user_settings/ssh_keys" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO GITLAB PROFILE
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/prod_deploy_key.txt" target="_blank" class="btn">
+                        🔑 GET PROD DEPLOY KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${PROD_PROJECT}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO PROD REPOSITORY
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/prod_server_key.txt" target="_blank" class="btn">
+                        🔑 GET PROD SERVER KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${PROD_PROJECT}/-/settings/ci_cd#js-cicd-variables-settings" target="_blank" class="btn btn-warning">
+                        ⚙️ ADD TO PROD CI/CD VARIABLES
+                    </a>
+                </div>
+            </div>
+        </div>

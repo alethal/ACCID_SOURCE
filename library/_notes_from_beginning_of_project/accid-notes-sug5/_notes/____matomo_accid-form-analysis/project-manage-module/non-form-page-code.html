@@ -1,0 +1,265 @@
+non-form-page-copde
+
+
+
+
+
+
+
+
+
+
+            <div class="setup-steps">
+                <h2>⏭️ ACCIDS Stages</h2>
+
+                    <p><button class="macos-button-bottom" onclick="showInstructionsBtm(event)"><span> MACOS USERS</span>:  You have 1 extra step to ensure success!</button></p>
+                    <div id="instructionsBtm" style="display: none;">
+                        <!-- Close Button -->
+                        <button type="button" class="close-btn" onclick="closeInstructionsBtm()" title="Close Instructions">×</button>
+                        <h2 style="color: rgba(76, 175, 80, 1); font-weight: bold;">🍎 MacOS Users - Please Create A "deploy" User</h2>
+                        <div style="background: #e8f5e8; padding: 15px; border-radius: 8px;">
+                            <h4>Creating a new user is easy:</h4><br>
+                            <ul style="list-style: none; padding-left: 20px; line-height: 1.5; max-width: 300px; margin: 0 auto; text-align: left;">
+                                <li>✅ Open System Preferences</li>
+                                <li>✅ Users &amp; Groups</li>
+                                <li>✅ Add User</li>
+                                <li>✅ Use these settings:<ul style=" padding-left: 30px;">
+                                        <li>Username: deploy</li>
+                                        <li>Password: ***** (your choice)</li>
+                                        <li>Account Type: Administrator</li>
+                                        </ul>
+                                    </li><br>
+                                    <h4>That's it!</h4>
+                            </ul>
+                            <br>
+                            <p class="mac_sec">Due to mac's security settings and limits on creating users with command line, we would like to request that you make a new admin user with the name "deploy". This user will ONLY be used to move files from your local machine to the cloud. <strong>Creating this user bumps our chances of getting you and your code up into the cloud to 94%.</strong> </p>
+                        </div>
+                    </div>
+
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Click Generate & Run ACCID Configuration</strong> export a <code>accid_config.json</code> file with your project settings.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Download your <code>accid_config.json</code></strong> and save it to your <code>ACCID/dashboard/private</code> folder.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+
+                        <strong>In Terminal navigate to the ACCID folder</strong> and run setup_accid_script.sh from root level of ACCID folder with:</strong>
+                         <div id="setupInstructions" class="setup-instructions" style="display: none; margin-top: 30px;"></div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>You may have to input your user password in terminal</strong> to grant secure permissions to the deploy user.
+                        <br>
+                          <input type="checkbox" id="listPassInfoEntries"  onchange="togglePassInfoEntries()">
+                         <label for="listPassInfoEntries">(CLICK) - for a breakdown of all the passwords / info you may need to enter -</label>
+
+                                <div id="passInfo" style="display: none;">
+                                <h3>🔐 Password Prompts + Other Info You May Need</h3>
+                                <h3>NECESSARY INFO</h3>
+                                <h4>1. Your Local Password <span class="required">*</span></h4>
+                                <p>You'll be asked for <strong>your macOS/Linux password</strong> to set up the deploy user.</p>
+                                <p>Deploy user can only be used to push code from your local machine to gitlab. It does not have sudo access.</p>
+                                <h3>OPTIONAL INFO</h3>
+                                <h4>2. Remote Server Passwords (Optional)</h4>
+                                <p>If you choose to set up staging/production servers, you'll need:</p>
+                                <ul>
+                                    <li><strong>Staging server:</strong>Url or IP, SSH username and password</li>
+                                    <li><strong>Production server:</strong> Url or IP, SSH username</li>
+                                </ul>
+
+                                <div class="tip">
+                                    <strong>💡 Tip:</strong> Have your server credentials ready, or choose "No" to skip remote setup you have an option to do it manually later.
+                                </div>
+
+                                <h4>🛡️ Security Notes: Why your passwords are safe.</h4>
+                                <ul>
+                                    <li>All passwords entered in secure terminal (not web forms)</li>
+                                    <li>Passwords never stored or logged</li>
+                                </ul>
+
+                                <div class="decision-helper">
+                                    <strong>🤔 Not sure about server passwords?</strong>
+                                    <p>Remote setup is completely optional. <em>(just say "no" when prompted)</em></p>
+                                    <p>You can always run setup_staging.sh or setup_production.sh (inside ACCID/dashboard/private) securely on the servers later to gain the same benefits.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                        <script>
+                       // function toggleTunnelConfig() {
+                        //    const config = document.getElementById('tunnelConfig');
+                          //  config.style.display = document.getElementById('enableTunnel').checked ? 'block' : 'none';
+                       // }
+
+                            function togglePassInfoEntries() {
+                            const passInfo = document.getElementById('passInfo');
+                            passInfo.style.display = document.getElementById('listPassInfoEntries').checked ? 'block' : 'none';
+                        }
+
+                        function toggleCustomDomain() {
+                            const fields = document.getElementById('customDomainFields');
+                            fields.style.display = document.getElementById('useCustomDomain').checked ? 'block' : 'none';
+                        }
+
+                        function saveTunnelConfig() {
+                            // Save values and close
+                            document.getElementById('customDomainFields').style.display = 'none';
+                            document.getElementById('useCustomDomain').checked = false;
+                            alert('Tunnel configuration saved!');
+                        }
+                        </script>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <strong>Browser will open automatically</strong> to reveal your personalized project kit.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div>
+                        <strong>Start developing!</strong> Your project is ready to use.
+                    </div>
+                </div>
+
+            </div><!-- end setup-steps -->
+
+
+   <div class="portable-info">
+                <h2>📦 Python Server Edition - Portable Development Anywhere!</h2>
+                <p>Your entire development environment in one folder! No installation, no admin rights, no Apache setup required.
+                <p>Just Python (pre-installed on macOS/Linux) and you're ready to develop anywhere!</p>
+                    <p>Built-in Preview System - EVEN WORKS WITH REACT!</p>
+            </div>
+
+
+                <h2>🚀 What Happens After Setup?</h2>
+                <p>Once your ACCID environment is configured:</p>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin: 0px 0 15px 0;">
+                    <div style="flex: 1; min-width: 250px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <h4>1️⃣ Automatic Server Launch</h4>
+                        <p>The Python server will start automatically and open your browser to the dashboard</p>
+                    </div>
+
+                    <div style="flex: 1; min-width: 250px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <h4>2️⃣ Project Structure Created</h4>
+                        <p>Your project files and GitLab CI configuration will be ready to use</p>
+                    </div>
+
+                    <div style="flex: 1; min-width: 250px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <h4>3️⃣ SSH Keys Generated</h4>
+                        <p>SSH keys for GitLab deployment will be created automatically</p>
+                    </div>
+                </div>
+
+
+
+                  <div id="configPreview" class="config-preview">
+                    <div style="margin-bottom: 10px; font-weight: bold;">📄 Configuration Preview:</div>
+                    <div id="configContent"></div>
+                </div>
+
+
+
+
+
+
+                <!--div class="highlight-banner">
+                    🎯 NEW: Personalized Project Documentation<br>
+                    <strong>💡 Pro Tip:</strong> After setup check out the personalized README.md file in your project directory for project-specific instructions.
+                </div-->
+
+            <h2>🧚 A.C.C.I.D's Trippy Features </h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🐍</div>
+                    <h3>Python Server</h3>
+                    <p>Uses built-in Python HTTP server. No Apache/nginx setup needed!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Fully Portable</h3>
+                    <p>Copy entire ACCID folder to USB, cloud, or any computer. Works instantly!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌈</div>
+                    <h3>Clear Concise Personalized Documentation</h3>
+                    <p>See your project breakdown right at launch!</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>localhost.run Tunneling</h3>
+                    <p>Share your local server with anyone:</p>
+                    <p style="font-size: 0.75em; margin: 10px 0;;">Creates: https://your-custom-domain.com - which points to your local server</p>
+                    <p>Step by step instructions provided on the ACCID Dashboard.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>No Admin Rights</h3>
+                    <p>Everything runs in user space, following the principle of least privilege. Perfect for restricted environments!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🪐</div>
+                    <h3>DDNS Ready</h3>
+                    <p>Set up a free DDNS service for staging and production:</p>
+                   <p>Perfect for staging environments and client demos!</p>
+                </div>
+            </div>
+
+
+
+        <div class="prod-highlight-banner">
+            <div class="prod-highlight-content">
+            <h2 id='🎯-production-control-built-in'>🎯 Production Control Built-In</h2>
+            <p><strong>You control what goes to production!</strong></p>
+            <ul>
+            <li>✅ GitLab pipeline with clickable deploy button</li>
+            <li>✅ Deploy history (who, what, when)</li>
+            <li>✅ Same tested build: staging → production</li>
+            <li>✅ No custom infrastructure needed</li>
+
+            </ul>
+            <p>Your CI templates automatically create professional deployment controls with manual approval gates - just like enterprise systems, but built into GitLab for free!</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>A.C.C.I.D. - Making development accessible and portable everywhere!</p>
+            <p>Python Server Edition • No Apache Required • Works Anywhere</p>
+        </div>
+    </div>
+
+
+
+
+</div> <!-- end page-container -->
+
+
+
+<!-- ============================================================================
+SIMPLE JAVASCRIPT - Just Handle Loading/Saving
+============================================================================ -->
+<!--- PYTHON BRIDGE -->
+
+
+
+
+
+
+

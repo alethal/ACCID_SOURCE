@@ -1,0 +1,44 @@
+<!-- ACCID Site Module: Hello World -->
+<div id="site-hello-world" class="site-module" data-module="hello-world" style="margin: 1rem 0; padding: 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+    <h3 id="hello-world-title" style="margin: 0 0 1rem 0; font-size: 1.5rem;">🎉 Hello Site Builder!</h3>
+    <p id="hello-world-description" style="margin: 0 0 1rem 0; opacity: 0.9;">This is a test site module that can be dynamically added or removed from your gallery pages.</p>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+        <button id="hello-world-button" onclick="testSiteModule()" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">
+            Test Module
+        </button>
+        <span id="hello-world-status" style="font-size: 0.9rem; opacity: 0.8;">Ready to test!</span>
+    </div>
+    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2); font-size: 0.8rem; opacity: 0.7;">
+        <span id="hello-world-last-updated">Content editable via admin panel</span>
+    </div>
+</div>
+
+<script id="hello-world-site-script">
+(function(){
+    console.log('🎉 Hello World SITE module loaded successfully!');
+
+    // Add test function to global scope
+    window.testSiteModule = function() {
+        const status = document.getElementById('hello-world-status');
+        status.textContent = 'Module working! ✅';
+        status.style.color = '#90EE90';
+
+        setTimeout(() => {
+            status.textContent = 'Ready to test!';
+            status.style.color = 'inherit';
+        }, 2000);
+    };
+
+    // Add some animation
+    const module = document.getElementById('site-hello-world');
+    module.style.opacity = '0';
+    module.style.transform = 'translateY(20px)';
+
+    setTimeout(() => {
+        module.style.transition = 'all 0.5s ease';
+        module.style.opacity = '1';
+        module.style.transform = 'translateY(0)';
+    }, 100);
+})();
+</script>
+<!-- END ACCID Site Module: Hello World -->

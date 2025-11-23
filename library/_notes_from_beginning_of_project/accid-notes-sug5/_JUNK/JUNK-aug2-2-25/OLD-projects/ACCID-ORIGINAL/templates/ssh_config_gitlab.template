@@ -1,0 +1,7 @@
+# A.C.C.I.D. GitLab Configuration for ${DEV_PROJECT}
+Host ${GITLAB_HOST}
+    HostName ${GITLAB_HOST}
+    User git
+    IdentityFile ${DEV_PERSONAL_KEY_PATH}
+    IdentitiesOnly yes
+

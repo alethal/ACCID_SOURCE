@@ -1,0 +1,161 @@
+{
+  "project": {
+    "title": "Italy Adventure 2024",
+    "subtitle": "Our best trip yet",
+    "duration": "7 days",
+    "authors": [
+      "mom",
+      "dad",
+      "sister",
+      "me"
+    ],
+    "background": {
+      "type": "country",
+      "value": "it"
+    }
+  },
+  "nodes": [
+    {
+      "id": "rome-001",
+      "type": "grouper",
+      "title": "Rome",
+      "description": "Ancient city exploration",
+      "position": {"x": 53.75, "y": 45},
+      "children": [
+        {
+          "id": "rome-sights-001",
+          "type": "grouper",
+          "title": "Historical Sights",
+          "description": "Ancient Roman landmarks",
+          "children": [
+            {
+              "id": "colosseum-001",
+              "type": "info",
+              "title": "The Colosseum",
+              "description": "First stop! The crowds were insane but totally worth it.",
+              "emoji": "🏛️",
+              "backNotes": "Dad kept making gladiator jokes. Sister rolled her eyes 47 times.",
+              "media": {
+                "type": "image",
+                "url": "../placeholder/colosseum-rome.jpg"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "rome-food-001",
+          "type": "grouper",
+          "title": "Food Experiences",
+          "description": "Amazing local cuisine",
+          "children": [
+            {
+              "id": "carbonara-001",
+              "type": "info",
+              "title": "Carbonara Perfection",
+              "description": "The best carbonara of our lives! Found this tiny place off the beaten path.",
+              "emoji": "🍝",
+              "backNotes": "Sister Instagram'd this for 20 minutes before letting us eat.",
+              "media": {
+                "type": "image",
+                "url": "../placeholder/carbonara-pasta.jpg"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "florence-001",
+      "type": "grouper",
+      "title": "Florence",
+      "description": "Renaissance art and architecture",
+      "position": {"x": 50.125, "y": 28.111111111111107},
+      "children": [
+        {
+          "id": "florence-architecture-001",
+          "type": "grouper",
+          "title": "Architecture",
+          "description": "Stunning Renaissance buildings",
+          "children": [
+            {
+              "id": "duomo-001",
+              "type": "info",
+              "title": "Duomo di Firenze",
+              "description": "Climbed all 463 steps to the top! The view was incredible.",
+              "emoji": "⛪",
+              "backNotes": "Sister complained about the stairs for exactly 462 steps.",
+              "media": {
+                "type": "image",
+                "url": "../placeholder/duomo-florence.jpg"
+              },
+              "children": []
+            },
+            {
+              "id": "ponte-vecchio-001",
+              "type": "info",
+              "title": "Ponte Vecchio",
+              "description": "The famous bridge with all the jewelry shops. Mom went a little crazy here.",
+              "emoji": "🌉",
+              "backNotes": "Three hours and four bags later, we finally crossed the bridge.",
+              "media": {
+                "type": "image",
+                "url": "../placeholder/ponte-vecchio-florence.jpg"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venice-001",
+      "type": "grouper",
+      "title": "Venice",
+      "description": "Floating city magic",
+      "position": {"x": 55.25, "y": 11.666666666666666},
+      "children": [
+        {
+          "id": "venice-canals-001",
+          "type": "info",
+          "title": "Grand Canal",
+          "description": "Gondola ride at sunset. Pure magic!",
+          "emoji": "🚣",
+          "backNotes": "The gondolier serenaded us. Dad tried to tip him with leftover pizza.",
+          "media": {
+            "type": "image",
+            "url": "../placeholder/venice-grand-canal.jpg"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "airport-001",
+      "type": "general",
+      "title": "Airport",
+      "description": "Journey begins and ends",
+      "position": {"x": 37.625, "y": 12.777777777777777},
+      "children": [
+        {
+          "id": "departure-001",
+          "type": "info",
+          "title": "Ready for Adventure!",
+          "description": "Peace sign at the gate - we're finally doing this trip!",
+          "emoji": "✈️",
+          "backNotes": "Mom made us get to the airport 3 hours early. Worth it for this excitement!",
+          "media": {
+            "type": "image",
+            "url": "../placeholder/airport-departure.jpg"
+          },
+          "children": []
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "last_modified": "2025-10-01T21:32:26.831415",
+    "version": "2.0-infinite-nesting"
+  }
+}

@@ -1,0 +1,94 @@
+    <!-- Enhanced Header with Animated Flask Background -->
+<header class="header">
+    <div class="header-content">
+        <!-- LEFT SIDE: Flask + Text -->
+        <div class="header-left">
+            <div class="header-logo">
+                <div class="logoWrapper">
+                    <a href="dashboard">
+                        <img src="/static/img/blooby_blue_10s_pingpong.webp" class="logo accidlogo" alt="ACCID logo" />
+                    </a>
+                </div>
+            </div>
+            <div class="header-text-tagline">
+                <div class="accidtext">A.C.C.I.D.</div>
+                <div class="accidtagline">Automated Code Creation, Integration & Deployment</div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Navigation -->
+<!--
+        <nav class="header-nav rainbow-nav">
+            <ul>
+                <li><a href="/dashboard" class="nav-link active" data-index="0"><span
+                            class="nav-btn-create gradient-text">Dashboard</span></a></li>
+                <li><a href="#about" class="nav-link" data-index="1"><span class="nav-btn-create gradient-text">About</span></a>
+                </li>
+                <li><a href="#services" class="nav-link" data-index="2"><span
+                            class="nav-btn-create gradient-text">Services</span></a></li>
+                <li><a href="#portfolio" class="nav-link" data-index="3"><span
+                            class="nav-btn-create gradient-text">Portfolio</span></a></li>
+                <li><a href="#contact" class="nav-link" data-index="4"><span
+                            class="nav-btn-create gradient-text">Contact</span></a></li>
+            </ul>
+        </nav>
+    -->
+\
+        <nav class="header-nav">
+            <div class="nav-bg-text-dashboard"><a href="/dashboard" class="nav-bg"><span class="nav-text">Dashboard</span></a></div>
+            <a href="/static/vision.html" class="btn btn-secondary vision-nav"><span class="nav-btn nav-btn-vision">Vision</span></a>
+
+            <a href="/time-machine" class="btn btn-secondary time-machine-nav"><span class="nav-btn nav-btn-time-machine">Time Machine</span></a>
+
+            <a href="/" class="btn btn-secondary create-nav"><span class="nav-btn nav-btn-create">Create Project</span></a>
+        </nav>
+
+<div class="header-sub-nav">
+<a href="/imgbb-gallery" class="btn btn-secondary imgbb-nav"><span class="nav-btn nav-btn-imgbb">📤 ImgBB</span></a>
+<a href="/validation" class="btn btn-secondary validation-nav"><span
+        class="nav-btn nav-btn-validation">Validation</span></a>
+<a href="/performance" class="btn btn-secondary performance-nav"><span
+        class="nav-btn nav-btn-performance">Performance</span></a>
+<a href="/galleries" class="btn btn-secondary galleries-nav"><span
+        class="nav-btn nav-btn-galleries">Galleries</span></a>
+        <a href="/static/colorpicker.html" class="btn btn-secondary theme-nav"><span
+                class="nav-btn nav-btn-theme">Theme</span></a>
+        </div><!-- end header-sub-nav -->
+
+    </div>
+</header>
+
+
+<script>
+    // Get all nav links
+        const navLinks = document.querySelectorAll('.nav-link');
+        const root = document.documentElement;
+
+        // Add click event to switch active state
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // Remove active class from all links
+                navLinks.forEach(l => l.classList.remove('active'));
+
+                // Add active class to clicked link
+                link.classList.add('active');
+            });
+
+            // Add hover event to shift gradient
+            link.addEventListener('mouseenter', (e) => {
+                const index = parseInt(link.getAttribute('data-index'));
+
+                // Shift gradient position to highlight the hovered button's color
+                // Each button gets its own portion of the gradient highlighted
+                const gradientShift = index * 20; // 20% per button
+                root.style.setProperty('--gradient-offset', `${gradientShift}%`);
+            });
+
+            // Reset gradient on mouse leave
+            link.addEventListener('mouseleave', () => {
+                root.style.setProperty('--gradient-offset', '0%');
+            });
+        });
+        </script>

@@ -1,0 +1,30 @@
+<div class="accid-project-manager">
+    <h3 style="color: #1976D2; margin-bottom: 15px;">📁 Project Manager</h3>
+    
+    <!-- Clean Selector Row -->
+    <div class="project-selector">
+        <select id="projectDropdown" class="project-dropdown" onchange="handleProjectChange()">
+            <option value="">-- Select Project to Load/Switch --</option>
+        </select>
+        
+        <button class="btn btn-new" onclick="createNewProject()">🆕 Create New</button>
+        <button class="btn btn-refresh" onclick="refreshProjects()">🔄 Refresh</button>
+        <button class="btn btn-show" onclick="toggleProjectList()">📊 Show All</button>
+    </div>
+    
+    <!-- Project List - Current highlighted -->
+    <div class="project-accordion">
+        <div class="accordion-header" onclick="toggleProjectList()">
+            <div id="accordionTitle" style="font-weight: bold;">📂 All Projects (0)</div>
+            <div id="accordionIcon" class="accordion-icon">▼</div>
+        </div>
+        <div id="accordionContent" class="accordion-content">
+            <div id="projectListContent">
+                <!-- Projects populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Status Display -->
+    <div id="projectStatus" class="status-display" style="display: none;"></div>
+</div>

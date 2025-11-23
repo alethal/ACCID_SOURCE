@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D Vision</title>
+    <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+
+
+    <style>
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .project-type-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-type-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto;
+
+        }
+
+        .project-type-features li {
+            padding: 0.25rem 0;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .project-type-features li::before {
+            content: "✓ ";
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .form-section {
+            margin:  0;
+            padding: .5rem;
+            border: 0 solid #e9ecef;
+            border-radius: var(--border-radius);
+        }
+    </style>
+</head>
+<body id="visionPage" style="margin: 0; padding: 0;">
+<!-- Header Include -->
+    <div id="header-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+    (function(){
+        const ensureOnce = () => {
+            const mount = document.getElementById('header-mount');
+            if (!mount || mount.dataset.loaded) return;
+            fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+                .then(r => r.ok ? r.text() : '')
+                .then(html => {
+                    if (!html) return;
+                    mount.innerHTML = html;
+                    mount.dataset.loaded = '1';
+                    if (!document.getElementById('accid-header-css')) {
+                        const link = document.createElement('link');
+                        link.id = 'accid-header-css';
+                        link.rel = 'stylesheet';
+                        link.href = '/static/components/header_logo_nav.css';
+                        document.head.appendChild(link);
+                    }
+                    /*if (!document.getElementById('accid-pm-js')) {
+                        const s = document.createElement('script');
+                        s.id = 'accid-pm-js';
+                        s.src = '/static/components/project-manager.js';
+                        document.body.appendChild(s);
+                    }*/
+                })
+                .catch(()=>{});
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', ensureOnce);
+        } else {
+            ensureOnce();
+        }
+    })();
+    </script>
+
+<h1>🚀 <span>A.C.C.I.D. Visions</span></h1>
+
+    <!-- ACCID Project Manager (client-included) -->
+        <details class="smlspace smltext">
+  <summary class="center">Already have projects set up and want to access them? <span class="linklook">(click here)</span></summary>
+  <div class="details-content">
+
+
+    <div id="pm-mount" style="margin-bottom: .5rem;"></div>
+    <script>
+    (function(){
+        const ensureOnce = () => {
+            const mount = document.getElementById('pm-mount');
+            if (!mount || mount.dataset.loaded) return;
+            fetch('/static/components/project-manager.html', { cache: 'no-cache' })
+                .then(r => r.ok ? r.text() : '')
+                .then(html => {
+                    if (!html) return;
+                    mount.innerHTML = html;
+                    mount.dataset.loaded = '1';
+                    if (!document.getElementById('accid-pm-css')) {
+                        const link = document.createElement('link');
+                        link.id = 'accid-pm-css';
+                        link.rel = 'stylesheet';
+                        link.href = '/static/css/accid-complete-palette.css';
+                        document.head.appendChild(link);
+                    }
+                    if (!document.getElementById('accid-pm-js')) {
+                        const s = document.createElement('script');
+                        s.id = 'accid-pm-js';
+                        s.src = '/static/components/project-manager.js';
+                        document.body.appendChild(s);
+                    }
+                })
+                .catch(()=>{});
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', ensureOnce);
+        } else {
+            ensureOnce();
+        }
+    })();
+    </script>
+
+  </div>
+</details>
+
+
+
+    <div class="container">
+
+
+
+<!-- Standard Project Sales  -->
+<div id="standardFields" class="project-choice-fields">
+    <div class="project-type-blurb">
+        <h3>🌐 HTML Projects in the A.C.C.I.D. are:</h3>
+        <strong>Perfect for developers who want zero complexity.</strong>
+        <p> Just write HTML, CSS, and JavaScript - ACCID handles the rest. No build tools, no dependencies, just
+            pure
+            web development with instant previews and one-click deployment.</p>
+
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <div class=".subh4">🤸 It's STUPID SIMPLE!</div>
+                <ul class="project-type-features">
+                    <li>Pure web development. </li>
+                    <li> Zero complexity.</li>
+                    <li>Instant deployment.</li>
+                </ul>
+                <div class=".subh4">➕ All the usual stuff!</div>
+                <ul class="project-type-features">
+                    <li>Auto-Preview on Code Changes</li>
+                    <li>Live Syntax Checking</li>
+                    <li>Code Coverage Reports</li>
+                    <li>Automated Testing</li>
+                </ul>
+            </div>
+            <div class="form-group">
+                <div class=".subh4">🚀 Live URL:</div>
+                <ul class="project-type-features">
+                    <li>Pre-Configured to work with Localhost.run</li>
+                    <li>Allows uses to have a live url to view their project from anywhere</li>
+                </ul>
+                <div class=".subh4">🗂️ Project Management:</div>
+                <ul class="project-type-features">
+                    <li>A.C.C.I.D allow you to spin up a dev environment quickly anywhere. </li>
+                    <li>Export your project to a zip file and import it into A.C.C.I.D. on any machine </li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="reactFields" class="project-choice-fields">
+
+    <div class="project-type-blurb">
+        <h3>⚛️ React Projects In A.C.C.I.D.</h3>
+        <strong>"Enterprise-Ready React, Zero Setup"</strong>
+        <p>Get a production-grade React environment in seconds. Built-in testing, automated builds, code coverage,
+            and
+            deployment pipelines. Skip weeks of configuration - start coding immediately with industry best
+            practices
+            baked in.</p>
+        <div class="form-grid">
+            <div class="form-group">
+                <div class="accid_confg_setup">
+                    <div class=".subh4">⚡ A.C.C.I.D.'s React Starter configuration:</div>
+                    <ul class="project-type-features">
+                        <li>Node 18.14 Compatible</li>
+                        <li>React 18</li>
+                        <li>Vite 5 (fast and stable)</li>
+                    </ul>
+                </div>
+                <div class=".subh4">🍭 All of Vite &amp; A.C.C.I.D.'s built-in-preview system.</div>
+                <ul class="project-type-features">
+                    <li>Auto-Preview on Code Changes</li>
+                    <li>Live Syntax Checking</li>
+                    <li>Code Coverage Reports</li>
+                    <li>Automated Testing</li>
+                </ul>
+            </div>
+            <div class="form-group">
+
+                <div class=".subh4">🗂️ All Necessary SSH Keys:</div>
+                <ul class="project-type-features">
+                    <li>Configured Locally</li>
+                    <li>In a dashboard with links to put them away in Gitlab</li>
+                    <li>A.C.C.I.D even connect your live and staging areas.</li>
+                </ul>
+                <div class=".subh4">🗂️ Project Management:</div>
+                <ul class="project-type-features">
+                    <li>We DO NOT "molest' your code. Remove a project from A.C.C.I.D and it's just a normal React
+                        project.</li>
+                    <li>Export your project to a zip file - and use it as a standalone project - OR - and import it
+                        into
+                        A.C.C.I.D. on any machine and keep coding.</li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div id="reactFields" class="project-choice-fields">
+
+    <div class="project-type-blurb">
+        <h3>📸 Gallery Projects In A.C.C.I.D.</h3>
+        <strong>"Your files stay in Dropbox, Export Static HTML & Keep the editing features"</strong>
+        <p>Get a production-grade React environment in seconds. Built-in testing, automated builds, code coverage,
+            and
+            deployment pipelines. Skip weeks of configuration - start coding immediately with industry best
+            practices
+            baked in.</p>
+        <div class="form-grid">
+            <div class="form-group">
+                <div class="accid_confg_setup">
+                    <div class=".subh4">⚡ A.C.C.I.D.'s React Starter configuration:</div>
+                    <ul class="project-type-features">
+                        <li>Node 18.14 Compatible</li>
+                        <li>React 18</li>
+                        <li>Vite 5 (fast and stable)</li>
+                    </ul>
+                </div>
+                <div class=".subh4">🍭 All of Vite &amp; A.C.C.I.D.'s built-in-preview system.</div>
+                <ul class="project-type-features">
+                    <li>Auto-Preview on Code Changes</li>
+                    <li>Live Syntax Checking</li>
+                    <li>Code Coverage Reports</li>
+                    <li>Automated Testing</li>
+                </ul>
+            </div>
+            <div class="form-group">
+
+                <div class=".subh4">🗂️ All Necessary SSH Keys:</div>
+                <ul class="project-type-features">
+                    <li>Configured Locally</li>
+                    <li>In a dashboard with links to put them away in Gitlab</li>
+                    <li>A.C.C.I.D even connect your live and staging areas.</li>
+                </ul>
+                <div class=".subh4">🗂️ Project Management:</div>
+                <ul class="project-type-features">
+                    <li>We DO NOT "molest' your code. Remove a project from A.C.C.I.D and it's just a normal React
+                        project.</li>
+                    <li>Export your project to a zip file - and use it as a standalone project - OR - and import it
+                        into
+                        A.C.C.I.D. on any machine and keep coding.</li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div>
+
+  <h3>
+  🕰️ ACCID Time Machine - Never Lose Work Again </h3>
+
+  System-Wide Safety Net:<br>
+  - 📸 Snapshot Everything - Capture the entire ACCID system before making changes<br>
+  - 🔍 Smart Comparisons - See exactly what changed across app.py, templates, static files,
+  everything<br>
+  - ⏪ Surgical Restores - Restore individual files if something breaks, not entire backups<br>
+  - ↩️ Undo Safety - Restored the wrong version? Undo it instantly<br>
+  - ⭐ Milestone Protection - Mark critical snapshots so they never get auto-deleted<br>
+  - 📄 Detailed Reports - Generate diff reports you can review later or share with your team<br>
+  - ✂️ Smart Cleanup - Prune old snapshots while keeping the important ones<br><br>
+
+  Project-Level Version Control:<br>
+  - All the same features, but scoped to individual projects<br>
+  - Track changes to your React/HTML/Gallery projects independently<br>
+  - Restore specific files from any snapshot without affecting other projects<br><br>
+
+  Rock-Solid Encoding:<br>
+  No more broken restores! Every file comes back pixel-perfect:<br>
+  - ✅ Perfect Python indentation preserved<br>
+  - ✅ HTML attributes stay clean (no more class=\"...\" nonsense)<br>
+  - ✅ JSON files restore without syntax errors<br>
+  - ✅ UTF-8 encoding handled correctly, every time<br><br>
+
+  You're basically a time traveler now. Experiment fearlessly, break things, learn fast - then
+  restore when needed. ⏰✨<br><br>
+
+  ---<br>
+  Time Machine functionality developed with assistance from Claude (Anthropic)<br><br>
+
+  ---<br>
+  Go forth and build fearlessly! 🚀<br><br>
+</div>
+
+
+
+
+
+    </div>
+
+
+
+  <!-- Footer Include -->
+  <div id="footer-mount" style="margin-top: 2rem;"></div>
+  <script>
+  (function(){
+    const ensureOnce=()=>{
+      const m=document.getElementById('footer-mount');
+      if(!m||m.dataset.loaded) return;
+      fetch('/static/components/footer.html',{cache:'no-cache'})
+        .then(r=>r.ok?r.text():'')
+        .then(html=>{ if(!html) return; m.innerHTML=html; m.dataset.loaded='1'; })
+        .catch(()=>{});
+    };
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ensureOnce); else ensureOnce();
+  })();
+  </script>
+</body>
+</html>

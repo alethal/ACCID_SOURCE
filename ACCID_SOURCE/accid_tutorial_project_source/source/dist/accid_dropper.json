@@ -1,0 +1,145 @@
+{
+  "project_name": "",
+  "project_type": "tutorial",
+  "accid_version": "2.0",
+  "created_at": "",
+  "last_modified": "",
+  "node_version": "20",
+  "package_manager": "npm",
+  "flashback": {
+    "enabled": true,
+    "interval": 1000,
+    "visualFeedback": true,
+    "showStatus": true,
+    "debug": false
+  },
+  "modules": {
+    "testModule": true,
+    "helloWorld": true
+  },
+  "admin_modules": {
+    "accid-health": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "ACCID System Health",
+      "description": "Complete validation dashboard for ACCID system status"
+    },
+    "accid-health-helper": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "ACCID Self-Service Helper",
+      "description": "Fix common problems yourself with guided diagnostics"
+    },
+    "accid-next-steps": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "ACCID Next Steps",
+      "description": "Guided next steps for your project"
+    },
+    "attachment-module": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "Attachment Module",
+      "description": "Manage project attachments and files"
+    },
+    "dropbox-connector": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "Dropbox Connector",
+      "description": "Import photos and files from Dropbox into your project"
+    },
+    "drunk-compass": {
+      "enabled": true,
+      "version": "1.0.0",
+      "name": "Drunk Compass",
+      "description": "Personal navigator with orbiting project links"
+    },
+    "export-dialog": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "Export Dialog",
+      "description": "Export your project as standalone site"
+    },
+    "folder-size": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "Folder Size Analyzer",
+      "description": "Track project storage usage and identify large folders"
+    },
+    "hello-world": {
+      "enabled": true,
+      "version": "1.0.0",
+      "name": "Hello World Admin",
+      "description": "Basic test module for admin panels"
+    },
+    "module-manager": {
+      "enabled": true,
+      "version": "1.0.0",
+      "name": "Module Manager",
+      "description": "Add and remove site modules"
+    },
+    "seo-analyzer": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "SEO Analyzer",
+      "description": "Edit page meta tags, social media tags, and responsive breakpoints"
+    }
+  },
+  "compass": {
+    "enabled": true
+  },
+  "user": {
+    "state": "guest"
+  },
+  "tutorial_config": {
+    "auto_save": true,
+    "live_preview": true,
+    "photo_editing": true,
+    "waypoint_editing": true
+  },
+  "metadata": {
+    "title": "Italy Adventure 2024",
+    "subtitle": "Our best trip yet",
+    "created": "2025-10-19",
+    "gallery_id": "italy-adventure-2024",
+    "source": ""
+  },
+  "photos": [
+    {
+      "filename": "ponte-vecchio-florence.jpg",
+      "location": "Florence",
+      "day": 2,
+      "title": "Ponte Vecchio",
+      "notes": "The famous bridge with all the jewelry shops. Mom went a little crazy here.",
+      "faces": [
+        "mom",
+        "sister"
+      ],
+      "back_of_pic": "Three hours and four bags later, we finally crossed the bridge.",
+      "mood": "happy",
+      "emoji": "\ud83c\udf09",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/ponte-vecchio-florence.jpg",
+      "size": 281769,
+      "modified": "2025-09-04T13:52:13Z",
+      "caption": "Ponte Vecchio",
+      "sub-point-name": "FLorence",
+      "sub-point-position": "50.1%, 28.1%",
+      "sub-point-row": 2,
+      "sub-point-col": 3,
+      "sub-point-x": 50.125,
+      "sub-point-y": 28.111111111111107,
+      "order": 0,
+      "sub-points": [
+        {"name": "w1", "xPercent": 25, "yPercent": 30, "gridPosition": "25%, 30%", "type": "rest-stop", "title": "Water View", "description": "River below", "infoTerms": ["water", "sculpture", "art"]},
+        {"name": "w2", "xPercent": 50, "yPercent": 50, "gridPosition": "50%, 50%", "type": "rest-stop", "title": "Bridge Center", "description": "Main arch", "infoTerms": ["building", "man", "crowd"]},
+        {"name": "w3", "xPercent": 75, "yPercent": 40, "gridPosition": "75%, 40%", "type": "rest-stop", "title": "Shops", "description": "Jewelry stores", "infoTerms": ["food", "woman", "shopping"]},
+        {"name": "w4", "xPercent": 60, "yPercent": 70, "gridPosition": "60%, 70%", "type": "rest-stop", "title": "Water Reflection", "description": "Below bridge", "infoTerms": ["water", "church", "reflection"]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<p><strong>No! ZIP is fine - it PRESERVES the signature.</strong> That&#39;s the standard distribution method.</p>
+<p><strong>Why it works:</strong></p>
+<ul>
+<li>Code signatures are stored in <strong>extended attributes</strong> on the files</li>
+<li><code>ditto -c -k</code> specifically preserves those attributes</li>
+<li>Regular <code>zip</code> also preserves them (on macOS)</li>
+<li>When users unzip, the signatures remain intact</li>
+
+</ul>
+<p><strong>The process:</strong></p>
+<ol>
+<li>✅ Build executable</li>
+<li>✅ Sign it</li>
+<li>✅ Zip it (signatures still valid inside)</li>
+<li>✅ Submit zip to Apple for notarization</li>
+<li>✅ Apple approves</li>
+<li>✅ Unzip and staple the ticket</li>
+<li>✅ Re-zip for distribution (or create DMG)</li>
+
+</ol>
+<p><strong>What WOULD break signatures:</strong></p>
+<ul>
+<li>❌ Modifying the .app <strong>after</strong> signing</li>
+<li>❌ Using tar without preserving attributes</li>
+<li>❌ Copying files without <code>-p</code> flag</li>
+
+</ul>
+<p><strong>For distribution, you have options:</strong></p>
+<p><strong>Option 1: ZIP (easiest)</strong></p>
+<pre><code class='language-shell' lang='shell'># After signing and stapling
+ditto -c -k --keepParent _Mac_User_START_HERE.app ACCID_Mac_Signed.zip
+
+# Users download, unzip, double-click - works!
+</code></pre>
+<p><strong>Option 2: DMG (more professional)</strong></p>
+<pre><code class='language-shell' lang='shell'># Create a DMG
+hdiutil create -volname &quot;ACCID&quot; -srcfolder _Mac_User_START_HERE.app -ov -format UDZO ACCID_Mac.dmg
+
+# Sign the DMG too
+codesign --sign &quot;Developer ID Application: Your Name&quot; ACCID_Mac.dmg
+
+# Notarize the DMG
+xcrun notarytool submit ACCID_Mac.dmg ...
+
+# Staple to DMG
+xcrun stapler staple ACCID_Mac.dmg
+</code></pre>
+<p><strong>Bottom line:</strong> ZIP after signing is totally fine and standard practice. Apple even requires it for notarization! The signatures travel with the files.</p>
+<p><strong>TL;DR:</strong> Sign → Zip → Notarize → Distribute. All good! 👍</p>

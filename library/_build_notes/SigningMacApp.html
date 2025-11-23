@@ -1,0 +1,122 @@
+
+<p><strong>Good news: Your launcher is already set up correctly!</strong> The <code>_Mac_User_START_HERE.app</code> runs the executable via the script we just fixed.</p>
+<p><strong>Now for code signing - here&#39;s the complete workflow:</strong></p>
+<h3 id='1-get-your-signing-identity'>1. <strong>Get Your Signing Identity</strong></h3>
+<pre><code class='language-shell' lang='shell'># List your Developer ID certificates
+security find-identity -v -p codesigning
+
+# You&#39;ll see something like:
+# 1) ABC123... &quot;Developer ID Application: Your Name (TEAM_ID)&quot;
+</code></pre>
+<p>Copy that identity string (the quoted part).</p>
+<h3 id='2-sign-both-files'>2. <strong>Sign Both Files</strong></h3>
+<p>You need to sign <strong>TWO things</strong>:</p>
+<pre><code class='language-shell' lang='shell'>cd /Volumes/SpiffyMagic/ACCID/ACCID_Distribution
+
+# Sign the actual executable FIRST
+codesign --force --deep --sign &quot;Developer ID Application: Your Name (TEAM_ID)&quot; \
+  --options runtime \
+  --timestamp \
+  executables/mac/ACCID/ACCID
+
+# Then sign the launcher .app
+codesign --force --deep --sign &quot;Developer ID Application: Your Name (TEAM_ID)&quot; \
+  --options runtime \
+  --timestamp \
+  _Mac_User_START_HERE.app
+
+# Verify signatures
+codesign --verify --verbose _Mac_User_START_HERE.app
+codesign --verify --verbose executables/mac/ACCID/ACCID
+</code></pre>
+<h3 id='3-add-license-info-to-the-app'>3. <strong>Add License Info to the .app</strong></h3>
+<p><strong>Option A: Add to Info.plist (visible in Finder &quot;Get Info&quot;)</strong></p>
+<p>Edit <code>_Mac_User_START_HERE.app/Contents/Info.plist</code>:</p>
+<pre><code class='language-xml' lang='xml'>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
+&lt;plist version=&quot;1.0&quot;&gt;
+&lt;dict&gt;
+    &lt;key&gt;CFBundleExecutable&lt;/key&gt;
+    &lt;string&gt;launch&lt;/string&gt;
+    &lt;key&gt;CFBundleName&lt;/key&gt;
+    &lt;string&gt;ACCID&lt;/string&gt;
+    &lt;key&gt;CFBundleIdentifier&lt;/key&gt;
+    &lt;string&gt;com.accid.launcher&lt;/string&gt;
+    &lt;key&gt;CFBundleVersion&lt;/key&gt;
+    &lt;string&gt;1.0&lt;/string&gt;
+    &lt;key&gt;CFBundlePackageType&lt;/key&gt;
+    &lt;string&gt;APPL&lt;/string&gt;
+    &lt;key&gt;LSMinimumSystemVersion&lt;/key&gt;
+    &lt;string&gt;10.13&lt;/string&gt;
+
+    &lt;!-- ADD THESE --&gt;
+    &lt;key&gt;CFBundleGetInfoString&lt;/key&gt;
+    &lt;string&gt;ACCID 1.0 © 2025 Your Company. All rights reserved.&lt;/string&gt;
+    &lt;key&gt;NSHumanReadableCopyright&lt;/key&gt;
+    &lt;string&gt;© 2025 Your Company. Licensed under MIT License.&lt;/string&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;
+</code></pre>
+<p><strong>Option B: Add LICENSE file to .app bundle</strong></p>
+<pre><code class='language-shell' lang='shell'>cp LICENSE.txt _Mac_User_START_HERE.app/Contents/Resources/
+</code></pre>
+<h3 id='4-notarization-recommended-for-distribution'>4. <strong>Notarization (Recommended for Distribution)</strong></h3>
+<pre><code class='language-shell' lang='shell'># Create a zip for notarization
+ditto -c -k --keepParent _Mac_User_START_HERE.app ACCID_Mac.zip
+
+# Submit for notarization (you&#39;ll need app-specific password from Apple ID)
+xcrun notarytool submit ACCID_Mac.zip \
+  --apple-id &quot;your@email.com&quot; \
+  --team-id &quot;YOUR_TEAM_ID&quot; \
+  --password &quot;app-specific-password&quot; \
+  --wait
+
+# Once approved, staple the ticket
+xcrun stapler staple _Mac_User_START_HERE.app
+</code></pre>
+<h3 id='5-update-buildmacsh-to-auto-sign'>5. <strong>Update build_mac.sh to Auto-Sign</strong></h3>
+<p>Add this to the end of your <code>build_mac.sh</code>:</p>
+<pre><code class='language-shell' lang='shell'># ... existing build code ...
+
+echo &quot;&quot;
+echo &quot;🔐 Code Signing...&quot;
+
+# Set your identity here
+SIGNING_IDENTITY=&quot;Developer ID Application: Your Name (TEAM_ID)&quot;
+
+if security find-identity -v -p codesigning | grep -q &quot;$SIGNING_IDENTITY&quot;; then
+    echo &quot;Signing executable...&quot;
+    codesign --force --deep --sign &quot;$SIGNING_IDENTITY&quot; \
+      --options runtime \
+      --timestamp \
+      executables/mac/ACCID/ACCID
+
+    echo &quot;Signing launcher app...&quot;
+    codesign --force --deep --sign &quot;$SIGNING_IDENTITY&quot; \
+      --options runtime \
+      --timestamp \
+      &quot;$APP_NAME&quot;
+
+    echo &quot;✅ Code signing complete!&quot;
+
+    # Verify
+    codesign --verify --verbose &quot;$APP_NAME&quot;
+else
+    echo &quot;⚠️  Signing identity not found - skipping code signing&quot;
+    echo &quot;   Run: security find-identity -v -p codesigning&quot;
+fi
+
+echo &quot;&quot;
+echo &quot;Build complete!&quot;
+</code></pre>
+<p><strong>Now when you run <code>./build_scripts/build_mac.sh</code>, it will automatically sign everything!</strong></p>
+<p><strong>Quick checklist:</strong></p>
+<ul>
+<li>✅ Get Developer ID from Apple</li>
+<li>✅ Sign <code>executables/mac/ACCID/ACCID</code></li>
+<li>✅ Sign <code>_Mac_User_START_HERE.app</code></li>
+<li>✅ Add copyright to Info.plist</li>
+<li>✅ Optionally notarize for distribution</li>
+<li>✅ Update build script to auto-sign</li>
+
+</ul>

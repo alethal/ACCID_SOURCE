@@ -1,0 +1,429 @@
+<!-- 🧪 DEV HELPER BANNER - 3-State Tester Flow -->
+<div id="devHelperBanner" style="
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999999;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 0 3px rgba(255,255,255,0.3);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    max-width: 350px;
+    display: none;
+    animation: pulse 2s ease-in-out infinite;
+">
+<style>
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+</style>
+    <div style="font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem;">
+        🧪 DEV HELPER
+    </div>
+
+    <!-- State 1: Not Started -->
+    <div id="devHelperStart" style="display: none;">
+        <p style="margin: 0 0 1rem 0; font-size: 0.85rem; opacity: 0.9;">
+            Help us test ACCID! We'll track your session automatically.
+        </p>
+        <button onclick="devHelperStartTesting()" style="
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.9rem;
+        ">
+            ▶️ START TESTING
+        </button>
+    </div>
+
+    <!-- State 2: In Progress -->
+    <div id="devHelperInProgress" style="display: none;">
+        <p style="margin: 0 0 1rem 0; font-size: 0.85rem; opacity: 0.9;">
+            Testing active! Leave feedback in the project.
+        </p>
+        <button onclick="devHelperGoToProject()" style="
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        ">
+            📝 GO TO FEEDBACK
+        </button>
+        <button onclick="devHelperMarkDone()" style="
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.9rem;
+        ">
+            ✅ I'M DONE
+        </button>
+    </div>
+
+    <!-- State 3: Ready to Submit -->
+    <div id="devHelperSubmit" style="display: none;">
+        <p style="margin: 0 0 1rem 0; font-size: 0.85rem; opacity: 0.9;">
+            Ready to send us your testing data?
+        </p>
+        <button onclick="devHelperSendData()" style="
+            background: #4ade80;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.9rem;
+        ">
+            🚀 SEND DATA
+        </button>
+        <button onclick="devHelperReset()" style="
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        ">
+            Reset
+        </button>
+    </div>
+
+    <!-- Close button -->
+    <button onclick="devHelperHide()" style="
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: transparent;
+        border: none;
+        color: white;
+        cursor: pointer;
+        font-size: 1.2rem;
+        line-height: 1;
+        opacity: 0.7;
+        padding: 0;
+        width: 20px;
+        height: 20px;
+    " title="Hide (click bottom-right to show again)">×</button>
+</div>
+
+<!-- Mini toggle when hidden -->
+<div id="devHelperMini" onclick="devHelperShow()" style="
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9998;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0.75rem;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: none;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    line-height: 1;
+" title="Dev Helper">
+    🧪
+</div>
+
+<script>
+// DEV HELPER 3-State Flow
+(function() {
+    const STATES = {
+        NOT_STARTED: 'not-started',
+        IN_PROGRESS: 'in-progress',
+        READY_TO_SUBMIT: 'ready-to-submit'
+    };
+
+    function getCurrentState() {
+        return localStorage.getItem('dev_helper_state') || STATES.NOT_STARTED;
+    }
+
+    function setState(state) {
+        localStorage.setItem('dev_helper_state', state);
+        updateBannerUI();
+
+        // Start/stop auto-backup based on state
+        if (state === STATES.IN_PROGRESS) {
+            startAutoBackup();
+        } else {
+            stopAutoBackup();
+        }
+    }
+
+    function updateBannerUI() {
+        const state = getCurrentState();
+        const banner = document.getElementById('devHelperBanner');
+
+        // Hide all states
+        document.getElementById('devHelperStart').style.display = 'none';
+        document.getElementById('devHelperInProgress').style.display = 'none';
+        document.getElementById('devHelperSubmit').style.display = 'none';
+
+        // Show current state
+        if (state === STATES.NOT_STARTED) {
+            document.getElementById('devHelperStart').style.display = 'block';
+            banner.style.display = 'block';
+        } else if (state === STATES.IN_PROGRESS) {
+            document.getElementById('devHelperInProgress').style.display = 'block';
+            banner.style.display = 'block';
+        } else if (state === STATES.READY_TO_SUBMIT) {
+            document.getElementById('devHelperSubmit').style.display = 'block';
+            banner.style.display = 'block';
+        }
+
+        // Check if banner was manually hidden
+        const isHidden = localStorage.getItem('dev_helper_hidden') === 'true';
+        if (isHidden) {
+            banner.style.display = 'none';
+            document.getElementById('devHelperMini').style.display = 'flex';
+        }
+    }
+
+    // State 1: START TESTING
+    window.devHelperStartTesting = function() {
+        console.log('🧪 Starting testing mode...');
+
+        // Enable tester mode
+        fetch('/api/tester/opt-in', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                optIn: true,
+                timestamp: new Date().toISOString(),
+                browserDiagnostics: {
+                    browser: {
+                        user_agent: navigator.userAgent,
+                        platform: navigator.platform,
+                        language: navigator.language
+                    },
+                    screen: {
+                        width: screen.width,
+                        height: screen.height
+                    },
+                    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+                }
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            console.log('✅ Tester mode enabled:', data);
+            setState(STATES.IN_PROGRESS);
+        })
+        .catch(e => {
+            console.error('❌ Failed to enable tester mode:', e);
+            alert('Failed to start testing mode. Check console.');
+        });
+    };
+
+    // State 2: GO TO FEEDBACK PROJECT
+    window.devHelperGoToProject = function() {
+        window.open('http://beta-welcome.localhost:9847/?edit=1', '_blank');
+    };
+
+    // State 2: MARK DONE → SEND DATA IMMEDIATELY
+    window.devHelperMarkDone = function() {
+        const btn = event.target;
+        btn.disabled = true;
+        btn.textContent = '📤 Sending...';
+
+        // Stop auto-backup timer since we're manually sending
+        stopAutoBackup();
+
+        fetch('/api/tester/bundle-and-upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                btn.textContent = '✅ SENT! Thank you!';
+                btn.style.background = '#22c55e';
+
+                // Show thank you message in the banner
+                document.getElementById('devHelperInProgress').innerHTML = `
+                    <p style="margin: 0; font-size: 1rem; font-weight: 600;">
+                        ✅ Testing data sent successfully!
+                    </p>
+                    <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem; opacity: 0.9;">
+                        Thank you for helping test ACCID! 🎉
+                    </p>
+                `;
+
+                // Clear tester mode after 3 seconds
+                setTimeout(() => {
+                    localStorage.clear();
+                    const helperBanner = document.getElementById('devHelperBanner');
+                    if (helperBanner) helperBanner.remove();
+                }, 3000);
+            } else {
+                throw new Error(data.error || 'Upload failed');
+            }
+        })
+        .catch(e => {
+            console.error('❌ Upload failed:', e);
+            alert('Upload failed: ' + e.message + '\n\nPlease let us know!');
+            btn.disabled = false;
+            btn.textContent = '✅ I\'M DONE';
+            // Restart auto-backup if manual upload failed
+            startAutoBackup();
+        });
+    };
+
+    // State 3: SEND DATA
+    window.devHelperSendData = function() {
+        const btn = event.target;
+        btn.disabled = true;
+        btn.textContent = '📤 Sending...';
+
+        fetch('/api/tester/bundle-and-upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                btn.textContent = '✅ SENT!';
+                btn.style.background = '#22c55e';
+                setTimeout(() => {
+                    alert('Thank you! Your testing data has been sent.');
+                    devHelperReset();
+                }, 1500);
+            } else {
+                throw new Error(data.error || 'Upload failed');
+            }
+        })
+        .catch(e => {
+            console.error('❌ Upload failed:', e);
+            alert('Upload failed: ' + e.message);
+            btn.disabled = false;
+            btn.textContent = '🚀 SEND DATA';
+        });
+    };
+
+    // Reset flow
+    window.devHelperReset = function() {
+        if (confirm('Reset testing flow?')) {
+            localStorage.removeItem('dev_helper_state');
+            localStorage.removeItem('dev_helper_hidden');
+            updateBannerUI();
+        }
+    };
+
+    // Hide/Show banner
+    window.devHelperHide = function() {
+        localStorage.setItem('dev_helper_hidden', 'true');
+        document.getElementById('devHelperBanner').style.display = 'none';
+        document.getElementById('devHelperMini').style.display = 'flex';
+    };
+
+    window.devHelperShow = function() {
+        localStorage.setItem('dev_helper_hidden', 'false');
+        document.getElementById('devHelperMini').style.display = 'none';
+        updateBannerUI();
+    };
+
+    // 🔄 AUTO-BACKUP: FTP every 20 minutes while testing
+    let autoBackupTimer = null;
+
+    function startAutoBackup() {
+        // Clear any existing timer
+        if (autoBackupTimer) {
+            clearInterval(autoBackupTimer);
+        }
+
+        // Only auto-backup if in testing mode
+        if (getCurrentState() === STATES.IN_PROGRESS) {
+            console.log('🧪 Auto-backup enabled: Will FTP data every 20 minutes');
+
+            autoBackupTimer = setInterval(() => {
+                console.log('🔄 Auto-backup: Sending data (20min timer)...');
+
+                fetch('/api/tester/bundle-and-upload', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log('✅ Auto-backup complete:', data.zip_file);
+                    } else {
+                        console.warn('⚠️ Auto-backup failed:', data.error);
+                    }
+                })
+                .catch(e => {
+                    console.error('❌ Auto-backup error:', e);
+                });
+            }, 1200000); // 20 minutes = 1200000ms
+        }
+    }
+
+    function stopAutoBackup() {
+        if (autoBackupTimer) {
+            clearInterval(autoBackupTimer);
+            autoBackupTimer = null;
+            console.log('🛑 Auto-backup stopped');
+        }
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        checkIfShouldShow();
+    });
+    checkIfShouldShow(); // Also run immediately
+
+    // Only show banner if:
+    // 1. User opted in (accid_tester_mode === 'true')
+    // 2. User returned from beta site (check referrer OR localStorage flag)
+    function checkIfShouldShow() {
+        const testerMode = localStorage.getItem('accid_tester_mode');
+        let returnedFromBeta = localStorage.getItem('returnedFromBetaSite');
+
+        // Check if referrer contains beta-welcome or dev_proof
+        const referrer = document.referrer || '';
+        if (referrer.includes('beta-welcome') || referrer.includes('dev_proof')) {
+            returnedFromBeta = 'true';
+            localStorage.setItem('returnedFromBetaSite', 'true');
+            console.log('🧪 Detected return from beta site via referrer:', referrer);
+        }
+
+        console.log('🧪 Dev Helper - Tester mode:', testerMode, 'Returned from beta:', returnedFromBeta);
+
+        if (testerMode === 'true' && returnedFromBeta === 'true') {
+            updateBannerUI();
+            startAutoBackup(); // Start auto-backup timer if in testing mode
+        } else {
+            // Hide banner if conditions not met
+            const banner = document.getElementById('devHelperBanner');
+            const mini = document.getElementById('devHelperMini');
+            if (banner) banner.style.display = 'none';
+            if (mini) mini.style.display = 'none';
+        }
+    }
+})();
+</script>

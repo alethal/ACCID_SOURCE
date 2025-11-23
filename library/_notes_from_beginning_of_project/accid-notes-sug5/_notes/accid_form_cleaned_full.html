@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cleaned ACCID Form</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; }
+    .form-group, .form-grid { margin-bottom: 1rem; }
+    .form-help { font-size: 0.9em; color: #666; }
+    .required { color: red; }
+    .project-type { border: 1px solid #ccc; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; cursor: pointer; }
+    .project-type-features { list-style: disc; margin-left: 1.5rem; }
+  </style>
+</head>
+<body>
+
+<form id="accid-form" class="accid-form">
+
+  <!-- Hidden Fields -->
+  <input type="hidden" id="ACCID_DIR" name="ACCID_DIR" value="">
+  <input type="hidden" id="CREATED_DATE" name="CREATED_DATE" value="">
+  <input type="hidden" id="LAUNCHER_VERSION" name="LAUNCHER_VERSION" value="1.0">
+  <input type="hidden" id="LAST_MODIFIED" name="LAST_MODIFIED" value="">
+  <input type="hidden" id="PROJECT_TYPE" name="PROJECT_TYPE" value="standard">
+
+  <h2>🚀 Thanks for coming by! 3 questions and you are off to the races!</h2>
+
+  <!-- Choose Project Type -->
+  <div class="form-grid">
+    <h3>🎯 Choose Your Project Type <span class="required">*</span></h3>
+    <p style="margin-bottom: 15px; color: #666;">Select the type of project you're building:</p>
+
+    <div class="form-group">
+      <input type="radio" name="proj" id="proj-standard" class="buttonhiderradio" />
+      <label for="proj-standard" class="project-type-label">
+        <div class="project-type" data-type="standard" onclick="selectPROJECT_TYPE('standard')">
+          <div class="project-type-icon">🌐</div>
+          <h4>Standard Web Project</h4>
+          <div class="project-type-description">HTML, CSS, JavaScript websites</div>
+          <ul class="project-type-features">
+            <li>Simple file validation</li>
+            <li>Manual deployment stages</li>
+            <li>Works with any static files</li>
+          </ul>
+        </div>
+      </label>
+    </div>
+
+    <div class="form-group">
+      <input type="radio" name="proj" id="proj-react" class="buttonhiderradio" />
+      <label for="proj-react" class="project-type-label">
+        <div class="project-type" data-type="react" onclick="selectPROJECT_TYPE('react')">
+          <div class="project-type-icon">⚛️</div>
+          <h4>React Application</h4>
+          <div class="project-type-description">Modern React apps with build processes</div>
+          <ul class="project-type-features">
+            <li>Node.js dependency management</li>
+            <li>Automated testing with Jest</li>
+            <li>Production build optimization</li>
+            <li>Code coverage reports</li>
+          </ul>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <!-- Basic Project Info -->
+  <fieldset>
+    <h3>🎯 Project Info</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="PROJECT_NAME">Project Name <span class="required">*</span></label>
+        <input type="text" id="PROJECT_NAME" name="PROJECT_NAME" required placeholder="my-awesome-project" />
+        <div class="form-help">Your project's internal name</div>
+      </div>
+
+      <div class="form-group">
+        <label for="PROJECT_NAME_NOTE">Project Notes</label>
+        <textarea id="PROJECT_NAME_NOTE" name="PROJECT_NAME_NOTE" rows="2" placeholder="Describe your project..."></textarea>
+        <div class="form-help">Optional notes about your project</div>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- GitLab Info -->
+  <fieldset>
+    <h3>🔧 GitLab Configuration</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="GITLAB_REPO_URL">GitLab Repository URL</label>
+        <input type="text" id="GITLAB_REPO_URL" name="GITLAB_REPO_URL" placeholder="https://gitlab.com/your/project.git" />
+        <div class="form-help">Full URL to your GitLab repository</div>
+      </div>
+
+      <div class="form-group">
+        <label for="GITLAB_TOKEN">GitLab Access Token</label>
+        <input type="password" id="GITLAB_TOKEN" name="GITLAB_TOKEN" />
+        <div class="form-help">Used for API access. Stored securely.</div>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- Environments -->
+  <fieldset>
+    <h3>🌍 Environments</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="STAGING_URL">Staging URL</label>
+        <input type="url" id="STAGING_URL" name="STAGING_URL" placeholder="https://staging.yoursite.com" />
+      </div>
+      <div class="form-group">
+        <label for="PRODUCTION_URL">Production URL</label>
+        <input type="url" id="PRODUCTION_URL" name="PRODUCTION_URL" placeholder="https://www.yoursite.com" />
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- Optional Fields -->
+  <fieldset>
+    <h3>⚙️ Advanced Options</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="CUSTOM_DOMAIN">Custom Domain (Optional)</label>
+        <input type="text" id="CUSTOM_DOMAIN" name="CUSTOM_DOMAIN" />
+      </div>
+
+      <div class="form-group">
+        <label for="DEPLOY_SCRIPT">Custom Deploy Script (Optional)</label>
+        <textarea id="DEPLOY_SCRIPT" name="DEPLOY_SCRIPT" rows="3" placeholder="./deploy.sh --staging"></textarea>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- Final Instructions -->
+  <div class="form-group">
+    <h3>🚀 Next Steps</h3>
+    <ol>
+      <li>Click the button below to generate your config file</li>
+      <li>Save it in the root of your ACCID directory</li>
+      <li>Run the setup script in your terminal</li>
+    </ol>
+    <div class="command-line">chmod +x dashboard/private/setup_accid_script.sh && bash dashboard/private/setup_accid_script.sh</div>
+  </div>
+
+  <button type="submit" onclick="runACCIDSetup()" class="start-up-acid">🚀 Generate ACCID Configuration</button>
+</form>
+
+</body>
+</html>

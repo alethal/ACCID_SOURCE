@@ -1,0 +1,200 @@
+Last login: Thu Oct 30 18:59:43 on ttys003
+You have mail.
+/Volumes/SpiffyMagic/ACCID/ACCID_SINGLE/🍎_MACos_Builder_Default_Browser.command ; exit;
+ spiffy@shawneee-mini  ~  /Volumes/SpiffyMagic/ACCID/ACCID_SINGLE/🍎_MACos_Builder_Default_Browser.command ; exit;
+────────────────────────────────────────────────────────────────────────────────
+🚀 ACCID Project Generator - Launcher
+────────────────────────────────────────────────────────────────────────────────
+
+Configuration:
+  • Port: 9847
+  • Dev Mode: true
+  • Linear MCP: disabled
+
+────────────────────────────────────────────────────────────────────────────────
+📋 Loading configuration from .env
+   ✓ Loaded 12 configuration variables
+🧭 Starting Linear MCP integration…
+   API Token: lin_api_Ox...***
+   Team: SPI
+   Workspace: spiffydesigner
+   ✓ Started (PID: 24888, logs: /tmp/accid-linear.log)
+🐍 Using python3.12 (v3.12.4)
+📦 Upgrading pip, wheel, setuptools...
+📚 Installing requirements from requirements.txt
+📁 Ensuring folders exist…
+✅ Required files found
+
+🚀 Starting ACCID on http://localhost:9847
+🔥 DEV MODE: Live reload enabled
+🔒 venv: /Volumes/SpiffyMagic/ACCID/ACCID_SINGLE/.venv
+📦 data: /Volumes/SpiffyMagic/ACCID/ACCID_SINGLE/data
+
+⏳ Waiting for server to start…
+✅ Tutorial builder integrated in main app
+✅ Waypoint Universe module loaded
+🏠 ACCID ROOT: /Volumes/SpiffyMagic/ACCID/ACCID_SINGLE
+📁 DATA:       /Volumes/SpiffyMagic/ACCID/ACCID_SINGLE/data
+🧩 TEMPLATES:  /Volumes/SpiffyMagic/ACCID/ACCID_SINGLE/templates
+🗂️  STATIC:     /Volumes/SpiffyMagic/ACCID/ACCID_SINGLE/static
+✅ Waypoint Universe initialized at /Volumes/SpiffyMagic/ACCID/ACCID_SINGLE/data/waypoint-universe
+✅ Tutorial builder routes integrated in main app
+🔍 Checking if port 9847 is available...
+✅ Port 9847 is ready
+
+🔍 Validating system requirements...
+🔍 ACCID Pre-Flight Validation
+==============================
+Running comprehensive checks before project creation...
+
+1️⃣ System Requirements
+---------------------
+   ✅ Python 3.14 available
+   ✅ Darwin supported
+   ✅ git available
+   ✅ ssh available
+   ✅ ssh-keygen available
+
+2️⃣ System Performance
+--------------------
+   ✅ Current process using 79.9 MB (excellent)
+   ✅ Total CPU time: 0.46s
+   ⚠️ 3 ACCID processes detected (possible orphans!)
+   ✅ ACCID using 0.3% RAM (excellent)
+   ✅ 1834.7 GB free of 1862.8 GB (1.5% used)
+
+3️⃣ Architecture Validation
+-------------------------
+   ✅ data directory exists
+   ✅ templates directory exists
+   ✅ static directory exists
+   ✅ app.py exists
+   ✅ build-and-deploy.js exists
+   ✅ Template index.html exists
+   ✅ Template project_success.html exists
+   ✅ Template dashboard.html exists
+
+4️⃣ Template Validation
+---------------------
+   ✅ project_list.html has valid Jinja2 syntax
+   ✅ image_picker.html is static HTML
+   ✅ image_picker.html has proper script tags
+   ✅ index.html is static HTML
+   ✅ index.html has proper script tags
+   ✅ project_successUpdate.html has valid Jinja2 syntax
+   ✅ project_successUpdate.html has proper script tags
+   ✅ imgbb_gallery.html is static HTML
+   ✅ imgbb_gallery.html has proper script tags
+   ✅ base.html is static HTML
+   ✅ validation.html is static HTML
+   ✅ validation.html has proper script tags
+   ✅ project_successz_ftp.html has valid Jinja2 syntax
+   ✅ project_successz_ftp.html has proper script tags
+   ✅ dashboard.html has valid Jinja2 syntax
+   ✅ dashboard.html has proper script tags
+   ✅ project_not_found.html has valid Jinja2 syntax
+   ✅ results.html has valid Jinja2 syntax
+   ✅ results.html has proper script tags
+   ✅ performance_monitor.html is static HTML
+   ✅ performance_monitor.html has proper script tags
+   ✅ accid_time_machine.html is static HTML
+   ✅ accid_time_machine.html has proper script tags
+   ✅ waypoint_universe.html is static HTML
+   ✅ waypoint_universe.html has proper script tags
+   ✅ index-tutorial.html is static HTML
+   ✅ index-tutorial.html has proper script tags
+   ✅ project_success.html has valid Jinja2 syntax
+   ✅ project_success.html has proper script tags
+   ✅ project_switcher.html is static HTML
+   ✅ project_switcher.html has proper script tags
+   ✅ project_successR2.html has valid Jinja2 syntax
+   ✅ project_successR2.html has proper script tags
+   ✅ gallery_index.html is static HTML
+   ✅ gallery_index.html has proper script tags
+
+5️⃣ Project Structure
+-------------------
+   ✅ React project template available
+   ✅ React template has package.json
+   ✅ React template has vite.config.js
+   ✅ React template has src/App.jsx
+   ✅ Data directory exists
+   ✅ 20 projects, 19 trip deployments
+
+6️⃣ SSH Configuration
+-------------------
+   ✅ SSH directory exists
+   ✅ 13 SSH public keys found
+   ❌ SSH agent not running or no keys loaded
+
+7️⃣ Node.js Environment
+---------------------
+   ✅ Node.js v20.17.0 available
+   ✅ npm 10.8.2 available
+
+🎯 ACCID Pre-Flight Report
+=========================
+
+🏆 EXCELLENT! ACCID is ready for takeoff!
+   Score: 7/7 checks passed (100%)
+
+🎨 Your Development Environment Includes:
+   • 🌐 FastAPI server with modern UI
+   • 📁 Project structure with trip deployments
+   • 🔑 SSH key management system
+   • 📋 GitLab integration ready
+   • 📊 Project dashboard and monitoring
+   • ⚛️  React development environment
+   • 🚀 Universal build and deploy system
+
+
+✅ System validation passed (100%)
+📄 Using external template files
+📋 Loading existing projects...
+📂 Loaded 19 existing projects from registry
+   • htmlwaypointupdate (html) - ⭕ Stopped
+   • wayupoint (tutorial) - ⭕ Stopped
+   • htmlwahypoint2 (html) - ⭕ Stopped
+   • htmlway2 (html) - ⭕ Stopped
+   • waypointvterat (html) - ⭕ Stopped
+   • htmltestst (html) - ⭕ Stopped
+   • htmmltest2 (html) - ⭕ Stopped
+   • htmltest5 (html) - ⭕ Stopped
+   • 738pmhtml (html) - ⭕ Stopped
+   • html740 (html) - ⭕ Stopped
+   • html748 (html) - ⭕ Stopped
+   • html750 (html) - ⭕ Stopped
+   • html833 (html) - ⭕ Stopped
+   • html838pm (html) - ⭕ Stopped
+   • html840 (html) - ⭕ Stopped
+   • html844 (html) - ⭕ Stopped
+   • html857 (html) - ⭕ Stopped
+   • html859 (html) - ⭕ Stopped
+   • html1102 (html) - ⭕ Stopped
+✅ Projects loaded successfully
+🗑️ Scanning trash directory...
+🔍 DEBUG: Found 0 trashed projects in registry
+✅ Trash scan complete: 0 items
+📊 Trash is empty
+🚀 Starting ACCID Project Generator on port 9847
+🎛️ Dashboard: http://localhost:9847/dashboard
+🔧 Initializing uvicorn server...
+INFO:     Started server process [24912]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:9847 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61119 - "GET / HTTP/1.1" 200 OK
+✅ Server is running! (PID: 24912)
+🌐 Opening browser to http://localhost:9847
+
+✨ ACCID is running! Press Ctrl+C to stop.
+
+INFO:     127.0.0.1:61121 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61123 - "GET /static/css/accid-ui.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61121 - "GET /static/css/accid-complete-palette.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61125 - "GET /static/css/index_styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61121 - "GET /static/components/footer.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61125 - "GET /static/components/header_logo_nav.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61121 - "GET /static/components/header_logo_nav.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61125 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+

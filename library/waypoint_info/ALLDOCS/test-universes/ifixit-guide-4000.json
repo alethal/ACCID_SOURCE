@@ -1,0 +1,778 @@
+{
+  "conclusion_raw": "To reassemble your device, follow these instructions in reverse order.",
+  "conclusion_rendered": "<p>To reassemble your device, follow these instructions in reverse order.</p>",
+  "difficulty": "Moderate",
+  "documents": [],
+  "flags": [],
+  "guideid": 4000,
+  "image": {
+    "id": 73556,
+    "guid": "FucWIkw2ZEBiIJHk",
+    "mini": "https://guide-images.cdn.ifixit.com/igi/FucWIkw2ZEBiIJHk.mini",
+    "thumbnail": "https://guide-images.cdn.ifixit.com/igi/FucWIkw2ZEBiIJHk.thumbnail",
+    "140x105": "https://guide-images.cdn.ifixit.com/igi/FucWIkw2ZEBiIJHk.140x105",
+    "200x150": "https://guide-images.cdn.ifixit.com/igi/FucWIkw2ZEBiIJHk.200x150",
+    "standard": "https://guide-images.cdn.ifixit.com/igi/FucWIkw2ZEBiIJHk.standard",
+    "440x330": "https://guide-images.cdn.ifixit.com/igi/FucWIkw2ZEBiIJHk.440x330",
+    "medium": "https://guide-images.cdn.ifixit.com/igi/FucWIkw2ZEBiIJHk.medium",
+    "large": "https://guide-images.cdn.ifixit.com/igi/FucWIkw2ZEBiIJHk.large",
+    "huge": "https://guide-images.cdn.ifixit.com/igi/FucWIkw2ZEBiIJHk.huge",
+    "original": "https://guide-images.cdn.ifixit.com/igi/FucWIkw2ZEBiIJHk.full"
+  },
+  "introduction_raw": "",
+  "introduction_rendered": "",
+  "featured_document_embed_url": "",
+  "featured_document_thumbnail_url": "",
+  "locale": "en",
+  "parts": [],
+  "prerequisites": [
+    {
+      "dataType": "guide",
+      "guideid": 3792,
+      "locale": "en",
+      "revisionid": 350462,
+      "modified_date": 1737740905,
+      "prereq_modified_date": 0,
+      "url": "https://www.ifixit.com/Guide/Nokia+6310i+Battery+Replacement/3792",
+      "type": "replacement",
+      "category": "Nokia 6310i",
+      "subject": "Battery",
+      "title": "Nokia 6310i Battery Replacement",
+      "summary": "Taking off the battery is easy. All it takes is...",
+      "difficulty": "Very easy",
+      "time_required_max": 60,
+      "public": true,
+      "userid": 263536,
+      "username": "Martin Silverio",
+      "flags": [],
+      "image": {
+        "id": 69367,
+        "guid": "txdIvrPTE2xIhVqF",
+        "mini": "https://guide-images.cdn.ifixit.com/igi/txdIvrPTE2xIhVqF.mini",
+        "thumbnail": "https://guide-images.cdn.ifixit.com/igi/txdIvrPTE2xIhVqF.thumbnail",
+        "140x105": "https://guide-images.cdn.ifixit.com/igi/txdIvrPTE2xIhVqF.140x105",
+        "200x150": "https://guide-images.cdn.ifixit.com/igi/txdIvrPTE2xIhVqF.200x150",
+        "standard": "https://guide-images.cdn.ifixit.com/igi/txdIvrPTE2xIhVqF.standard",
+        "440x330": "https://guide-images.cdn.ifixit.com/igi/txdIvrPTE2xIhVqF.440x330",
+        "medium": "https://guide-images.cdn.ifixit.com/igi/txdIvrPTE2xIhVqF.medium",
+        "large": "https://guide-images.cdn.ifixit.com/igi/txdIvrPTE2xIhVqF.large",
+        "huge": "https://guide-images.cdn.ifixit.com/igi/txdIvrPTE2xIhVqF.huge",
+        "original": "https://guide-images.cdn.ifixit.com/igi/txdIvrPTE2xIhVqF.full"
+      }
+    },
+    {
+      "dataType": "guide",
+      "guideid": 3989,
+      "locale": "en",
+      "revisionid": 763066,
+      "modified_date": 1737740957,
+      "prereq_modified_date": 1737740905,
+      "url": "https://www.ifixit.com/Guide/Nokia+6310i+SIM+card+Replacement/3989",
+      "type": "replacement",
+      "category": "Nokia 6310i",
+      "subject": "SIM card",
+      "title": "Nokia 6310i SIM card Replacement",
+      "summary": "",
+      "difficulty": "Easy",
+      "time_required_max": 60,
+      "public": true,
+      "userid": 261784,
+      "username": "Mustafa",
+      "flags": [],
+      "image": {
+        "id": 73570,
+        "guid": "G2KvEGTSEWL5KcR3",
+        "mini": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.mini",
+        "thumbnail": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.thumbnail",
+        "140x105": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.140x105",
+        "200x150": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.200x150",
+        "standard": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.standard",
+        "440x330": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.440x330",
+        "medium": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.medium",
+        "large": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.large",
+        "huge": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.huge",
+        "original": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.full"
+      }
+    },
+    {
+      "dataType": "guide",
+      "guideid": 3993,
+      "locale": "en",
+      "revisionid": 350191,
+      "modified_date": 1737741105,
+      "prereq_modified_date": 1737740957,
+      "url": "https://www.ifixit.com/Guide/Nokia+6310i+Back+Cover+Replacement/3993",
+      "type": "replacement",
+      "category": "Nokia 6310i",
+      "subject": "Back Cover",
+      "title": "Nokia 6310i Back Cover Replacement",
+      "summary": "",
+      "difficulty": "Moderate",
+      "time_required_max": 300,
+      "public": true,
+      "userid": 261784,
+      "username": "Mustafa",
+      "flags": [],
+      "image": {
+        "id": 79390,
+        "guid": "FTQDywlpyR4BMMck",
+        "mini": "https://guide-images.cdn.ifixit.com/igi/FTQDywlpyR4BMMck.mini",
+        "thumbnail": "https://guide-images.cdn.ifixit.com/igi/FTQDywlpyR4BMMck.thumbnail",
+        "140x105": "https://guide-images.cdn.ifixit.com/igi/FTQDywlpyR4BMMck.140x105",
+        "200x150": "https://guide-images.cdn.ifixit.com/igi/FTQDywlpyR4BMMck.200x150",
+        "standard": "https://guide-images.cdn.ifixit.com/igi/FTQDywlpyR4BMMck.standard",
+        "440x330": "https://guide-images.cdn.ifixit.com/igi/FTQDywlpyR4BMMck.440x330",
+        "medium": "https://guide-images.cdn.ifixit.com/igi/FTQDywlpyR4BMMck.medium",
+        "large": "https://guide-images.cdn.ifixit.com/igi/FTQDywlpyR4BMMck.large",
+        "huge": "https://guide-images.cdn.ifixit.com/igi/FTQDywlpyR4BMMck.huge",
+        "original": "https://guide-images.cdn.ifixit.com/igi/FTQDywlpyR4BMMck.full"
+      }
+    },
+    {
+      "dataType": "guide",
+      "guideid": 3843,
+      "locale": "en",
+      "revisionid": 350025,
+      "modified_date": 1737741185,
+      "prereq_modified_date": 1737741105,
+      "url": "https://www.ifixit.com/Guide/Nokia+6310i+Antenna+Replacement/3843",
+      "type": "replacement",
+      "category": "Nokia 6310i",
+      "subject": "Antenna",
+      "title": "Nokia 6310i Antenna Replacement",
+      "summary": "This guide is to instruct the reader about the...",
+      "difficulty": "Moderate",
+      "time_required_max": 300,
+      "public": true,
+      "userid": 263149,
+      "username": "Wilson Tam",
+      "flags": [],
+      "image": {
+        "id": 79317,
+        "guid": "RDuPoxCFZAOMYLpM",
+        "mini": "https://guide-images.cdn.ifixit.com/igi/RDuPoxCFZAOMYLpM.mini",
+        "thumbnail": "https://guide-images.cdn.ifixit.com/igi/RDuPoxCFZAOMYLpM.thumbnail",
+        "140x105": "https://guide-images.cdn.ifixit.com/igi/RDuPoxCFZAOMYLpM.140x105",
+        "200x150": "https://guide-images.cdn.ifixit.com/igi/RDuPoxCFZAOMYLpM.200x150",
+        "standard": "https://guide-images.cdn.ifixit.com/igi/RDuPoxCFZAOMYLpM.standard",
+        "440x330": "https://guide-images.cdn.ifixit.com/igi/RDuPoxCFZAOMYLpM.440x330",
+        "medium": "https://guide-images.cdn.ifixit.com/igi/RDuPoxCFZAOMYLpM.medium",
+        "large": "https://guide-images.cdn.ifixit.com/igi/RDuPoxCFZAOMYLpM.large",
+        "huge": "https://guide-images.cdn.ifixit.com/igi/RDuPoxCFZAOMYLpM.huge",
+        "original": "https://guide-images.cdn.ifixit.com/igi/RDuPoxCFZAOMYLpM.full"
+      }
+    },
+    {
+      "dataType": "guide",
+      "guideid": 3995,
+      "locale": "en",
+      "revisionid": 354461,
+      "modified_date": 1737741200,
+      "prereq_modified_date": 1737741185,
+      "url": "https://www.ifixit.com/Guide/Nokia+6310i+Motherboard+Replacement/3995",
+      "type": "replacement",
+      "category": "Nokia 6310i",
+      "subject": "Motherboard",
+      "title": "Nokia 6310i Motherboard Replacement",
+      "summary": "",
+      "difficulty": "Moderate",
+      "time_required_max": 600,
+      "public": true,
+      "userid": 261784,
+      "username": "Mustafa",
+      "flags": [],
+      "image": {
+        "id": 79392,
+        "guid": "pOAaDCoYjNM4nIND",
+        "mini": "https://guide-images.cdn.ifixit.com/igi/pOAaDCoYjNM4nIND.mini",
+        "thumbnail": "https://guide-images.cdn.ifixit.com/igi/pOAaDCoYjNM4nIND.thumbnail",
+        "140x105": "https://guide-images.cdn.ifixit.com/igi/pOAaDCoYjNM4nIND.140x105",
+        "200x150": "https://guide-images.cdn.ifixit.com/igi/pOAaDCoYjNM4nIND.200x150",
+        "standard": "https://guide-images.cdn.ifixit.com/igi/pOAaDCoYjNM4nIND.standard",
+        "440x330": "https://guide-images.cdn.ifixit.com/igi/pOAaDCoYjNM4nIND.440x330",
+        "medium": "https://guide-images.cdn.ifixit.com/igi/pOAaDCoYjNM4nIND.medium",
+        "large": "https://guide-images.cdn.ifixit.com/igi/pOAaDCoYjNM4nIND.large",
+        "huge": "https://guide-images.cdn.ifixit.com/igi/pOAaDCoYjNM4nIND.huge",
+        "original": "https://guide-images.cdn.ifixit.com/igi/pOAaDCoYjNM4nIND.full"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "title": "",
+      "lines": [
+        {
+          "text_raw": "Press and hold the battery release button and slide the battery away from the Nokia logo",
+          "bullet": "red",
+          "level": 0,
+          "lineid": null,
+          "text_rendered": "Press and hold the battery release button and slide the battery away from the Nokia logo"
+        }
+      ],
+      "guideid": 3792,
+      "stepid": 17939,
+      "orderby": 1,
+      "revisionid": 674084,
+      "media": {
+        "type": "image",
+        "data": [
+          {
+            "id": 69368,
+            "guid": "MNgCRrABnmpXhGE5",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/MNgCRrABnmpXhGE5.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/MNgCRrABnmpXhGE5.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/MNgCRrABnmpXhGE5.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/MNgCRrABnmpXhGE5.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/MNgCRrABnmpXhGE5.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/MNgCRrABnmpXhGE5.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/MNgCRrABnmpXhGE5.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/MNgCRrABnmpXhGE5.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/MNgCRrABnmpXhGE5.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/MNgCRrABnmpXhGE5.full"
+          },
+          {
+            "id": 69365,
+            "guid": "NJktwCusJaMJIOwV",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/NJktwCusJaMJIOwV.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/NJktwCusJaMJIOwV.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/NJktwCusJaMJIOwV.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/NJktwCusJaMJIOwV.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/NJktwCusJaMJIOwV.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/NJktwCusJaMJIOwV.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/NJktwCusJaMJIOwV.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/NJktwCusJaMJIOwV.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/NJktwCusJaMJIOwV.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/NJktwCusJaMJIOwV.full"
+          }
+        ]
+      },
+      "comments": []
+    },
+    {
+      "title": "",
+      "lines": [
+        {
+          "text_raw": "Slide the SIM card lock away from the SIM card.",
+          "bullet": "red",
+          "level": 0,
+          "lineid": null,
+          "text_rendered": "Slide the SIM card lock away from the SIM card."
+        },
+        {
+          "text_raw": "The SIM card pops out. Remove the SIM card.",
+          "bullet": "icon_note",
+          "level": 0,
+          "lineid": null,
+          "text_rendered": "The SIM card pops out. Remove the SIM card."
+        }
+      ],
+      "guideid": 3989,
+      "stepid": 18796,
+      "orderby": 1,
+      "revisionid": 674775,
+      "media": {
+        "type": "image",
+        "data": [
+          {
+            "id": 73570,
+            "guid": "G2KvEGTSEWL5KcR3",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.full"
+          },
+          {
+            "id": 79857,
+            "guid": "JZDDU3hQpbfG6ZL6",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/JZDDU3hQpbfG6ZL6.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/JZDDU3hQpbfG6ZL6.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/JZDDU3hQpbfG6ZL6.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/JZDDU3hQpbfG6ZL6.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/JZDDU3hQpbfG6ZL6.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/JZDDU3hQpbfG6ZL6.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/JZDDU3hQpbfG6ZL6.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/JZDDU3hQpbfG6ZL6.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/JZDDU3hQpbfG6ZL6.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/JZDDU3hQpbfG6ZL6.full"
+          },
+          {
+            "id": 79299,
+            "guid": "refJ2Tab3SjOpqAW",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/refJ2Tab3SjOpqAW.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/refJ2Tab3SjOpqAW.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/refJ2Tab3SjOpqAW.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/refJ2Tab3SjOpqAW.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/refJ2Tab3SjOpqAW.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/refJ2Tab3SjOpqAW.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/refJ2Tab3SjOpqAW.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/refJ2Tab3SjOpqAW.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/refJ2Tab3SjOpqAW.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/refJ2Tab3SjOpqAW.full"
+          }
+        ]
+      },
+      "comments": []
+    },
+    {
+      "title": "",
+      "lines": [
+        {
+          "text_raw": "Unscrew and remove the four T6 Torx screws.",
+          "bullet": "red",
+          "level": 0,
+          "lineid": null,
+          "text_rendered": "Unscrew and remove the four T6 Torx screws."
+        }
+      ],
+      "guideid": 3993,
+      "stepid": 18816,
+      "orderby": 1,
+      "revisionid": 674782,
+      "media": {
+        "type": "image",
+        "data": [
+          {
+            "id": 79303,
+            "guid": "ciKpDgoxCuXVXj2c",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.full"
+          }
+        ]
+      },
+      "comments": [
+        {
+          "commentid": 31969,
+          "locale": "en",
+          "context": "step",
+          "contextid": 18816,
+          "parentid": null,
+          "author": {
+            "userid": 261784,
+            "username": "Mustafa",
+            "unique_username": "mustafa10629",
+            "join_date": 1285253372,
+            "image": {
+              "id": 74017,
+              "guid": "tgXXUNqRSJdsGQuN",
+              "mini": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.mini",
+              "thumbnail": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.thumbnail",
+              "140x105": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.140x105",
+              "200x150": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.200x150",
+              "standard": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.standard",
+              "medium": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.medium",
+              "original": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.full"
+            },
+            "reputation": 157,
+            "url": "https://www.ifixit.com/User/261784/Mustafa",
+            "teams": [
+              276
+            ]
+          },
+          "title": "Disassembling Nokia 6310i Back Cover",
+          "text_raw": "Needs updating with a picture with no SIM card.",
+          "text_rendered": "<p>Needs updating with a picture with no SIM card.</p>",
+          "rating": 0,
+          "date": 1288336823,
+          "modified_date": 0,
+          "status": "public",
+          "replies": []
+        },
+        {
+          "commentid": 125269,
+          "locale": "en",
+          "context": "step",
+          "contextid": 18816,
+          "parentid": null,
+          "author": {
+            "userid": 909768,
+            "username": "John",
+            "unique_username": "john9762",
+            "join_date": 1404763210,
+            "image": {
+              "id": -32,
+              "guid": "default_avatar_placeholder_guid",
+              "original": "https://assets.cdn.ifixit.com/static/images/avatars/User/ifixit/avatar-2",
+              "mini": "https://assets.cdn.ifixit.com/static/images/avatars/User/ifixit/avatar-2.mini",
+              "thumbnail": "https://assets.cdn.ifixit.com/static/images/avatars/User/ifixit/avatar-2.thumbnail",
+              "140x105": "https://assets.cdn.ifixit.com/static/images/avatars/User/ifixit/avatar-2.140x105",
+              "200x150": "https://assets.cdn.ifixit.com/static/images/avatars/User/ifixit/avatar-2.200x150",
+              "standard": "https://assets.cdn.ifixit.com/static/images/avatars/User/ifixit/avatar-2.standard",
+              "440x330": "https://assets.cdn.ifixit.com/static/images/avatars/User/ifixit/avatar-2.440x330",
+              "medium": "https://assets.cdn.ifixit.com/static/images/avatars/User/ifixit/avatar-2.medium",
+              "large": "https://assets.cdn.ifixit.com/static/images/avatars/User/ifixit/avatar-2.large"
+            },
+            "reputation": 1,
+            "url": "https://www.ifixit.com/User/909768/John",
+            "teams": []
+          },
+          "title": "Nokia 6310i Back Cover Replacement",
+          "text_raw": "A comment for anyone wanting to clean the metal contacts to improve keypad response, make sure you spray iso alcohol onto a lint free cloth and wipe the contacts, not onto the device itself and definitely not onto the LCD screen, as it can leave a marl on the screen.  Luckily it evaporated eventually but only after 48hrs...",
+          "text_rendered": "<p>A comment for anyone wanting to clean the metal contacts to improve keypad response, make sure you spray iso alcohol onto a lint free cloth and wipe the contacts, not onto the device itself and definitely not onto the LCD screen, as it can leave a marl on the screen.  Luckily it evaporated eventually but only after 48hrs...</p>",
+          "rating": 0,
+          "date": 1404763438,
+          "modified_date": 1404763438,
+          "status": "public",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "title": "",
+      "lines": [
+        {
+          "text_raw": "Insert a plastic opening tool between the faceplate and the black backplate. Gently pry them apart, working from the lower end to the upper side of the phone.",
+          "bullet": "black",
+          "level": 0,
+          "lineid": null,
+          "text_rendered": "Insert a plastic opening tool between the faceplate and the black backplate. Gently pry them apart, working from the lower end to the upper side of the phone."
+        }
+      ],
+      "guideid": 3993,
+      "stepid": 18819,
+      "orderby": 2,
+      "revisionid": 668783,
+      "media": {
+        "type": "image",
+        "data": [
+          {
+            "id": 73485,
+            "guid": "N6wmj661NSSV6V4j",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/N6wmj661NSSV6V4j.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/N6wmj661NSSV6V4j.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/N6wmj661NSSV6V4j.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/N6wmj661NSSV6V4j.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/N6wmj661NSSV6V4j.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/N6wmj661NSSV6V4j.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/N6wmj661NSSV6V4j.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/N6wmj661NSSV6V4j.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/N6wmj661NSSV6V4j.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/N6wmj661NSSV6V4j.full"
+          },
+          {
+            "id": 73486,
+            "guid": "kbxQN2VIJhbYAghq",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/kbxQN2VIJhbYAghq.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/kbxQN2VIJhbYAghq.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/kbxQN2VIJhbYAghq.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/kbxQN2VIJhbYAghq.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/kbxQN2VIJhbYAghq.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/kbxQN2VIJhbYAghq.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/kbxQN2VIJhbYAghq.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/kbxQN2VIJhbYAghq.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/kbxQN2VIJhbYAghq.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/kbxQN2VIJhbYAghq.full"
+          },
+          {
+            "id": 73487,
+            "guid": "ReBOPVv25JIIdCHx",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/ReBOPVv25JIIdCHx.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/ReBOPVv25JIIdCHx.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/ReBOPVv25JIIdCHx.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/ReBOPVv25JIIdCHx.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/ReBOPVv25JIIdCHx.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/ReBOPVv25JIIdCHx.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/ReBOPVv25JIIdCHx.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/ReBOPVv25JIIdCHx.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/ReBOPVv25JIIdCHx.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/ReBOPVv25JIIdCHx.full"
+          }
+        ]
+      },
+      "comments": []
+    },
+    {
+      "title": "",
+      "lines": [
+        {
+          "text_raw": "Use the plastic opening tool to separate the top part of the backplate.",
+          "bullet": "black",
+          "level": 0,
+          "lineid": null,
+          "text_rendered": "Use the plastic opening tool to separate the top part of the backplate."
+        },
+        {
+          "text_raw": "The plastic clips at the top require slightly more force to separate.",
+          "bullet": "icon_note",
+          "level": 0,
+          "lineid": null,
+          "text_rendered": "The plastic clips at the top require slightly more force to separate."
+        }
+      ],
+      "guideid": 3993,
+      "stepid": 18820,
+      "orderby": 3,
+      "revisionid": 673820,
+      "media": {
+        "type": "image",
+        "data": [
+          {
+            "id": 73488,
+            "guid": "OgCms2Ig2vpOlcp3",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/OgCms2Ig2vpOlcp3.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/OgCms2Ig2vpOlcp3.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/OgCms2Ig2vpOlcp3.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/OgCms2Ig2vpOlcp3.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/OgCms2Ig2vpOlcp3.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/OgCms2Ig2vpOlcp3.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/OgCms2Ig2vpOlcp3.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/OgCms2Ig2vpOlcp3.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/OgCms2Ig2vpOlcp3.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/OgCms2Ig2vpOlcp3.full"
+          },
+          {
+            "id": 73489,
+            "guid": "1NiLkiaMwAEf4yOJ",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/1NiLkiaMwAEf4yOJ.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/1NiLkiaMwAEf4yOJ.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/1NiLkiaMwAEf4yOJ.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/1NiLkiaMwAEf4yOJ.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/1NiLkiaMwAEf4yOJ.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/1NiLkiaMwAEf4yOJ.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/1NiLkiaMwAEf4yOJ.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/1NiLkiaMwAEf4yOJ.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/1NiLkiaMwAEf4yOJ.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/1NiLkiaMwAEf4yOJ.full"
+          },
+          {
+            "id": 79310,
+            "guid": "6seHPcJThOBcEINt",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/6seHPcJThOBcEINt.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/6seHPcJThOBcEINt.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/6seHPcJThOBcEINt.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/6seHPcJThOBcEINt.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/6seHPcJThOBcEINt.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/6seHPcJThOBcEINt.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/6seHPcJThOBcEINt.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/6seHPcJThOBcEINt.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/6seHPcJThOBcEINt.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/6seHPcJThOBcEINt.full"
+          }
+        ]
+      },
+      "comments": []
+    },
+    {
+      "title": "",
+      "lines": [
+        {
+          "text_raw": "Remove the screw holding the antenna to the circuit board.",
+          "bullet": "yellow",
+          "level": 0,
+          "lineid": null,
+          "text_rendered": "Remove the screw holding the antenna to the circuit board."
+        },
+        {
+          "text_raw": "Carefully lift off the antenna from the circuit board.",
+          "bullet": "red",
+          "level": 0,
+          "lineid": null,
+          "text_rendered": "Carefully lift off the antenna from the circuit board."
+        }
+      ],
+      "guideid": 3843,
+      "stepid": 18229,
+      "orderby": 1,
+      "revisionid": 675134,
+      "media": {
+        "type": "image",
+        "data": [
+          {
+            "id": 80329,
+            "guid": "Bl5pvKaHAEaVQ6y6",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.full"
+          },
+          {
+            "id": 80331,
+            "guid": "mdaJgVMiByeumAoY",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/mdaJgVMiByeumAoY.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/mdaJgVMiByeumAoY.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/mdaJgVMiByeumAoY.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/mdaJgVMiByeumAoY.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/mdaJgVMiByeumAoY.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/mdaJgVMiByeumAoY.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/mdaJgVMiByeumAoY.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/mdaJgVMiByeumAoY.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/mdaJgVMiByeumAoY.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/mdaJgVMiByeumAoY.full"
+          }
+        ]
+      },
+      "comments": []
+    },
+    {
+      "title": "",
+      "lines": [
+        {
+          "text_raw": "Lift off the motherboard from the faceplate.",
+          "bullet": "red",
+          "level": 0,
+          "lineid": null,
+          "text_rendered": "Lift off the motherboard from the faceplate."
+        }
+      ],
+      "guideid": 3995,
+      "stepid": 18825,
+      "orderby": 1,
+      "revisionid": 675122,
+      "media": {
+        "type": "image",
+        "data": [
+          {
+            "id": 79307,
+            "guid": "A2BVKCnLZ2CgnL4Z",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/A2BVKCnLZ2CgnL4Z.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/A2BVKCnLZ2CgnL4Z.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/A2BVKCnLZ2CgnL4Z.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/A2BVKCnLZ2CgnL4Z.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/A2BVKCnLZ2CgnL4Z.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/A2BVKCnLZ2CgnL4Z.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/A2BVKCnLZ2CgnL4Z.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/A2BVKCnLZ2CgnL4Z.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/A2BVKCnLZ2CgnL4Z.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/A2BVKCnLZ2CgnL4Z.full"
+          }
+        ]
+      },
+      "comments": []
+    },
+    {
+      "title": "",
+      "lines": [
+        {
+          "text_raw": "Gently pop out the golden spring in the middle of the speaker. It should come out with little force.",
+          "bullet": "red",
+          "level": 0,
+          "lineid": null,
+          "text_rendered": "Gently pop out the golden spring in the middle of the speaker. It should come out with little force."
+        }
+      ],
+      "guideid": 4000,
+      "stepid": 18839,
+      "orderby": 1,
+      "revisionid": 674443,
+      "media": {
+        "type": "image",
+        "data": [
+          {
+            "id": 79858,
+            "guid": "O2YIDmxV2cy4ojPO",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/O2YIDmxV2cy4ojPO.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/O2YIDmxV2cy4ojPO.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/O2YIDmxV2cy4ojPO.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/O2YIDmxV2cy4ojPO.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/O2YIDmxV2cy4ojPO.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/O2YIDmxV2cy4ojPO.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/O2YIDmxV2cy4ojPO.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/O2YIDmxV2cy4ojPO.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/O2YIDmxV2cy4ojPO.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/O2YIDmxV2cy4ojPO.full"
+          },
+          {
+            "id": 79859,
+            "guid": "LmCVJHXaf456HxdI",
+            "mini": "https://guide-images.cdn.ifixit.com/igi/LmCVJHXaf456HxdI.mini",
+            "thumbnail": "https://guide-images.cdn.ifixit.com/igi/LmCVJHXaf456HxdI.thumbnail",
+            "140x105": "https://guide-images.cdn.ifixit.com/igi/LmCVJHXaf456HxdI.140x105",
+            "200x150": "https://guide-images.cdn.ifixit.com/igi/LmCVJHXaf456HxdI.200x150",
+            "standard": "https://guide-images.cdn.ifixit.com/igi/LmCVJHXaf456HxdI.standard",
+            "440x330": "https://guide-images.cdn.ifixit.com/igi/LmCVJHXaf456HxdI.440x330",
+            "medium": "https://guide-images.cdn.ifixit.com/igi/LmCVJHXaf456HxdI.medium",
+            "large": "https://guide-images.cdn.ifixit.com/igi/LmCVJHXaf456HxdI.large",
+            "huge": "https://guide-images.cdn.ifixit.com/igi/LmCVJHXaf456HxdI.huge",
+            "original": "https://guide-images.cdn.ifixit.com/igi/LmCVJHXaf456HxdI.full"
+          }
+        ]
+      },
+      "comments": []
+    }
+  ],
+  "subject": "Speaker",
+  "summary": "",
+  "time_required": "10 minutes",
+  "time_required_min": 600,
+  "time_required_max": 600,
+  "title": "Nokia 6310i Speaker Replacement",
+  "tools": [
+    {
+      "type": "",
+      "quantity": 1,
+      "text": "iFixit Opening Tool",
+      "notes": null,
+      "url": "https://www.ifixit.com/products/ifixit-opening-tool",
+      "thumbnail": "https://cart-products.cdn.ifixit.com/cart-products/dPx63wucK43PlWnH.thumbnail",
+      "isoptional": false
+    },
+    {
+      "type": "",
+      "quantity": 1,
+      "text": "T6 Torx Screwdriver",
+      "notes": null,
+      "url": "https://www.ifixit.com/products/t6-torx-screwdriver",
+      "thumbnail": "https://cart-products.cdn.ifixit.com/cart-products/dBCcBj3wjQuq4kEa.thumbnail",
+      "isoptional": false
+    }
+  ],
+  "type": "replacement",
+  "revisionid": 549305,
+  "created_date": 1288335028,
+  "published_date": 1292440371,
+  "modified_date": 1507197679,
+  "prereq_modified_date": 1507102164,
+  "public": true,
+  "comments": [],
+  "category": "Nokia 6310i",
+  "url": "https://www.ifixit.com/Guide/Nokia+6310i+Speaker+Replacement/4000",
+  "patrol_threshold": 500,
+  "can_edit": true,
+  "favorited": false,
+  "author": {
+    "userid": 261784,
+    "username": "Mustafa",
+    "unique_username": "mustafa10629",
+    "join_date": 1285253372,
+    "image": {
+      "id": 74017,
+      "guid": "tgXXUNqRSJdsGQuN",
+      "mini": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.mini",
+      "thumbnail": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.thumbnail",
+      "140x105": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.140x105",
+      "200x150": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.200x150",
+      "standard": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.standard",
+      "medium": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.medium",
+      "original": "https://guide-images.cdn.ifixit.com/igi/tgXXUNqRSJdsGQuN.full"
+    },
+    "reputation": 157,
+    "url": "https://www.ifixit.com/User/261784/Mustafa",
+    "teams": [
+      276
+    ]
+  },
+  "langid": "en",
+  "featured_documentid": null,
+  "intro_video_url": null,
+  "intro_video": null,
+  "completed": false
+}

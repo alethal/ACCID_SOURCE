@@ -1,0 +1,18 @@
+    Log capture started
+
+ Initializing uvicorn server...
+[32mINFO[0m:     Started server process [[36m8653[0m]
+[32mINFO[0m:     Waiting for application startup.
+[32mINFO[0m:     Application startup complete.
+[32mINFO[0m:     Uvicorn running on [1mhttp://0.0.0.0:9847[0m (Press CTRL+C to quit)
+[32mINFO[0m:     127.0.0.1:55270 - "[1mGET / HTTP/1.1[0m" [32m200 OK[0m
+[32mINFO[0m:     127.0.0.1:55272 - "[1mGET / HTTP/1.1[0m" [32m200 OK[0m
+[32mINFO[0m:     127.0.0.1:55279 - "[1mGET /static/js/accid-storage-manager.js HTTP/1.1[0m" [32m200 OK[0m
+[32mINFO[0m:     127.0.0.1:55280 - "[1mGET /static/js/ghost-detection.js HTTP/1.1[0m" [32m200 OK[0m
+[32mINFO[0m:     127.0.0.1:55272 - "[1mGET /static/css/accid-complete-palette.css HTTP/1.1[0m" [32m200 OK[0m
+[32mINFO[0m:     127.0.0.1:55276 - "[1mGET /static/css/index_styles.css HTTP/1.1[0m" [32m200 OK[0m
+[32mINFO[0m:     127.0.0.1:55275 - "[1mGET /static/css/accid-ui.css HTTP/1.1[0m" [32m200 OK[0m
+[32mINFO[0m:     127.0.0.1:55279 - "[1mGET /static/components/header_logo_nav.html HTTP/1.1[0m" [32m200 OK[0m
+[32mINFO[0m:     127.0.0.1:55280 - "[1mGET /static/components/footer.html HTTP/1.1[0m" [32m200 OK[0m
+[32mINFO[0m:     127.0.0.1:55275 - "[1mGET /api/server-session HTTP/1.1[0m" [32m200 OK[0m
+[32mINFO[0m:     127.0.0.1:55280 - "[1mGET /static/components/header_logo_nav.css HTTP/1.1[0m" [32m200 OK[0m

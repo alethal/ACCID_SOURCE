@@ -1,0 +1,85 @@
+[
+  {
+    "url": "https://i.ibb.co/example1.jpg",
+    "title": "Annotated Recipe Photo",
+    "description": "Step-by-step cooking instructions",
+    "tags": ["recipe", "cooking", "tutorial"],
+    "album": "recipes",
+    "waypoints": [
+      {
+        "type": "info",
+        "title": "Main Ingredient",
+        "description": "Use fresh organic tomatoes for best results",
+        "x": 30,
+        "y": 40,
+        "tags": ["ingredient", "tomato"]
+      },
+      {
+        "type": "tip",
+        "title": "Pro Tip",
+        "description": "Add a pinch of sugar to balance acidity",
+        "x": 60,
+        "y": 50,
+        "tags": ["cooking-tip"]
+      },
+      {
+        "type": "warning",
+        "title": "Important",
+        "description": "Don't overcook - 15 minutes maximum",
+        "x": 75,
+        "y": 30,
+        "tags": ["timing", "important"]
+      }
+    ]
+  },
+  {
+    "url": "https://i.ibb.co/example2.jpg",
+    "title": "Garden Layout Plan",
+    "description": "Interactive garden design with plant locations",
+    "tags": ["garden", "landscape", "design"],
+    "album": "garden-plans",
+    "hotspots": [
+      {
+        "type": "star",
+        "title": "Rose Garden",
+        "description": "30 hybrid tea roses planted in spring 2024",
+        "x": 25,
+        "y": 35,
+        "tags": ["roses", "flowers"]
+      },
+      {
+        "type": "pin",
+        "title": "Vegetable Patch",
+        "description": "Tomatoes, peppers, and herbs",
+        "x": 65,
+        "y": 45,
+        "tags": ["vegetables", "organic"]
+      }
+    ]
+  },
+  {
+    "url": "https://i.ibb.co/example3.jpg",
+    "title": "Architecture Blueprint",
+    "description": "Building floor plan with key features",
+    "tags": ["architecture", "blueprint", "design"],
+    "album": "projects",
+    "waypoints": [
+      {
+        "type": "photo",
+        "title": "Living Room",
+        "description": "Open concept with 12ft ceilings",
+        "x": 40,
+        "y": 50,
+        "tags": ["living-room", "open-concept"]
+      },
+      {
+        "type": "document",
+        "title": "Kitchen",
+        "description": "Modern galley kitchen with island",
+        "x": 70,
+        "y": 40,
+        "tags": ["kitchen", "modern"]
+      }
+    ]
+  }
+]

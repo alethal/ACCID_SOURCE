@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Export Options</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: #f8f9fa;
+            color: #212529;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+        
+        .header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 2rem;
+        }
+        
+        .export-section {
+            margin-bottom: 2rem;
+        }
+        
+        .export-section h3 {
+            margin: 0 0 1rem 0;
+            color: #495057;
+            font-size: 1.25rem;
+        }
+        
+        .option-group {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            border-color: #007bff;
+            background: #f8f9ff;
+        }
+        
+        .option.selected {
+            border-color: #007bff;
+            background: #e3f2fd;
+        }
+        
+        .option input[type="radio"] {
+            margin: 0.25rem 0 0 0;
+        }
+        
+        .option-content {
+            flex: 1;
+        }
+        
+        .option-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: #212529;
+        }
+        
+        .option-description {
+            font-size: 0.9rem;
+            color: #6c757d;
+            line-height: 1.4;
+        }
+        
+        .recommendation {
+            background: #e8f5e8;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .recommendation strong {
+            color: #155724;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        
+        .environment-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .env-card {
+            padding: 1rem;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        
+        .env-card.included {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .env-card.excluded {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .env-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📦 Project Export Options</h1>
+            <p>Configure admin panel inclusion for different environments</p>
+        </div>
+        
+        <div class="content">
+            <div class="export-section">
+                <h3>⚙️ Admin Panel Configuration</h3>
+                <p style="color: #6c757d; margin-bottom: 1.5rem;">
+                    Choose which environments should include the professional admin panels:
+                </p>
+                
+                <div class="option-group">
+                    <div class="option selected" onclick="selectOption('dev-only')">
+                        <input type="radio" name="admin-panel-option" value="dev-only" checked>
+                        <div class="option-content">
+                            <div class="option-title">🔧 Development Only (Recommended)</div>
+                            <div class="option-description">
+                                Keep admin panels for development work, remove them from staging and production for cleaner user experience.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="option" onclick="selectOption('dev-stage')">
+                        <input type="radio" name="admin-panel-option" value="dev-stage">
+                        <div class="option-content">
+                            <div class="option-title">🚀 Development + Staging</div>
+                            <div class="option-description">
+                                Keep panels in development and staging for testing, remove only from production deployment.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="option" onclick="selectOption('all-environments')">
+                        <input type="radio" name="admin-panel-option" value="all-environments">
+                        <div class="option-content">
+                            <div class="option-title">🌍 All Environments</div>
+                            <div class="option-description">
+                                Keep admin panels in development, staging, AND production. Good for internal tools or admin sites.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="option" onclick="selectOption('remove-all')">
+                        <input type="radio" name="admin-panel-option" value="remove-all">
+                        <div class="option-content">
+                            <div class="option-title">🧹 Remove All</div>
+                            <div class="option-description">
+                                Clean export with no admin panels in any environment. Minimal, production-ready code only.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="environment-preview" id="environment-preview">
+                    <!-- Environment preview will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="recommendation">
+                <strong>💡 Recommendation:</strong> 
+                The "Development Only" option provides the best balance - you get powerful admin tools during development, 
+                but your production site remains clean and professional for end users.
+            </div>
+            
+            <div class="actions">
+                <button class="btn btn-secondary" onclick="window.close()">Cancel</button>
+                <button class="btn btn-primary" onclick="proceedWithExport()">Continue Export</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Environment preview configurations
+        const environmentConfigs = {
+            'dev-only': {
+                dev: { included: true, label: 'Development' },
+                stage: { included: false, label: 'Staging' },
+                prod: { included: false, label: 'Production' }
+            },
+            'dev-stage': {
+                dev: { included: true, label: 'Development' },
+                stage: { included: true, label: 'Staging' },
+                prod: { included: false, label: 'Production' }
+            },
+            'all-environments': {
+                dev: { included: true, label: 'Development' },
+                stage: { included: true, label: 'Staging' },
+                prod: { included: true, label: 'Production' }
+            },
+            'remove-all': {
+                dev: { included: false, label: 'Development' },
+                stage: { included: false, label: 'Staging' },
+                prod: { included: false, label: 'Production' }
+            }
+        };
+
+        function selectOption(optionValue) {
+            // Update radio button
+            document.querySelector(`input[value="${optionValue}"]`).checked = true;
+            
+            // Update visual selection
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            
+            // Update environment preview
+            updateEnvironmentPreview(optionValue);
+        }
+
+        function updateEnvironmentPreview(optionValue) {
+            const preview = document.getElementById('environment-preview');
+            const config = environmentConfigs[optionValue];
+            
+            let html = '';
+            for (const [env, settings] of Object.entries(config)) {
+                const cssClass = settings.included ? 'included' : 'excluded';
+                const status = settings.included ? '✅ Included' : '❌ Excluded';
+                
+                html += `
+                    <div class="env-card ${cssClass}">
+                        <div class="env-title">${settings.label}</div>
+                        <div>${status}</div>
+                    </div>
+                `;
+            }
+            
+            preview.innerHTML = html;
+        }
+
+        function proceedWithExport() {
+            const selectedOption = document.querySelector('input[name="admin-panel-option"]:checked').value;
+            
+            // Send selection back to parent window
+            if (window.opener) {
+                window.opener.postMessage({
+                    type: 'admin-panel-export-options',
+                    option: selectedOption,
+                    config: environmentConfigs[selectedOption]
+                }, '*');
+            }
+            
+            // Store in localStorage for other export processes
+            localStorage.setItem('accid-admin-panel-export-option', selectedOption);
+            
+            window.close();
+        }
+
+        // Initialize with default selection
+        document.addEventListener('DOMContentLoaded', () => {
+            updateEnvironmentPreview('dev-only');
+        });
+
+        // Handle clicks on option containers
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', (e) => {
+                if (e.target.type !== 'radio') {
+                    const radio = option.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                    selectOption(radio.value);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

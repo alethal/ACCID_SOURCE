@@ -1,0 +1,71 @@
+# ACCID Gallery .htaccess
+# Optimized for photo galleries with Dropbox integration
+
+# Enable CORS for Dropbox assets and external resources
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+    
+    # Security headers for gallery protection
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options SAMEORIGIN
+    Header always set Referrer-Policy strict-origin-when-cross-origin
+</IfModule>
+
+# Handle preflight OPTIONS requests for CORS
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L]
+
+# Gallery routing - allow direct access to template folders
+RewriteRule ^(timeline|mystery|grid)/$ $1/index.html [L]
+
+# Enable compression for better performance with large galleries
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+# Aggressive caching for gallery assets (photos don't change often)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    # Images - cache for 3 months since gallery photos are static
+    ExpiresByType image/jpg "access plus 3 months"
+    ExpiresByType image/jpeg "access plus 3 months" 
+    ExpiresByType image/gif "access plus 3 months"
+    ExpiresByType image/png "access plus 3 months"
+    ExpiresByType image/webp "access plus 3 months"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    
+    # Gallery data and scripts - shorter cache
+    ExpiresByType application/json "access plus 1 day"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType application/x-javascript "access plus 1 week"
+    
+    # Icons and fonts
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# Directory index files for gallery templates
+DirectoryIndex index.html
+
+# Protect gallery-data.json from direct access (optional security)
+<Files "gallery-data.json">
+    <RequireAll>
+        Require all granted
+    </RequireAll>
+</Files>
+
+# Custom error pages
+ErrorDocument 404 /404.html

@@ -1,0 +1,123 @@
+# ========================================
+# A.C.C.I.D. Main Repository .gitignore
+# ========================================
+# Covers the main ACCID folder and all generated projects
+
+# ====================
+# Node.js & React Projects
+# ====================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Coverage and testing
+coverage/
+.nyc_output/
+.coverage/
+*.lcov
+
+# Cache directories
+.npm/
+.yarn/
+.pnpm/
+.cache/
+.parcel-cache/
+
+# ====================
+# Development & IDE
+# ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ====================
+# ACCID Specific
+# ====================
+# Keep the blotter config but ignore temp files
+dashboard/private/.accid_temp*
+dashboard/private/temp_*
+dashboard/private/*.tmp
+
+# Generated project folders (if you want to ignore them)
+# Uncomment the next line if projects should not be committed to main ACCID repo
+# */
+
+# But keep important ACCID files
+!dashboard/
+!templates/
+!*.md
+!*.html
+!*.py
+!*.sh
+
+# ====================
+# Logs and Runtime
+# ====================
+logs/
+*.log
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Python cache (for ACCID dashboard)
+__pycache__/
+*.py[cod]
+*.class
+*.so
+
+# ====================
+# Security & Secrets
+# ====================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# SSH keys (just in case)
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# ====================
+# Temporary & Backup Files
+# ====================
+*.tmp
+*.temp
+*.bak
+*.backup
+JUNK/
+_JUNK/
+_notes/
+*~
+
+# Compressed files
+*.zip
+*.tar.gz
+*.rar
+
+# ====================
+# Project-specific ignores
+# ====================
+# Add any ACCID-specific patterns here

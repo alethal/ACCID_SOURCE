@@ -1,0 +1,244 @@
+<!-- ACCID Admin Panel: Health Helper -->
+<div id="accid-health-helper-panel" style="margin: 2rem 0; position: relative;"></div>
+<script id="accid-health-helper-script">
+(function(){
+    const panel = document.getElementById('accid-health-helper-panel');
+    const self = document.getElementById('accid-health-helper-script');
+    if (!panel) return;
+
+    // Keep track of listeners for cleanup
+    const disposers = [];
+    const on = (el, type, handler, opts) => {
+        el.addEventListener(type, handler, opts);
+        disposers.push(() => el.removeEventListener(type, handler, opts));
+    };
+
+    const destroy = () => {
+        disposers.forEach(fn => fn());
+        if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
+        if (self && self.parentNode) self.parentNode.removeChild(self);
+    };
+
+    // Detailed explanations and fixes for each check
+    const CHECK_LIBRARY = {
+        'python': {
+            title: '🐍 Python 3.8+',
+            what: 'Python is the programming language that runs ACCID - like the engine in a car.',
+            why: 'Without Python, ACCID cannot start. We need version 3.8 or newer.',
+            fix: 'Install Python from python.org or use: brew install python3 (Mac) or apt install python3 (Linux)'
+        },
+        'fastapi': {
+            title: '📦 FastAPI',
+            what: 'FastAPI is the web server that shows your projects in the browser.',
+            why: 'This is what makes ACCID run on localhost - like a waiter serving your projects.',
+            fix: 'pip install fastapi'
+        },
+        'uvicorn': {
+            title: '⚡ Uvicorn',
+            what: 'Uvicorn is the server runner that starts ACCID.',
+            why: 'FastAPI needs Uvicorn to actually run - they work as a team.',
+            fix: 'pip install uvicorn'
+        },
+        'jinja': {
+            title: '🎨 Jinja2',
+            what: 'Jinja2 creates web pages from templates - like mail merge for HTML.',
+            why: 'ACCID uses this to build the dashboard and project pages.',
+            fix: 'pip install jinja2'
+        },
+        'root': {
+            title: '📁 ROOT Directory',
+            what: 'This is the main ACCID folder where everything lives.',
+            why: 'Like your home address - ACCID needs to know where it is.',
+            fix: 'This should exist automatically. If not, re-download ACCID.'
+        },
+        'data': {
+            title: '💾 DATA Directory',
+            what: 'This folder holds all your projects - like a filing cabinet.',
+            why: 'Every project you create gets stored here.',
+            fix: 'Create it: mkdir data'
+        },
+        'templates': {
+            title: '📄 TEMPLATES Directory',
+            what: 'Stores the HTML templates for the dashboard and pages.',
+            why: 'These are the blueprints for how ACCID looks.',
+            fix: 'This should exist in ACCID. Re-download if missing.'
+        },
+        'static': {
+            title: '🎨 STATIC Directory',
+            what: 'Holds CSS, JavaScript, and images for the ACCID interface.',
+            why: 'Makes ACCID look good and work smoothly.',
+            fix: 'This should exist in ACCID. Re-download if missing.'
+        },
+        'app.py': {
+            title: '⚙️ app.py',
+            what: 'The main ACCID program file - the brain of the operation.',
+            why: 'This is what you run with python3 app.py to start ACCID.',
+            fix: 'This should exist. Re-download ACCID if missing.'
+        },
+        'ssh': {
+            title: '🔑 SSH Keys',
+            what: 'Digital keys that let you push code to GitLab without passwords.',
+            why: 'Saves time and is more secure than typing passwords.',
+            fix: 'Run: ssh-keygen -t ed25519 -C "your@email.com" then add to GitLab'
+        },
+        'gitlab': {
+            title: '🦊 GitLab Integration',
+            what: 'Connection to GitLab for storing your code online.',
+            why: 'Backs up your work and lets you collaborate with others.',
+            fix: 'Add your SSH key to GitLab: gitlab.com → Settings → SSH Keys'
+        },
+        'node': {
+            title: '📗 Node.js',
+            what: 'JavaScript runtime needed for React projects.',
+            why: 'React projects need Node.js to build and run.',
+            fix: 'Install from nodejs.org or: brew install node (Mac)'
+        },
+        'npm': {
+            title: '📦 npm',
+            what: 'Package manager for JavaScript - comes with Node.js.',
+            why: 'Installs React and other JavaScript tools.',
+            fix: 'Comes with Node.js - install Node.js first'
+        }
+    };
+
+    function getCheckInfo(checkName) {
+        const lower = checkName.toLowerCase();
+        for (const [key, info] of Object.entries(CHECK_LIBRARY)) {
+            if (lower.includes(key)) return info;
+        }
+        return {
+            title: checkName,
+            what: 'A required component for ACCID.',
+            why: 'Helps ACCID function properly.',
+            fix: 'Check ACCID documentation for details.'
+        };
+    }
+
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert('✅ Copied to clipboard!');
+        });
+    }
+
+    async function loadPanel() {
+        try {
+            const response = await fetch('/api/validate');
+            const data = await response.json();
+
+            const scoreColor = data.score >= 90 ? '#28a745' : data.score >= 70 ? '#ffc107' : '#dc3545';
+
+            let html = `
+                <button type="button" data-accid-dismiss
+                    style="border: 1px inset #FFF; color: #FFFFFF; padding: 4px 8px; border-radius: 8px; position: absolute; background: #ff0066cc; right: -10px; top: -10px; cursor: pointer; z-index: 10;">
+                    Remove this panel ✕
+                </button>
+                <div style="background: #f8f9fa; border-radius: 12px; padding: 2rem; border: 2px solid #dee2e6;">
+                    <h2 style="margin: 0 0 1rem 0;">🔧 ACCID Self-Service Helper</h2>
+
+                    <!-- Overall Status -->
+                    <div style="background: white; border-radius: 8px; padding: 1.5rem; text-align: center; margin-bottom: 1.5rem; border: 3px solid ${scoreColor};">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">${data.score >= 90 ? '✅' : data.score >= 70 ? '⚠️' : '❌'}</div>
+                        <h3 style="margin: 0 0 0.5rem 0; color: ${scoreColor};">${data.score}% Health Score</h3>
+                        <p style="margin: 0; color: #6c757d;">${data.passed_checks}/${data.total_checks} checks passed</p>
+                        ${data.score < 100 ? '<p style="margin: 0.5rem 0 0 0; color: #0066ff;"><strong>Don\'t worry! Scroll down to fix what\'s broken 👇</strong></p>' : ''}
+                    </div>
+
+                    <div style="background: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem;">
+                        <h3 style="margin: 0 0 1rem 0;">📚 What Each Check Means & How to Fix It</h3>
+            `;
+
+            // Group and render each check
+            data.results.forEach(result => {
+                const info = getCheckInfo(result.name);
+                const statusIcon = result.passed ? '✅' : '❌';
+                const bgColor = result.passed ? '#d4edda' : '#f8d7da';
+                const borderColor = result.passed ? '#28a745' : '#dc3545';
+
+                html += `
+                    <div style="background: ${bgColor}; border-left: 4px solid ${borderColor}; border-radius: 6px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                        <div style="display: flex; align-items: start; gap: 1rem;">
+                            <span style="font-size: 2rem; flex-shrink: 0;">${statusIcon}</span>
+                            <div style="flex: 1;">
+                                <h4 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">${info.title}</h4>
+                                <p style="margin: 0 0 0.5rem 0; color: #555;"><strong>What:</strong> ${info.what}</p>
+                                <p style="margin: 0 0 0.5rem 0; color: #555;"><strong>Why:</strong> ${info.why}</p>
+                                <p style="margin: 0 0 0.5rem 0;"><strong>Status:</strong> ${result.message}</p>
+                                ${result.details ? `<p style="margin: 0 0 0.5rem 0; font-size: 0.9rem; color: #666;">${result.details}</p>` : ''}
+
+                                ${!result.passed ? `
+                                    <div style="background: white; border-radius: 4px; padding: 1rem; margin-top: 1rem; border: 1px solid #ffc107;">
+                                        <strong style="color: #dc3545;">🔧 How to Fix:</strong>
+                                        <p style="margin: 0.5rem 0; color: #333;">${info.fix}</p>
+                                        ${info.fix.includes('pip install') || info.fix.includes('brew install') || info.fix.includes('ssh-keygen') || info.fix.includes('mkdir') ? `
+                                            <div style="margin-top: 0.75rem;">
+                                                <code style="background: #f5f5f5; padding: 0.5rem; border-radius: 4px; display: block; margin-bottom: 0.5rem;">${info.fix.match(/(?:pip install|brew install|ssh-keygen|mkdir|apt install)[^<]+/)?.[0] || ''}</code>
+                                                <button onclick="copyToClipboard('${(info.fix.match(/(?:pip install|brew install|ssh-keygen|mkdir|apt install)[^<]+/)?.[0] || '').replace(/'/g, "\\'")}')"
+                                                    style="padding: 0.5rem 1rem; background: #0066ff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9rem;">
+                                                    📋 Copy Command
+                                                </button>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                ` : `
+                                    <div style="background: white; border-radius: 4px; padding: 0.75rem; margin-top: 0.75rem;">
+                                        <strong style="color: #28a745;">✨ All Good!</strong> This is working perfectly.
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+
+                    <!-- Quick Reference -->
+                    <div style="background: #e3f2fd; border-radius: 8px; padding: 1.5rem; border-left: 4px solid #0066ff;">
+                        <h4 style="margin: 0 0 1rem 0;">💡 Quick Tips</h4>
+                        <ul style="margin: 0; padding-left: 1.5rem;">
+                            <li style="margin-bottom: 0.5rem;">After fixing issues, restart ACCID: <code>python3 app.py</code></li>
+                            <li style="margin-bottom: 0.5rem;">Can't fix something? Check <code>/docs/troubleshooting.md</code></li>
+                            <li style="margin-bottom: 0.5rem;">Most package issues: <code>pip install -r requirements.txt</code></li>
+                            <li style="margin-bottom: 0.5rem;">Still stuck? The validation panel shows more details</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            panel.innerHTML = html;
+
+            // Bind dismiss button
+            const btn = panel.querySelector('[data-accid-dismiss]');
+            if (btn) on(btn, 'click', async (e) => {
+                e.stopPropagation();
+
+                // Try to update dropper via API (only works in ACCID)
+                try {
+                    await fetch('/api/project/5toolshtml/module/accid-health-helper/disable', {
+                        method: 'POST'
+                    });
+                } catch (err) {}
+
+                // Always save to localStorage (works everywhere)
+                localStorage.setItem('accid-module-accid-health-helper-disabled', 'true');
+
+                destroy();
+            });
+
+            // Make copyToClipboard available
+            window.copyToClipboard = copyToClipboard;
+
+        } catch (e) {
+            panel.innerHTML = '<div style="padding: 2rem; background: #f8d7da; border-radius: 8px;">Error loading health helper</div>';
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadPanel);
+    } else {
+        loadPanel();
+    }
+})();
+</script>
+<!-- END ACCID Admin Panel: Health Helper -->

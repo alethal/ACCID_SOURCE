@@ -1,0 +1,13 @@
+
+
+<div class="topnav">
+<div class="nav-project-title">$DEV_PROJECT:</div>
+<div class="accid-project-elements">
+  <a class="/" href="#home" class="accid-project">CONFIGURATION</a>
+  <a href="/results.html" class="accid-project">Evironments</a>
+</div>
+  <div class="accid-nav-elements">
+  <a href="/about" class="accid-nav">ABOUT A.C.C.I.D.</a>
+  <a href="/more-accid"  class="accid-nav">Next Steps</a>
+  </div>
+</div>

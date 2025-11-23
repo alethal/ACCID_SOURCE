@@ -1,0 +1,7 @@
+# A.C.C.I.D. GitLab Configuration for flap-dev-storage-accid-file
+Host other
+    HostName other
+    User git
+    IdentityFile /Volumes/SpiffyMagic/ACCID/flap-dev-storage-accid-file/ssh_keys/flap-dev-storage-accid-file_personal
+    IdentitiesOnly yes
+

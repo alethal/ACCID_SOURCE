@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Projects - ACCID</title>
+    <style>
+        body { font-family: system-ui; padding: 2rem; max-width: 1000px; margin: 0 auto; }
+        .project-card { border: 1px solid #ddd; padding: 1rem; margin: 1rem 0; border-radius: 8px; }
+        .project-card.completed { background: #d4edda; }
+        .project-card.failed { background: #f8d7da; }
+        .code { font-family: monospace; background: #e9ecef; padding: 0.25rem; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>📋 All Projects</h1>
+    <p><a href="/">← Create New Project</a></p>
+
+    {% if projects %}
+        {% for project in projects %}
+        <div class="project-card {{ project.status }}">
+            <h3>{{ project.project_name }}</h3>
+            <p><strong>Folder:</strong> <span class="code">{{ project.folder_name }}</span></p>
+            <p><strong>Type:</strong> {{ project.project_type|title }}</p>
+            <p><strong>Status:</strong> {{ project.status|title }}</p>
+            <p><strong>Created:</strong> {{ project.created_at }}</p>
+            <p><a href="/project/{{ project.pid }}">View Details</a></p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No projects created yet. <a href="/">Create your first project!</a></p>
+    {% endif %}
+    <script src="/static/js/quitACCID.js"></script>
+</body>
+</html>

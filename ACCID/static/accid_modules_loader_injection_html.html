@@ -1,0 +1,218 @@
+<!-- ACCID Module Loaders - Injected during project creation -->
+
+<!-- SEO Analyzer Loader -->
+<div id="seo-analyzer-mount"></div>
+<script id="seo-analyzer-loader">
+(function(){
+    const mount = document.getElementById('seo-analyzer-mount');
+    const self = document.getElementById('seo-analyzer-loader');
+    if (!mount) return;
+
+    const disposers = [];
+    const on = (el, type, handler, opts) => {
+        el.addEventListener(type, handler, opts);
+        disposers.push(() => el.removeEventListener(type, handler, opts));
+    };
+
+    const destroy = () => {
+        disposers.forEach(fn => fn());
+        if (mount && mount.parentNode) mount.parentNode.removeChild(mount);
+        if (self && self.parentNode) self.parentNode.removeChild(self);
+    };
+
+    const loadModule = () => {
+        if (mount.dataset.loaded) return;
+        fetch('/static/admin-panels/seo-analyzer.html', { cache: 'no-cache' })
+            .then(r => r.ok ? r.text() : '')
+            .then(html => {
+                if (!html) return;
+                mount.innerHTML = html;
+                mount.dataset.loaded = '1';
+
+                // Bind the module's own ✕ button to also destroy the loader
+                const moduleBtn = mount.querySelector('[data-accid-dismiss]');
+                if (moduleBtn) on(moduleBtn, 'click', (e) => { e.stopPropagation(); destroy(); });
+            })
+            .catch(()=>{});
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadModule);
+    } else {
+        loadModule();
+    }
+})();
+</script>
+
+<!-- Folder Size Loader -->
+<div id="folder-size-mount"></div>
+<script id="folder-size-loader">
+(function(){
+    const mount = document.getElementById('folder-size-mount');
+    const self = document.getElementById('folder-size-loader');
+    if (!mount) return;
+
+    const disposers = [];
+    const on = (el, type, handler, opts) => {
+        el.addEventListener(type, handler, opts);
+        disposers.push(() => el.removeEventListener(type, handler, opts));
+    };
+
+    const destroy = () => {
+        disposers.forEach(fn => fn());
+        if (mount && mount.parentNode) mount.parentNode.removeChild(mount);
+        if (self && self.parentNode) self.parentNode.removeChild(self);
+    };
+
+    const loadModule = () => {
+        if (mount.dataset.loaded) return;
+        fetch('/static/admin-panels/folder-size.html', { cache: 'no-cache' })
+            .then(r => r.ok ? r.text() : '')
+            .then(html => {
+                if (!html) return;
+                mount.innerHTML = html;
+                mount.dataset.loaded = '1';
+
+                const moduleBtn = mount.querySelector('[data-accid-dismiss]');
+                if (moduleBtn) on(moduleBtn, 'click', (e) => { e.stopPropagation(); destroy(); });
+            })
+            .catch(()=>{});
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadModule);
+    } else {
+        loadModule();
+    }
+})();
+</script>
+
+<!-- ACCID Health Loader -->
+<div id="accid-health-mount"></div>
+<script id="accid-health-loader">
+(function(){
+    const mount = document.getElementById('accid-health-mount');
+    const self = document.getElementById('accid-health-loader');
+    if (!mount) return;
+
+    const disposers = [];
+    const on = (el, type, handler, opts) => {
+        el.addEventListener(type, handler, opts);
+        disposers.push(() => el.removeEventListener(type, handler, opts));
+    };
+
+    const destroy = () => {
+        disposers.forEach(fn => fn());
+        if (mount && mount.parentNode) mount.parentNode.removeChild(mount);
+        if (self && self.parentNode) self.parentNode.removeChild(self);
+    };
+
+    const loadModule = () => {
+        if (mount.dataset.loaded) return;
+        fetch('/static/admin-panels/accid-health.html', { cache: 'no-cache' })
+            .then(r => r.ok ? r.text() : '')
+            .then(html => {
+                if (!html) return;
+                mount.innerHTML = html;
+                mount.dataset.loaded = '1';
+
+                const moduleBtn = mount.querySelector('[data-accid-dismiss]');
+                if (moduleBtn) on(moduleBtn, 'click', (e) => { e.stopPropagation(); destroy(); });
+            })
+            .catch(()=>{});
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadModule);
+    } else {
+        loadModule();
+    }
+})();
+</script>
+
+<!-- ACCID Health Helper Loader -->
+<div id="accid-health-helper-mount"></div>
+<script id="accid-health-helper-loader">
+(function(){
+    const mount = document.getElementById('accid-health-helper-mount');
+    const self = document.getElementById('accid-health-helper-loader');
+    if (!mount) return;
+
+    const disposers = [];
+    const on = (el, type, handler, opts) => {
+        el.addEventListener(type, handler, opts);
+        disposers.push(() => el.removeEventListener(type, handler, opts));
+    };
+
+    const destroy = () => {
+        disposers.forEach(fn => fn());
+        if (mount && mount.parentNode) mount.parentNode.removeChild(mount);
+        if (self && self.parentNode) self.parentNode.removeChild(self);
+    };
+
+    const loadModule = () => {
+        if (mount.dataset.loaded) return;
+        fetch('/static/admin-panels/accid-health-helper.html', { cache: 'no-cache' })
+            .then(r => r.ok ? r.text() : '')
+            .then(html => {
+                if (!html) return;
+                mount.innerHTML = html;
+                mount.dataset.loaded = '1';
+
+                const moduleBtn = mount.querySelector('[data-accid-dismiss]');
+                if (moduleBtn) on(moduleBtn, 'click', (e) => { e.stopPropagation(); destroy(); });
+            })
+            .catch(()=>{});
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadModule);
+    } else {
+        loadModule();
+    }
+})();
+</script>
+
+<!-- Dropbox Connector Loader -->
+<div id="dropbox-connector-mount"></div>
+<script id="dropbox-connector-loader">
+(function(){
+    const mount = document.getElementById('dropbox-connector-mount');
+    const self = document.getElementById('dropbox-connector-loader');
+    if (!mount) return;
+
+    const disposers = [];
+    const on = (el, type, handler, opts) => {
+        el.addEventListener(type, handler, opts);
+        disposers.push(() => el.removeEventListener(type, handler, opts));
+    };
+
+    const destroy = () => {
+        disposers.forEach(fn => fn());
+        if (mount && mount.parentNode) mount.parentNode.removeChild(mount);
+        if (self && self.parentNode) self.parentNode.removeChild(self);
+    };
+
+    const loadModule = () => {
+        if (mount.dataset.loaded) return;
+        fetch('/static/admin-panels/dropbox-connector.html', { cache: 'no-cache' })
+            .then(r => r.ok ? r.text() : '')
+            .then(html => {
+                if (!html) return;
+                mount.innerHTML = html;
+                mount.dataset.loaded = '1';
+
+                const moduleBtn = mount.querySelector('[data-accid-dismiss]');
+                if (moduleBtn) on(moduleBtn, 'click', (e) => { e.stopPropagation(); destroy(); });
+            })
+            .catch(()=>{});
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadModule);
+    } else {
+        loadModule();
+    }
+})();
+</script>
+<!-- END ACCID Module Loaders -->

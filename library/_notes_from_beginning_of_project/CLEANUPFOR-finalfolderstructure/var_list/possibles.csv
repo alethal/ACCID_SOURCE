@@ -1,0 +1,11 @@
+Form_Field,Variable,Similarity,Status,Suggested_Action
+remote-fields,remoteFields,CASE_MISMATCH,POSSIBLE,Rename JS variable to REMOTE_FIELDS
+ssh-fields,sshFields,CASE_MISMATCH,POSSIBLE,Rename JS variable to SSH_FIELDS
+GITLAB_HOST,gitlabHost,CASE_MISMATCH,POSSIBLE,Standardize to GITLAB_HOST everywhere
+command-display,commandDisplay,CASE_MISMATCH,POSSIBLE,Both are zombies - DELETE both
+git-remote,GIT_REMOTE,CASE_MISMATCH,POSSIBLE,Keep GIT_REMOTE delete git-remote
+terminal-frame,terminalFrame,CASE_MISMATCH,POSSIBLE,Both are zombies - DELETE both
+gitlab-host,GITLAB_HOST,DUPLICATE,POSSIBLE,Keep GITLAB_HOST delete gitlab-host
+ssh,SSH_ENABLED,SEMANTIC_MATCH,POSSIBLE,Rename ssh to SSH_ENABLED
+instructions,Instructions,CASE_MISMATCH,POSSIBLE,Both are zombies - DELETE both
+gitlab-group,GITLAB_GROUP,CASE_MISMATCH,POSSIBLE,Keep GITLAB_GROUP delete gitlab-group

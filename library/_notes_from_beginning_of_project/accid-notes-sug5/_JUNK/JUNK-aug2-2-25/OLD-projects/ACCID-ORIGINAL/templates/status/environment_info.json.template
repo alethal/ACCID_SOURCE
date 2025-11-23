@@ -1,0 +1,75 @@
+{
+  "environment": {
+    "name": "${DEV_PROJECT}",
+    "type": "development",
+    "created": "${DATE}",
+    "accid_version": "1.0.0"
+  },
+  "system": {
+    "os": "${OS_TYPE}",
+    "user": "${CURRENT_USER}",
+    "hostname": "localhost",
+    "python_version": "3.x",
+    "server": "Python built-in http.server"
+  },
+  "paths": {
+    "accid_root": "${ACCID_DIR}",
+    "project_root": "${PROJECT_DIR}",
+    "project_folder": "${DEV_PROJECT}",
+    "status_folder": "${ACCID_DIR}/status",
+    "private_folder": "${ACCID_DIR}/private"
+  },
+  "urls": {
+    "local": {
+      "dashboard": "http://localhost:8000/",
+      "project": "http://localhost:8000/${DEV_PROJECT}/",
+      "status": "http://localhost:8000/status/"
+    },
+    "tunnel": {
+      "service": "localhost.run",
+      "url": "https://${DEV_TUNNEL}.localhost.run/${DEV_PROJECT}/"
+    },
+    "staging": {
+      "url": "${STAGING_URL}",
+      "configured": true
+    },
+    "production": {
+      "url": "${PROD_URL}",
+      "configured": true
+    }
+  },
+  "gitlab": {
+    "host": "${GITLAB_HOST}",
+    "namespace": "${GITLAB_PATH}",
+    "project": "${DEV_PROJECT}",
+    "repo_url": "https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}",
+    "ssh_url": "git@${GITLAB_HOST}:${GITLAB_PATH}/${DEV_PROJECT}.git",
+    "settings": {
+      "deploy_keys": "https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}/-/settings/repository#js-deploy-keys-settings",
+      "user_ssh_keys": "https://${GITLAB_HOST}/-/user_settings/ssh_keys"
+    }
+  },
+  "features": {
+    "ssh_keys": true,
+    "auto_deployment": true,
+    "multi_environment": true,
+    "tunnel_support": true,
+    "visual_testing": true,
+    "portable": true
+  },
+  "files": {
+    "dashboard": "index.html",
+    "project_page": "${DEV_PROJECT}/index.html",
+    "styles": "${DEV_PROJECT}/styles.css",
+    "javascript": "${DEV_PROJECT}/app.js",
+    "security": [".htaccess", "${DEV_PROJECT}/.htaccess"],
+    "documentation": ["README.html", "PORTABLE_README.md"],
+    "ssh_keys": ["status/deploy_key.txt", "status/personal_key.txt"]
+  },
+  "commands": {
+    "start_server": "python3 start_server.py",
+    "simple_server": "python3 -m http.server 8000",
+    "tunnel": "ssh -R ${DEV_TUNNEL}.localhost.run:80:localhost:8000 plan@localhost.run",
+    "stop_server": "Ctrl+C"
+  }
+}

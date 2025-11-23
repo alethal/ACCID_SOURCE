@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to A.C.C.I.D. - Portable Development Setup</title>
+    <!-- 1️⃣ SVG first so modern browsers prefer it -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- 2️⃣ PNG fallback for SVG-incompatible modern browsers -->
+    <link rel="icon" type="image/png" href="favicon.png" sizes="32x32">
+    <!-- 3️⃣ .ico for legacy support (e.g. old Safari, Windows) -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <!-- Announcement System CSS -->
+    <link rel="stylesheet" href="style.css">
+
+<style>
+
+/* Add progress overlay styles */
+#progressOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.progress-content {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.progress-steps {
+    text-align: left;
+    margin-top: 24px;
+}
+
+.step {
+    padding: 8px 0;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.step.active {
+    opacity: 1;
+    font-weight: bold;
+}
+
+.step.complete {
+    opacity: 1;
+    color: #28a745;
+}                                                                                                                   
+
+
+/* Progressive Form Styles */
+.form-progress {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0,0,0,0.9);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    z-index: 1000;
+    min-width: 250px;
+    display: none;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #333;
+    border-radius: 3px;
+    margin: 10px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--dk-green));
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.form-field.auto-saved {
+    border-left: 3px solid #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+}
+
+
+.start-up-acid {
+    background: linear-gradient(180deg, var(--dk-green) 0%, var(--green) 65%, var(--dk-green) 100% );
+    color: var(--white);
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-size: 1.3em;
+    font-weight: bold;
+    text-align: center;
+    width: 100%;
+    border: 0px solid var(--green);
+
+}
+
+.accid_form_actionbtn_wrap { margin: 20px 0 40px 0; text-align: center; display: block;}
+
+.start-up-acid {box-shadow: rgba(0, 0, 0, 0.15) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px; transform: transition 0.3s ease;}
+
+.start-up-acid:hover {
+     background: linear-gradient(180deg, var(--green) 0%, var(--orange) 45%, var(-green) 100% );
+    margin: 1.5px 0 0px 0;
+box-shadow: rgba(0, 0, 0, 0.15) 0px 24px 25px, rgba(0, 0, 0, 0.02) 0px -6px 15px, rgba(0, 0, 0, 0.02) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 3px 5px, rgba(0, 0, 0, 0.09) 0px 0px 0px;
+transform: transition 0.3s ease;
+}
+
+/* A.C.C.I.D. Dashboard Styles */
+
+:root {
+  --red: rgba(252, 43, 20,1);
+  --dk-red: rgba(176, 30, 14,1);
+
+  --yellow: rgba(255, 152, 0,1);
+  --yellow-50pct: rgba(255, 152, 0,.5);
+  --yellow-10pct: rgba(255, 152, 0,.1);
+  --yellow-orange-gradient: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
+--yellow-white-gradient: linear-gradient(180deg, var(--yellow) 0%, var(--white) 100%);
+
+  --orange: rgba(245, 124, 0,1);
+  --orange-10pct: rgba(245, 124, 0,.1);
+
+  --blue: rgb(88, 110, 205);
+  --blue-10pct: rgba(88, 110, 205,.1);
+    --blue-70pct: rgba(88, 110, 205,.7);
+  --dk-blue: rgba(66, 89, 194,1);
+  --blue-edge: rgba(88, 146, 204,1);
+   --blk-blue: rgba(67, 68, 77,1);
+  --blue-shadow: 0 0 0 3px rgba(55, 68, 128, .2);
+
+  --teal: rgba(23, 162, 184,1);
+  --dk-teal: rgba(19, 132, 150,1);
+
+  --violet: rgba(111, 66, 193,1);
+  --violet-10pct: rgba(111, 66, 193,.1);
+  --dk-violet: rgba(86, 51, 150,1);
+
+  --green: rgba(40, 167, 69,1);
+  --dk-green: rgba(43, 99, 45,1);
+   --green-20pct: rgba(40, 167, 69,.2);
+
+  --pink: rgba(174, 76, 176,1);
+  --dk-pink: rgba(118, 51, 119,1);
+
+    --grey: rgba(108, 117, 125,1);
+  --dk-grey: rgba(90, 98, 104,1);
+
+  --light-grey: rgba(223, 223, 223,1);
+  --dk-light-grey: rgba(210, 210, 210,1);
+
+  --white: #ffffff;
+  --off-white: rgba(239, 239, 239,1);
+
+  --black: #000000;
+  --off-black: rgba(51, 51, 51,1);
+
+  --box-shadow-main: 0 10px 30px rgba(0,0,0,0.2);
+  --white-5pct-transp: rgba(255,255,255, .95)
+}
+/*
+:root {
+  --red: #FC2B14;
+  --dk-red: #B01E0E;
+
+  --yellow: #ff9800;
+
+  --orange: #f57c00;
+
+  --blue: #586ECD;
+  --dk-blue: #4259C2;
+  --blue-edge: #5892CC;
+  --blk-blue: #43444D;
+  --blue-shadow: 0 0 0 3px rgba(55, 68, 128, 0.2);
+
+  --teal: #17a2b8;
+  --dk-teal: #138496;
+
+
+  --violet: #6f42c1;
+  --dk-violet: #563396;
+
+  --green: #28A745;
+  --dk-green: #2B632D;
+
+  --pink: #AE4CB0;
+  --dk-pink: #763377;
+
+  --grey: #6c757d;
+  --dk-grey: #5a6268;
+
+  --light-grey: #dfdfdf;
+  --dk-light-grey: #d2d2d2;
+
+  --white: #ffffff;
+  --off-white: #efefef;
+
+  --black: #000000;
+  --off-black: #333333;
+
+  --box-shadow-main: 0 10px 30px rgba(0,0,0,0.2);
+  --white-5pct-transp: rgba(255,255,255,0.95);
+}
+*/
+
+html {
+  scroll-behavior: smooth
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue",sans-serif;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%);
+  min-height: 100vh;
+  color: var(--white);
+  padding: 20px
+}
+
+    textarea {
+        width: 100%;
+        height: 75px;
+        padding: 12px 20px;
+        box-sizing: border-box;
+        border: 2px solid var(--dk-light-grey);
+        border-radius: 4px;
+        background-color: var(--off-white);
+        font-size: 16px;
+        resize: none;
+        }
+.container::after { 
+  content: '';
+  display: block;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0, var(--white-5pct-transp) 33%, #FFFFFF 100%);
+  height: 400px;
+  width: 100%;
+  position: absolute;
+  z-index: -1;
+  top: 165px;
+  left: 0;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 50% 40%, transparent 0 60%, rgba(255,255,255,.28)),
+    linear-gradient(to bottom, rgba(255,255,255,.18), rgba(255,255,255,.18));
+  mix-blend-mode: multiply;         /* preserves motion, boosts contrast */
+  border-radius: 15px;
+}
+
+      .container {
+        position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: var(--white-5pct-transp);
+            border-radius: 15px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--box-shadow-main);
+            backdrop-filter: blur(10px);
+           /* background: url('dashboard/img/bgvideo_accid.webp') var(--white-5pct-transp) no-repeat; */
+           background: url('dashboard/img/70sflowers5slow.webp') var(--white-5pct-transp) no-repeat;
+            background-size: contain;
+            background-position: 0 0px;
+             isolation: isolate;   
+
+        }
+.header {
+  text-align: center;
+  margin-bottom: 0px;
+  padding-bottom: 5px;
+  border-bottom: 0px solid var(--off-white);
+}
+.btn {
+  background: linear-gradient(45deg, var(--blue), var(--violet));
+  color: var(--white);
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  font-weight: bold;
+  transition: all 0.3s ease
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  color: var(--white);
+  text-decoration: none
+}
+
+/*
+
+h3 {
+    border-bottom: 1px solid var(--lgrey);
+margin: 10px 0 10px 0;
+    padding: 0 0 5px 0;
+}
+
+h4 {  padding: 0 0 0px 0; margin: 10px 0 0px 0;  }
+
+
+*/
+
+   .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        a.btn, a:link.btn, a:visited.btn { color: var(--white); text-decoration: none;}
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            color: white;
+            text-decoration: none;
+        }
+/* Info Box Styles */
+/* rewored server info */
+/* Section Headers */
+/* Subsection styling */
+
+/* Link styling */
+/* Grid layout for localhost services */
+/* React specific styling */
+/* Remote access styling */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px
+  }
+}
+/* check if dupe */
+/* Stack columns on screens smaller than 768px */
+/* Animation */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1
+  }
+}
+
+/* ACCCCCCIIIIIIIIIIDDDDDDDDDD TAKER */
+
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        a, a:link { text-decoration: none; color: var(--blue); }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--violet) 0%, var(--pink) 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+
+
+       textarea {
+        width: 100%;
+        height: 75px;
+        padding: 12px 20px;
+        box-sizing: border-box;
+        border: 2px solid var(--dk-light-grey);
+        border-radius: 4px;
+        background-color: var(--off-var(--white));
+        font-size: 16px;
+        resize: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 0px;
+            padding-bottom: 5px;
+
+            border-bottom: 0px solid var(--off-var(--white));
+        }
+
+.required { font-size: 1.15rem; color: var(--violet) !important; font-weight: bold;}
+        /* NEW: Project Type Selection Styles */
+
+        /*.project-type.selected {
+            border-color: var(--green);
+            background: #b4f7b7;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+        }*/
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+            .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+            border-radius: 6px;
+            background-color: var(--dk-light-grey);
+            margin: 10px 0 10px 0;
+            padding: 10px 10px 0 10px;
+        }
+
+        .btn {
+
+        padding: 15px 30px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1.1em;
+        transition: all 0.3s ease;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        .btn:hover {
+            transform: translateY(0px);
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: var(--white);
+            border-radius: 6px;
+        }
+
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+        }
+
+/* when the “standard” radio is checked… */
+
+/* when the “react”   radio is checked… */
+
+/* you can also style the .project-type labels when checked
+#proj-standard:checked + .project-types label[for="proj-standard"], #proj-react:checked  + .project-types label[for="proj-react"] {
+   e.g.: add a border or background to show “selected”
+}*/
+
+                /* hide panels by default */
+
+
+
+   #standardFields .form-grid, #reactFields .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+            border-radius: 6px;
+            background-color: var(--off-white);
+            margin: 10px 0 10px 0;
+            padding: 10px 10px 0 10px;
+        }
+
+
+
+
+        /* Info Box Styles */
+
+  /* Close button styles */
+
+
+/* Animation */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+
+/* Project Manager Component */
+.accid-project-manager {
+  background: linear-gradient(135deg, var(--light-grey) 0%, #f3e5f5 100%);
+  padding: 25px;
+  border-radius: 10px;
+  margin: 20px 0;
+  border: 2px solid var(--blue-edge);
+  box-shadow: 0 4px 15px rgba(33, 150, 243, 0.2)
+}
+.project-selector {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap
+}
+.project-dropdown {
+  flex: 1;
+  min-width: 250px;
+  padding: 12px;
+  border: 2px solid var(--dk-light-grey);
+  border-radius: 6px;
+  font-size: 16px;
+  background: var(--white);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1)
+}
+.project-dropdown:focus {
+  outline: none;
+  border-color: var(--blue-edge);
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+}
+.accid-project-manager .btn {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 14px;
+  transition: all 0.3s ease
+}
+.accid-project-manager .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2)
+}
+.btn-new {
+  background: var(--green);
+  color: var(--white);
+}
+.btn-refresh {
+  background: var(--violet);
+  color: var(--white);
+}
+.btn-show {
+  background: #FC7D14;
+  color: var(--white);
+}
+/* Accordion */
+.project-accordion {
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1)
+}
+.accordion-header {
+  background: var(--off-white);
+  padding: 12px 15px;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--dk-light-grey);
+  transition: background 0.3s ease
+}
+.accordion-header:hover {
+  background: var(--light-grey)
+}
+.accordion-header.expanded {
+  background: var(--light-grey)
+}
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease
+}
+.accordion-content.expanded {
+  max-height: 500px
+}
+.accordion-icon {
+  transition: transform 0.3s ease
+}
+.accordion-icon.expanded {
+  transform: rotate(180deg)
+}
+/* Project Items */
+.project-item {
+background: var(--light-grey);
+  margin: 20px 20px 20px 14px;
+  padding: 10px 10px 10px 15px;
+  border-bottom: 1px solid #f0f0f0;
+   border-left: 4px solid var(--grey);
+  transition: background 0.3s ease;
+  border-radius:10px;
+  display: flex;
+  justify-content: space-between;
+}
+.project-item:last-child {
+  border-bottom: none
+}
+.project-item:hover,.project-item.current:hover {
+  background: var(--off-white)
+}
+.project-item.current {
+  background: var(--green-20pct);
+  border-left: 4px solid var(--green);
+  margin: 20px 20px 20px 14px;
+   padding: 10px 10px 10px 15px;
+}
+.project-header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    font-size: 1.5em;
+    flex-direction:column;
+}
+.project-name {
+  font-weight: bold;
+  color: #43444D
+}
+.project-name.current {
+  color: var(--green);
+}
+.project-actions {
+    display: flex;
+    gap: 6px;
+    max-width: 400px;
+    flex-direction: column; }
+
+.btn-small {
+  padding: 10px 12px;  font-size: 12px
+}
+
+.project-item .btn-export {
+  background: var(--blue);
+  color: var(--white);
+}
+.project-item  .btn-remove {
+  background: var(--pink);
+  color: var(--white);
+}
+.project-meta {
+  display: flex;
+  gap: 15px;
+  font-size:12px;
+  color: var(--dk-grey);
+  flex-wrap: wrap
+}
+.status-display {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: bold
+}
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .project-selector {
+    flex-direction: column;
+    align-items: stretch
+  }
+  .project-dropdown {
+    min-width: auto
+  }
+  .project-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px
+  }
+  .project-actions {
+    align-self: stretch
+  }
+  .btn-small {
+    flex: 1
+  }
+}
+
+/* Stack columns on screens smaller than 768px */
+
+/*
+oot {
+  --red: rgba(252, 43, 20,1);
+  --dk-red: rgba(176, 30, 14,1);
+
+  --yellow: rgba(255, 152, 0,1);
+  --yellow-50pct: rgba(255, 152, 0,.5);
+
+  --orange: rgba(245, 124, 0,1);
+  --orange-10pct: rgba(245, 124, 0,.1);
+
+  --blue: rgb(88, 110, 205);
+  --blue-10pct: rgba(88, 110, 205,.1);
+    --blue-70pct: rgba(88, 110, 205,.7);
+  --dk-blue: rgba(66, 89, 194,1);
+  --blue-edge: rgba(88, 146, 204,1);
+   --blk-blue: rgba(67, 68, 77,1);
+  --blue-shadow: 0 0 0 3px rgba(55, 68, 128, .2);
+
+  --teal: rgba(23, 162, 184,1);
+  --dk-teal: rgba(19, 132, 150,1);
+
+  --violet: rgba(111, 66, 193,1);
+  --violet-10pct: rgba(111, 66, 193,.1);
+  --dk-violet: rgba(86, 51, 150,1);
+
+  --green: rgba(40, 167, 69,1);
+  --dk-green: rgba(43, 99, 45,1);
+   --green-20pct: rgba(40, 167, 69,.2);
+
+  --pink: rgba(174, 76, 176,1);
+  --dk-pink: rgba(118, 51, 119,1);
+
+    --grey: rgba(108, 117, 125,1);
+  --dk-grey: rgba(90, 98, 104,1);
+
+  --light-grey: rgba(223, 223, 223,1);
+  --dk-light-grey: rgba(210, 210, 210,1);
+
+  --white: #ffffff;
+  --off-white: rgba(239, 239, 239,1);
+
+  --black: #000000;
+  --off-black: rgba(51, 51, 51,1);
+
+  --box-shadow-main: 0 10px 30px rgba(0,0,0,0.2);
+  --white-5pct-transp: rgba(255,255,255, .95)
+}
+/*
+:root {
+  --red: #FC2B14;
+  --dk-red: #B01E0E;
+
+  --yellow: #ff9800;
+
+  --orange: #f57c00;
+*/
+
+
+
+
+/*
+.topnav .accid-project-elements a.accid-project {
+  background: linear-gradient(2deg,rgba(66, 89, 194, 1) 20%, rgba(88, 110, 205, 1) 65%);
+  color: var(--off-white);
+  border: 1px solid var(--blue-edge);
+  border-bottom: 0;
+  text-align: center;
+  padding:7px 8px;
+  text-decoration: none;}
+*/
+
+/*
+#setup-terminal {
+  display: block;
+  position: relative;
+  z-index: 500;
+  top: 100px;
+  left: 50%;
+  padding: 20px;
+  width: 80%;
+  max-width: 85vw;
+  height: 800px;
+  overflow: auto;
+  margin: 0 auto;
+  text-align: left;
+  font-size: 1.25em;
+  font-weight: 700;
+  color: var(--blk-blue);
+  border: 1px solid var(--blue-edge);
+  border-radius: 10px;
+  box-shadow: var(--blue-shadow);
+  background-color: var(--off-white);
+  margin-bottom: 20px;
+  background: rgba(0,0,0,.5);
+}
+
+
+
+.wrap-terminal { display: block; position: relative; top: 20px; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5);  }
+*/
+
+
+
+/*
+input[type="radio"]:checked + label .project-type.standard-proj { color: pink; }
+input[type="radio"]:checked + label .project-type.react-proj { color: fuchsia; }
+*/
+
+
+/* TAKER PAGE */
+
+        .form-group {
+            margin: 15px 0;
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+
+
+     input[type="text"], select { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 5px 0; 
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.2);
+            color: #333333;
+            font-size: 16px;
+            backdrop-filter: blur(5px);
+        }
+        
+        input[type="text"]::placeholder {
+            color: rgba(0,0,0,0.4);
+        }
+        
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            background: rgba(255,255,255,0.3);
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+        
+          @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(0,255,0,0.5); }
+            50% { box-shadow: 0 0 20px rgba(0,255,0,0.8); }
+            100% { box-shadow: 0 0 5px rgba(0,255,0,0.5); }
+        }
+
+    .form-group {
+        margin-bottom: 1em;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .visible {
+        display: block;
+    }
+
+</style>
+
+<script>
+
+
+// ============================================================================
+// PROJECT MANAGER - SIMPLE & CLEAN
+// ============================================================================
+
+class SimpleProjectManager {
+    constructor() {
+        this.projects = [];
+        this.currentProject = null;
+        this.accordionExpanded = false;
+
+        this.init();
+    }
+
+    async init() {
+        console.log('🚀 Loading Project Manager...');
+        await this.loadProjects();
+        await this.detectCurrentProject();
+        this.render();
+    }
+
+    async loadProjects() {
+        try {
+            const response = await fetch('dashboard/private/accid_storage.json');
+            if (response.ok) {
+                const data = await response.json();
+                this.projects = data.projects || [];
+                this.showStatus(`✅ Loaded ${this.projects.length} projects`, 'success');
+            } else {
+                this.showStatus('No projects found. Create your first project!', 'info');
+            }
+        } catch (error) {
+            this.showStatus('Could not load projects', 'error');
+        }
+    }
+
+    async detectCurrentProject() {
+        try {
+            const response = await fetch('dashboard/private/.accid_blotter.json');
+            if (response.ok) {
+                const config = await response.json();
+                const currentName = config.DEV_PROJECT;
+                this.currentProject = this.projects.find(p => p.name === currentName);
+            }
+        } catch (error) {
+            console.log('No current project detected');
+        }
+    }
+
+    render() {
+        this.renderDropdown();
+        this.renderProjectList();
+    }
+
+    renderDropdown() {
+        const dropdown = document.getElementById('projectDropdown');
+        if (!dropdown) return;
+
+        dropdown.innerHTML = '<option value="">-- Select Project to Load --</option>';
+
+        const sorted = [...this.projects].sort((a, b) =>
+            new Date(b.lastModified) - new Date(a.lastModified)
+        );
+
+        sorted.forEach(project => {
+            const option = document.createElement('option');
+            option.value = project.name;
+            option.textContent = `${project.type === 'react' ? '⚛️' : '🌐'} ${project.name} (${this.formatDate(project.lastModified)})`;
+            dropdown.appendChild(option);
+        });
+
+        // Set current project as selected
+        if (this.currentProject) {
+            dropdown.value = this.currentProject.name;
+        }
+    }
+
+    renderProjectList() {
+        const titleDiv = document.getElementById('accordionTitle');
+        const contentDiv = document.getElementById('projectListContent');
+
+        if (titleDiv) {
+            titleDiv.textContent = `📂 All Projects (${this.projects.length})`;
+        }
+
+        if (!contentDiv) return;
+
+        if (this.projects.length === 0) {
+            contentDiv.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">No projects found.</div>';
+            return;
+        }
+
+        const sorted = [...this.projects].sort((a, b) =>
+            new Date(b.lastModified) - new Date(a.lastModified)
+        );
+
+        contentDiv.innerHTML = sorted.map(project => {
+            const isCurrent = this.currentProject && project.name === this.currentProject.name;
+
+            return `
+                <div class="project-item ${isCurrent ? 'current' : ''}">
+                    <div class="project-header">
+                           <div class="project-meta">
+                        <div>📅 ${this.formatDate(project.lastModified)}</div>
+                        <div>${project.type === 'react' ? '⚛️ React Project' : '🌐 HTML Project'}</div>
+                        <div>📝 ${project.description || 'No description'}</div>
+                    </div>
+
+                        <div class="project-name ${isCurrent ? 'current' : ''}">
+                            ${isCurrent ? '🚀' : '🟢'} ${project.name} ${project.type === 'react' ? '⚛️' : '🌐'} ${isCurrent ? '(CURRENT)' : ''}
+                        </div>
+
+                        </div>
+                         <div class="project-actions">
+                            <button class="btn btn-export btn-small" onclick="exportProject('${project.name}')">📦 Export</button>
+                            <button class="btn btn-remove btn-small" onclick="removeProject('${project.name}')">🗑️ Remove</button>
+                        </div>
+
+
+                </div>
+            `;
+        }).join('');
+    }
+
+    formatDate(dateString) {
+        if (!dateString) return 'Unknown';
+        try {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffDays = Math.ceil((now - date) / (1000 * 60 * 60 * 24));
+
+            if (diffDays === 1) return 'Today';
+            if (diffDays === 2) return 'Yesterday';
+            if (diffDays <= 7) return `${diffDays - 1} days ago`;
+
+            return date.toLocaleDateString();
+        } catch {
+            return dateString;
+        }
+    }
+
+    showStatus(message, type = 'info') {
+        const status = document.getElementById('projectStatus');
+        if (!status) return;
+
+        status.style.display = 'block';
+        status.textContent = message;
+        status.className = `status-display status-${type}`;
+
+        if (type !== 'error') {
+            setTimeout(() => status.style.display = 'none', 4000);
+        }
+    }
+}
+
+// ============================================================================
+// GLOBAL FUNCTIONS
+// ============================================================================
+
+let projectManager;
+
+// Initialize when page loads (MODIFY YOUR EXISTING DOMContentLoaded)
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Initializing ACCID with Project Manager...');
+
+    // Initialize project manager
+    projectManager = new SimpleProjectManager();
+
+    // Your existing initialization code...
+    loadExistingConfig();
+    attachFormHandler();
+    // ... etc
+});
+
+// Handle dropdown change - THE MAGIC!
+async function handleProjectChange() {
+    const dropdown = document.getElementById('projectDropdown');
+    const DEV_PROJECT = dropdown.value;
+
+    if (!DEV_PROJECT) return;
+
+    try {
+        projectManager.showStatus(`Loading ${DEV_PROJECT}...`, 'info');
+
+        // Load project config directly from archived blotter
+        const response = await fetch(`dashboard/private/accid_storage/${DEV_PROJECT}_accid_blotter.json`);
+        if (!response.ok) throw new Error('Config not found');
+
+        const config = await response.json();
+
+        // Use your existing form population function
+        populateFormFromLoadedConfig(config);
+
+        projectManager.showStatus(`✅ Loaded ${DEV_PROJECT} into form!`, 'success');
+
+        // Update highlighting
+        projectManager.currentProject = projectManager.projects.find(p => p.name === DEV_PROJECT);
+        projectManager.renderProjectList();
+
+    } catch (error) {
+        projectManager.showStatus(`❌ Failed to load ${DEV_PROJECT}`, 'error');
+        dropdown.value = '';
+    }
+}
+
+
+// Enhanced createNewProject function (REPLACE YOUR EXISTING ONE)
+function createNewProject() {
+    const dropdown = document.getElementById('projectDropdown');
+    dropdown.value = '';
+
+    // Use enhanced clear form function
+    clearForm(); // This now clears both form AND saved data
+    
+    // Reset project type to default
+    if (typeof selectPROJECT_TYPE === 'function') {
+        selectPROJECT_TYPE('standard');
+    }
+
+    projectManager.currentProject = null;
+    projectManager.renderProjectList();
+    projectManager.showStatus('🆕 Form cleared for new project', 'info');
+    
+    // Hide progress indicator for fresh start
+    const progressDiv = document.getElementById('formProgress');
+    if (progressDiv) {
+        progressDiv.style.display = 'none';
+    }
+}
+
+// Refresh projects
+async function refreshProjects() {
+    await projectManager.loadProjects();
+    await projectManager.detectCurrentProject();
+    projectManager.render();
+}
+
+// Toggle project list
+function toggleProjectList() {
+    const header = document.querySelector('.accordion-header');
+    const content = document.getElementById('accordionContent');
+    const icon = document.getElementById('accordionIcon');
+    const btn = document.querySelector('.btn-show');
+
+    projectManager.accordionExpanded = !projectManager.accordionExpanded;
+
+    if (projectManager.accordionExpanded) {
+        header.classList.add('expanded');
+        content.classList.add('expanded');
+        icon.classList.add('expanded');
+        btn.textContent = '📊 Hide All';
+    } else {
+        header.classList.remove('expanded');
+        content.classList.remove('expanded');
+        icon.classList.remove('expanded');
+        btn.textContent = '📊 Show All';
+    }
+}
+
+// Export project (placeholder - implement with your server API)
+async function exportProject(projectName) {
+    projectManager.showStatus(`📦 Export ${projectName} - implement with your API`, 'info');
+    // TODO: Implement with your /api/export-project endpoint
+}
+
+// Remove project (placeholder - implement with your server API)
+async function removeProject(projectName) {
+    if (confirm(`Remove "${projectName}"?`)) {
+        projectManager.showStatus(`🗑️ Remove ${projectName} - implement with your API`, 'info');
+        // TODO: Implement with your /api/remove-project endpoint
+    }
+}
+
+</script>
+</head>
+<body>
+
+
+
+
+<!-- PROJECT MANAGER COMPONENT -->
+  <div id="accid-project-manager-console" class="accid-project-manager"> <h3 style="color: #1976D2; margin-bottom: 15px;">📁 Project Manager</h3>
+  <!-- Simple Dropdown + Buttons -->
+  <div class="project-selector">
+    <select id="projectDropdown" class="project-dropdown" onchange="handleProjectChange()">
+      <option value="">-- Select Project to Load --</option>
+    </select>
+   
+    <button type="button"  class="btn btn-refresh" onclick="refreshProjects()">🔄 Refresh</button>
+    <button type="button"  class="btn btn-show" onclick="toggleProjectList()">📊 Show All</button>
+  </div>
+
+        <div class="actions">
+            <a href="/" class="btn btn-primary">➕ Create New Project</a>
+    <button onclick="switchToSection('export')" class="btn btn-warning">📦 Export</button>
+    <button onclick="switchToSection('switch')" class="btn btn-primary">🔄 Switch</button>
+    <button onclick="switchToSection('remove')" class="btn btn-danger">🗑️ Remove</button>
+    <button onclick="switchToSection('deploy')" class="btn btn-success">🚀 Deploy</button>
+
+    <!--button onclick="deployAllProjects()" class="btn btn-success">🚀 Deploy All</button-->
+    <a href="/validation" class="btn btn-warning">🔍 System Validation</a>
+
+</div>
+
+
+  <!-- Collapsible Project List -->
+  <div class="project-accordion">
+    <div class="accordion-header" onclick="toggleProjectList()"
+      
+        <div id="accordionTitle" style="font-weight: bold;">📂 All Projects (0)</div>
+      <div id="accordionIcon" class="accordion-icon">▼</div>
+    </div>
+    <div id="accordionContent" class="accordion-content">
+      <div id="projectListContent"><!-- Projects populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+  <!-- Status Display -->
+  <div id="projectStatus" class="status-display" style="display: none;"></div>
+</div>
+
+
+
+<!-- ****** END PROJECT MANAGEMENT SECTION *********-->
+
+
+
+
+
+<script>
+        // ===== ENHANCED UTILITY FUNCTIONS =====
+        function setFieldValue(elementId, value, force = false) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                // Only set if field is empty OR force is true
+                if (!element.value.trim() || force) {
+                    element.value = value;
+                    console.log(`✅ Set ${elementId} = ${value}`);
+                } else {
+                    console.log(`⏭️ Skipped ${elementId} (has user value: "${element.value}")`);
+                }
+            } else {
+                console.warn(`❌ Element not found: ${elementId}`);
+            }
+        }
+
+        function setSelectValue(elementId, value) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.value = value;
+                element.dispatchEvent(new Event('change', { bubbles: true }));
+                console.log(`✅ Set select ${elementId} = ${value}`);
+            } else {
+                console.warn(`❌ Select element not found: ${elementId}`);
+            }
+        }
+
+
+        function showStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            if (status) {
+                status.textContent = message;
+                status.className = `status ${type}`;
+                status.style.display = 'block';
+
+                if (type !== 'error') {
+                    setTimeout(() => status.style.display = 'none', 4000);
+                }
+            }
+            console.log(`📊 ${type.toUpperCase()}: ${message}`);
+        }
+
+
+        // ===== CONFIG LOADER (EXAMPLE) =====
+        function loadConfigValue(key, defaultValue = '') {
+            // This checks config first, then form field, then default
+            if (window.currentConfig && window.currentConfig[key]) {
+                return window.currentConfig[key];
+            }
+
+            const fieldValue = document.getElementById(key)?.value;
+            if (fieldValue && fieldValue.trim()) {
+                return fieldValue.trim();
+            }
+
+            return defaultValue;
+        }
+
+        // ===== ENHANCED APPLY CONFIG TO FORM =====
+function applyConfigToForm(config) {
+    console.log('📥 Applying config to form:', config);
+    window.currentConfig = config;
+
+    // Apply regular fields
+    Object.keys(config).forEach(key => {
+        // Skip special fields that need custom handling
+        if (key === 'PROJECT_TYPE' || key === 'customFields') return;
+        
+        setFieldValue(key, config[key], true);
+    });
+
+    // Handle PROJECT_TYPE radio buttons specially
+    if (config.PROJECT_TYPE) {
+        const projType = config.PROJECT_TYPE;
+        const radio = document.getElementById(`proj-${projType}`);
+        if (radio) {
+            radio.checked = true;
+            selectPROJECT_TYPE(projType); // This handles the visual UI
+        }
+    }
+
+    // Handle custom fields if they exist
+    if (config.customFields && config.customFields.length > 0) {
+        populateCustomFields(config.customFields);
+    }
+
+    // Trigger git remote parsing if field exists
+    const gitRemoteField = document.getElementById('GITLAB_REMOTE');
+    if (gitRemoteField && gitRemoteField.value) {
+        gitRemoteField.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    showStatus('✅ Config loaded and applied to form', 'success');
+}
+
+// Keep these custom field functions
+function populateCustomFields(customFields) {
+    console.log('📝 Populating custom fields:', customFields);
+    
+    const container = document.getElementById('custom-fields-container');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    customFields.forEach((field, index) => {
+        addCustomField(field.name, field.value);
+    });
+}
+
+function addCustomField(name = '', value = '') {
+    const container = document.getElementById('custom-fields-container');
+    if (!container) return;
+
+    const fieldIndex = container.children.length;
+    const fieldDiv = document.createElement('div');
+    fieldDiv.className = 'custom-field-row';
+    fieldDiv.innerHTML = `
+        <div class="form-grid">
+            <div class="form-group">
+                <input type="text" name="customField_${fieldIndex}_name" 
+                       placeholder="Field name" value="${name}" class="custom-field-name">
+            </div>
+            <div class="form-group">
+                <input type="text" name="customField_${fieldIndex}_value" 
+                       placeholder="Field value" value="${value}" class="custom-field-value">
+            </div>
+            <div class="form-group">
+                <button type="button" onclick="removeCustomField(this)" class="btn btn-remove">
+                    ❌ Remove
+                </button>
+            </div>
+        </div>
+    `;
+    container.appendChild(fieldDiv);
+}
+
+function removeCustomField(button) {
+    const fieldRow = button.closest('.custom-field-row');
+    if (fieldRow) fieldRow.remove();
+}
+
+</script>
+
+
+
+
+
+<script>
+// Progressive Form System
+class ProgressiveForm {
+    constructor() {
+        this.progress = 0;
+        this.totalFields = 0;
+        this.completedFields = 0;
+        this.autoSaveTimer = null;
+        this.init();
+    }
+
+    init() {
+        console.log('🎯 Initializing Progressive Form...');
+        this.setupAutoSave();
+        this.setupProgressTracking();
+        this.showProgress();
+    }
+
+    setupAutoSave() {
+        const form = document.getElementById('configForm');
+        if (!form) return;
+
+        // Auto-save on input changes
+        form.addEventListener('input', (e) => {
+            clearTimeout(this.autoSaveTimer);
+            this.autoSaveTimer = setTimeout(() => {
+                this.autoSaveField(e.target);
+            }, 1000);
+        });
+
+        // Auto-save on select changes
+        form.addEventListener('change', (e) => {
+            this.autoSaveField(e.target);
+        });
+    }
+
+    autoSaveField(field) {
+        if (!field.name || !field.value) return;
+
+        // Save to localStorage
+        localStorage.setItem(`accid_${field.name}`, field.value);
+        
+        // Visual feedback
+        field.classList.add('auto-saved');
+        setTimeout(() => field.classList.remove('auto-saved'), 2000);
+        
+        this.updateProgress();
+        console.log(`💾 Auto-saved: ${field.name} = ${field.value}`);
+    }
+
+    setupProgressTracking() {
+        const requiredFields = ['PROJECT_NAME', 'PROJECT_TYPE', 'GITLAB_USER'];
+        this.totalFields = requiredFields.length;
+    }
+
+    updateProgress() {
+        const form = document.getElementById('configForm');
+        const formData = new FormData(form);
+        let completed = 0;
+
+        // Count completed required fields
+        if (formData.get('PROJECT_NAME')) completed++;
+        if (formData.get('PROJECT_TYPE')) completed++;
+        if (formData.get('GITLAB_USER')) completed++;
+
+        this.completedFields = completed;
+        this.progress = Math.round((completed / this.totalFields) * 100);
+        
+        this.showProgress();
+    }
+
+    showProgress() {
+        const progressDiv = document.getElementById('formProgress');
+        const progressText = document.getElementById('progressText');
+        const progressFill = document.getElementById('progressFill');
+        
+        if (this.progress > 0) {
+            progressDiv.style.display = 'block';
+            progressText.textContent = `Form Progress: ${this.progress}%`;
+            progressFill.style.width = `${this.progress}%`;
+        }
+    }
+}
+
+// Initialize progressive form
+let progressiveForm;
+document.addEventListener('DOMContentLoaded', function() {
+    progressiveForm = new ProgressiveForm();
+});
+
+</script>
+<script>
+/*
+// Auto-restore saved form data
+function restoreSavedFormData() {
+    console.log('🔄 Restoring saved form data...');
+    
+    const form = document.getElementById('configForm');
+    if (!form) return;
+    
+    const inputs = form.querySelectorAll('input, select, textarea');
+    let restoredCount = 0;
+    
+    inputs.forEach(input => {
+        if (!input.name) return;
+        
+        const savedValue = localStorage.getItem(`accid_${input.name}`);
+        if (savedValue && !input.value) {
+            input.value = savedValue;
+            input.classList.add('auto-saved');
+            setTimeout(() => input.classList.remove('auto-saved'), 3000);
+            restoredCount++;
+        }
+    });
+    
+    if (restoredCount > 0) {
+        console.log(`✅ Restored ${restoredCount} saved fields`);
+        // Update progress after restoring
+        if (window.progressiveForm) {
+            progressiveForm.updateProgress();
+        }
+    }
+}
+
+// Add to your existing DOMContentLoaded event
+document.addEventListener('DOMContentLoaded', function() {
+    // Your existing initialization code...
+    
+    // Add this line:
+    setTimeout(restoreSavedFormData, 500); // Small delay to ensure form is ready
+});
+*/
+</script>
+
+    <script>
+        // Progressive Form Hiding System
+function initializeProgressiveForm() {
+    console.log('🎯 Initializing progressive form hiding...');
+    
+    // Hide all advanced sections initially
+    hideAllAdvancedSections();
+    
+    // Show only basic project info
+    showBasicProjectInfo();
+    
+    // Setup field watchers
+    setupProgressiveReveal();
+}
+function hideAllAdvancedSections() {
+    // Hide the actual sections from your form
+    const sectionsToHide = [
+        '',  // Your standard project section
+        '',     // Your React project section  
+        // Add any other sections you want hidden initially
+    ];
+    
+    sectionsToHide.forEach(sectionId => {
+        const section = document.getElementById(sectionId);
+        if (section) {
+            section.style.display = 'none';
+            console.log(`✅ Hid section: ${sectionId}`);
+        } else {
+            console.log(`❌ Section not found: ${sectionId}`);
+        }
+    });
+}
+
+function showBasicProjectInfo() {
+    // Keep the project type selection visible
+    const projectTypeSection = document.querySelector('.project-type-selection');
+    if (projectTypeSection) {
+        projectTypeSection.style.display = 'block';
+    }
+}
+
+function setupProgressiveReveal() {
+    // Watch for project type selection
+    const projectTypeInputs = document.querySelectorAll('input[name="PROJECT_TYPE"]');
+    projectTypeInputs.forEach(input => {
+        input.addEventListener('change', handleProjectTypeChange);
+    });
+    
+    // Watch for project name
+    const projectNameInput = document.getElementById('PROJECT_NAME');
+    if (projectNameInput) {
+        projectNameInput.addEventListener('input', handleProjectNameChange);
+    }
+}
+
+function handleProjectTypeChange() {
+    const selectedType = document.querySelector('input[name="PROJECT_TYPE"]:checked')?.value;
+    
+    if (selectedType === 'react') {
+        document.getElementById('reactFields')?.style.setProperty('display', 'block');
+        document.getElementById('standardFields')?.style.setProperty('display', 'none');
+    } else if (selectedType === 'standard') {
+        document.getElementById('standardFields')?.style.setProperty('display', 'block');
+        document.getElementById('reactFields')?.style.setProperty('display', 'none');
+    }
+    
+    // Show integration toggles after project type is selected
+    showIntegrationToggles();
+}
+
+function handleProjectNameChange() {
+    const projectName = document.getElementById('PROJECT_NAME')?.value;
+    if (projectName && projectName.length > 2) {
+        showIntegrationToggles();
+    }
+}
+
+function showIntegrationToggles() {
+    // Show GitLab and localhost sections
+    document.getElementById('gitlabFields')?.style.setProperty('display', 'block');
+    document.getElementById('localhostFields')?.style.setProperty('display', 'block');
+}
+
+// Add to your existing DOMContentLoaded
+document.addEventListener('DOMContentLoaded', function() {
+    // Your existing code...
+    
+    // Add this:
+    setTimeout(initializeProgressiveForm, 100);
+});
+    </script>
+
+
+<script>
+/* send basic form data to accid_drop.py */
+function openACCIDdrop(event) {
+    if (event) {
+        event.preventDefault();
+    }
+    
+    console.log("🚀 Basic form submission test...");
+    
+    const PROJECT_NAME = document.getElementById('PROJECT_NAME')?.value;
+    const PROJECT_TYPE = document.querySelector('input[name="PROJECT_TYPE"]:checked')?.value;
+    
+    if (!PROJECT_NAME) {
+        alert('Please enter a project name');
+        return;
+    }
+    
+    if (!PROJECT_TYPE) {
+        alert('Please select React or Standard');
+        return;
+    }
+    
+    const configData = {
+        PROJECT_NAME: PROJECT_NAME,
+        PROJECT_TYPE: PROJECT_TYPE
+    };
+    
+    console.log("📋 Sending to accid_drop:", configData);
+    
+    fetch('http://localhost:9848/accid_drop', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(configData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log("✅ accid_drop response:", data);
+    })
+    .catch(error => {
+        console.error("❌ Error:", error);
+    });
+}
+
+</script>
+</body></html>

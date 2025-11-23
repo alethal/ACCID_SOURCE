@@ -1,0 +1,121 @@
+<!-- ACCID Admin Panel: Hello World Editor -->
+<div id="hello-world-admin-panel" style="margin: 2rem 0; padding: 2rem; background: #28a745; color: white; border-radius: 8px;">
+    <h2>👋 Hello World Editor</h2>
+    <p>Edit the text that appears in the frontend hello world module:</p>
+
+    <div style="margin: 1.5rem 0;">
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Module Title:</label>
+        <input type="text" id="hello-title" value="🎉 Hello Site Builder!"
+               style="width: 100%; padding: 0.5rem; border: none; border-radius: 4px; color: #333; font-size: 1.1rem;"
+               placeholder="Enter module title">
+    </div>
+
+    <div style="margin: 1.5rem 0;">
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Module Description:</label>
+        <textarea id="hello-description" rows="3"
+                  style="width: 100%; padding: 0.5rem; border: none; border-radius: 4px; color: #333; resize: vertical;"
+                  placeholder="Enter module description">This is a test site module that can be dynamically added or removed from your gallery pages.</textarea>
+    </div>
+
+    <div style="margin: 1.5rem 0;">
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Button Text:</label>
+        <input type="text" id="hello-button" value="Test Module"
+               style="width: 100%; padding: 0.5rem; border: none; border-radius: 4px; color: #333;"
+               placeholder="Enter button text">
+    </div>
+
+    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.3);">
+        <button onclick="helloWorldAdmin.updateFrontend()"
+                style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; margin-right: 1rem;">
+            📡 Update Frontend
+        </button>
+        <button onclick="helloWorldAdmin.resetToDefaults()"
+                style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer;">
+            🔄 Reset to Defaults
+        </button>
+        <span id="hello-admin-status" style="margin-left: 1rem; font-size: 0.9rem; opacity: 0.8;"></span>
+    </div>
+</div>
+
+<script id="hello-world-admin-script">
+(function(){
+    console.log('✅ Hello World Admin module loaded successfully!');
+
+    window.helloWorldAdmin = {
+        updateFrontend: function() {
+            const title = document.getElementById('hello-title').value;
+            const description = document.getElementById('hello-description').value;
+            const buttonText = document.getElementById('hello-button').value;
+
+            // Store in localStorage for the frontend to pick up
+            const helloData = {
+                title: title,
+                description: description,
+                buttonText: buttonText,
+                lastUpdated: new Date().toISOString()
+            };
+
+            localStorage.setItem('accid_hello_world_data', JSON.stringify(helloData));
+
+            // Try to update frontend directly if module system is available
+            if (window.parent && window.parent.AccidModules) {
+                window.parent.AccidModules.reloadModules();
+            }
+
+            this.updateStatus('Frontend updated! ✅');
+            console.log('Hello World data updated:', helloData);
+        },
+
+        resetToDefaults: function() {
+            document.getElementById('hello-title').value = '🎉 Hello Site Builder!';
+            document.getElementById('hello-description').value = 'This is a test site module that can be dynamically added or removed from your gallery pages.';
+            document.getElementById('hello-button').value = 'Test Module';
+
+            this.updateFrontend();
+            this.updateStatus('Reset to defaults ✅');
+        },
+
+        updateStatus: function(message) {
+            const status = document.getElementById('hello-admin-status');
+            if (status) {
+                status.textContent = message;
+                setTimeout(() => {
+                    status.textContent = '';
+                }, 3000);
+            }
+        },
+
+        loadSavedData: function() {
+            try {
+                const saved = localStorage.getItem('accid_hello_world_data');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    document.getElementById('hello-title').value = data.title || '';
+                    document.getElementById('hello-description').value = data.description || '';
+                    document.getElementById('hello-button').value = data.buttonText || '';
+                }
+            } catch (err) {
+                console.warn('Could not load saved hello world data:', err);
+            }
+        }
+    };
+
+    // Load saved data when module loads
+    helloWorldAdmin.loadSavedData();
+
+    // Auto-save on input changes
+    ['hello-title', 'hello-description', 'hello-button'].forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.addEventListener('input', () => {
+                // Debounced auto-save
+                clearTimeout(element.saveTimeout);
+                element.saveTimeout = setTimeout(() => {
+                    helloWorldAdmin.updateFrontend();
+                }, 1000);
+            });
+        }
+    });
+})();
+</script>
+<!-- END ACCID Admin Panel: Hello World Editor -->

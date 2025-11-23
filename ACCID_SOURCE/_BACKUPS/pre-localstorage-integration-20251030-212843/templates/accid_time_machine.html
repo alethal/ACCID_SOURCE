@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCID System Time Machine</title>
+    <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+    <link rel="stylesheet" href="/static/css/accid-time-machine.css">
+    <style>
+        .system-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+        .system-highlight {
+            border-left: 4px solid #667eea;
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.05) 0%, transparent 100%);
+        }
+        .snapshot-item {
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+        }
+        .snapshot-meta {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+        }
+        .file-change {
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            border-radius: 4px;
+            font-family: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+            font-size: 0.9rem;
+        }
+        .file-added { background: #d4f6d4; border-left: 4px solid #28a745; }
+        .file-removed { background: #f6d4d4; border-left: 4px solid #dc3545; }
+        .file-modified { background: #fff3cd; border-left: 4px solid #ffc107; }
+    </style>
+</head>
+<body id="systemTimeMachinePage">
+    <!-- Header Include -->
+    <div id="header-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+    (function(){
+        const ensureOnce = () => {
+            const mount = document.getElementById('header-mount');
+            if (!mount || mount.dataset.loaded) return;
+            fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+                .then(r => r.ok ? r.text() : '')
+                .then(html => {
+                    if (!html) return;
+                    mount.innerHTML = html;
+                    mount.dataset.loaded = '1';
+                    if (!document.getElementById('accid-header-css')) {
+                        const link = document.createElement('link');
+                        link.id = 'accid-header-css';
+                        link.rel = 'stylesheet';
+                        link.href = '/static/components/header_logo_nav.css';
+                        document.head.appendChild(link);
+                    }
+                })
+                .catch(()=>{});
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', ensureOnce);
+        } else {
+            ensureOnce();
+        }
+    })();
+    </script>
+
+    <h1>🕰️ <span>A.C.C.I.D. System Time Machine  </span> <div class="system-badge">SYSTEM-WIDE</div></h1>
+
+    <div class="container">
+        <details>
+            <summary class="center">CLI Time Machine Integration <span class="linklook">(click for commands)</span></summary>
+            <div class="details-content">
+                <pre><code>python change_tracker_internal_v1.py
+🕰️  ACCID TIME MACHINE (System Mode)
+===================
+Choose: (s)napshot, (c)ompare, (a)uto-track, (t)ime-machine, (g)uided, (l)ist: g
+
+🎯 SYSTEM-WIDE WORKFLOWS
+========================
+1. Take system snapshot
+2. Compare system changes
+3. View system reports
+4. System rollback
+
+Select workflow (1-4): 1
+
+📸 System snapshot created: system_20250912_143022
+   📁 Files tracked: 47 (app.py, templates/, static/, utilities.py, etc.)
+✅ System snapshot saved</code></pre>
+            </div>
+        </details>
+
+        <div class="card system-highlight">
+            <h3>System-Wide Code Change Tracking</h3>
+            <p style="color: #6c757d; margin-bottom: 1rem;">
+                Track changes across the entire ACCID platform - core Python files, templates, static assets, and configuration.
+            </p>
+<p style="color: #333; font-size: 0.85rem; font-weight: bold; margin: 1rem 0;">
+    Change tracking and backups are stored locally on your machine for security <em>(no remote keys needed)</em>. These files are excluded from git as they can grow large over time. You have full control - modify .gitignore if you want to version them.</p>
+            <div class="row">
+                <button id="system-snapshot" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    📸 Take System Snapshot
+                </button>
+
+                <button id="view-all-snapshots" style="background:#6366f1; color:#fff;">📋 View All Snapshots </button>
+            </div>
+
+            <div class="row">
+                <button id="system-compare" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🔍 Compare Last Two</button>
+
+            </div>
+
+            <div class="row">
+                <button id="system-save-report" style="background:#10b981; color:#fff;">💾 Generate Report</button>
+
+            </div>
+
+            <div class="row">
+                <button id="system-prune" style="background:#9435dc; color:#fff;">✂️ Prune Snapshots</button>
+            </div>
+
+            <div class="row">
+                <button id="system-undo" style="background:#ef4444; color:#fff; display:none;">↩️ Undo Last Restore</button>
+            </div>
+
+            <div id="system-status" class="muted" style="margin-top: 1rem; padding: 0.75rem; background: #f8f9fa; border-radius: 4px;">
+                Loading system status...
+            </div>
+
+            <div id="system-results" class="muted" style="margin-top: 0.5rem;"></div>
+            <div id="system-content" style="margin-top: 1rem;"></div>
+            <div id="system-snapshots-list" style="margin-top: 1rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global state for undo functionality
+        let lastRestoredPath = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSystemStatus();
+            refreshSystemSnapshotList();
+
+            // System-specific event listeners
+            document.getElementById('system-snapshot').addEventListener('click', takeSystemSnapshot);
+            document.getElementById('system-compare').addEventListener('click', compareSystemSnapshots);
+            document.getElementById('system-prune').addEventListener('click', pruneSystemSnapshots);
+            document.getElementById('system-save-report').addEventListener('click', generateSystemReport);
+            document.getElementById('view-all-snapshots').addEventListener('click', viewAllSnapshots);
+            document.getElementById('system-undo').addEventListener('click', systemUndoRestore);
+        });
+
+        async function loadSystemStatus() {
+            try {
+                const response = await fetch('/api/accid/time-machine/snapshots');
+                const result = await response.json();
+
+                if (response.ok && result.snapshots) {
+                    const snapshots = result.snapshots;
+                    const reports = result.reports || [];
+
+                    let statusHtml = `📊 <strong>System Status:</strong> `;
+                    statusHtml += `${snapshots.length} snapshots`;
+                    if (snapshots.length > 0) {
+                        const latest = snapshots[0];
+                        statusHtml += ` • Latest: ${latest.session || latest.id} (${latest.files_count} files)`;
+                        statusHtml += ` • ${new Date(latest.timestamp).toLocaleString()}`;
+                    }
+                    if (reports.length > 0) {
+                        statusHtml += ` • ${reports.length} reports available`;
+                    }
+
+                    document.getElementById('system-status').innerHTML = statusHtml;
+                } else {
+                    document.getElementById('system-status').innerHTML = '📊 <strong>System Status:</strong> No snapshots available';
+                }
+            } catch (error) {
+                document.getElementById('system-status').innerHTML = '❌ Error loading system status';
+            }
+        }
+
+        async function takeSystemSnapshot() {
+            const label = prompt('Enter system snapshot label (e.g., "before-deployment", "feature-complete"):');
+            if (!label || !label.trim()) {
+                showResult('❌ Snapshot label is required');
+                return;
+            }
+
+            const cleanLabel = label.trim().replace(/[^a-zA-Z0-9-_]/g, '-');
+            const button = document.getElementById('system-snapshot');
+            setButtonLoading(button, 'Taking system snapshot...');
+
+            try {
+                const response = await fetch('/api/accid/time-machine/snapshot', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `label=${cleanLabel}`
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showResult(`✅ System snapshot "${cleanLabel}" created (${result.files_tracked} files tracked)`);
+                    loadSystemStatus();
+                } else {
+                    showResult(`❌ Error: ${result.error || 'Failed to take system snapshot'}`);
+                }
+            } catch (error) {
+                showResult(`❌ Network error: ${error.message}`);
+            }
+
+            resetButton(button, '📸 Take System Snapshot');
+        }
+
+        async function compareSystemSnapshots() {
+            const button = document.getElementById('system-compare');
+            setButtonLoading(button, 'Analyzing system changes...');
+
+            try {
+                    const response = await fetch('/api/accid/time-machine/compare-last-two', {
+                        method: 'POST'  // Add this line
+                    });
+                    const result = await response.json();
+
+                if (response.ok) {
+                    showResult(`🔍 System comparison: ${result.before} → ${result.after}`);
+                    displaySystemChanges(result);
+                } else {
+                    showResult(`❌ Error: ${result.error || 'Failed to compare system snapshots'}`);
+                }
+            } catch (error) {
+                showResult(`❌ Network error: ${error.message}`);
+            }
+
+            resetButton(button, '🔍 Compare Last Two');
+        }
+
+        function displaySystemChanges(result) {
+            const contentDiv = document.getElementById('system-content');
+
+            const totalChanges = (result.added?.length || 0) + (result.removed?.length || 0) + (result.modified?.length || 0);
+
+            if (totalChanges === 0) {
+                contentDiv.innerHTML = '<div style="text-align: center; padding: 2rem; color: #6c757d;">✅ No changes detected between system snapshots</div>';
+                return;
+            }
+
+            let html = `<div style="background: white; border-radius: 8px; padding: 1.5rem; border: 1px solid #e9ecef;">`;
+            html += `<h4 style="margin-bottom: 1rem; color: #495057;">📋 System Changes Summary</h4>`;
+
+
+            if (result.added?.length > 0) {
+                html += `<h5 style="color: #28a745; margin: 1rem 0 0.5rem 0;">➕ Added Files (${result.added.length})</h5>`;
+                result.added.forEach(path => {
+                    html += `<div class="file-change file-added">+ ${path}</div>`;
+                });
+            }
+
+            if (result.removed?.length > 0) {
+                html += `<h5 style="color: #dc3545; margin: 1rem 0 0.5rem 0;">➖ Removed Files (${result.removed.length})</h5>`;
+                result.removed.forEach(path => {
+                    html += `<div class="file-change file-removed">- ${path}</div>`;
+                });
+            }
+
+            if (result.modified_details?.length > 0) {
+                html += `<h5 style="margin: 1.5rem 0 0.5rem 0;">📊 Detailed Changes</h5>`;
+                result.modified_details.forEach(detail => {
+                    const encodedPath = encodeURIComponent(detail.path);
+                    const diffUrl = `/api/accid/time-machine/diff-file?before=${result.before}&after=${result.after}&path=${encodedPath}`;
+
+                    html += `<div style="padding: 0.75rem; margin: 0.25rem 0; background: #f8f9fa; border-radius: 4px; font-family: monospace; font-size: 0.85rem; border: 1px solid #dee2e6;">`;
+                    html += `<a href="${diffUrl}" target="_blank" style="text-decoration: none; color: #495057;"><strong>${detail.path}</strong></a><br>`;
+                    html += `<span style="color: #28a745;">+${detail.added}</span> `;
+                    html += `<span style="color: #dc3545;">-${detail.removed}</span> `;
+                    html += `<span style="color: #6c757d;">(${detail.hunks} hunks)</span>`;
+                    html += `<div style="margin-top: 0.5rem;">`;
+                    html += ` <a href="${diffUrl}" target="_blank" style="color: #0066cc; font-size: 0.8rem; margin-right: 1rem;">View Diff</a>`;
+                    html += ` <button onclick="systemRestoreFile('${result.before}', '${encodedPath}')" style="background: #0ea5e9; color: white; border: none; padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">⏪ Restore from ${result.before}</button>`;
+                    html += `</div>`;
+                    html += `</div>`;
+                });
+            }
+
+            // Add restore buttons for removed files
+            if (result.removed?.length > 0) {
+                html += `<h5 style="color: #dc3545; margin: 1rem 0 0.5rem 0; margin-top: 1.5rem;">⚠️ Restore Removed Files</h5>`;
+                result.removed.forEach(path => {
+                    const encodedPath = encodeURIComponent(path);
+                    html += `<div style="padding: 0.5rem; margin: 0.25rem 0; background: #fff5f5; border-radius: 4px; border-left: 4px solid #dc3545;">`;
+                    html += `<span style="font-family: monospace;">${path}</span>`;
+                    html += ` <button onclick="systemRestoreFile('${result.before}', '${encodedPath}')" style="background: #ef4444; color: white; border: none; padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; margin-left: 0.5rem;">↩️ Restore</button>`;
+                    html += `</div>`;
+                });
+            }
+
+            html += '</div>';
+            contentDiv.innerHTML = html;
+        }
+
+
+        /* ROUND 1
+        function displaySystemChanges(result) {
+            const contentDiv = document.getElementById('system-content');
+
+            const totalChanges = (result.added?.length || 0) + (result.removed?.length || 0) + (result.modified?.length || 0);
+
+            if (totalChanges === 0) {
+                contentDiv.innerHTML = '<div style="text-align: center; padding: 2rem; color: #6c757d;">✅ No changes detected between system snapshots</div>';
+                return;
+            }
+
+            let html = `<div style="background: white; border-radius: 8px; padding: 1.5rem; border: 1px solid #e9ecef;">`;
+            html += `<h4 style="margin-bottom: 1rem; color: #495057;">📋 System Changes Summary</h4>`;
+
+            if (result.added?.length > 0) {
+                html += `<h5 style="color: #28a745; margin: 1rem 0 0.5rem 0;">➕ Added Files (${result.added.length})</h5>`;
+                result.added.forEach(path => {
+                    html += `<div class="file-change file-added">+ ${path}</div>`;
+                });
+            }
+
+            if (result.removed?.length > 0) {
+                html += `<h5 style="color: #dc3545; margin: 1rem 0 0.5rem 0;">➖ Removed Files (${result.removed.length})</h5>`;
+                result.removed.forEach(path => {
+                    html += `<div class="file-change file-removed">- ${path}</div>`;
+                });
+            }
+
+            if (result.modified?.length > 0) {
+                html += `<h5 style="color: #ffc107; margin: 1rem 0 0.5rem 0;">📝 Modified Files (${result.modified.length})</h5>`;
+                result.modified.forEach(path => {
+                    html += `<div class="file-change file-modified">~ ${path}</div>`;
+                });
+            }
+
+            if (result.modified_details?.length > 0) {
+                html += `<h5 style="margin: 1.5rem 0 0.5rem 0;">📊 Detailed Changes</h5>`;
+                result.modified_details.forEach(detail => {
+                    html += `<div style="padding: 0.5rem; margin: 0.25rem 0; background: #f8f9fa; border-radius: 4px; font-family: monospace; font-size: 0.85rem;">`;
+                    html += `<strong>${detail.path}</strong><br>`;
+                    html += `<span style="color: #28a745;">+${detail.added}</span> `;
+                    html += `<span style="color: #dc3545;">-${detail.removed}</span> `;
+                    html += `<span style="color: #6c757d;">(${detail.hunks} hunks)</span>`;
+                    html += `</div>`;
+                });
+            }
+
+            html += '</div>';
+            contentDiv.innerHTML = html;
+        }
+*/
+        async function viewAllSnapshots() {
+            const button = document.getElementById('view-all-snapshots');
+            setButtonLoading(button, 'Loading snapshots...');
+
+            try {
+                const response = await fetch('/api/accid/time-machine/snapshots');
+                const result = await response.json();
+
+                if (response.ok && result.snapshots) {
+                    displayAllSnapshots(result.snapshots);
+                    showResult(`📋 Showing ${result.snapshots.length} system snapshots`);
+                } else {
+                    showResult('❌ Failed to load snapshots');
+                }
+            } catch (error) {
+                showResult(`❌ Error: ${error.message}`);
+            }
+
+            resetButton(button, '📋 View All Snapshots');
+        }
+
+        function displayAllSnapshots(snapshots) {
+            const contentDiv = document.getElementById('system-content');
+
+            let html = '<div style="background: white; border-radius: 8px; padding: 1.5rem; border: 1px solid #e9ecef;">';
+            html += '<h4 style="margin-bottom: 1rem;">📸 System Snapshots</h4>';
+
+            if (snapshots.length === 0) {
+                html += '<p style="text-align: center; color: #6c757d; padding: 2rem;">No snapshots available</p>';
+            } else {
+                snapshots.forEach((snapshot, index) => {
+                    html += '<div class="snapshot-item">';
+                    html += `<div style="display: flex; justify-content: between; align-items: center;">`;
+                    html += `<strong style="color: #495057;">${snapshot.session || snapshot.id}</strong>`;
+                    if (snapshot.milestone) {
+                        html += `<span style="background: #ffc107; color: #212529; padding: 0.125rem 0.5rem; border-radius: 0.25rem; font-size: 0.75rem; margin-left: 0.5rem;">⭐ MILESTONE</span>`;
+                    }
+                    html += '</div>';
+                    html += `<div class="snapshot-meta">`;
+                    html += `📁 ${snapshot.files_count || 0} files • `;
+                    html += `🕐 ${new Date(snapshot.timestamp).toLocaleString()}`;
+                    html += '</div>';
+                    html += '</div>';
+                });
+            }
+
+            html += '</div>';
+            contentDiv.innerHTML = html;
+        }
+
+        // RESTORE FILE FUNCTIONALITY
+        async function systemRestoreFile(snapshotId, encPath) {
+            const path = decodeURIComponent(encPath);
+            if (!confirm(`⚠️ Restore this SYSTEM file from ${snapshotId}?\n\n${path}\n\nCurrent version will be backed up as .backup\n\nThis affects the ACCID system!`)) {
+                return;
+            }
+
+            const form = new FormData();
+            form.append('snapshotId', snapshotId);
+            form.append('filePath', path);
+
+            try {
+                const response = await fetch('/api/accid/time-machine/restore-file', {
+                    method: 'POST',
+                    body: form
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    lastRestoredPath = path;
+                    const message = result.backup
+                        ? `⏪ Restored ${path}. Current file backed up to ${result.backup}`
+                        : `⏪ Restored ${path}.`;
+                    showResult(message);
+                    document.getElementById('system-undo').style.display = 'inline-block';
+                } else {
+                    alert('❌ Restore failed: ' + (result.error || 'Unknown error'));
+                }
+            } catch (error) {
+                alert('❌ Restore error: ' + error.message);
+            }
+        }
+
+        // UNDO LAST RESTORE
+        async function systemUndoRestore() {
+            if (!lastRestoredPath) {
+                alert('No recent restore to undo');
+                return;
+            }
+
+            const form = new FormData();
+            form.append('filePath', lastRestoredPath);
+
+            try {
+                const response = await fetch('/api/accid/time-machine/undo-last-restore', {
+                    method: 'POST',
+                    body: form
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    showResult('↩️ Undo complete for ' + lastRestoredPath);
+                    document.getElementById('system-undo').style.display = 'none';
+                    lastRestoredPath = null;
+                } else {
+                    alert('❌ Undo failed: ' + (result.error || 'Unknown error'));
+                }
+            } catch (error) {
+                alert('❌ Undo error: ' + error.message);
+            }
+        }
+
+        // REFRESH SNAPSHOT LIST
+        async function refreshSystemSnapshotList() {
+            try {
+                const response = await fetch('/api/accid/time-machine/snapshots');
+                const result = await response.json();
+
+                if (result.success && result.snapshots) {
+                    displaySnapshotList(result.snapshots);
+                }
+            } catch (error) {
+                console.error('Error loading snapshot list:', error);
+            }
+        }
+
+        // DISPLAY SNAPSHOT LIST WITH MILESTONES
+        function displaySnapshotList(snapshots) {
+            const listDiv = document.getElementById('system-snapshots-list');
+
+            if (!snapshots || snapshots.length === 0) {
+                listDiv.innerHTML = '<p style="color: #6c757d; text-align: center;">No snapshots available</p>';
+                return;
+            }
+
+            const milestones = snapshots.filter(s => s.milestone);
+
+            let html = '<div style="background: white; border-radius: 8px; padding: 1rem; border: 1px solid #e9ecef; margin-top: 1rem;">';
+            html += '<h4 style="margin-bottom: 0.75rem;">📸 Recent Snapshots (last 8)</h4>';
+            html += '<ul style="list-style: none; padding: 0; margin: 0;">';
+
+            snapshots.slice(0, 8).forEach(snapshot => {
+                const star = snapshot.milestone ? '⭐' : '☆';
+                const starTitle = snapshot.milestone ? 'Unmark milestone' : 'Mark as milestone';
+                const deleteBtn = snapshot.milestone
+                    ? ''
+                    : `<button onclick="deleteSystemSnapshot('${snapshot.id}')" style="background: #ef4444; color: white; border: none; padding: 0.25rem 0.5rem; border-radius: 4px; cursor: pointer; font-size: 0.75rem; margin-left: 0.5rem;">Delete</button>`;
+
+                html += `<li style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; border-bottom: 1px solid #f1f3f5;">`;
+                html += `<button onclick="toggleSystemMilestone('${snapshot.id}', ${!snapshot.milestone})" title="${starTitle}" style="background: none; border: none; cursor: pointer; font-size: 1.2rem; padding: 0.25rem;">${star}</button>`;
+                html += `<code style="flex: 1; font-size: 0.85rem;">${snapshot.session || snapshot.id}</code>`;
+                html += `<span style="color: #6c757d; font-size: 0.75rem;">${relativeTime(snapshot.timestamp)}</span>`;
+                html += deleteBtn;
+                html += `</li>`;
+            });
+
+            html += '</ul></div>';
+            listDiv.innerHTML = html;
+        }
+
+        // MILESTONE TOGGLE
+        async function toggleSystemMilestone(snapshotId, mark = true) {
+            const form = new URLSearchParams();
+            form.append('snapshotId', snapshotId);
+            const url = mark
+                ? '/api/accid/time-machine/milestone/mark'
+                : '/api/accid/time-machine/milestone/unmark';
+
+            try {
+                await fetch(url, { method: 'POST', body: form });
+                await refreshSystemSnapshotList();
+                showResult(mark ? '⭐ Milestone marked' : '☆ Milestone unmarked');
+            } catch (error) {
+                console.error('Milestone toggle error:', error);
+            }
+        }
+
+        // DELETE SNAPSHOT
+        async function deleteSystemSnapshot(snapshotId) {
+            if (!confirm(`Delete snapshot ${snapshotId}?`)) return;
+
+            const form = new URLSearchParams();
+            form.append('snapshotId', snapshotId);
+
+            try {
+                const response = await fetch('/api/accid/time-machine/delete-snapshot', {
+                    method: 'POST',
+                    body: form
+                });
+                const result = await response.json();
+
+                if (!result.success) {
+                    alert('❌ ' + (result.error || 'Delete failed'));
+                } else {
+                    showResult('🗑️ Snapshot deleted');
+                }
+                await refreshSystemSnapshotList();
+            } catch (error) {
+                alert('❌ Delete error: ' + error.message);
+            }
+        }
+
+        // RELATIVE TIME HELPER
+        function relativeTime(iso) {
+            const t = new Date(iso);
+            const seconds = Math.floor((Date.now() - t.getTime()) / 1000);
+            const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+
+            const intervals = [
+                [60, 'second'],
+                [60, 'minute'],
+                [24, 'hour'],
+                [7, 'day'],
+                [4.345, 'week'],
+                [12, 'month'],
+                [Number.POSITIVE_INFINITY, 'year']
+            ];
+
+            let unit = 'second';
+            let value = -seconds;
+            let accumulator = 1;
+
+            for (const [step, name] of intervals) {
+                if (Math.abs(value) < accumulator * step) {
+                    unit = name;
+                    break;
+                }
+                value = value / step;
+                accumulator *= step;
+            }
+
+            return rtf.format(Math.round(value), unit);
+        }
+
+        async function pruneSystemSnapshots() {
+            if (!confirm('This will delete older system snapshots, keeping only the last 10. Milestones will be preserved. Continue?')) {
+                return;
+            }
+
+            const button = document.getElementById('system-prune');
+            setButtonLoading(button, 'Pruning...');
+
+            try {
+                const form = new URLSearchParams();
+                form.append('keepLast', '10');
+
+                const response = await fetch('/api/accid/time-machine/prune', {
+                    method: 'POST',
+                    body: form
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    showResult(`✂️ Pruned ${result.deleted || 0} snapshots (kept last 10 + milestones)`);
+                    await refreshSystemSnapshotList();
+                    await loadSystemStatus();
+                } else {
+                    showResult(`❌ Prune failed: ${result.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                showResult(`❌ Error: ${error.message}`);
+            }
+
+            resetButton(button, '✂️ Prune Snapshots');
+        }
+
+        async function generateSystemReport() {
+            const button = document.getElementById('system-save-report');
+            setButtonLoading(button, 'Generating report...');
+
+            try {
+                const response = await fetch('/api/accid/time-machine/save-report-last-two', {
+                    method: 'POST'
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    const reportUrl = result.report_url;
+                    showResult(`📄 Report saved: <a href="${reportUrl}" target="_blank" style="color: #0066cc; text-decoration: underline;">Open Report</a>`);
+
+                    // Optionally open in new tab
+                    window.open(reportUrl, '_blank');
+                } else {
+                    showResult(`❌ Report generation failed: ${result.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                showResult(`❌ Error: ${error.message}`);
+            }
+
+            resetButton(button, '💾 Generate Report');
+        }
+
+        // Utility functions
+        function showResult(message) {
+            document.getElementById('system-results').innerHTML = message;
+            setTimeout(() => {
+                document.getElementById('system-results').innerHTML = '';
+            }, 5000);
+        }
+
+        function setButtonLoading(button, text) {
+            button.textContent = text;
+            button.disabled = true;
+        }
+
+        function resetButton(button, originalText) {
+            button.textContent = originalText;
+            button.disabled = false;
+        }
+    </script>
+
+    <!-- Footer Include -->
+    <div id="footer-mount" style="margin-top: 2rem;"></div>
+    <script>
+    (function(){
+      const ensureOnce=()=>{
+        const m=document.getElementById('footer-mount');
+        if(!m||m.dataset.loaded) return;
+        fetch('/static/components/footer.html',{cache:'no-cache'})
+          .then(r=>r.ok?r.text():'')
+          .then(html=>{ if(!html) return; m.innerHTML=html; m.dataset.loaded='1'; })
+          .catch(()=>{});
+      };
+      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ensureOnce); else ensureOnce();
+    })();
+    </script>
+</body>
+</html>

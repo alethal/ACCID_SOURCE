@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mystery Dots</title>
+<script src="../standalone-export.js"></script>
+  <style>
+    /* ACCID Color Palette Integration */
+    :root {
+      --c1: #ff0066;
+      --c2: #ff6600;
+      --c3: #66ff00;
+      --c4: #00ff66;
+      --c5: #0066ff;
+      --c6: #6600ff;
+      --brand: var(--c1);
+      --accent: var(--c5);
+
+      --font-primary: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-secondary: "Georgia", serif;
+      --color-text: #fff;
+      --color-text-secondary: #eaeaea;
+      --color-bg: #000;
+      --color-bg-secondary: #131416;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-primary);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background: var(--color-bg);
+    }
+
+    .nav-hint {
+      position: fixed;
+      top: 2em;
+      left: 2em;
+      z-index: 100;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      animation: fadeInOut 4s ease-in-out infinite;
+    }
+
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+
+    .mystery-map {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #1a1a1a 0%, #000 70%);
+    }
+
+    .italy-outline {
+      width: 60vw;
+      max-width: 600px;
+      height: auto;
+      opacity: 0.15;
+      filter: blur(1px);
+    }
+
+    .mystery-dot {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      animation: pulse 3s ease-in-out infinite;
+      background: linear-gradient(45deg, var(--c1), var(--c5));
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      }
+      50% {
+        transform: scale(1.3);
+        opacity: 1;
+        box-shadow: 0 0 40px rgba(255, 107, 0, 0.6);
+      }
+    }
+
+    .mystery-dot:hover {
+      transform: scale(1) !important;
+      opacity: 1 !important;
+      animation-play-state: paused;
+    }
+
+    .photo-previews {
+      position: absolute;
+      display: none;
+      z-index: 50;
+    }
+
+    .photo-previews.active {
+      display: block;
+    }
+
+    .photo-preview {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: filter 0.25s ease, box-shadow 0.25s ease;
+      opacity: 0;
+      transform: scale(0);
+      animation: popIn 0.4s ease forwards;
+    }
+
+    .photo-preview:nth-child(1) { animation-delay: 0.1s; }
+    .photo-preview:nth-child(2) { animation-delay: 0.2s; }
+    .photo-preview:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes popIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .photo-preview:hover {
+      /* option B: filter-based feedback, no position change */
+      filter: brightness(1.15) saturate(1.1);
+      border-color: var(--brand);
+      box-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
+    }
+
+    /* Rome previews positioning */
+    .photo-previews.rome .photo-preview:nth-child(1) { top: -40px; left: -70px; }
+    .photo-previews.rome .photo-preview:nth-child(2) { top: -50px; left: 20px; }
+    .photo-previews.rome .photo-preview:nth-child(3) { top: 20px; left: -80px; }
+
+    /* Florence previews positioning */
+    .photo-previews.florence .photo-preview:nth-child(1) { top: -60px; left: -30px; }
+    .photo-previews.florence .photo-preview:nth-child(2) { top: -30px; left: 40px; }
+
+    /* Venice previews positioning */
+    .photo-previews.venice .photo-preview:nth-child(1) { top: -50px; left: -40px; }
+
+    .gallery-section {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 90vw;
+      max-width: 1200px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.8));
+      backdrop-filter: blur(10px);
+      transform: translate(-50%, -50%);
+      transition: all 0.4s ease;
+      z-index: 100;
+      padding: 2em 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gallery-section.active {
+      transform: translate(-50%, -50%);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .gallery-container {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2em;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 1.5em;
+    }
+
+    .gallery-location {
+      font-size: 1.5rem;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.5em;
+    }
+
+    .gallery-counter {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .gallery-main {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2em;
+    }
+
+    .gallery-photo {
+      width: 400px;
+      height: 300px;
+      background-size: contain;
+      background-position: center;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      background-repeat: no-repeat;
+      background-position: top center;
+    }
+
+    .gallery-photo.square {
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .gallery-photo-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+      color: white;
+      padding: 1.5em;
+    }
+
+    .gallery-photo-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 0.5em;
+    }
+
+    .gallery-photo-notes {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 1em;
+    }
+
+    .gallery-photo-back {
+      background: rgba(255, 107, 0, 0.1);
+      border-left: 3px solid var(--brand);
+      padding: 0.8em;
+      border-radius: 5px;
+      font-style: italic;
+      color: #d4af37;
+      font-size: 0.85rem;
+    }
+
+    .gallery-arrow {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-arrow:hover {
+      background: var(--brand);
+      transform: scale(1.1);
+    }
+
+    .gallery-arrow:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .gallery-arrow:disabled:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: none;
+    }
+
+    .close-gallery {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .close-gallery:hover {
+      background: #fc002d;
+      transform: rotate(90deg);
+    }
+
+    .location-counter {
+      position: fixed;
+      bottom: 2em;
+      left: 2em;
+      z-index: 100;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .discovered-count {
+      color: var(--brand);
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .italy-outline {
+        width: 80vw;
+      }
+
+      .mystery-dot {
+        width: 20px;
+        height: 20px;
+      }
+
+      .gallery-photo {
+        width: 300px;
+        height: 225px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+    <!-- ACCID Next Steps Burst - Injectable HTML -->
+<div id="accid-next-steps" style="position: fixed; top: 150px; right: 20px; background: #007bffbc; color: #FFFFFF; padding: 16px; border-radius: 8px; font-size: 14px; z-index: 1000; max-width: 300px; width: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;">
+    <button onclick="this.parentElement.remove()" type="button" style="border: 1px insert #FFF; color: #FFFFFF; padding: 4px 8px; border-radius: 8px; position: absolute; background: #ff0066cc; right: -10px; top: -10px;">Remove this box completely ✕</button>
+    <h3 style="margin: 20px 0 5px 0; font-size: 15px;">🎯 GALLERY PROJECT NEXT STEPS:</h3>
+    <ol style="font-size: 14px; margin: 10px; padding:0;">
+        <li>Connect to your Dropbox account.<br>Go to the project dashboard at: <a href="http://localhost:9847/project/gallery12" target="_blank" class="preview-link" style="color: #FFFFFF;">http://gallery12.localhost:9847/project/</a> and click on the "Connect Dropbox" button.</li>
+        <li>📝 Choose A Gallery<br>Once you are connected hop into the edit screen at: <br> <a href="http://gallery12.localhost:9847/grid?edit=1" target="_blank" class="preview-link" style="color:#ffffff;">http://gallery12.localhost:9847/grid?edit=1</a><br>
+        and click on "Update from Dropbox" to see your photos.</li>
+        <li>📝 Edit Files<br>Edit your html, css, and js files in<br><code style="color: #FFFFFF; text-decoration: underline; overflow-wrap: break-word;">/data/gallery12_trip/</code><br>editing there allows you to view your project on this url <a href="http://gallery12.localhost:9847/" target="_blank" class="preview-link" style="color:#ffffff;">http://gallery12.localhost:9847/</a></li>
+        <li>Export Standalone<br>You can export a standalone version of your gallery that works offline. Click the "Export Standalone" button on the gallery page. ALL FUNCTIONALITY IS PRESERVED INCLUDING EDITING CAPABILITIES.</li>
+    </ol>
+    <p style="font-size: .85em; display: block; margin: 10px auto; text-align:center;">This "next steps" content is NOT exported with your project. You code will be ACCID free on export!</p>
+</div>
+  <div class="nav-hint" id="navHint">
+    Discover the memories
+  </div>
+
+  <div class="location-counter">
+    <span class="discovered-count" id="discoveredCount">0</span> / 3 locations discovered
+  </div>
+
+  <div class="container">
+    <div id="mysteryMap" class="mystery-map"></div>
+  </div>
+
+  <div class="gallery-section" id="gallerySection">
+    <div class="gallery-container">
+      <button class="close-gallery" onclick="closeGallery()">×</button>
+
+      <div class="gallery-header">
+        <div class="gallery-location" id="galleryLocation"></div>
+        <div class="gallery-counter" id="galleryCounter"></div>
+      </div>
+
+      <div class="gallery-main">
+        <button class="gallery-arrow" id="prevBtn" onclick="previousPhoto()">‹</button>
+
+        <div class="gallery-photo" id="galleryPhoto">
+          <div class="gallery-photo-overlay">
+            <div class="gallery-photo-title" id="photoTitle"></div>
+            <div class="gallery-photo-notes" id="photoNotes"></div>
+            <div class="gallery-photo-back" id="photoBack">
+              <div class="photo-back-title">BACK OF PHOTO</div>
+              <button type="button" id="backToggle">↷ Back</button>
+              <div id="photoBackText" style="display:none"></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="gallery-arrow" id="nextBtn" onclick="nextPhoto()">›</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Gallery data will be loaded from JSON file
+    let galleryData = null;
+    let photoData = {};
+
+    // Load gallery data from JSON file
+    async function loadGalleryData() {
+      try {
+        const response = await fetch('../gallery-data.json');
+        galleryData = await response.json();
+
+        // Process photos and group by location for mystery dots
+        photoData = {};
+        galleryData.photos.forEach(photo => {
+          if (!photoData[photo.location]) {
+            photoData[photo.location] = [];
+          }
+          photoData[photo.location].push(photo);
+        });
+
+        // Update page title
+        document.title = `${galleryData.trip.title} - Mystery Dots`;
+
+
+        // Bind nav-hint from trip.title
+        try{
+          const nh = document.getElementById('navHint');
+          if (nh && galleryData && galleryData.trip) nh.textContent = galleryData.trip.title || nh.textContent;
+        }catch(e){}
+
+        // Initialize the gallery
+        initializeGallery();
+
+      } catch (error) {
+        console.error('Error loading gallery data:', error);
+        // Fallback to sample data if JSON file not found
+        document.getElementById('mysteryMap').innerHTML = '<p style="text-align: center; color: white; padding: 2rem;">Unable to load gallery data</p>';
+      }
+    }
+
+
+    let discoveredLocations = new Set();
+    let currentLocation = '';
+    let currentPhotoIndex = 0;
+    let allPhotos = [];
+
+    function createChronologicalPhotoList() {
+      allPhotos = [];
+      Object.keys(photoData).forEach(location => {
+        photoData[location].forEach(photo => {
+          allPhotos.push({
+            ...photo,
+            location: location
+          });
+        });
+      });
+      allPhotos.sort((a, b) => a.day - b.day);
+    }
+
+    function initMysteryDots() {
+      const dots = document.querySelectorAll('.mystery-dot');
+      createChronologicalPhotoList();
+
+      Object.keys(photoData).forEach(location => {
+        generatePhotoPreviewsForLocation(location);
+      });
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', (e) => {
+          const location = e.target.dataset.location || e.target.closest('.mystery-dot').dataset.location;
+          discoverLocation(location);
+        });
+      });
+    }
+
+    function generatePhotoPreviewsForLocation(location) {
+        const previewsContainer = document.getElementById(`previews-${location}`);
+        const photos = photoData[location];
+
+        if (!previewsContainer || !Array.isArray(photos)) return;
+
+        photos.forEach((photo) => {
+            const preview = document.createElement('div');
+            preview.className = 'photo-preview';
+            // ✅ use the current item, not the whole array
+            preview.style.backgroundImage = `url("${photo.cloudUrl || photo.localPath || photo.filename}")`;
+            preview.onclick = (e) => {
+                e.stopPropagation();
+                const chronoIndex = allPhotos.findIndex(
+                    p => p.location === location && p.title === photo.title
+                );
+                openGallery(chronoIndex);
+            };
+
+            previewsContainer.appendChild(preview);
+        });
+
+        // After all previews are appended, space them in a ring around the dot
+        (function spacePreviewsNow(){
+          const kids = previewsContainer.children;
+          const R = 70; const count = kids.length;
+          for (let i=0;i<count;i++){
+            const a = (i / count) * 2 * Math.PI - Math.PI/2;
+            kids[i].style.left = `${R*Math.cos(a)}px`;
+            kids[i].style.top  = `${R*Math.sin(a)}px`;
+            kids[i].style.transform = 'translate(-50%,-50%) scale(1)';
+          }
+        })();
+
+    }
+    function discoverLocation(location) {
+      document.querySelectorAll('.photo-previews').forEach(previews => {
+        previews.classList.remove('active');
+      });
+
+      const previews = document.getElementById(`previews-${location}`);
+      previews.classList.add('active');
+
+      discoveredLocations.add(location);
+      updateDiscoveredCount();
+
+      const dot = document.querySelector(`.mystery-dot[data-location="${location}"]`);
+      dot.style.animation = 'none';
+      dot.style.boxShadow = '0 0 30px rgba(255, 107, 0, 0.8)';
+    }
+
+    function updateDiscoveredCount() {
+      document.getElementById('discoveredCount').textContent = discoveredLocations.size;
+    }
+
+    function openGallery(chronoPhotoIndex = 0) {
+      currentPhotoIndex = chronoPhotoIndex;
+      showCurrentPhoto();
+      updateNavigationButtons();
+      document.getElementById('gallerySection').classList.add('active');
+    }
+
+    function showCurrentPhoto() {
+      const photo = allPhotos[currentPhotoIndex];
+      currentLocation = photo.location;
+       document.getElementById('mysteryMap').style = `max-height:60vh`;
+      document.getElementById('galleryLocation').textContent = `${photo.location} • Day ${photo.day}`;
+      updateGalleryCounter();
+
+      const galleryPhoto = document.getElementById('galleryPhoto');
+      galleryPhoto.className = photo.aspect_ratio === "1:1" ? "gallery-photo square" : "gallery-photo";
+      galleryPhoto.style.backgroundImage = `url("${photo.cloudUrl || photo.localPath || photo.filename}")`;
+
+      document.getElementById('photoTitle').textContent = `${photo.emoji} ${photo.title}`;
+      document.getElementById('photoNotes').textContent = photo.notes;
+      const btn = document.getElementById('backToggle');
+      const backText = document.getElementById('photoBackText');
+      backText.textContent = `"${photo.back_of_pic}"`;
+      if (btn) {
+        btn.textContent = '↷ Back';
+        btn.onclick = () => {
+          if (backText.style.display === 'none' || backText.style.display === '') {
+            backText.style.display = 'block';
+            btn.textContent = '↶ Front';
+          } else {
+            backText.style.display = 'none';
+            btn.textContent = '↷ Back';
+          }
+        };
+      }
+
+      updateMapHighlight();
+    }
+
+    function updateGalleryCounter() {
+      document.getElementById('galleryCounter').textContent = `${currentPhotoIndex + 1} / ${allPhotos.length} photos • Complete Journey`;
+    }
+
+    function updateMapHighlight() {
+      const currentLocationName = allPhotos[currentPhotoIndex].location;
+
+      document.querySelectorAll('.mystery-dot').forEach(dot => {
+        dot.style.border = 'none';
+        dot.style.transform = 'scale(1)';
+        dot.style.boxShadow = '0 0 20px rgba(255, 255, 255, 0.3)';
+
+        const dotLocation = dot.dataset.location;
+        if (discoveredLocations.has(dotLocation) && dotLocation !== currentLocationName) {
+          dot.style.boxShadow = '0 0 30px rgba(255, 107, 0, 0.5)';
+          dot.style.animation = 'none';
+        }
+      });
+
+      const currentDot = document.querySelector(`.mystery-dot[data-location="${currentLocationName}"]`);
+      if (currentDot) {
+        currentDot.style.border = '4px solid rgba(255, 107, 0, 1)';
+        currentDot.style.transform = 'scale(1.3)';
+        currentDot.style.boxShadow = '0 0 40px rgba(255, 107, 0, 0.9), inset 0 0 20px rgba(255, 255, 255, 0.3)';
+        currentDot.style.animation = 'none';
+
+        if (!discoveredLocations.has(currentLocationName)) {
+          discoveredLocations.add(currentLocationName);
+          updateDiscoveredCount();
+          const previews = document.getElementById(`previews-${currentLocationName}`);
+          previews.classList.add('active');
+        }
+      }
+    }
+
+    function updateNavigationButtons() {
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      prevBtn.disabled = currentPhotoIndex === 0;
+      nextBtn.disabled = currentPhotoIndex === allPhotos.length - 1;
+
+      if (currentPhotoIndex > 0) {
+        const prevPhoto = allPhotos[currentPhotoIndex - 1];
+        prevBtn.title = `Previous: ${prevPhoto.title} (${prevPhoto.location})`;
+      }
+
+      if (currentPhotoIndex < allPhotos.length - 1) {
+        const nextPhoto = allPhotos[currentPhotoIndex + 1];
+        nextBtn.title = `Next: ${nextPhoto.title} (${nextPhoto.location})`;
+      }
+    }
+
+    function previousPhoto() {
+      if (currentPhotoIndex > 0) {
+        currentPhotoIndex--;
+        showCurrentPhoto();
+        updateNavigationButtons();
+      }
+    }
+
+    function nextPhoto() {
+      if (currentPhotoIndex < allPhotos.length - 1) {
+        currentPhotoIndex++;
+        showCurrentPhoto();
+        updateNavigationButtons();
+      }
+    }
+
+    function closeGallery() {
+      document.getElementById('gallerySection').classList.remove('active');
+        document.getElementById('mysteryMap').style = ``;
+      document.querySelectorAll('.mystery-dot').forEach(dot => {
+        const dotLocation = dot.dataset.location;
+        dot.style.border = 'none';
+        dot.style.transform = 'scale(1)';
+
+        if (discoveredLocations.has(dotLocation)) {
+          dot.style.boxShadow = '0 0 30px rgba(255, 107, 0, 0.8)';
+          dot.style.animation = 'none';
+        } else {
+          dot.style.boxShadow = '0 0 20px rgba(255, 255, 255, 0.3)';
+          dot.style.animation = 'pulse 3s ease-in-out infinite';
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const galleryOpen = document.getElementById('gallerySection').classList.contains('active');
+
+      if (e.key === 'Escape') {
+        closeGallery();
+      } else if (galleryOpen) {
+        if (e.key === 'ArrowLeft') {
+          previousPhoto();
+        } else if (e.key === 'ArrowRight') {
+          nextPhoto();
+        }
+      }
+    });
+
+    // Initialize gallery after loading data
+    function initializeGallery() {
+      renderDynamicDots();
+      initMysteryDots();
+      updateDiscoveredCount();
+      // Re-render dots on resize so layout stays centered
+      window.addEventListener('resize', () => {
+        renderDynamicDots();
+        // reattach previews for each location
+        Object.keys(photoData).forEach(location => generatePhotoPreviewsForLocation(location));
+      });
+
+    // Top-level: render dots from photoData
+    function renderDynamicDots() {
+      const map = document.getElementById('mysteryMap');
+      if (!map) return;
+      map.innerHTML = '';
+
+      const uniqueLocations = Object.keys(photoData || {});
+      const n = uniqueLocations.length || 1;
+      const rect = map.getBoundingClientRect();
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const radius = Math.max(Math.min(centerX, centerY) - 140, 120);
+
+      uniqueLocations.forEach((loc, i) => {
+        const angle = (i / n) * 2 * Math.PI - Math.PI / 2;
+        const x = centerX + radius * Math.cos(angle);
+        const y = centerY + radius * Math.sin(angle);
+
+        const dot = document.createElement('div');
+        dot.className = 'mystery-dot';
+        dot.dataset.location = loc;
+
+        // Space multiple previews in a ring around the location dot
+        (function spacePreviews(){
+          const previews = document.getElementById(`previews-${loc}`);
+          const photos = photoData[loc] || [];
+          if (!previews || photos.length === 0) return;
+          const R = 70; // radius around dot
+          const count = previews.children.length;
+          for (let i=0;i<count;i++){
+            const angle = (i / count) * 2 * Math.PI - Math.PI/2;
+            const px = R * Math.cos(angle);
+            const py = R * Math.sin(angle);
+            const child = previews.children[i];
+            if (child) child.style.cssText += `; left:${px}px; top:${py}px; transform: translate(-50%,-50%);`;
+          }
+        })();
+
+        dot.style.left = `${x}px`;
+        dot.style.top = `${y}px`;
+        dot.style.transform = 'translate(-50%, -50%)';
+
+        const previews = document.createElement('div');
+        previews.className = 'photo-previews';
+        previews.id = `previews-${loc}`;
+        dot.appendChild(previews);
+
+        dot.addEventListener('click', (e) => {
+          const location = e.currentTarget.dataset.location;
+          discoverLocation(location);
+        });
+
+        map.appendChild(dot);
+      });
+    }
+
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      loadGalleryData();
+    });
+  </script>
+
+  <!-- ACCID Flashback.js -->
+  <script>
+  (function(){
+      fetch('/accid_dropper.json', { cache: 'no-cache' })
+          .then(r => r.ok ? r.json() : {})
+          .then(config => {
+              window.accidDropper = {
+                  flashbackEnabled: config.flashback?.enabled || false,
+                  flashbackInterval: config.flashback?.interval || 1000,
+                  flashbackVisualFeedback: config.flashback?.visualFeedback || true,
+                  flashbackShowStatus: config.flashback?.showStatus || true
+              };
+              if (window.accidDropper.flashbackEnabled) {
+                  const script = document.createElement('script');
+                  script.src = '/static/flashback.js';
+                  script.async = true;
+                  document.head.appendChild(script);
+              }
+          })
+          .catch(() => {});
+  })();
+  </script>
+</body>
+
+</html>

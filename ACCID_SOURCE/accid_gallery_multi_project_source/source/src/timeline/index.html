@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Timeline</title>
+<script src="../standalone-export.js"></script>
+  <style>
+    /* ACCID Color Palette Integration */
+    :root {
+      /* Base tokens - Core 6 colors */
+      --c1: #ff0066;
+      --c1-100: #ff0066;
+      --c1-75: #ff4d94;
+      --c1-50: #ff99c2;
+      --on-c1: #fff;
+      --c1-a20: rgba(255, 0, 102, 0.20);
+      --c1-a12: rgba(255, 0, 102, 0.12);
+      --c1-a08: rgba(255, 0, 102, 0.08);
+
+      --c2: #ff6600;
+      --c2-100: #ff6600;
+      --c2-75: #ff944d;
+      --c2-50: #ffc299;
+      --on-c2: #000;
+      --c2-a20: rgba(255, 102, 0, 0.20);
+      --c2-a12: rgba(255, 102, 0, 0.12);
+      --c2-a08: rgba(255, 102, 0, 0.08);
+
+      --c3: #66ff00;
+      --c3-100: #66ff00;
+      --c3-75: #94ff4d;
+      --c3-50: #c2ff99;
+      --on-c3: #000;
+      --c3-a20: rgba(102, 255, 0, 0.20);
+      --c3-a12: rgba(102, 255, 0, 0.12);
+      --c3-a08: rgba(102, 255, 0, 0.08);
+
+      --c4: #00ff66;
+      --c4-100: #00ff66;
+      --c4-75: #4dff94;
+      --c4-50: #99ffc2;
+      --on-c4: #000;
+      --c4-a20: rgba(0, 255, 102, 0.20);
+      --c4-a12: rgba(0, 255, 102, 0.12);
+      --c4-a08: rgba(0, 255, 102, 0.08);
+
+      --c5: #0066ff;
+      --c5-100: #0066ff;
+      --c5-75: #4d94ff;
+      --c5-50: #99c2ff;
+      --on-c5: #fff;
+      --c5-a20: rgba(0, 102, 255, 0.20);
+      --c5-a12: rgba(0, 102, 255, 0.12);
+      --c5-a08: rgba(0, 102, 255, 0.08);
+
+      --c6: #6600ff;
+      --c6-100: #6600ff;
+      --c6-75: #944dff;
+      --c6-50: #c299ff;
+      --on-c6: #fff;
+      --c6-a20: rgba(102, 0, 255, 0.20);
+      --c6-a12: rgba(102, 0, 255, 0.12);
+      --c6-a08: rgba(102, 0, 255, 0.08);
+
+      /* Semantic mappings */
+      --brand: var(--c1);
+      --accent: var(--c5);
+
+      /* Typography */
+      --font-primary: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-secondary: "Georgia", serif;
+      --color-text: #fff;
+      --color-text-secondary: #eaeaea;
+      --color-bg: #000;
+      --color-bg-secondary: #131416;
+
+      /* Neutral system */
+      --neutral-0: #ffffff;
+      --neutral-50: #f7f7f8;
+      --neutral-100: #eff1f3;
+      --neutral-200: #e3e6ea;
+      --neutral-300: #cfd5db;
+      --neutral-400: #a9b2bc;
+      --neutral-500: #7b8694;
+      --neutral-600: #5a6470;
+      --neutral-700: #404854;
+      --neutral-800: #2b323b;
+      --neutral-900: #151a1f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-primary);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+    }
+
+    html.lenis,
+    html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--color-bg);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 70px;
+      padding: 1.5em 1em;
+      display: flex;
+      align-items: center;
+      text-transform: uppercase;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      flex: 1;
+    }
+
+    .logo div {
+      width: 36px;
+      height: 36px;
+      background: var(--brand);
+      border-radius: 8px;
+    }
+
+    /* Hero Section */
+    .promo {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      padding: 1.5em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+    }
+
+    .promo-header h1,
+    .promo-header h2 {
+      color: var(--color-text);
+      font-family: var(--font-secondary);
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 100%;
+      margin: 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .promo-header h2 {
+      font-size: 3vw;
+      letter-spacing: 0;
+      line-height: 105%;
+      margin-bottom: 10px;
+    }
+
+    .promo-header h1 {
+      font-size: 10vw;
+      font-weight: bold;
+    }
+
+    /* Timeline Cards */
+    .sticky-cards {
+      position: relative;
+    }
+
+    section.card {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .card.scroll {
+      position: relative;
+    }
+
+    .photo-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate3d(-50%, -50%, 0);
+      width: 90%;
+      height: 85%;
+      display: flex;
+      background: var(--color-bg-secondary);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .photo-details {
+      position: relative;
+      flex: 1.5;
+      padding: 3em;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .photo-image {
+      flex: 2.5;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    /* Handle square aspect ratio for carbonara */
+    .photo-image.square {
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .photo-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(0, 0, 0, 0.4), transparent 50%);
+    }
+
+    .photo-header {
+      margin-bottom: 2em;
+    }
+
+    .photo-header h3 {
+      color: var(--color-text);
+      text-transform: uppercase;
+      font-family: var(--font-secondary);
+      font-size: 2.5rem;
+      line-height: 100%;
+      margin-bottom: 0.5em;
+    }
+
+    .photo-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+    }
+
+    .photo-day {
+      background: var(--brand);
+      color: white;
+      padding: 0.3em 0.8em;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    .photo-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5em;
+    }
+
+    .photo-notes {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+    }
+
+    .photo-back {
+      background: linear-gradient(135deg, #2c1810, #3d2817);
+      border-left: 4px solid var(--brand);
+      padding: 1.5em;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .photo-back::before {
+      content: "📝";
+      position: absolute;
+      top: -10px;
+      left: 15px;
+      background: var(--color-bg-secondary);
+      padding: 0 5px;
+      font-size: 1.2rem;
+    }
+
+    .photo-back-title {
+      font-size: 0.9rem;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.8em;
+    }
+
+    .photo-back-text {
+      font-style: italic;
+      color: #d4af37;
+      line-height: 1.5;
+      font-size: 1rem;
+    }
+
+    .photo-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .photo-mood {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+
+    .mood-emoji {
+      font-size: 1.5rem;
+    }
+
+    .mood-text {
+      color: var(--color-text-secondary);
+      font-style: italic;
+      text-transform: capitalize;
+    }
+
+    .favorite-star {
+      color: #ffd700;
+      font-size: 1.5rem;
+      filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+    }
+
+    /* Progress Indicator */
+    .progress-indicator {
+      position: fixed;
+      right: 2em;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 1em;
+    }
+
+    .progress-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .progress-dot.active {
+      background: var(--brand);
+      transform: scale(1.3);
+      box-shadow: 0 0 10px var(--c1-a20);
+    }
+
+    /* Footer */
+    .footer {
+      height: 50vh;
+      background: var(--color-bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 2em;
+    }
+
+    .footer h2 {
+      font-family: var(--font-secondary);
+      font-size: 3rem;
+      text-transform: uppercase;
+      background: linear-gradient(45deg, var(--c1), var(--c2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gallery-options {
+      display: flex;
+      gap: 1em;
+    }
+
+    .gallery-option {
+      padding: 1em 2em;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 25px;
+      color: var(--color-text);
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .gallery-option:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+      transform: translateY(-2px);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 900px) {
+      .promo-header h2 {
+        font-size: 6vw;
+      }
+
+      .promo-header h1 {
+        font-size: 15vw;
+      }
+
+      .photo-container {
+        flex-direction: column;
+        width: 95%;
+        height: 90%;
+      }
+
+      .photo-details {
+        padding: 2em;
+        flex: none;
+        height: 60%;
+      }
+
+      .photo-image {
+        flex: none;
+        height: 40%;
+      }
+
+      .photo-header h3 {
+        font-size: 2rem;
+      }
+
+      .progress-indicator {
+        bottom: 2em;
+        top: auto;
+        right: 50%;
+        transform: translateX(50%);
+        flex-direction: row;
+      }
+    }
+  </style>
+</head>
+
+<body>
+    <!-- ACCID Next Steps Burst - Injectable HTML -->
+<div id="accid-next-steps" style="position: fixed; top: 150px; right: 20px; background: #007bffbc; color: #FFFFFF; padding: 16px; border-radius: 8px; font-size: 14px; z-index: 1000; max-width: 300px; width: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;">
+    <button onclick="this.parentElement.remove()" type="button" style="border: 1px insert #FFF; color: #FFFFFF; padding: 4px 8px; border-radius: 8px; position: absolute; background: #ff0066cc; right: -10px; top: -10px;">Remove this box completely ✕</button>
+    <h3 style="margin: 20px 0 5px 0; font-size: 15px;">🎯 GALLERY PROJECT NEXT STEPS:</h3>
+    <ol style="font-size: 14px; margin: 10px; padding:0;">
+        <li>Connect to your Dropbox account.<br>Go to the project dashboard at: <a href="http://localhost:9847/project/gallery12" target="_blank" class="preview-link" style="color: #FFFFFF;">http://gallery12.localhost:9847/project/</a> and click on the "Connect Dropbox" button.</li>
+        <li>📝 Choose A Gallery<br>Once you are connected hop into the edit screen at: <br> <a href="http://gallery12.localhost:9847/grid?edit=1" target="_blank" class="preview-link" style="color:#ffffff;">http://gallery12.localhost:9847/grid?edit=1</a><br>
+        and click on "Update from Dropbox" to see your photos.</li>
+        <li>📝 Edit Files<br>Edit your html, css, and js files in<br><code style="color: #FFFFFF; text-decoration: underline; overflow-wrap: break-word;">/data/gallery12_trip/</code><br>editing there allows you to view your project on this url <a href="http://gallery12.localhost:9847/" target="_blank" class="preview-link" style="color:#ffffff;">http://gallery12.localhost:9847/</a></li>
+        <li>Export Standalone<br>You can export a standalone version of your gallery that works offline. Click the "Export Standalone" button on the gallery page. ALL FUNCTIONALITY IS PRESERVED INCLUDING EDITING CAPABILITIES.</li>
+    </ol>
+    <p style="font-size: .85em; display: block; margin: 10px auto; text-align:center;">This "next steps" content is NOT exported with your project. You code will be ACCID free on export!</p>
+</div>
+  <!-- Navigation -->
+  <nav>
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+      <button id="export-timeline" style="padding: 8px 16px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">📦 Export Timeline</button>
+    </div>
+  </nav>
+
+  <!-- Progress Indicator -->
+  <div class="progress-indicator" id="progressIndicator">
+    <!-- Dots generated dynamically -->
+  </div>
+
+  <!-- Website Content -->
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="promo" id="hero">
+      <div class="promo-header">
+
+        <h2>Our best trip yet</h2>
+        <h1>Italy</h1>
+      </div>
+
+      <script>
+        // Bind hero header from galleryData.trip once data loads
+        // This keeps the template content visible until JSON is ready
+        function bindHeroFromTrip() {
+          try {
+            const titleEl = document.querySelector('#hero .promo-header h1');
+            const subEls = document.querySelectorAll('#hero .promo-header h2');
+            if (!galleryData || !galleryData.trip) return;
+            if (titleEl) titleEl.textContent = galleryData.trip.title || 'Untitled Trip';
+            if (subEls[0]) subEls[0].textContent = galleryData.trip.subtitle || '';
+            /*if (subEls[0]) subEls[0].textContent = galleryData.trip.duration || '';*/
+          } catch (e) { /* no-op */ }
+        }
+      </script>
+
+    </section>
+
+    <!-- Timeline Cards -->
+    <section class="sticky-cards">
+      <!-- Photo cards generated dynamically -->
+    </section>
+
+    <!-- Footer -->
+    <section class="footer">
+      <h2>Choose Your View</h2>
+      <div class="gallery-options">
+        <a href="#" class="gallery-option">Mystery Dots</a>
+        <a href="#" class="gallery-option">Classic Grid</a>
+        <a href="#" class="gallery-option">Trip Planner</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lenis@1.1.4/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    // Gallery data will be loaded from JSON file
+    let galleryData = null;
+    let photoData = [];
+
+    // Load gallery data from JSON file
+    async function loadGalleryData() {
+      try {
+        const response = await fetch('../gallery-data.json');
+        galleryData = await response.json();
+
+        // Use photos array from gallery data
+        photoData = galleryData.photos || [];
+
+        // Update page title
+        document.title = `${galleryData.trip.title} - Timeline`;
+        bindHeroFromTrip();
+
+        // Initialize the timeline after data loads
+        initializeTimeline();
+
+      } catch (error) {
+        console.error('Error loading gallery data:', error);
+        // Show error message if gallery data can't be loaded
+        document.body.innerHTML = '<div style="text-align: center; color: white; padding: 2rem; font-family: system-ui;">Unable to load gallery data</div>';
+      }
+    }
+
+    // Initialize timeline (will be called after data loads)
+    function initializeTimeline() {
+      generatePhotoCards();
+      initializeAnimations();
+    }
+
+    // Generate photo cards and progress dots
+    function generatePhotoCards() {
+      const stickyCards = document.querySelector('.sticky-cards');
+      const progressIndicator = document.getElementById('progressIndicator');
+
+      photoData.forEach((photo, index) => {
+        // Create progress dot
+        const dot = document.createElement('div');
+        dot.className = 'progress-dot';
+        dot.dataset.index = index;
+        progressIndicator.appendChild(dot);
+
+        // Create photo card
+        const card = document.createElement('section');
+        card.className = index === photoData.length - 1 ? 'card scroll' : 'card pinned';
+
+        // Handle square aspect ratio for carbonara
+        const imageClass = photo.aspect_ratio === "1:1" ? "photo-image square" : "photo-image";
+
+        card.innerHTML = `
+                    <div class="photo-container">
+                        <div class="photo-details">
+                            <div class="photo-header">
+                                <h3>${photo.title}</h3>
+                                <div class="photo-meta">
+                                    <span>${photo.location}</span>
+                                    <span class="photo-day">Day ${photo.day}</span>
+                                </div>
+                            </div>
+
+                            <div class="photo-content">
+                                <p class="photo-notes">${photo.notes}</p>
+
+                                <div class="photo-back">
+                                    <div class="photo-back-title">BACK OF PHOTO</div>
+                                    <button type="button" class="back-toggle">↷ Back</button>
+                                    <div class="photo-back-text" style="display:none">"${photo.back_of_pic}"</div>
+                                </div>
+                            </div>
+
+                            <div class="photo-footer">
+                                <div class="photo-mood">
+                                    <span class="mood-emoji">${photo.emoji}</span>
+                                    <span class="mood-text">${photo.mood}</span>
+                                    ${photo.favorite ? '<span class="favorite-star">⭐</span>' : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="${imageClass}" style="background: linear-gradient(45deg, ${photo.color}, ${photo.color}80)">
+                            <div class="photo-overlay"></div>
+                            <img src="${photo.cloudUrl || photo.localPath || photo.filename}" width="100%" height="auto">
+                        </div>
+
+                    </div>
+                `;
+
+            const backBtn = card.querySelector('.back-toggle');
+            const backTxt = card.querySelector('.photo-back-text');
+            if (backBtn && backTxt) backBtn.addEventListener('click', () => { backBtn.style.display = 'none'; backTxt.style.display = 'block'; });
+
+
+        stickyCards.appendChild(card);
+      });
+    }
+
+
+
+    // Initialize scroll animations
+    function initScrollAnimations() {
+      const checkGSAP = setInterval(() => {
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+          clearInterval(checkGSAP);
+
+          gsap.registerPlugin(ScrollTrigger);
+
+          const footer = document.querySelector(".footer");
+          const lastCard = document.querySelector(".card.scroll");
+          const pinnedSections = gsap.utils.toArray(".pinned");
+          const progressDots = document.querySelectorAll('.progress-dot');
+
+          pinnedSections.forEach((section, index, sections) => {
+            let photoContainer = section.querySelector(".photo-container");
+            let nextSection = sections[index + 1] || lastCard;
+            let endScalePoint = `top+=${nextSection.offsetTop - section.offsetTop} top`;
+
+            // Pin the section
+            gsap.to(section, {
+              scrollTrigger: {
+                trigger: section,
+                start: "top top",
+                end: index === sections.length - 1
+                  ? `+=${lastCard.offsetHeight / 2}`
+                  : footer.offsetTop - window.innerHeight,
+                pin: true,
+                pinSpacing: false,
+                scrub: 1,
+                onUpdate: (self) => {
+                  // Update progress dots
+                  progressDots.forEach((dot, dotIndex) => {
+                    dot.classList.toggle('active', dotIndex === index && self.progress > 0.1);
+                  });
+                }
+              },
+            });
+
+            // Scale and blur effect
+            gsap.fromTo(photoContainer,
+              { scale: 1, filter: "blur(0px)" },
+              {
+                scale: 0.7,
+                filter: "blur(8px)",
+                ease: "none",
+                scrollTrigger: {
+                  trigger: section,
+                  start: "top top",
+                  end: endScalePoint,
+                  scrub: 1,
+                },
+              }
+            );
+          });
+
+          // Progress dot click handlers
+          progressDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+              const targetSection = pinnedSections[index];
+              if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+
+      // Populate locations list with colors/emojis from galleryData.locations
+      function bindLocationsSummary(){
+        try{
+          const el = document.getElementById('locationsList');
+          if (!el || !galleryData) return;
+          const locs = galleryData.locations || {};
+          el.innerHTML = Object.entries(locs).map(([name, cfg])=>{
+            const emoji = (cfg && cfg.emoji) || '';
+            const color = (cfg && cfg.color) || 'var(--brand)';
+            return `<span style="margin-right:10px;color:${color}">${emoji} ${name}</span>`;
+          }).join('');
+        }catch(e){}
+      }
+
+              }
+            });
+          });
+        }
+      }, 100);
+    }
+
+    // Initialize everything
+    document.addEventListener('DOMContentLoaded', function () {
+      loadGalleryData();
+
+      // Add export button event listener
+      document.getElementById('export-timeline').addEventListener('click', () => {
+        const dev_project = (location.hostname.split('.')[0] || '').toLowerCase();
+        window.open(`/api/gallery/${dev_project}/export?template=timeline`, '_blank');
+      });
+    });
+
+    // Renamed function to match new structure
+    function initializeAnimations() {
+      setTimeout(() => {
+        initScrollAnimations();
+      }, 1000);
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+{
+  "GITLAB_USER": "demo-user-gitlab",
+  "DEV_PROJECT": "dev-demo",
+  "PROJECT_TYPE": "standard",
+  "GITLAB_HOST": "gitlab.com",
+  "GITLAB_GROUP": ""
+}

@@ -1,0 +1,35 @@
+# ========================================
+# A.C.C.I.D. Control System Pipeline
+# ========================================
+# Manages the ACCID control system
+
+stages:
+  - test
+  - deploy-staging
+  - deploy-prod
+
+test:
+  stage: test
+  script:
+    - echo "Testing ACCID Control System"
+    - test -f index.html
+    - grep -q "A.C.C.I.D." index.html
+    - echo "Tests passed"
+
+deploy-staging:
+  stage: deploy-staging
+  script:
+    - echo "Deploying ACCID to staging"
+    - echo ""
+  when: manual
+  only:
+    - main
+
+deploy-production:
+  stage: deploy-prod
+  script:
+    - echo "Deploying ACCID to production"
+    - echo ""
+  when: manual
+  only:
+    - main

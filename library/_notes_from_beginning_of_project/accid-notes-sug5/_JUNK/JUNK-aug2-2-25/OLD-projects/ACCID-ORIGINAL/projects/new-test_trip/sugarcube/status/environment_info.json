@@ -1,0 +1,75 @@
+{
+  "environment": {
+    "name": "flap-dev-storage-accid-file",
+    "type": "development",
+    "created": "2025-07-28 18:36:58",
+    "accid_version": "1.0.0"
+  },
+  "system": {
+    "os": "Darwin",
+    "user": "spiffy",
+    "hostname": "localhost",
+    "python_version": "3.x",
+    "server": "Python built-in http.server"
+  },
+  "paths": {
+    "accid_root": "/Volumes/SpiffyMagic/ACCID",
+    "project_root": "/Volumes/SpiffyMagic/ACCID/flap-dev-storage-accid-file",
+    "project_folder": "flap-dev-storage-accid-file",
+    "status_folder": "/Volumes/SpiffyMagic/ACCID/status",
+    "private_folder": "/Volumes/SpiffyMagic/ACCID/private"
+  },
+  "urls": {
+    "local": {
+      "dashboard": "http://localhost:8000/",
+      "project": "http://localhost:8000/flap-dev-storage-accid-file/",
+      "status": "http://localhost:8000/status/"
+    },
+    "tunnel": {
+      "service": "localhost.run",
+      "url": "https://.localhost.run/flap-dev-storage-accid-file/"
+    },
+    "staging": {
+      "url": "",
+      "configured": true
+    },
+    "production": {
+      "url": "",
+      "configured": true
+    }
+  },
+  "gitlab": {
+    "host": "other",
+    "namespace": "spiffy_set",
+    "project": "flap-dev-storage-accid-file",
+    "repo_url": "https://other/spiffy_set/flap-dev-storage-accid-file",
+    "ssh_url": "git@other:spiffy_set/flap-dev-storage-accid-file.git",
+    "settings": {
+      "deploy_keys": "https://other/spiffy_set/flap-dev-storage-accid-file/-/settings/repository#js-deploy-keys-settings",
+      "user_ssh_keys": "https://other/-/user_settings/ssh_keys"
+    }
+  },
+  "features": {
+    "ssh_keys": true,
+    "auto_deployment": true,
+    "multi_environment": true,
+    "tunnel_support": true,
+    "visual_testing": true,
+    "portable": true
+  },
+  "files": {
+    "dashboard": "index.html",
+    "project_page": "flap-dev-storage-accid-file/index.html",
+    "styles": "flap-dev-storage-accid-file/styles.css",
+    "javascript": "flap-dev-storage-accid-file/app.js",
+    "security": [".htaccess", "flap-dev-storage-accid-file/.htaccess"],
+    "documentation": ["README.html", "PORTABLE_README.md"],
+    "ssh_keys": ["status/deploy_key.txt", "status/personal_key.txt"]
+  },
+  "commands": {
+    "start_server": "python3 start_server.py",
+    "simple_server": "python3 -m http.server 8000",
+    "tunnel": "ssh -R .localhost.run:80:localhost:8000 plan@localhost.run",
+    "stop_server": "Ctrl+C"
+  }
+}

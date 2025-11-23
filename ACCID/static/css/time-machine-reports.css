@@ -1,0 +1,84 @@
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    padding: 16px;
+}
+
+table.diff {
+    font-family: monospace;
+    font-size: 12px;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.muted {
+    color: #666;
+}
+
+h2, h3 {
+    margin-top: 1.2em;
+}
+
+tr:nth-child(odd) {
+    background-color: #e7e7e7;
+}
+
+.diff_next {
+    background: #d6d6d6;
+    padding: 2px;
+    color: white;
+    font-weight: bold;
+    border-radius: 1px;
+}
+
+.diff_next a, .diff_next a:link, .diff_next a:visited {
+    color: #6600ff;
+    text-decoration: none;
+    background: #ffffff;
+    min-width: 15px;
+    display: inline-block;
+    text-align: center;
+    border-radius: 50%;
+    font-size: .85rem;
+    text-transform: uppercase;
+    display: inline-block;
+    border: 1px solid #6600ffc9;
+}
+
+.diff_next { position:relative; width: 20px; height: 20px; line-height: normal; }
+
+.diff_next a:hover::after {
+  content: "\2193"; /* adown arrowr */
+  position: absolute;
+  font-size: 4rem;
+  z-index: 700; 
+  color: #ff6600;
+margin: 0 auto;
+    left: -8px;
+    top: -16px;
+  display: inline-block;
+  opacity: 0; /* Initially hidden */
+  transition: opacity 0.3s ease-in-out; /* Smooth transition for opacity */
+}
+
+.diff_next a:hover::after {
+  opacity: 1; /* Show the ::after content on hover */
+}
+
+/* Optional: Hide the original text on hover */
+.diff_next:hover {
+  color: transparent; /* Makes the original text invisible */
+}
+
+
+.diff_next a:hover {
+    color: white;
+    text-decoration: none;
+}
+
+.diff_header {
+    background: #b9b9b9;
+    padding: 2px;
+    border-radius: 1px;
+    font-family: monospace;
+    font-size: 0.85rem;
+}

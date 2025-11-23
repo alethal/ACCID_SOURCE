@@ -1,0 +1,81 @@
+ # ACCID Project Generator - Outer Folder for Accid_single
+
+
+
+.claude/
+ACCID_Distribution/
+ACCID_MAC.zip
+ACCID_SINGLE_oct28.zip
+ACCID_app_launcher.sh
+ACCID_v1.0.0_Mac.zip
+ALLPrevious/
+Mac_Launcher_Wrapper_PRODUCTION.sh
+TestApp.app/
+TestApp.zip
+appkeyforapp.txt
+screenshots/
+untitled folder/
+library/
+accid_pre_scripts/SMP-KEEP-appkeyforapp.txt 
+*/_BACKUPS/*
+*/backups/
+**/backup/
+.ssh/
+.augment/
+*/linear_vault/
+ACCID_SOURCE/.accid/security/gitlab_service.json
+*/webhook/
+**/fonts/
+
+cat > .gitignore << 'EOF'
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+env/
+venv/
+
+# PyInstaller
+build/
+*.spec.bak
+
+# Development
+.DS_Store
+*.pyc
+.env
+debug_output.txt
+
+# User data
+data/
+keys/
+change_tracking/
+
+# JUNK folders
+JUNK/
+junk/
+temp/
+tmp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Large files
+*.zip
+*.dmg
+*.tar.gz
+*.exe
+EOF
+
+ # ===================================  OTHERS   ====================================================
+
+

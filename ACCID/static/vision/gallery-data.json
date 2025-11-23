@@ -1,0 +1,158 @@
+{
+  "trip": {
+    "title": "Italy Adventure 2024",
+    "subtitle": "Our best trip yet",
+    "duration": "7 days",
+    "travelers": ["mom", "dad", "sister", "me"],
+    "overall-point": "italy",
+    "mapImage": ""
+  },
+  "sub-points": [
+    {
+      "sub-point-name": "Rome",
+      "sub-point-position": "C3"
+    },
+    {
+      "sub-point-name": "Florence",
+      "sub-point-position": "B2"
+    },
+    {
+      "sub-point-name": "Venice",
+      "sub-point-position": "D1"
+    }
+  ],
+  "photos": [
+    {
+      "filename": "airport-departure.jpg",
+      "location": "Airport",
+      "day": 0,
+      "title": "Ready for Adventure!",
+      "notes": "Peace sign at the gate - we're finally doing this trip!",
+      "faces": ["me"],
+      "back_of_pic": "Mom made us get to the airport 3 hours early. Worth it for this excitement!",
+      "mood": "excited",
+      "emoji": "✈️",
+      "favorite": true,
+      "color": "var(--c3)",
+      "aspect_ratio": "16:9",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/airport-departure.jpg",
+      "order-number": "2of19"
+    },
+    {
+      "filename": "colosseum-rome.jpg",
+      "location": "Rome",
+      "day": 1,
+      "title": "The Colosseum",
+      "notes": "First stop! The crowds were insane but totally worth it.",
+      "faces": ["everyone"],
+      "back_of_pic": "Dad kept making gladiator jokes. Sister rolled her eyes 47 times.",
+      "mood": "awestruck",
+      "emoji": "🏛️",
+      "favorite": true,
+      "color": "var(--c1)",
+      "aspect_ratio": "16:9",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/colosseum-rome.jpg",
+      "order-number": "3of19"
+    },
+    {
+      "filename": "ponte-vecchio-florence.jpg", 
+      "location": "Florence",
+      "day": 2,
+      "title": "Ponte Vecchio",
+      "notes": "The famous bridge with all the jewelry shops. Mom went a little crazy here.",
+      "faces": ["mom", "sister"],
+      "back_of_pic": "Three hours and four bags later, we finally crossed the bridge.",
+      "mood": "happy",
+      "emoji": "🌉",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/ponte-vecchio-florence.jpg",
+      "order-number": "4of19"
+    },
+    {
+      "filename": "duomo-florence.jpg",
+      "location": "Florence", 
+      "day": 2,
+      "title": "Duomo di Firenze",
+      "notes": "Climbed all 463 steps to the top! The view was incredible.",
+      "faces": ["dad", "me"],
+      "back_of_pic": "Sister complained about the stairs for exactly 462 steps.",
+      "mood": "accomplished",
+      "emoji": "⛪",
+      "favorite": true,
+      "color": "var(--c2)",
+      "aspect_ratio": "3:4",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/duomo-florence.jpg",
+      "order-number": "5of19"
+    },
+    {
+      "filename": "venice-grand-canal.jpg",
+      "location": "Venice",
+      "day": 3,
+      "title": "Grand Canal",
+      "notes": "Gondola ride at sunset. Pure magic!",
+      "faces": ["everyone"],
+      "back_of_pic": "The gondolier serenaded us. Dad tried to tip him with leftover pizza.",
+      "mood": "romantic",
+      "emoji": "🚣",
+      "favorite": true,
+      "color": "var(--c5)",
+      "aspect_ratio": "16:9",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/venice-grand-canal.jpg",
+      "order-number": "6of19"
+    },
+    {
+      "filename": "trevi-fountain-rome.jpg",
+      "location": "Rome",
+      "day": 4,
+      "title": "Trevi Fountain", 
+      "notes": "Made our wishes and threw coins. Hoping they come true!",
+      "faces": ["mom", "dad", "sister"],
+      "back_of_pic": "We each threw three coins. Dad threw his wallet by accident.",
+      "mood": "hopeful",
+      "emoji": "⛲",
+      "favorite": true,
+      "color": "var(--c1)",
+      "aspect_ratio": "1:1",
+      "cloudUrl": "", 
+      "backupUrl": "",
+      "localPath": "../placeholder/trevi-fountain-rome.jpg",
+      "order-number": "7of19"
+    },
+    {
+      "filename": "carbonara-pasta.jpg",
+      "location": "Rome",
+      "day": 4,
+      "title": "Carbonara Perfection",
+      "notes": "The best carbonara of our lives! Found this tiny place off the beaten path.",
+      "faces": [],
+      "back_of_pic": "Sister Instagram'd this for 20 minutes before letting us eat.",
+      "mood": "satisfied",
+      "emoji": "🍝",
+      "favorite": false,
+      "color": "var(--c4)",
+      "aspect_ratio": "1:1",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/carbonara-pasta.jpg",
+      "order-number": "8of19"
+    }
+  ],
+  "locations": {
+    "Airport": { "color": "var(--c3)", "emoji": "✈️" },
+    "Rome": { "color": "var(--c1)", "emoji": "🏛️" },
+    "Florence": { "color": "var(--c2)", "emoji": "⛪" },
+    "Venice": { "color": "var(--c5)", "emoji": "🚣" }
+  }
+}

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCID Storage Manager - Hidden Admin</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            padding: 40px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { margin-bottom: 10px; color: #fff; }
+        .subtitle { color: #888; margin-bottom: 30px; }
+        .warning-box {
+            background: #ff4444;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        .stat-label { color: #888; font-size: 14px; margin-bottom: 8px; }
+        .stat-value { font-size: 32px; font-weight: bold; color: #4CAF50; }
+        .project-list { background: #2a2a2a; border-radius: 8px; padding: 20px; }
+        .project-item {
+            background: #333;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .project-info h3 { margin-bottom: 5px; color: #fff; }
+        .project-meta { color: #888; font-size: 14px; }
+        .delete-btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .delete-btn:hover { background: #b71c1c; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #2a2a2a;
+            margin: 10% auto;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 12px;
+            border: 2px solid #ff4444;
+        }
+        .modal h2 { color: #ff4444; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #ccc; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background: #333;
+            border: 1px solid #555;
+            color: #fff;
+            border-radius: 4px;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-cancel { background: #666; color: white; }
+        .btn-delete { background: #d32f2f; color: white; }
+        .btn-delete:hover { background: #b71c1c; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 ACCID Storage Manager</h1>
+        <p class="subtitle">Hidden admin interface - localStorage backup management</p>
+
+        <div class="warning-box">
+            <strong>⚠️ WARNING:</strong> This interface manages your localStorage backups.
+            These backups are the ONLY thing that can save you if you delete everything.
+            Only delete if you're absolutely sure!
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Projects Backed Up</div>
+                <div class="stat-value" id="projectCount">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Storage Used</div>
+                <div class="stat-value" id="storageUsed">0 KB</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Estimated Limit</div>
+                <div class="stat-value" style="font-size: 20px;">5-10 MB</div>
+            </div>
+        </div>
+
+        <div class="project-list">
+            <h2 style="margin-bottom: 20px;">Backed Up Projects</h2>
+            <div id="projectsList">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h2>⚠️ Permanently Delete Backup?</h2>
+
+            <div class="form-group">
+                <label>Project: <strong id="deleteProjectName"></strong></label>
+            </div>
+
+            <div class="form-group">
+                <label>Why are you deleting this? (required)</label>
+                <select id="deleteReason">
+                    <option value="">Select reason...</option>
+                    <option value="testing">Testing/Development</option>
+                    <option value="finished">Project completely finished</option>
+                    <option value="space">Storage space needed</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="otherReasonGroup" style="display: none;">
+                <label>Please explain:</label>
+                <textarea id="otherReason" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Type project name to confirm deletion:</label>
+                <input type="text" id="confirmationInput" placeholder="Type exact project name">
+            </div>
+
+            <div class="modal-buttons">
+                <button class="btn btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-delete" onclick="confirmDelete()">⚠️ Permanently Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/accid-storage-manager.js"></script>
+    <script>
+        let currentDeleteTarget = null;
+
+        // Load and display projects
+        function loadProjects() {
+            const projects = ACCIDStorage.listAllProjects();
+            const stats = ACCIDStorage.getStorageStats();
+
+            // Update stats
+            document.getElementById('projectCount').textContent = stats.projectCount;
+            document.getElementById('storageUsed').textContent = stats.accidSizeKB + ' KB';
+
+            // Update project list
+            const container = document.getElementById('projectsList');
+            if (projects.length === 0) {
+                container.innerHTML = '<p style="color: #888;">No projects backed up yet.</p>';
+                return;
+            }
+
+            container.innerHTML = projects.map(project => `
+                <div class="project-item">
+                    <div class="project-info">
+                        <h3>${project.projectName}</h3>
+                        <div class="project-meta">
+                            Type: ${project.dataType} |
+                            Last saved: ${project.lastSaved} |
+                            Size: ${project.sizeKB} KB
+                        </div>
+                    </div>
+                    <button class="delete-btn" onclick="showDeleteModal('${project.projectName}', '${project.dataType}')">
+                        🗑️ Delete Backup
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Show delete modal
+        function showDeleteModal(projectName, dataType) {
+            currentDeleteTarget = { projectName, dataType };
+            document.getElementById('deleteProjectName').textContent = projectName;
+            document.getElementById('confirmationInput').value = '';
+            document.getElementById('deleteReason').value = '';
+            document.getElementById('otherReason').value = '';
+            document.getElementById('deleteModal').style.display = 'block';
+        }
+
+        // Close delete modal
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+            currentDeleteTarget = null;
+        }
+
+        // Show/hide "other reason" field
+        document.getElementById('deleteReason').addEventListener('change', (e) => {
+            const otherGroup = document.getElementById('otherReasonGroup');
+            otherGroup.style.display = e.target.value === 'other' ? 'block' : 'none';
+        });
+
+        // Confirm and execute delete
+        function confirmDelete() {
+            if (!currentDeleteTarget) return;
+
+            const reason = document.getElementById('deleteReason').value;
+            const otherReason = document.getElementById('otherReason').value;
+            const confirmation = document.getElementById('confirmationInput').value;
+
+            // Validate
+            if (!reason) {
+                alert('Please select a reason for deletion');
+                return;
+            }
+
+            if (reason === 'other' && !otherReason.trim()) {
+                alert('Please explain why you are deleting this backup');
+                return;
+            }
+
+            if (confirmation !== currentDeleteTarget.projectName) {
+                alert('Project name does not match! Type the exact project name to confirm.');
+                return;
+            }
+
+            // Final confirmation
+            if (!confirm(`This will PERMANENTLY DELETE the localStorage backup for "${currentDeleteTarget.projectName}".\n\nThis is your last line of defense if something goes wrong.\n\nAre you ABSOLUTELY sure?`)) {
+                return;
+            }
+
+            // Execute delete
+            try {
+                const deleted = ACCIDStorage.dangerousDelete(
+                    currentDeleteTarget.projectName,
+                    currentDeleteTarget.dataType,
+                    confirmation
+                );
+
+                if (deleted) {
+                    alert(`✅ Backup for "${currentDeleteTarget.projectName}" has been permanently deleted.`);
+                    closeDeleteModal();
+                    loadProjects();
+                } else {
+                    alert('Backup not found or already deleted.');
+                }
+            } catch (e) {
+                alert('Error deleting backup: ' + e.message);
+            }
+        }
+
+        // Initial load
+        loadProjects();
+
+        // Refresh every 5 seconds
+        setInterval(loadProjects, 5000);
+    </script>
+</body>
+</html>

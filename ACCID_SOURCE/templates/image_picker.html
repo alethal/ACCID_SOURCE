@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCID Image Picker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .picker-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .picker-header {
+            padding: 24px;
+            border-bottom: 2px solid #e5e7eb;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .picker-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .picker-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .picker-body {
+            padding: 24px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .picker-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #e5e7eb;
+            background: #f9fafb;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        #imagePickerContent {
+            /* Content will be loaded here */
+        }
+
+        /* BASE64 WARNING STYLES */
+        .base64-warning {
+            background: #fef2f2;
+            border: 2px solid #ef4444;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            display: none;
+        }
+
+        .base64-warning.active {
+            display: block;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        .base64-warning-title {
+            font-weight: 600;
+            color: #dc2626;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .base64-warning-text {
+            color: #991b1b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .url-validator {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .url-validator.valid {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .url-validator.invalid {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+
+    <style>
+        /* Override modal styles for popup window */
+        .unified-dropbox-modal {
+            position: static;
+            display: block;
+            background: none;
+            z-index: 1;
+        }
+
+        .unified-dropbox-modal .modal-overlay {
+            display: none;
+        }
+
+        .unified-dropbox-modal .modal-content {
+            position: static;
+            max-width: 100%;
+            width: 100%;
+            max-height: none;
+            box-shadow: none;
+            border-radius: 0;
+        }
+
+        .unified-dropbox-modal .modal-header,
+        .unified-dropbox-modal .modal-footer {
+            display: none;
+        }
+
+        .unified-dropbox-modal .modal-body {
+            padding: 0;
+        }
+
+        /* Tab button styles */
+        .tab-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: #374151;
+            background: #f3f4f6;
+        }
+
+        .tab-btn.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+
+        /* Image gallery grid styles */
+        .image-gallery {
+            min-height: 100px;
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+            padding: 10px 0;
+        }
+
+        /* Key option styles (from unified dropbox) */
+        .key-option {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .option-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .option-icon {
+            font-size: 24px;
+        }
+
+        .option-title {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .option-title strong {
+            font-size: 16px;
+            color: #111827;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .option-details ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 12px 0;
+        }
+
+        .option-details li {
+            font-size: 13px;
+            color: #6b7280;
+            padding: 4px 0;
+        }
+
+        .btn-icon {
+            padding: 4px 8px;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: #e5e7eb;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- BASE64 WARNING BANNER -->
+    <div id="base64-warning-banner" class="base64-warning">
+        <div class="base64-warning-title">⚠️ Base64 Data Detected!</div>
+        <div class="base64-warning-text">
+            This image is embedded as base64 data instead of being hosted on ImgBB or Dropbox.
+            Base64 images bloat your JSON files and should be avoided.
+            <strong>Please upload to ImgBB instead!</strong>
+        </div>
+    </div>
+
+    <div class="picker-container">
+        <div class="picker-header">
+            <div style="display: flex; gap: 30px; align-items: flex-start; justify-content: space-between;">
+
+                <!-- Left: Main Title -->
+                <div style="flex: 1;">
+                    <h1>🖼️ Select Image</h1>
+                    <p style="color: #ccc; margin-top: 5px;">Choose an image source below</p>
+                </div>
+
+                <!-- Right: API Settings Accordion -->
+                <div style="flex: 1;">
+                    <div style="background: rgba(102, 126, 234, 0.1); border-radius: 8px; overflow: hidden;">
+                        <!-- Accordion Header -->
+                        <button onclick="toggleSettings()" id="settingsToggle"
+                            style="width: 100%; padding: 15px 20px; background: transparent; border: none; cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 600; color: #667eea;">
+                            <span style="color: #ffffff;">⚙️ Get a FREE key ... <div
+                                    style="font-size: .85em; margin-left: 20px;">... And Start Uploading Images!</div>
+                                </span>
+                            <span id="toggleIcon" style="transition: transform 0.3s;">▼</span>
+                        </button>
+
+                        <!-- Accordion Content -->
+                        <div id="settingsContent"
+                            style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                            <div style="padding: 0 20px 20px 20px; font-size: 14px;">
+
+                                <!-- ImgBB Section -->
+                                <div style="margin-bottom: 20px;">
+                                    <strong>ImgBB API Key</strong>
+                                    <div style="color: #666; font-size: 12px; margin: 3px 0;">
+                                        {{ imgbb_key or 'Not set' }}
+                                    </div>
+                                    <form id="imgbb-form" style="display: flex; gap: 5px; margin-top: 8px;">
+                                        <input type="text" name="api_key" placeholder="Paste API key"
+                                            style="flex: 1; padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px;">
+                                        <button type="submit"
+                                            style="padding: 6px 15px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 13px;">Save</button>
+                                    </form>
+                                    <a href="https://api.imgbb.com/signup" target="_blank"
+                                        style="font-size: 12px; color: #667eea; text-decoration: none; display: inline-block; margin-top: 5px;">
+                                        Get an ImgBB key →
+                                    </a>
+                                </div>
+
+                                <!-- Dropbox Section -->
+                                <div>
+                                    <strong>Dropbox Token</strong>
+                                    <div style="color: #666; font-size: 12px; margin: 3px 0;">
+                                        {{ dropbox_token or 'Not set' }}
+                                    </div>
+                                    <form id="dropbox-form" style="display: flex; gap: 5px; margin-top: 8px;">
+                                        <input type="text" name="token" placeholder="Paste access token"
+                                            style="flex: 1; padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px;">
+                                        <button type="submit"
+                                            style="padding: 6px 15px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 13px;">Save</button>
+                                    </form>
+                                    <a href="https://www.dropbox.com/developers/apps" target="_blank"
+                                        style="font-size: 12px; color: #667eea; text-decoration: none; display: inline-block; margin-top: 5px;">
+                                        Get a Dropbox token →
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="picker-body">
+            <div id="imagePickerContent">
+                <!-- Image picker UI will be loaded here -->
+            </div>
+        </div>
+
+        <div class="picker-footer">
+            <button class="btn btn-secondary" onclick="window.close()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleSettings() {
+            const content = document.getElementById('settingsContent');
+            const icon = document.getElementById('toggleIcon');
+
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        document.getElementById('imgbb-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const response = await fetch('/save_imgbb_key', { method: 'POST', body: formData });
+            const result = await response.json();
+            alert(result.message);
+            if (result.success) {
+                e.target.reset();
+                location.reload();
+            }
+        });
+
+        document.getElementById('dropbox-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const response = await fetch('/save_dropbox_token', { method: 'POST', body: formData });
+            const result = await response.json();
+            alert(result.message);
+            if (result.success) {
+                e.target.reset();
+                location.reload();
+            }
+        });
+    </script>
+
+    <script>
+        // Get project name from URL parameter or use default
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectName = urlParams.get('project') || 'html_builder_template';
+        console.log('🎯 Image Picker Project:', projectName);
+
+        // ========================================
+        // BASE64 DETECTION & PREVENTION UTILITIES
+        // ========================================
+
+        function isBase64Url(url) {
+            return url && url.startsWith('data:image/');
+        }
+
+        function showBase64Warning() {
+            const banner = document.getElementById('base64-warning-banner');
+            banner.classList.add('active');
+            setTimeout(() => {
+                banner.classList.remove('active');
+            }, 5000);
+        }
+
+        function validateImageUrl(url, statusElement) {
+            if (isBase64Url(url)) {
+                if (statusElement) {
+                    statusElement.innerHTML = '❌ <strong>BLOCKED:</strong> Base64 data URLs are not allowed. Please upload to ImgBB instead.';
+                    statusElement.style.color = '#dc2626';
+                    statusElement.style.background = '#fee2e2';
+                    statusElement.style.padding = '12px';
+                    statusElement.style.borderRadius = '6px';
+                    statusElement.style.marginTop = '10px';
+                }
+                showBase64Warning();
+                return false;
+            }
+            return true;
+        }
+
+        function addUrlValidator(url) {
+            const validator = document.createElement('div');
+            validator.className = 'url-validator ' + (isBase64Url(url) ? 'invalid' : 'valid');
+            validator.textContent = isBase64Url(url)
+                ? '❌ Base64 detected - blocked!'
+                : '✅ Valid hosted URL';
+            return validator;
+        }
+
+        // Image Picker Class for Popup Window
+        class ImagePickerPopup {
+            constructor() {
+                this.projectName = projectName;
+                this.init();
+            }
+
+            init() {
+                // Load the image selection UI
+                this.loadPickerUI();
+            }
+
+            loadPickerUI() {
+                const container = document.getElementById('imagePickerContent');
+
+                // Create the selection UI with ALL image sources and galleries
+                container.innerHTML = `
+                    <div class="key-selection-step">
+                        <h3 style="margin-bottom: 20px; text-align: center; color: #374151;">Choose Your Image Source</h3>
+
+                        <!-- Upload Images from Computer (saved to ImgBB CDN) -->
+                        <div class="key-option">
+                            <div class="option-header">
+                                <div class="option-icon">💾</div>
+                                <div class="option-title">
+                                    <strong>Upload from Computer</strong>
+                                    <span class="badge">Saves to ImgBB CDN</span>
+                                </div>
+                                <button class="btn-icon" onclick="imagePicker.showImgBBSettings(event)" title="Settings">
+                                    ⚙️
+                                </button>
+                            </div>
+                            <div class="option-details">
+                                <ul>
+                                    <li>💾 Upload images from your computer</li>
+                                    <li>☁️ Automatically saved to ImgBB CDN</li>
+                                    <li>✅ Free permanent hosting & fast delivery</li>
+                                    <li>🚫 <strong>No base64 encoding!</strong></li>
+                                </ul>
+                            </div>
+
+                            <!-- Tabs: Upload New / Recently Used -->
+                            <div class="imgbb-tabs" style="display: flex; gap: 8px; margin: 12px 0; border-bottom: 2px solid #e5e7eb;">
+                                <button class="tab-btn active" data-tab="upload" onclick="imagePicker.switchTab('imgbb', 'upload')">
+                                    📤 Upload New
+                                </button>
+                                <button class="tab-btn" data-tab="recent" onclick="imagePicker.switchTab('imgbb', 'recent')">
+                                    🕒 Recently Used
+                                </button>
+                            </div>
+
+                            <!-- Upload Tab Content -->
+                            <div id="imgbb-upload-tab" class="tab-content active">
+                                <input type="file" id="unified-imgbb-file" accept="image/*" style="display: none;" onchange="imagePicker.handleImgBBUpload(this)">
+                                <button class="btn-primary" onclick="document.getElementById('unified-imgbb-file').click()" style="width: 100%; padding: 12px; border: none; border-radius: 8px; background: #3b82f6; color: white; font-weight: 500; cursor: pointer;">
+                                    Choose Image to Upload
+                                </button>
+                                <div id="unified-imgbb-status" style="margin-top: 10px; font-size: 14px;"></div>
+                            </div>
+
+                            <!-- Recently Used Tab Content -->
+                            <div id="imgbb-recent-tab" class="tab-content" style="display: none;">
+                                <div id="imgbb-recent-gallery" class="image-gallery">
+                                    <div style="text-align: center; color: #9ca3af; padding: 20px;">
+                                        Loading...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dropbox Option (NEW) -->
+                        <div class="key-option" style="margin-top: 20px;">
+                            <div class="option-header">
+                                <div class="option-icon">📦</div>
+                                <div class="option-title">
+                                    <strong>Dropbox</strong>
+                                    <span class="badge">Cloud Storage</span>
+                                </div>
+                            </div>
+                            <div class="option-details">
+                                <ul>
+                                    <li>✅ Select from Dropbox</li>
+                                    <li>✅ Direct links to files</li>
+                                    <li>✅ Sync across devices</li>
+                                </ul>
+                            </div>
+
+                            <!-- Tabs: Browse / Recently Used -->
+                            <div class="dropbox-tabs" style="display: flex; gap: 8px; margin: 12px 0; border-bottom: 2px solid #e5e7eb;">
+                                <button class="tab-btn active" data-tab="browse" onclick="imagePicker.switchTab('dropbox', 'browse')">
+                                    📂 Browse Dropbox
+                                </button>
+                                <button class="tab-btn" data-tab="recent" onclick="imagePicker.switchTab('dropbox', 'recent')">
+                                    🕒 Recently Used
+                                </button>
+                            </div>
+
+                            <!-- Browse Tab -->
+                            <div id="dropbox-browse-tab" class="tab-content active">
+                                <button class="btn-primary" onclick="imagePicker.openDropboxPicker()" style="width: 100%; padding: 12px; border: none; border-radius: 8px; background: #0061ff; color: white; font-weight: 500; cursor: pointer;">
+                                    Choose from Dropbox
+                                </button>
+                                <div id="dropbox-status" style="margin-top: 10px; font-size: 14px;"></div>
+                            </div>
+
+                            <!-- Gallery Tab -->
+                            <div id="dropbox-recent-tab" class="tab-content" style="display: none;">
+                                <div id="dropbox-recent-gallery" class="image-gallery">
+                                    <div style="text-align: center; color: #9ca3af; padding: 20px;">
+                                        Loading...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Direct URL Option -->
+                        <div class="key-option" style="margin-top: 20px;">
+                            <div class="option-header">
+                                <div class="option-icon">🔗</div>
+                                <div class="option-title">
+                                    <strong>Direct URL</strong>
+                                    <span class="badge">Already Hosted</span>
+                                </div>
+                            </div>
+                            <div class="option-details">
+                                <ul>
+                                    <li>✅ Use any hosted image</li>
+                                    <li>✅ Paste link & go</li>
+                                    <li>✅ Works with any CDN</li>
+                                    <li>🚫 <strong>Base64 URLs blocked!</strong></li>
+                                </ul>
+                            </div>
+
+                            <!-- Tabs: Paste URL / Recently Used (NEW) -->
+                            <div class="linked-tabs" style="display: flex; gap: 8px; margin: 12px 0; border-bottom: 2px solid #e5e7eb;">
+                                <button class="tab-btn active" data-tab="paste" onclick="imagePicker.switchTab('linked', 'paste')">
+                                    ✏️ Paste URL
+                                </button>
+                                <button class="tab-btn" data-tab="recent" onclick="imagePicker.switchTab('linked', 'recent')">
+                                    🕒 Recently Used
+                                </button>
+                            </div>
+
+                            <!-- Paste Tab -->
+                            <div id="linked-paste-tab" class="tab-content active">
+                                <input type="text"
+                                       id="unified-direct-url"
+                                       placeholder="https://example.com/image.jpg (NO base64!)"
+                                       oninput="imagePicker.previewDirectURL(this.value)"
+                                       style="width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ddd; border-radius: 6px; font-size: 14px;">
+
+                                <!-- Preview Container -->
+                                <div id="direct-url-preview" class="direct-url-preview" style="display: none; margin: 12px 0;">
+                                    <div class="preview-header" style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                        <span id="preview-status" style="font-size: 13px; color: #6b7280;"></span>
+                                    </div>
+                                    <div class="preview-image-container" style="width: 100%; max-width: 300px; margin: 0 auto; border: 2px solid #e5e7eb; border-radius: 8px; overflow: hidden; background: #f9fafb;">
+                                        <img id="preview-image" style="width: 100%; display: block; max-height: 200px; object-fit: contain;">
+                                    </div>
+                                </div>
+
+                                <button class="btn-secondary"
+                                        id="use-direct-url-btn"
+                                        onclick="imagePicker.useDirectURL()"
+                                        disabled
+                                        style="width: 100%; padding: 12px; opacity: 0.5; cursor: not-allowed; border: none; border-radius: 8px; background: #f3f4f6; color: #374151; font-weight: 500;">
+                                    Use This URL
+                                </button>
+                            </div>
+
+                            <!-- Gallery Tab (NEW) -->
+                            <div id="linked-recent-tab" class="tab-content" style="display: none;">
+                                <div id="linked-recent-gallery" class="image-gallery">
+                                    <div style="text-align: center; color: #9ca3af; padding: 20px;">
+                                        Loading...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Send selected image back to parent window (WITH BASE64 CHECK!)
+            sendImageToParent(url, filename) {
+                // CRITICAL: Block base64 URLs!
+                if (isBase64Url(url)) {
+                    showBase64Warning();
+                    alert('❌ Base64 data URLs are not allowed!\n\nPlease upload your image to ImgBB instead of using embedded base64 data.\n\nThis prevents bloating your JSON files.');
+                    return;
+                }
+
+                if (window.opener) {
+                    window.opener.postMessage({
+                        type: 'ACCID_IMAGE_SELECTED',
+                        url: url,
+                        filename: filename,
+                        source: 'image-picker'
+                    }, '*');
+
+                    // Show success message briefly before closing
+                    this.showNotification('✅ Image selected!', 'success');
+                    setTimeout(() => window.close(), 800);
+                } else {
+                    alert('Error: Parent window not found. Please close this window and try again.');
+                }
+            }
+
+            // Universal Tab Switching (works for all sources: imgbb, dropbox, linked)
+            switchTab(source, tab) {
+                // Update tab buttons
+                const tabs = document.querySelectorAll(`.${source}-tabs .tab-btn`);
+                tabs.forEach(btn => {
+                    if (btn.dataset.tab === tab) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+
+                // Show/hide tab content based on source type
+                if (source === 'imgbb') {
+                    const uploadTab = document.getElementById('imgbb-upload-tab');
+                    const recentTab = document.getElementById('imgbb-recent-tab');
+                    if (tab === 'upload') {
+                        uploadTab.style.display = 'block';
+                        recentTab.style.display = 'none';
+                    } else {
+                        uploadTab.style.display = 'none';
+                        recentTab.style.display = 'block';
+                        this.loadRecentImages('imgbb');
+                    }
+                } else if (source === 'dropbox') {
+                    const browseTab = document.getElementById('dropbox-browse-tab');
+                    const recentTab = document.getElementById('dropbox-recent-tab');
+                    if (tab === 'browse') {
+                        browseTab.style.display = 'block';
+                        recentTab.style.display = 'none';
+                    } else {
+                        browseTab.style.display = 'none';
+                        recentTab.style.display = 'block';
+                        this.loadRecentImages('dropbox');
+                    }
+                } else if (source === 'linked') {
+                    const pasteTab = document.getElementById('linked-paste-tab');
+                    const recentTab = document.getElementById('linked-recent-tab');
+                    if (tab === 'paste') {
+                        pasteTab.style.display = 'block';
+                        recentTab.style.display = 'none';
+                    } else {
+                        pasteTab.style.display = 'none';
+                        recentTab.style.display = 'block';
+                        this.loadRecentImages('linked');
+                    }
+                }
+            }
+
+            // Universal function to load recent images from any source
+            async loadRecentImages(gallerySource, fetchSource = null) {
+                if (!fetchSource) fetchSource = gallerySource;
+
+                const galleryId = `${gallerySource}-recent-gallery`;
+                const gallery = document.getElementById(galleryId);
+
+                if (!gallery) {
+                    console.error(`Gallery element not found: ${galleryId}`);
+                    return;
+                }
+
+                gallery.innerHTML = '<div style="text-align: center; color: #9ca3af; padding: 20px;">Loading...</div>';
+
+                try {
+                    const timestamp = Date.now();
+                    const response = await fetch(`/api/images/all?source=${fetchSource}&_t=${timestamp}`);
+                    const data = await response.json();
+
+                    if (!data.success || !data.images || data.images.length === 0) {
+                        gallery.innerHTML = '<div style="text-align: center; color: #9ca3af; padding: 20px;">No recent images yet</div>';
+                        return;
+                    }
+
+                    // Filter out any base64 URLs!
+                    const validImages = data.images.filter(img => !isBase64Url(img.url));
+
+                    if (validImages.length === 0) {
+                        gallery.innerHTML = '<div style="text-align: center; color: #dc2626; padding: 20px;">⚠️ All recent images are base64 encoded!<br>Please upload new images to ImgBB.</div>';
+                        return;
+                    }
+
+                    gallery.innerHTML = `
+                        <div class="images-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; padding: 10px 0;">
+                            ${validImages.map(img => `
+                                <div class="image-thumbnail-item"
+                                     onclick="imagePicker.selectRecentImage('${img.url.replace(/'/g, "\\'")}', '${img.filename.replace(/'/g, "\\'")}', '${fetchSource}')"
+                                     style="cursor: pointer; border: 2px solid #e5e7eb; border-radius: 8px; overflow: hidden; transition: all 0.2s; background: white;"
+                                     onmouseover="this.style.borderColor='#3b82f6'; this.style.transform='scale(1.05)'"
+                                     onmouseout="this.style.borderColor='#e5e7eb'; this.style.transform='scale(1)'">
+                                    <div class="thumbnail-image" style="aspect-ratio: 1; overflow: hidden; background: #f3f4f6;">
+                                        <img src="${img.url}"
+                                             alt="${img.filename}"
+                                             loading="lazy"
+                                             style="width: 100%; height: 100%; object-fit: cover;">
+                                    </div>
+                                    <div class="thumbnail-info" style="padding: 8px; font-size: 11px;">
+                                        <div class="thumbnail-name"
+                                             title="${img.filename}"
+                                             style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: #374151;">
+                                            ${img.filename}
+                                        </div>
+                                        <div class="thumbnail-date" style="color: #9ca3af; margin-top: 4px;">
+                                            ${new Date(img.uploaded_date).toLocaleDateString()}
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } catch (error) {
+                    console.error(`Error loading recent ${fetchSource} images:`, error);
+                    gallery.innerHTML = '<div style="text-align: center; color: #dc2626; padding: 20px;">Error loading images</div>';
+                }
+            }
+
+            // Select recent image
+            async selectRecentImage(url, filename, source) {
+                // Check for base64 before using
+                if (isBase64Url(url)) {
+                    showBase64Warning();
+                    alert('❌ This is a base64 encoded image and cannot be used.\n\nPlease upload a new version to ImgBB.');
+                    return;
+                }
+
+                // Track re-use (moves to top of recent list)
+                if (source) {
+                    await this.trackImage(source, {
+                        url: url,
+                        filename: filename,
+                        uploaded_date: new Date().toISOString()
+                    });
+                }
+                this.sendImageToParent(url, filename);
+            }
+
+            // Show ImgBB settings
+            showImgBBSettings(event) {
+                if (event) event.stopPropagation();
+                alert('ImgBB is using the server API key. All uploads are free and unlimited!\n\nTo use your own key, configure it in the server settings.');
+            }
+
+            // Handle ImgBB upload (WITH BASE64 CHECK!)
+            async handleImgBBUpload(input) {
+                const file = input.files[0];
+                if (!file) return;
+
+                const statusEl = document.getElementById('unified-imgbb-status');
+                statusEl.textContent = '⏳ Uploading to ImgBB...';
+                statusEl.style.color = '#0a84ff';
+
+                try {
+                    const formData = new FormData();
+                    formData.append('file', file);
+
+                    const response = await fetch('/api/images/upload-imgbb', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success && result.url) {
+                        // CRITICAL: Validate the returned URL is NOT base64!
+                        if (isBase64Url(result.url)) {
+                            throw new Error('Server returned base64 data instead of ImgBB URL! Check server configuration.');
+                        }
+
+                        statusEl.textContent = '✅ Uploaded to ImgBB!';
+                        statusEl.style.color = '#16a34a';
+
+                        // Add validator badge
+                        const validator = addUrlValidator(result.url);
+                        statusEl.appendChild(validator);
+
+                        // Track the upload
+                        await this.trackImage('imgbb', {
+                            url: result.url,
+                            filename: file.name,
+                            uploaded_date: new Date().toISOString()
+                        });
+
+                        // Send to parent
+                        setTimeout(() => {
+                            this.sendImageToParent(result.url, file.name);
+                        }, 500);
+                    } else {
+                        throw new Error(result.error || 'Upload failed');
+                    }
+                } catch (error) {
+                    console.error('ImgBB upload error:', error);
+                    statusEl.textContent = `❌ ${error.message || 'Upload failed'}`;
+                    statusEl.style.color = '#dc2626';
+                }
+            }
+
+            // Open Dropbox Picker
+            async openDropboxPicker() {
+                const statusEl = document.getElementById('dropbox-status');
+                statusEl.textContent = 'Opening Dropbox picker...';
+                statusEl.style.color = '#0a84ff';
+
+                try {
+                    const response = await fetch(`/api/project/${this.projectName}/dropbox/status`);
+                    const data = await response.json();
+
+                    if (!data.connected) {
+                        statusEl.textContent = '⚠️ Dropbox not configured for this project';
+                        statusEl.style.color = '#f59e0b';
+                        alert('Dropbox is not configured for this project.\n\nPlease configure Dropbox in your project settings first.');
+                        return;
+                    }
+
+                    statusEl.textContent = '✅ Loading your Dropbox folders...';
+                    statusEl.style.color = '#16a34a';
+
+                    await this.loadDropboxFolders();
+
+                } catch (error) {
+                    console.error('Dropbox check error:', error);
+                    statusEl.textContent = '❌ Error checking Dropbox configuration';
+                    statusEl.style.color = '#dc2626';
+                }
+            }
+
+            // Track image usage
+            async trackImage(source, imageData) {
+                try {
+                    await fetch(`/api/project/${this.projectName}/images/track`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            source,
+                            ...imageData
+                        })
+                    });
+                } catch (error) {
+                    console.error('Error tracking image:', error);
+                }
+            }
+
+            // Load Dropbox folders
+            async loadDropboxFolders() {
+                const statusEl = document.getElementById('dropbox-status');
+                try {
+                    const response = await fetch(`/api/project/${this.projectName}/dropbox/list?path=/`);
+                    const data = await response.json();
+
+                    if (data.success && data.folders) {
+                        statusEl.innerHTML = `
+                            <div style="margin: 10px 0;">
+                                <strong>📁 Select a folder:</strong>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;">
+                                ${data.folders.map(folder => `
+                                    <button onclick="imagePicker.loadDropboxImages('${folder.path.replace(/'/g, "\\'")}')"
+                                            style="padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; background: white; cursor: pointer; text-align: left; transition: all 0.2s;"
+                                            onmouseover="this.style.borderColor='#3b82f6'; this.style.background='#eff6ff'"
+                                            onmouseout="this.style.borderColor='#e5e7eb'; this.style.background='white'">
+                                        <div style="font-weight: 500; margin-bottom: 4px;">📁 ${folder.name}</div>
+                                        <div style="font-size: 12px; color: #9ca3af;">${folder.photo_count} photos</div>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    console.error('Error loading Dropbox folders:', error);
+                    statusEl.textContent = '❌ Error loading folders';
+                    statusEl.style.color = '#dc2626';
+                }
+            }
+
+            // Load images from a Dropbox folder
+            async loadDropboxImages(folderPath) {
+                const statusEl = document.getElementById('dropbox-status');
+                statusEl.textContent = `Loading images from ${folderPath}...`;
+                statusEl.style.color = '#0a84ff';
+
+                try {
+                    const response = await fetch(`/api/project/${this.projectName}/dropbox/list?path=${encodeURIComponent(folderPath)}`);
+                    const data = await response.json();
+
+                    if (data.success && data.entries) {
+                        const imageExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp'];
+                        const images = data.entries.filter(entry =>
+                            entry['.tag'] === 'file' &&
+                            imageExtensions.some(ext => entry.name.toLowerCase().endsWith(ext))
+                        );
+
+                        if (images.length === 0) {
+                            statusEl.textContent = '⚠️ No images found in this folder';
+                            statusEl.style.color = '#f59e0b';
+                            setTimeout(() => this.loadDropboxFolders(), 2000);
+                            return;
+                        }
+
+                        statusEl.innerHTML = `
+                            <div style="margin: 10px 0;">
+                                <button onclick="imagePicker.loadDropboxFolders()"
+                                        style="padding: 8px 16px; border: 1px solid #e5e7eb; border-radius: 6px; background: white; cursor: pointer; margin-bottom: 10px;">
+                                    ← Back to folders
+                                </button>
+                                <div style="font-weight: 500;">📷 ${images.length} images in ${folderPath}</div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; max-height: 400px; overflow-y: auto;">
+                                ${images.map(img => `
+                                    <div onclick="imagePicker.selectDropboxImage('${img.path_display.replace(/'/g, "\\'")}', '${img.name.replace(/'/g, "\\'")}')"
+                                         style="cursor: pointer; border: 2px solid #e5e7eb; border-radius: 8px; overflow: hidden; background: white; transition: all 0.2s;"
+                                         onmouseover="this.style.borderColor='#3b82f6'; this.style.transform='scale(1.05)'"
+                                         onmouseout="this.style.borderColor='#e5e7eb'; this.style.transform='scale(1)'">
+                                        <div style="aspect-ratio: 1; background: #f3f4f6; display: flex; align-items: center; justify-content: center;">
+                                            <span style="font-size: 32px;">🖼️</span>
+                                        </div>
+                                        <div style="padding: 8px; font-size: 11px;">
+                                            <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500;" title="${img.name}">
+                                                ${img.name}
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    console.error('Error loading Dropbox images:', error);
+                    statusEl.textContent = '❌ Error loading images';
+                    statusEl.style.color = '#dc2626';
+                }
+            }
+
+            // Select a Dropbox image
+            async selectDropboxImage(imagePath, imageName) {
+                const statusEl = document.getElementById('dropbox-status');
+                statusEl.textContent = '⏳ Getting shareable link...';
+                statusEl.style.color = '#0a84ff';
+
+                try {
+                    const response = await fetch(`/api/project/${this.projectName}/dropbox/get-temp-link`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ path: imagePath })
+                    });
+                    const data = await response.json();
+
+                    if (data.success && data.link) {
+                        // Track the image
+                        await this.trackImage('dropbox', {
+                            url: data.link,
+                            filename: imageName,
+                            uploaded_date: new Date().toISOString()
+                        });
+
+                        // Send to parent
+                        this.sendImageToParent(data.link, imageName);
+                    } else {
+                        throw new Error(data.error || 'Failed to get link');
+                    }
+                } catch (error) {
+                    console.error('Error selecting Dropbox image:', error);
+                    statusEl.textContent = `❌ ${error.message}`;
+                    statusEl.style.color = '#dc2626';
+                }
+            }
+
+            // Preview Direct URL (WITH BASE64 CHECK!)
+            previewDirectURL(url) {
+                const previewContainer = document.getElementById('direct-url-preview');
+                const previewImage = document.getElementById('preview-image');
+                const previewStatus = document.getElementById('preview-status');
+                const useBtn = document.getElementById('use-direct-url-btn');
+
+                if (this.previewTimeout) {
+                    clearTimeout(this.previewTimeout);
+                }
+
+                if (!url || url.trim() === '') {
+                    previewContainer.style.display = 'none';
+                    useBtn.disabled = true;
+                    useBtn.style.opacity = '0.5';
+                    useBtn.style.cursor = 'not-allowed';
+                    return;
+                }
+
+                url = url.trim();
+
+                // CRITICAL: Block base64 URLs immediately!
+                if (isBase64Url(url)) {
+                    previewContainer.style.display = 'block';
+                    previewStatus.innerHTML = '❌ <strong>Base64 data URLs are not allowed!</strong><br>Please upload to ImgBB instead.';
+                    previewStatus.style.color = '#dc2626';
+                    previewImage.style.display = 'none';
+                    useBtn.disabled = true;
+                    useBtn.style.opacity = '0.5';
+                    useBtn.style.cursor = 'not-allowed';
+                    showBase64Warning();
+                    return;
+                }
+
+                if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                    previewContainer.style.display = 'block';
+                    previewStatus.innerHTML = '❌ URL must start with http:// or https://';
+                    previewStatus.style.color = '#dc2626';
+                    previewImage.style.display = 'none';
+                    useBtn.disabled = true;
+                    useBtn.style.opacity = '0.5';
+                    useBtn.style.cursor = 'not-allowed';
+                    return;
+                }
+
+                previewContainer.style.display = 'block';
+                previewStatus.innerHTML = '⏳ Loading preview...';
+                previewStatus.style.color = '#0a84ff';
+                previewImage.style.display = 'none';
+                useBtn.disabled = true;
+                useBtn.style.opacity = '0.5';
+                useBtn.style.cursor = 'not-allowed';
+
+                this.previewTimeout = setTimeout(() => {
+                    const testImage = new Image();
+
+                    testImage.onload = () => {
+                        previewImage.src = url;
+                        previewImage.style.display = 'block';
+                        previewStatus.innerHTML = `✅ Valid image (${testImage.width}×${testImage.height})`;
+                        previewStatus.style.color = '#16a34a';
+                        useBtn.disabled = false;
+                        useBtn.style.opacity = '1';
+                        useBtn.style.cursor = 'pointer';
+                        useBtn.style.background = '#3b82f6';
+                        useBtn.style.color = 'white';
+                    };
+
+                    testImage.onerror = () => {
+                        previewImage.style.display = 'none';
+                        previewStatus.innerHTML = '❌ Unable to load image. Check the URL or CORS settings.';
+                        previewStatus.style.color = '#dc2626';
+                        useBtn.disabled = true;
+                        useBtn.style.opacity = '0.5';
+                        useBtn.style.cursor = 'not-allowed';
+                    };
+
+                    testImage.src = url;
+                }, 500);
+            }
+
+            // Use Direct URL (WITH BASE64 CHECK!)
+            useDirectURL() {
+                const urlInput = document.getElementById('unified-direct-url');
+                const url = urlInput.value.trim();
+
+                if (!url) {
+                    this.showNotification('Please enter a URL', 'error');
+                    return;
+                }
+
+                // CRITICAL: Block base64!
+                if (isBase64Url(url)) {
+                    showBase64Warning();
+                    alert('❌ Base64 data URLs are not allowed!\n\nPlease upload your image to ImgBB instead.');
+                    return;
+                }
+
+                if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                    this.showNotification('Please enter a valid URL', 'error');
+                    return;
+                }
+
+                this.trackImage('linked', {
+                    url: url,
+                    filename: url.split('/').pop() || 'linked-image',
+                    uploaded_date: new Date().toISOString()
+                });
+
+                this.sendImageToParent(url, url.split('/').pop() || 'linked-image');
+            }
+
+            // Show notification
+            showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 16px 24px;
+                    border-radius: 8px;
+                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+                    z-index: 10001;
+                    font-size: 14px;
+                    font-weight: 500;
+                    background: ${type === 'success' ? '#10b981' : '#ef4444'};
+                    color: white;
+                `;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+
+                setTimeout(() => notification.remove(), 3000);
+            }
+        }
+
+        // Initialize the image picker
+        const imagePicker = new ImagePickerPopup();
+    </script>
+    <script src="/static/js/quitACCID.js"></script>
+</body>
+
+</html>

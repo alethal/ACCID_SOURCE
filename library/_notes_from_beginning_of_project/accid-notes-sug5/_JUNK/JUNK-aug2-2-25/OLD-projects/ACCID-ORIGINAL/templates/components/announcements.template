@@ -1,0 +1,30 @@
+<!-- ============================================================================
+     ACCID UNIVERSAL ANNOUNCEMENTS
+     Include this in ANY template for consistent banners
+     ============================================================================ -->
+
+<!-- Demo Mode Banner -->
+<div class="announcement-banner demo ${DEMO_MODE_ACTIVE:+fixed}" style="display: ${DEMO_MODE_ACTIVE:+block}${DEMO_MODE_ACTIVE:-none};">
+    ${DEMO_MESSAGE}
+    <br><small>💡 Use this to explore features, then run in production mode to save your work.</small>
+</div>
+
+<!-- Urgent Update Banner -->
+<div class="announcement-banner urgent" style="display: ${URGENT_UPDATE:+block}${URGENT_UPDATE:-none};">
+    ${URGENT_MESSAGE}
+</div>
+
+<!-- Maintenance Notice Banner -->
+<div class="announcement-banner maintenance" style="display: ${MAINTENANCE_NOTICE:+block}${MAINTENANCE_NOTICE:-none};">
+    ${MAINTENANCE_MESSAGE}
+</div>
+
+<!-- Feature Highlight Banner -->
+<div class="announcement-banner feature" style="display: ${FEATURE_HIGHLIGHT:+block}${FEATURE_HIGHLIGHT:-none};">
+    ${FEATURE_MESSAGE}
+</div>
+
+<!-- System Status Banner -->
+<div class="announcement-banner status" style="display: ${SYSTEM_STATUS:+block}${SYSTEM_STATUS:-none};">
+    ${STATUS_MESSAGE}
+</div>

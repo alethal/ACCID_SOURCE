@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel → Matomo Tracking Generator</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        h1 {
+            color: #e74c3c;
+            text-align: center;
+            font-size: 2.5em;
+        }
+        
+        .section {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .excel-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin: 15px 0;
+        }
+        
+        .excel-table th, .excel-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        .excel-table th {
+            background-color: #2c3e50;
+            color: white;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+        
+        .excel-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .formula {
+            background-color: #fff3cd;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            color: #856404;
+        }
+        
+        .code-output {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            overflow-x: auto;
+            white-space: pre;
+            margin: 15px 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .highlight {
+            background: #e74c3c;
+            color: white;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .download-btn {
+            background: #27ae60;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 10px 5px;
+            font-weight: bold;
+        }
+        
+        .download-btn:hover {
+            background: #229954;
+        }
+        
+        .grid-demo {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 60px);
+            gap: 5px;
+            margin: 20px 0;
+            background: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .grid-item {
+            background: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 3px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .grid-item:hover {
+            background: #e74c3c;
+            transform: scale(1.05);
+        }
+        
+        .track-demo {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>📊🎯 Excel → Matomo Tracking Generator</h1>
+    <p style="text-align: center; font-size: 1.2em; color: #7f8c8d;">
+        <strong>Turn your variable registry into trackable user analytics!</strong>
+    </p>
+    
+    <div class="section">
+        <h2>📋 Step 1: Enhanced Excel Template</h2>
+        <p>Add these tracking columns to your variable registry:</p>
+        
+        <table class="excel-table">
+            <thead>
+                <tr>
+                    <th>A<br>Variable</th>
+                    <th>B<br>Type</th>
+                    <th>C<br>Required</th>
+                    <th>D<br>Description</th>
+                    <th>E<br>Example</th>
+                    <th>F<br>Matomo_Category</th>
+                    <th>G<br>CSS_Grid_Position</th>
+                    <th>H<br>Tracking_Priority</th>
+                    <th>I<br>Generated_Tracker</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>PROJECT_NAME</td>
+                    <td>text</td>
+                    <td>YES</td>
+                    <td>Main project identifier</td>
+                    <td>my-awesome-app</td>
+                    <td>project_config</td>
+                    <td>grid-2-1</td>
+                    <td>HIGH</td>
+                    <td class="formula">=CONCATENATE("trackVariable('",F2,"','",A2,"',element.value,'",G2,"');")</td>
+                </tr>
+                <tr>
+                    <td>GITLAB_USER</td>
+                    <td>text</td>
+                    <td>YES</td>
+                    <td>GitLab username</td>
+                    <td>john.doe</td>
+                    <td>gitlab_config</td>
+                    <td>grid-3-1</td>
+                    <td>HIGH</td>
+                    <td class="formula">=CONCATENATE("trackVariable('",F3,"','",A3,"',element.value,'",G3,"');")</td>
+                </tr>
+                <tr>
+                    <td>PROJECT_TYPE</td>
+                    <td>select</td>
+                    <td>NO</td>
+                    <td>Project complexity</td>
+                    <td>standard</td>
+                    <td>project_config</td>
+                    <td>grid-2-2</td>
+                    <td>MEDIUM</td>
+                    <td class="formula">=CONCATENATE("trackVariable('",F4,"','",A4,"',element.value,'",G4,"');")</td>
+                </tr>
+                <tr>
+                    <td>SSH_ENABLED</td>
+                    <td>radio</td>
+                    <td>NO</td>
+                    <td>Enable SSH access</td>
+                    <td>N</td>
+                    <td>security_config</td>
+                    <td>grid-4-1</td>
+                    <td>LOW</td>
+                    <td class="formula">=CONCATENATE("trackRadio('",F5,"','",A5,"',element.value,'",G5,"');")</td>
+                </tr>
+                <tr>
+                    <td>GITLAB_HOST</td>
+                    <td>select</td>
+                    <td>NO</td>
+                    <td>GitLab server location</td>
+                    <td>gitlab.com</td>
+                    <td>gitlab_config</td>
+                    <td>grid-3-2</td>
+                    <td>MEDIUM</td>
+                    <td class="formula">=CONCATENATE("trackVariable('",F6,"','",A6,"',element.value,'",G6,"');")</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="section">
+        <h2>🎯 Step 2: Excel Formulas for Tracking Code</h2>
+        
+        <h3>📍 Column I: Basic Variable Tracking</h3>
+        <div class="code-output">=CONCATENATE("trackVariable('",F2,"','",A2,"',element.value,'",G2,"');")</div>
+        
+        <h3>📍 Radio Button Tracking (Special Formula)</h3>
+        <div class="code-output">=IF(B2="radio",CONCATENATE("trackRadio('",F2,"','",A2,"',element.value,'",G2,"');"),CONCATENATE("trackVariable('",F2,"','",A2,"',element.value,'",G2,"');"))</div>
+        
+        <h3>📍 Complete Event Listener Generator (Column J)</h3>
+        <div class="code-output">=CONCATENATE("document.querySelector('.",G2,"').addEventListener('change',(e)=>{",I2,"});")</div>
+        
+        <h3>📍 CSS Grid Class Generator (Column K)</h3>
+        <div class="code-output">=CONCATENATE(".",G2,"{grid-area:",MID(G2,6,1),"/",MID(G2,8,1),";data-track:'",A2,"';}")</div>
+    </div>
+    
+    <div class="section">
+        <h2>🎨 Step 3: CSS Grid + Tracking Demo</h2>
+        <p>Each grid position becomes trackable. Click any box to see tracking in action:</p>
+        
+        <div class="grid-demo" id="gridDemo">
+            <div class="grid-item" data-grid="grid-1-1" data-track="logo">grid-1-1<br>LOGO</div>
+            <div class="grid-item" data-grid="grid-1-2" data-track="nav">grid-1-2<br>NAV</div>
+            <div class="grid-item" data-grid="grid-1-3" data-track="search">grid-1-3<br>SEARCH</div>
+            <div class="grid-item" data-grid="grid-1-4" data-track="user">grid-1-4<br>USER</div>
+            
+            <div class="grid-item" data-grid="grid-2-1" data-track="PROJECT_NAME">grid-2-1<br>PROJECT_NAME</div>
+            <div class="grid-item" data-grid="grid-2-2" data-track="PROJECT_TYPE">grid-2-2<br>PROJECT_TYPE</div>
+            <div class="grid-item" data-grid="grid-2-3" data-track="GITLAB_USER">grid-2-3<br>GITLAB_USER</div>
+            <div class="grid-item" data-grid="grid-2-4" data-track="GITLAB_HOST">grid-2-4<br>GITLAB_HOST</div>
+            
+            <div class="grid-item" data-grid="grid-3-1" data-track="DEV_DIR">grid-3-1<br>DEV_DIR</div>
+            <div class="grid-item" data-grid="grid-3-2" data-track="STAGE_DIR">grid-3-2<br>STAGE_DIR</div>
+            <div class="grid-item" data-grid="grid-3-3" data-track="PROD_DIR">grid-3-3<br>PROD_DIR</div>
+            <div class="grid-item" data-grid="grid-3-4" data-track="SSH_ENABLED">grid-3-4<br>SSH_ENABLED</div>
+        </div>
+        
+        <div class="track-demo" id="trackingOutput">
+            Click any grid item to see Matomo tracking code in action! 📊
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>🚀 Step 4: Generated Code Output</h2>
+        <p>Copy Column I + J from Excel and get this complete tracking system:</p>
+        
+        <div class="code-output">// AUTO-GENERATED FROM EXCEL - Matomo Variable Tracking System
+
+// Core tracking functions
+function trackVariable(category, variable, value, gridPosition) {
+    console.log(`📊 Matomo Track: ${category} | ${variable} = ${value} | Position: ${gridPosition}`);
+    
+    // Real Matomo call
+    if (typeof _paq !== 'undefined') {
+        _paq.push(['trackEvent', category, variable, value]);
+        _paq.push(['setCustomVariable', 1, 'grid_position', gridPosition, 'page']);
+        _paq.push(['setCustomVariable', 2, 'variable_name', variable, 'page']);
+    }
+    
+    // Track time spent on field
+    const element = document.querySelector(`.${gridPosition}`);
+    if (element) {
+        const startTime = element.dataset.focusTime || Date.now();
+        const timeSpent = Date.now() - startTime;
+        
+        if (timeSpent > 1000) { // Only track if spent more than 1 second
+            _paq.push(['trackEvent', 'field_engagement', 'time_spent', timeSpent]);
+        }
+    }
+}
+
+function trackRadio(category, variable, value, gridPosition) {
+    trackVariable(category, variable, value, gridPosition);
+    // Additional radio-specific tracking
+    _paq.push(['trackEvent', 'radio_selection', variable, value]);
+}
+
+// Track field focus time
+function setupFocusTracking() {
+    document.querySelectorAll('input, select, textarea').forEach(field => {
+        field.addEventListener('focus', (e) => {
+            e.target.dataset.focusTime = Date.now();
+        });
+    });
+}
+
+// AUTO-GENERATED EVENT LISTENERS (From Excel Column J)
+document.querySelector('.grid-2-1').addEventListener('change',(e)=>{trackVariable('project_config','PROJECT_NAME',e.target.value,'grid-2-1');});
+document.querySelector('.grid-3-1').addEventListener('change',(e)=>{trackVariable('gitlab_config','GITLAB_USER',e.target.value,'grid-3-1');});
+document.querySelector('.grid-2-2').addEventListener('change',(e)=>{trackVariable('project_config','PROJECT_TYPE',e.target.value,'grid-2-2');});
+document.querySelector('.grid-4-1').addEventListener('change',(e)=>{trackRadio('security_config','SSH_ENABLED',e.target.value,'grid-4-1');});
+document.querySelector('.grid-3-2').addEventListener('change',(e)=>{trackVariable('gitlab_config','GITLAB_HOST',e.target.value,'grid-3-2');});
+
+// Track form abandonment
+let formTouched = false;
+document.addEventListener('input', () => { formTouched = true; });
+window.addEventListener('beforeunload', () => {
+    if (formTouched) {
+        _paq.push(['trackEvent', 'form_behavior', 'form_abandoned', window.location.pathname]);
+    }
+});
+
+// Track completion rate
+function trackFormCompletion() {
+    const requiredFields = document.querySelectorAll('input[required], select[required]');
+    const filledFields = Array.from(requiredFields).filter(field => field.value.trim());
+    const completionRate = Math.round((filledFields.length / requiredFields.length) * 100);
+    
+    _paq.push(['trackEvent', 'form_completion', 'completion_rate', completionRate]);
+}
+
+// Initialize tracking
+document.addEventListener('DOMContentLoaded', () => {
+    setupFocusTracking();
+    
+    // Track completion rate every 10 seconds
+    setInterval(trackFormCompletion, 10000);
+    
+    console.log('📊 Excel-generated Matomo tracking initialized!');
+});</div>
+    </div>
+    
+    <div class="section">
+        <h2>📈 Step 5: What You'll See in Matomo</h2>
+        
+        <h3>🎯 Events You'll Track:</h3>
+        <ul>
+            <li><strong>Variable Changes:</strong> project_config > PROJECT_NAME > "my-awesome-app"</li>
+            <li><strong>Field Engagement:</strong> How long users spend on each field</li>
+            <li><strong>Grid Position Clicks:</strong> Which areas get the most attention</li>
+            <li><strong>Form Abandonment:</strong> Where users drop off</li>
+            <li><strong>Completion Rates:</strong> Percentage of required fields filled</li>
+            <li><strong>Radio Selections:</strong> Which options users choose</li>
+        </ul>
+        
+        <h3>📊 Analytics Insights:</h3>
+        <div class="track-demo">
+            <strong>You'll discover:</strong><br>
+            • Which of your 28 variables users actually fill out<br>
+            • Which zombie fields are truly ignored<br>
+            • Where users get confused and spend too much time<br>
+            • Which sections cause form abandonment<br>
+            • What default values work best<br>
+            • Grid positions that get most/least attention
+        </div>
+    </div>
+    
+    <button class="download-btn" onclick="downloadExcelTemplate()">📥 Download Excel Template with Formulas</button>
+    <button class="download-btn" onclick="copyGeneratedCode()">📋 Copy Generated Tracking Code</button>
+    <button class="download-btn" onclick="downloadCSS()">🎨 Download CSS Grid Classes</button>
+    
+    <script>
+        // Demo grid interaction
+        document.getElementById('gridDemo').addEventListener('click', (e) => {
+            if (e.target.classList.contains('grid-item')) {
+                const gridPos = e.target.dataset.grid;
+                const variable = e.target.dataset.track;
+                
+                // Simulate tracking
+                const output = document.getElementById('trackingOutput');
+                output.innerHTML = `
+                    <strong>📊 Matomo Event Fired!</strong><br>
+                    <strong>Grid Position:</strong> ${gridPos}<br>
+                    <strong>Variable:</strong> ${variable}<br>
+                    <strong>Category:</strong> ${variable.includes('PROJECT') ? 'project_config' : 'ui_interaction'}<br>
+                    <strong>Action:</strong> clicked<br>
+                    <strong>Timestamp:</strong> ${new Date().toLocaleTimeString()}<br>
+                    <em>Real Matomo would capture this data for analysis! 📈</em>
+                `;
+                
+                console.log(`📊 Tracked: ${variable} at ${gridPos}`);
+            }
+        });
+        
+        function downloadExcelTemplate() {
+            const csvContent = `Variable,Type,Required,Description,Example,Matomo_Category,CSS_Grid_Position,Tracking_Priority,Generated_Tracker,Event_Listener,CSS_Class
+PROJECT_NAME,text,YES,Main project identifier,my-awesome-app,project_config,grid-2-1,HIGH,"trackVariable('project_config','PROJECT_NAME',element.value,'grid-2-1');","document.querySelector('.grid-2-1').addEventListener('change',(e)=>{trackVariable('project_config','PROJECT_NAME',e.target.value,'grid-2-1');});",".grid-2-1{grid-area:2/1;data-track:'PROJECT_NAME';}"
+GITLAB_USER,text,YES,GitLab username,john.doe,gitlab_config,grid-3-1,HIGH,"trackVariable('gitlab_config','GITLAB_USER',element.value,'grid-3-1');","document.querySelector('.grid-3-1').addEventListener('change',(e)=>{trackVariable('gitlab_config','GITLAB_USER',e.target.value,'grid-3-1');});",".grid-3-1{grid-area:3/1;data-track:'GITLAB_USER';}"
+PROJECT_TYPE,select,NO,Project complexity,standard,project_config,grid-2-2,MEDIUM,"trackVariable('project_config','PROJECT_TYPE',element.value,'grid-2-2');","document.querySelector('.grid-2-2').addEventListener('change',(e)=>{trackVariable('project_config','PROJECT_TYPE',e.target.value,'grid-2-2');});",".grid-2-2{grid-area:2/2;data-track:'PROJECT_TYPE';}"
+SSH_ENABLED,radio,NO,Enable SSH access,N,security_config,grid-4-1,LOW,"trackRadio('security_config','SSH_ENABLED',element.value,'grid-4-1');","document.querySelector('.grid-4-1').addEventListener('change',(e)=>{trackRadio('security_config','SSH_ENABLED',e.target.value,'grid-4-1');});",".grid-4-1{grid-area:4/1;data-track:'SSH_ENABLED';}"
+GITLAB_HOST,select,NO,GitLab server location,gitlab.com,gitlab_config,grid-3-2,MEDIUM,"trackVariable('gitlab_config','GITLAB_HOST',element.value,'grid-3-2');","document.querySelector('.grid-3-2').addEventListener('change',(e)=>{trackVariable('gitlab_config','GITLAB_HOST',e.target.value,'grid-3-2');});",".grid-3-2{grid-area:3/2;data-track:'GITLAB_HOST';}"`;
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'accid-matomo-tracking-template.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        function copyGeneratedCode() {
+            const code = document.querySelector('.code-output').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('📋 Tracking code copied to clipboard!');
+            });
+        }
+        
+        function downloadCSS() {
+            const cssContent = `/* AUTO-GENERATED CSS GRID CLASSES WITH TRACKING */
+.grid-2-1 { grid-area: 2/1; data-track: 'PROJECT_NAME'; }
+.grid-3-1 { grid-area: 3/1; data-track: 'GITLAB_USER'; }
+.grid-2-2 { grid-area: 2/2; data-track: 'PROJECT_TYPE'; }
+.grid-4-1 { grid-area: 4/1; data-track: 'SSH_ENABLED'; }
+.grid-3-2 { grid-area: 3/2; data-track: 'GITLAB_HOST'; }
+
+/* Track hover states */
+[data-track]:hover {
+    outline: 2px solid #e74c3c;
+    outline-offset: 2px;
+}
+
+/* Visual feedback for tracked elements */
+[data-track]::after {
+    content: "📊";
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 12px;
+    opacity: 0.5;
+}`;
+            
+            const blob = new Blob([cssContent], { type: 'text/css' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'accid-tracking-grid.css';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        console.log('📊🎯 Excel → Matomo Tracking Generator ready!');
+        console.log('💡 This will show you which variables users actually care about!');
+    </script>
+</body>
+</html>

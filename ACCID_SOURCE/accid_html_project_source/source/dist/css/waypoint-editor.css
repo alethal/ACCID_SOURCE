@@ -1,0 +1,401 @@
+/* Waypoint Editor Styles - Extracted from accid_tutorial_project */
+/* Integrated into HTML Builder for inline waypoint editing on images */
+
+/* Waypoint dots on images (display mode) */
+.waypoint-dot-display {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 20, 102, 0.9);
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.waypoint-dot-display:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+  box-shadow: 0 4px 12px rgba(255, 20, 102, 0.6);
+  z-index: 20;
+}
+
+/* Waypoint info popup (appears when clicking dots) */
+.waypoint-info-popup {
+  position: absolute;
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  min-width: 250px;
+  max-width: 350px;
+  z-index: 1000;
+  display: none;
+  animation: popupFadeIn 0.2s ease;
+}
+
+.waypoint-info-popup.active {
+  display: block;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.waypoint-info-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.waypoint-info-emoji {
+  font-size: 24px;
+}
+
+.waypoint-info-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+}
+
+.waypoint-info-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #999;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.waypoint-info-close:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.waypoint-info-description {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.waypoint-info-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.waypoint-info-tag {
+  font-size: 11px;
+  padding: 4px 8px;
+  background: #f0f0f0;
+  border-radius: 12px;
+  color: #666;
+}
+
+/* Edit Waypoints button */
+.edit-waypoints-btn:hover {
+  background: rgba(40, 167, 69, 1) !important;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.5) !important;
+}
+
+/* Waypoint Lens - Modal overlay that appears over the entire viewport */
+.waypoint-editor-inline {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  overflow: auto;
+  padding: 40px;
+}
+
+.waypoint-editor-inline.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Inner container - the actual editor panel */
+.waypoint-editor-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.5);
+  max-width: 1400px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  position: relative;
+}
+
+/* Large photo container for waypoint editing */
+.waypoint-photo-large {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  cursor: crosshair;
+  min-height: 400px;
+}
+
+.waypoint-photo-large img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Replace photo button */
+.replace-photo-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  background: rgba(13, 110, 253, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s;
+}
+
+.replace-photo-icon:hover {
+  background: rgba(13, 110, 253, 1);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.5);
+}
+
+/* Waypoint dots in editor mode (draggable) */
+.waypoint-dot {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 0, 102, 0.8);
+  border: 2px solid #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.waypoint-dot:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+  z-index: 20;
+}
+
+.waypoint-dot.active {
+  background: rgba(102, 126, 234, 0.9);
+  border-color: #fff;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.3), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Waypoint editor right panel */
+.waypoint-editor-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.waypoint-editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.waypoint-editor-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 20px;
+}
+
+.waypoint-close-btn {
+  background: #6c757d;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.waypoint-close-btn:hover {
+  background: #5a6268;
+}
+
+/* Waypoint form groups */
+.waypoint-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.waypoint-form-group label {
+  font-weight: 600;
+  color: #495057;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.waypoint-form-input {
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+}
+
+.waypoint-form-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Waypoint list */
+.waypoint-list {
+  max-height: 300px;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 6px;
+  padding: 12px;
+  border: 1px solid #dee2e6;
+}
+
+.waypoint-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.waypoint-list-item:hover {
+  background: #e9ecef;
+}
+
+.waypoint-list-item.active {
+  background: #667eea;
+  color: #fff;
+}
+
+.waypoint-list-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Waypoint action buttons */
+.waypoint-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.waypoint-actions button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.waypoint-save-btn {
+  background: #28a745;
+  color: #fff;
+}
+
+.waypoint-save-btn:hover {
+  background: #218838;
+}
+
+.waypoint-delete-btn {
+  background: #dc3545;
+  color: #fff;
+}
+
+.waypoint-delete-btn:hover {
+  background: #c82333;
+}
+
+/* Connected waypoints preview */
+.connected-waypoints-preview {
+  background: #f8f9fa;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 12px;
+  color: #666;
+  border: 1px solid #dee2e6;
+}
+
+.connected-waypoint-tag {
+  display: inline-block;
+  background: #667eea;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin: 4px 4px 0 0;
+  font-size: 11px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .waypoint-editor-inline.active {
+    grid-template-columns: 1fr;
+  }
+
+  .waypoint-photo-large {
+    min-height: 300px;
+  }
+}

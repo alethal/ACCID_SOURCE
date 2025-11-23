@@ -1,0 +1,6 @@
+# A.C.C.I.D. Production Server for 
+Host 192.168.1.22
+    HostName 192.168.1.22
+    User deploy
+    IdentityFile /Volumes/SpiffyMagic/ACCID/flap-dev-storage-accid-file/ssh_keys/_server
+    IdentitiesOnly yes

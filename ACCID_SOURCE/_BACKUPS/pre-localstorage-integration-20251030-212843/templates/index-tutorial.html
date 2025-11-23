@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCID Project Generator</title>
+    <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+    <link rel="stylesheet" href="/static/css/index_styles.css">
+    <style>
+      </style>
+      </head>
+      <body id="createPage" style="margin: 0; padding: 0;"><!-- Header Include -->
+    <div id="header-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+      (function () {
+
+const ensureOnce = () => {
+
+const mount = document.getElementById('header-mount');
+           if (! mount || mount.dataset.loaded)
+            return;
+
+           fetch('/static/components/header_logo_nav.html', {cache: 'no-cache'})
+            .then(
+              r => r.ok
+                ? r.text()
+                : ''
+            )
+            .then(html => {
+               if (!html)
+                return;
+
+               mount.innerHTML = html;
+               mount.dataset.loaded = '1';
+               if (!document.getElementById('accid-header-css')) {
+
+const link = document.createElement('link');
+                 link.id = 'accid-header-css';
+                 link.rel = 'stylesheet';
+                 link.href = '/static/components/header_logo_nav.css';
+                 document.head.appendChild(link);
+
+              }
+               /*if (!document.getElementById('accid-pm-js')) {
+const s = document.createElement('script');                        s.id = 'accid-pm-js';                        s.src = '/static/components/project-manager.js';                        document.body.appendChild(s);                    }*/
+
+            })
+            .catch(() => {});
+
+        };
+         if (document.readyState === 'loading') {
+           document.addEventListener('DOMContentLoaded', ensureOnce);
+
+        } else {
+           ensureOnce();
+
+        }
+
+      })();
+
+    </script><h1>\ud83d\ude80
+      <span>A.C.C.I.D. Project Generator</span>
+    </h1>
+    <!-- ACCID Project Manager (client-included) -->
+
+    <details class="smlspace smltext">
+      <summary class="center">Already have projects set up and want to access them?
+        <span class="linklook">(click here)</span>
+      </summary>
+      <div class="details-content">
+        <div id="pm-mount" style="margin-bottom: .5rem;"></div>
+        <script>
+          (function () {
+
+const ensureOnce = () => {
+
+const mount = document.getElementById('pm-mount');
+               if (! mount || mount.dataset.loaded)
+                return;
+
+               fetch('/static/components/project-manager.html', {cache: 'no-cache'})
+                .then(
+                  r => r.ok
+                    ? r.text()
+                    : ''
+                )
+                .then(html => {
+                   if (!html)
+                    return;
+
+                   mount.innerHTML = html;
+                   mount.dataset.loaded = '1';
+                   if (!document.getElementById('accid-pm-css')) {
+
+const link = document.createElement('link');
+                     link.id = 'accid-pm-css';
+                     link.rel = 'stylesheet';
+                     link.href = '/static/css/accid-complete-palette.css';
+                     document.head.appendChild(link);
+
+                  }
+                   if (!document.getElementById('accid-pm-js')) {
+
+const s = document.createElement('script');
+                     s.id = 'accid-pm-js';
+                     s.src = '/static/components/project-manager.js';
+                     document.body.appendChild(s);
+
+                  }
+
+                })
+                .catch(() => {});
+
+            };
+             if (document.readyState === 'loading') {
+               document.addEventListener('DOMContentLoaded', ensureOnce);
+
+            } else {
+               ensureOnce();
+
+            }
+
+          })();
+
+        </script>
+      </div></details><div class="container">
+      <div class="form-container">
+        <form id="projectForm">
+          <!-- Project Type Selection -->
+
+          <div class="form-section">
+            <h3>\ud83c\udfaf Choose Your Project Type</h3>
+            <p class="required">Select the type of project you're building:</p>
+            <div class="project-types">
+              <div class="project-type selected" data-type="
+"html" onclick="
+"selectProjectType('html')">
+                <div class="project-type-icon">\ud83c\udf10</div>
+                <h4>HTML Project</h4>
+                <div class="project-type-description">Simple HTML, CSS, JavaScript websites</div>
+                <ul class="project-type-features">
+                  <li>Zero build complexity</li>
+                  <li>Instant deployment</li>
+                  <li>Pure web development</li>
+                </ul>
+              </div>
+              <div class="project-type" data-type="
+"react" onclick="
+"selectProjectType('react')">
+                <div class="project-type-icon">\u269b\ufe0f</div>
+                <h4>React Application</h4>
+                <div class="project-type-description">Modern React apps with build processes</div>
+                <ul class="project-type-features">
+                  <li>Node.js & npm ready</li>
+                  <li>Automated testing</li>
+                  <li>Production builds</li>
+                </ul>
+              </div>
+              <div class="project-type" data-type="
+"gallery" onclick="
+"selectProjectType('gallery')">
+                <div class="project-type-icon">\ud83d\udcf8</div>
+                <h4>Photo Gallery</h4>
+                <div class="project-type-description">Beautiful photo galleries with cloud storage</div>
+                <ul class="project-type-features">
+                  <li>Dropbox integration</li>
+                  <li>Multiple display templates</li>
+                  <li>Static exports</li>
+                </ul>
+              </div>
+            </div>
+            <input type="hidden" id="projectType" name="projectType" value="
+"html" required>
+          </div>
+          <!-- Basic Project Info -->
+
+          <div class="form-section">
+            <h3>\ud83d\udcdd Project Information</h3>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="
+"projectName" class="required">Project Name</label>
+                <input type="text" id="projectName" name="projectName" class="projectName required_field" required placeholder="
+"my-awesome-project">
+                <div class="form-help">A descriptive name for your project</div>
+              </div>
+              <div class="form-help" style="margin-top: 8px;">
+                <strong>Will create environments:</strong>
+                <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; margin-top: 4px;">
+                  <div>DEV:
+                    <span id="devProject" class="devProject">\u2014</span>
+                  </div>
+                  <div>STAGE:
+                    <span class="stagingProject">\u2014</span>
+                  </div>
+                  <div>PROD:
+                    <span class="prodProject">\u2014</span>
+                  </div>
+                </div>
+                <div style="color: var(--neutral-600); font-size: 0.85em; margin-top: 4px;">Names are based on your Project Name. Stage/Prod are optional and can be added later.</div>
+              </div>
+              <div class="form-group">
+                <label for="
+"ownerEmail">Owner Email</label>
+                <input type="email" id="ownerEmail" name="ownerEmail"  placeholder="
+"your.email@domain.com">
+                <div class="form-help">For SSH key generation (optional)</div>
+              </div>
+            </div>
+          </div>
+          <!-- Integration Toggles -->
+
+          <div class="integration-toggles">
+            <h3>\ud83d\udd27 Choose Your Integrations</h3>
+            <p>Select only what you need for your project:</p>
+            <div class="toggle-buttons">
+              <button type="button" class="integration-toggle" onclick="
+"toggleIntegration('gitlab')">                            \ud83e\udd8a GitLab Integration
+              </button>
+              <button type="button" class="integration-toggle" onclick="
+"toggleIntegration('environments')">                            \ud83d\ude80 Multi-Environment
+              </button>
+              <button type="button" class="integration-toggle" onclick="
+"toggleIntegration('localhost')">                            \ud83c\udf10 Localhost.run
+              </button>
+            </div>
+          </div>
+          <!-- GitLab Section -->
+
+          <div id="gitlab-section" class="form-section hidden">
+            <h3>\ud83e\udd8a GitLab Configuration</h3>
+            <p style="color: #666;">Connect your project to GitLab for version control and collaboration.</p>
+            <!-- Smart GitLab URL Parser -->
+
+            <div class="form-group full-width" style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border: 2px dashed #1f75cb;">
+              <label for="
+"gitlabRemote">\ud83d\udd17 Git Remote URL (Magic Auto-Fill!)</label>
+              <input type="text" id="gitlabRemote" name="gitlabRemote"  placeholder="
+"git@gitlab.com:username/project.git or https://gitlab.com/username/project.git"  style="font-family: monospace; background: white;">
+              <div class="form-help">
+                <strong>\ud83d\udca1 Paste your GitLab clone URL here and watch the magic!</strong><br>                            Go to your GitLab project \u2192 Click
+                <span style="background: #1f75cb; color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.8rem;">Code \u25bc</span>
+                \u2192 Copy SSH or HTTPS URL
+              </div>
+              <div id="parseResult" class="parse-result hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="
+"gitlabHost">GitLab Host (optional)</label>
+                <select id="gitlabHost" name="gitlabHost">
+                  <option value="">No GitLab (skip for now)</option>
+                  <option value="
+"gitlab.com">gitlab.com</option>
+                  <option value="
+"custom">Custom GitLab Instance</option>
+                </select>
+              </div>
+              <div class="form-group" id="customHostGroup" style="display: none;">
+                <label for="
+"customGitlabHost">Custom GitLab Host</label>
+                <input type="text" id="customGitlabHost" name="customGitlabHost"  placeholder="
+"gitlab.company.com">
+              </div>
+              <div class="form-group">
+                <label for="
+"gitlabUser" id="gitlabUserLabel">GitLab Username</label>
+                <input type="text" id="gitlabUser" class="required_field" name="gitlabUser"  placeholder="
+"your-gitlab-username">
+                <div class="form-help">Your GitLab login username</div>
+              </div>
+              <div class="form-group">
+                <label for="
+"repoType">Repository Type</label>
+                <select id="repoType" name="repoType">
+                  <option value="
+"personal">\ud83d\udc64 Personal Repository</option>
+                  <option value="
+"group">\ud83d\udc65 Group Repository</option>
+                </select>
+              </div>
+              <div class="form-group" id="groupNameGroup" style="display: none;">
+                <label for="
+"gitlabGroup">GitLab Group</label>
+                <input type="text" id="gitlabGroup" name="gitlabGroup"  placeholder="
+"group-name">
+                <div class="form-help">Only needed for group repositories</div>
+              </div>
+            </div>
+          </div>
+          <!-- Environment Section -->
+
+          <div id="environments-section" class="form-section hidden">
+            <h3>\ud83c\udf10 Environment Configuration</h3>
+            <div style="color: var(--neutral-600); font-size: 0.85em; margin-top: 4px;">                                    Names are based on your Project Name, stage and prod inherit the name.</div>
+            <!-- macOS Deploy User Section (de-emphasized) -->
+
+            <div style="position: relative;">
+              <button type="button" class="btn nosep smlspace center smltext macosInstructionBtn" onclick="
+"showInstructions()">                (OPTIONAL) MacOS Users: increase your chances of success to 94% by creating a \u201cdeploy\u201d user.<br>                For advanced SSH-based staging/production workflows.<br>
+                <strong class="linklook">(click here for more info)</strong>
+              </button><div id="instructions" style="display: none;"><!--- close -->
+                <button type="button" class="close-btn" onclick="
+"closeInstructions()" title="
+"Close Instructions">\u00d7</button>
+                <div class="macOS-header">
+                  <p class="mac_sec">Due to mac's security settings and limits on creating users with command line, we would like to request that you make a new admin user with the name
+"deploy
+". This user will ONLY be used to move files from your local machine to the cloud.
+                  </p>
+                  <span style="font-size: .85em;">Creating this user bumps our chances of getting you and your code up into the cloud to 94%.</span>
+                </div>
+                <div style="padding: 5px; border-radius: 8px; font-size: .85em;">
+                  <div class="macOS-sub-header">1. Use the CreateDeployUser.app</div>
+                  <img src="
+"static/img/newdeployuser_ani.gif" style="margin: 0 auto; max-width: 65%;"><br>                Just look for the file in the top level of the ACCID folder and CLICK IT!
+                  <br>
+                  <div class="macOS-sub-header" id='1-gui-instructions-for-mac-novices'>2. GUI Instructions</div>
+                  <ol style="margin-left: 15px;">
+                    <li>
+                      <blockquote>
+                        <p>Open
+                          <strong>System Preferences</strong>
+                          \u2192
+                          <strong>Users &amp; Groups</strong>
+                        </p>
+                      </blockquote>
+                    </li>
+                    <li>
+                      <blockquote>
+                        <p>Click the
+                          <strong>lock</strong>
+                          \ud83d\udd12 and authenticate</p>
+                      </blockquote>
+                    </li>
+                    <li>
+                      <blockquote>
+                        <p>Hit the
+                          <strong>+</strong>
+                          below the user list</p>
+                      </blockquote>
+                    </li>
+                    <li>
+                      <blockquote>
+                        <p>Choose
+                          <strong>Administrator</strong>,</p>
+                      </blockquote>
+                      <ul>
+                        <li>
+                          <blockquote>
+                            <p>
+                              <strong>Username:</strong>
+                              deploy</p>
+                          </blockquote>
+                        </li>
+                        <li>
+                          <blockquote>
+                            <p>
+                              <strong>Password:</strong>
+                              (whatever you like)</p>
+                          </blockquote>
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <blockquote>
+                        <p>Click
+                          <strong>Create User</strong>
+                        </p>
+                      </blockquote>
+                    </li>
+                  </ol>
+                  <div class="macOS-sub-header" id='2-one-line-terminal-shortcut'>3. One-Line Terminal Shortcut</div>
+                  <p>Paste this into Terminal<br><em>(it will prompt you for your password and for the new
+"deploy
+" user's password twice):</em>
+                  </p>
+                  <div style="background: #cccccc; padding: 5px; font-size: .85em;">
+                    <pre><code>sudo sysadminctl -addUser deploy -fullName &quot;Deploy User&quot; -password &quot;&quot; -admin &amp;&amp; \\                sudo dscl . -passwd /Users/deploy &amp;&amp; \\                sudo createhomedir -c -u deploy                </code></pre>
+                  </div>
+                  <ul>
+                    <li>The first command makes an admin account named deploy</li>
+                    <li>The second asks you to set its password</li>
+                    <li>The third creates its home folder</li>
+                  </ul>
+                </div>
+              </div><!-- end postion reltaive-->
+              <!-- END MACOS CREATE DEPLOY  USER INFO -->
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="
+"stagingProject"></label>
+                  <label for="
+"stagingUrl">Staging Project Name</label>
+                  <div>
+                    <span class="stagingProject">\u2014</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="
+"stagingUrl">Staging URL</label>
+                  <input type="url" id="stagingUrl" name="stagingUrl"  placeholder="
+"https://staging.myproject.com">
+                </div>
+                <div class="form-group">
+                  <label for="
+"prodProject">Production Repository</label>
+                  <div>PROD:
+                    <span class="prodProject">\u2014</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="
+"prodUrl">Production URL</label>
+                  <input type="url" id="prodUrl" name="prodUrl"  placeholder="
+"https://myproject.com">
+                </div>
+              </div>
+            </div>
+          </div><!-- Simplified Localhost.run Section - Form-Based Setup --><div id="localhost-section" class="form-section hidden">
+            <h3>\ud83c\udf0d Localhost.run Configuration</h3>
+            <p style="color: var(--neutral-600); margin-bottom: 1rem;">Share your project publicly with professional URLs - no CLI copy/paste needed!</p>
+            <div class="form-grid">
+              <!-- Simple Form Inputs -->
+
+              <div class="form-group">
+                <label for="
+"localhostRunSubdomain">\ud83c\udfaf Subdomain (Optional)</label>
+                <input type="text" id="localhostRunSubdomain" name="localhostRunSubdomain"  placeholder="
+"myproject"  style="background: var(--neutral-0); border: 1px solid var(--neutral-300);">
+                <div class="form-help">Leave empty for auto-generated subdomain</div>
+              </div>
+              <div class="form-group">
+                <label for="
+"localhostRunDomain">\ud83c\udf10 Your localhost.run Domain</label>
+                <input type="text" id="localhostRunDomain" name="localhostRunDomain"  placeholder="
+"example.com or myplan@localhost.run"  style="background: var(--neutral-0); border: 1px solid var(--neutral-300);">
+                <div class="form-help">Your registered domain or account (leave empty for free tunnel)</div>
+              </div>
+              <!-- Sharing Mode Selection -->
+
+              <div class="form-group full-width">
+                <label>\ud83d\ude80 Default Sharing Mode</label>
+                <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; padding: 1rem; border: 2px solid var(--neutral-200); border-radius: 8px; flex: 1;">
+                    <input type="radio" name="lhrunShareMode" class="lhrunRadioBtn" value="
+"live" checked>
+                    <div>
+                      <strong style="color: var(--c1);">\ud83d\udd34 Live Development</strong><br>
+                      <small style="color: var(--neutral-600);">Share real-time changes (port 5173)</small>
+                    </div>
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; padding: 1rem; border: 2px solid var(--neutral-200); border-radius: 8px; flex: 1;">
+                    <input type="radio" name="lhrunShareMode" class="lhrunRadioBtn" value="
+"built">
+                    <div>
+                      <strong style="color: var(--c4);">\u2705 Built Version</strong><br>
+                      <small style="color: var(--neutral-600);">Share polished demos (port 9847)</small>
+                    </div>
+                  </label>
+                </div>
+                <div class="form-help">You can switch modes anytime on your project dashboard</div>
+              </div>
+            </div>
+            <!-- Live Preview -->
+
+            <div id="localhostRunPreview" style="background: var(--neutral-50); padding: 1rem; border-radius: 6px; margin-top: 1rem; border: 1px solid var(--neutral-200);">
+              <strong style="color: var(--brand);">\ud83c\udfaf Generated Configuration:</strong>
+              <div style="margin-top: 0.5rem;">
+                <div style="margin-bottom: 0.5rem;">
+                  <small style="color: var(--neutral-600);">Live Development URL:</small>
+                  <div id="liveUrlPreview" style="font-family: monospace; background: var(--neutral-800); color: var(--neutral-0); padding: 6px; border-radius: 3px; font-size: 0.85rem;">Will be generated after project creation</div>
+                </div>
+                <div style="margin-bottom: 0.5rem;">
+                  <small style="color: var(--neutral-600);">Built Version URL:</small>
+                  <div id="builtUrlPreview" style="font-family: monospace; background: var(--neutral-800); color: var(--neutral-0); padding: 6px; border-radius: 3px; font-size: 0.85rem;">Will be generated after project creation</div>
+                </div>
+                <div>
+                  <small style="color: var(--neutral-600);">SSH Command:</small>
+                  <div id="sshCommandPreview" style="font-family: monospace; background: var(--neutral-800); color: var(--neutral-0); padding: 6px; border-radius: 3px; font-size: 0.85rem;">ssh -R 80:localhost:5173 localhost.run</div>
+                </div>
+              </div>
+              <small style="color: var(--neutral-600); margin-top: 0.5rem; display: block;">            \ud83d\udca1 All commands and URLs will be available on your project dashboard - no copy/paste needed!
+              </small>
+            </div>
+            <!-- Hidden fields to store pre-built localhost.run configuration -->
+
+            <input type="hidden" id="lhrunLiveUrl" name="lhrunLiveUrl" value="">
+            <input type="hidden" id="lhrunBuiltUrl" name="lhrunBuiltUrl" value="">
+            <input type="hidden" id="lhrunLiveCommand" name="lhrunLiveCommand" value="">
+            <input type="hidden" id="lhrunBuiltCommand" name="lhrunBuiltCommand" value="">
+            <input type="hidden" id="lhrunAccountType" name="lhrunAccountType" value="">
+            <input type="hidden" id="lhrunUser" name="lhrunUser" value="">
+          </div>
+          <script>
+
+ // New form-based localhost.run configurationfunction updateLocalhostRunPreview() {
+const subdomain = document.getElementById('localhostRunSubdomain').value.trim();
+const domain = document.getElementById('localhostRunDomain').value.trim();
+const shareMode = document.querySelector('input[name=
+"lhrunShareMode
+"]:checked').value;
+const liveUrlDiv = document.getElementById('liveUrlPreview');
+const builtUrlDiv = document.getElementById('builtUrlPreview');
+const sshCommandDiv = document.getElementById('sshCommandPreview');
+ // Generate configuration based on inputs
+const config = generateLocalhostRunConfig(subdomain, domain, shareMode);
+ // Update previews    liveUrlDiv.textContent = config.liveUrl;    builtUrlDiv.textContent = config.builtUrl;    sshCommandDiv.textContent = config.sshCommand;
+ // Update hidden form fields to store the pre-built values
+const liveUrlField = document.getElementById('lhrunLiveUrl');
+const builtUrlField = document.getElementById('lhrunBuiltUrl');
+const liveCommandField = document.getElementById('lhrunLiveCommand');
+const builtCommandField = document.getElementById('lhrunBuiltCommand');
+const accountTypeField = document.getElementById('lhrunAccountType');
+const userField = document.getElementById('lhrunUser');
+if (liveUrlField) liveUrlField.value = config.liveUrl;
+if (builtUrlField) builtUrlField.value = config.builtUrl;
+ // Populate account type and user fields
+
+if (accountTypeField) accountTypeField.value = config.accountType || '';
+if (userField) userField.value = config.user || '';
+ // Generate both live and built SSH commands
+const liveCommand = config.sshCommand;
+ // This is already for live (port 5173)
+const builtCommand = config.sshCommand.replace(':5173 ', ':9847 ');
+ // Built version uses port 9847
+ if (liveCommandField) liveCommandField.value = liveCommand;    if (builtCommandField) builtCommandField.value = builtCommand;}function generateLocalhostRunConfig(subdomain, domain, shareMode) {    let liveUrl, builtUrl, sshCommand;    let targetDomain = '';    let userPart = '';
+ // Parse domain input
+
+  if (domain) {        if (domain.includes('@')) {
+ // Format: user@localhost.run or user@domain.com
+const parts = domain.split('@');
+ userPart = parts[0];
+  if (parts[1] === 'localhost.run') {
+          targetDomain = '';
+ // Free with account            } else {                targetDomain = parts[1];
+ // Custom domain            }        } else {
+ // Just domain.com            targetDomain = domain;        }    }
+ // Generate URLs and commands    if (targetDomain) {
+ // Custom domain - requires user account
+const fullDomain = subdomain ? `${subdomain}.${targetDomain}` : targetDomain;        liveUrl = `https://${fullDomain}`;        builtUrl = `https://${fullDomain}`;
+ // For custom domains, we need a user account (defaulting to
+"plan
+" if not specified)
+const requiredUser = userPart || 'plan';        if (shareMode === 'live') {            sshCommand = `ssh -R ${fullDomain}:80:localhost:5173 ${requiredUser}@localhost.run`;        } else {            sshCommand = `ssh -R ${fullDomain}:80:localhost:9847 ${requiredUser}@localhost.run`;        }    } else {
+ // Free tunnel or account-based
+const subdomainPart = subdomain || 'your-project';        liveUrl = `https://${subdomainPart}-live.lhr.life (auto-generated)`;        builtUrl = `https://${subdomainPart}-built.lhr.life (auto-generated)`;        if (shareMode === 'live') {            sshCommand = userPart ?                `ssh -R 80:localhost:5173 ${userPart}@localhost.run` :                `ssh -R 80:localhost:5173 localhost.run`;        } else {            sshCommand = userPart ?                `ssh -R 80:localhost:9847 ${userPart}@localhost.run` :                `ssh -R 80:localhost:9847 localhost.run`;        }    }
+ // Determine account type and user    let accountType = 'free';    let user = '';    if (targetDomain) {        accountType = 'paid';
+ // Custom domain requires paid account        user = userPart || 'plan';    } else if (userPart) {        accountType = 'free';
+ // Free account with user        user = userPart;    }    return {        liveUrl,        builtUrl,        sshCommand,        subdomain,        domain: targetDomain,        userPart,        shareMode,        accountType,        user    };}// Event listeners for new form-based localhost.run setupdocument.addEventListener('DOMContentLoaded', function() {
+const subdomainInput = document.getElementById('localhostRunSubdomain');
+const domainInput = document.getElementById('localhostRunDomain');
+const shareModeRadios = document.querySelectorAll('input[name="lhrunShareMode"]');
+ // Update preview when any input changes
+ function updatePreview() {
+       updateLocalhostRunPreview();
+      }
+ // Add event listeners
+
+if (subdomainInput) subdomainInput.addEventListener('input', updatePreview);
+  if (domainInput) domainInput.addEventListener('input', updatePreview);    shareModeRadios.forEach(radio => {
+        radio.addEventListener('change', updatePreview);
+      });
+ // Initial preview update
+   updatePreview();
+   // Final confirmation check before form submissionfunction
+
+   validateLocalhostRunConfig(){
+        const subdomain = document.getElementById('localhostRunSubdomain').value.trim();
+        const domain = document.getElementById('localhostRunDomain').value.trim();
+        const shareMode = document.querySelector('input[name="lhrunShareMode"]:checked').value;
+ // Always valid - we support free tunnels too!
+const config = generateLocalhostRunConfig(subdomain, domain, shareMode);
+ // Show final confirmation
+console.log('\ud83d\udccb localhost.run configuration:', config);
+return {        isValid: true,
+    config: config,
+     summary: `${config.domain || 'Free tunnel'} (${shareMode} mode)`    };}
+    </script>
+    <!-- Progress Bar -->
+     <div id="progressContainer
+" class=
+"hidden
+">                    <div class=
+"progress-bar
+">                        <div class=
+"progress-fill
+"
+ id="progressBar
+"></div>                    </div>                    <div
+ id="statusMessage
+"></div>                </div>                <!-- Submit Button -->                <button type=
+"submit
+" class=
+"submit-button btn btn-primary btn-lg
+"
+ id="submitButton
+">                    \ud83d\ude80 Create Project                </button>            </form>   </div><!-- formgroup-->    </div>    <script>
+ // ============================================================================
+ // GLOBAL VARIABLES - MOVE TO TOP TO ENSURE PROPER SCOPE
+ // ============================================================================        let selectedIntegrations = new Set();        let isSubmitting = false;        let currentDevProject = null;
+ // \ud83d\udd25 MOVED TO TOP - THIS WAS THE ISSUE!        let statusInterval = null;        function selectProjectType(type) {
+ // Remove selected class from all types            document.querySelectorAll('.project-type').forEach(el => {                el.classList.remove('selected');            });
+ // Add selected class to clicked type            document.querySelector(`[data-type=
+"${type}
+"]`).classList.add('selected');
+ // Set hidden input value            document.getElementById('projectType').value = type;
+ // Auto-fill some fields based on project name            updateProjectFields();        }        function toggleIntegration(integration) {
+const button = event.target;
+const section = document.getElementById(`${integration}-section`);
+ // Check if this integration has prerequisites            if (!canEnableIntegration(integration)) {                showPrerequisiteMessage(integration);                return;            }            if (selectedIntegrations.has(integration)) {                selectedIntegrations.delete(integration);                button.classList.remove('active');                section.classList.add('hidden');
+ // Disable dependent features when this is disabled                disableDependentFeatures(integration);            } else {                selectedIntegrations.add(integration);                button.classList.add('active');                section.classList.remove('hidden');
+ // Enable dependent features when this is enabled                enableDependentFeatures(integration);            }              }        function canEnableIntegration(integration) {            switch(integration) {                case 'gitlab':
+ // GitLab always available                    return true;                case 'environments':
+ // Multi-environment requires GitLab                    return selectedIntegrations.has('gitlab');                case 'localhost':
+ // localhost.run always available for now                    return true;                default:                    return true;            }        }        function showPrerequisiteMessage(integration) {
+const messages = {                'environments': '\ud83d\udd04 Multi-Environment requires GitLab integration first. Enable GitLab to unlock pipeline management!',
+ // Add other prerequisite messages here            };
+const message = messages[integration];            if (message) {
+ // Create a temporary alert or status message
+const alertDiv = document.createElement('div');                alertDiv.style.cssText = `                    position: fixed; top: 20px; right: 20px; z-index: 1000;                    background: linear-gradient(135deg, var(--c2), var(--c2-75));                    color: var(--on-c2); padding: 16px 20px; border-radius: 8px;                    box-shadow: 0 4px 16px var(--c2-a20); max-width: 300px;                    font-weight: 600; animation: slideIn 0.3s ease;                `;                alertDiv.textContent = message;                document.body.appendChild(alertDiv);
+ // Remove after 4 seconds                setTimeout(() => {                    alertDiv.style.animation = 'slideOut 0.3s ease';                    setTimeout(() => alertDiv.remove(), 300);                }, 4000);            }        }        function disableDependentFeatures(integration) {            if (integration === 'gitlab') {
+ // If GitLab is disabled, disable multi-environment                if (selectedIntegrations.has('environments')) {
+const envButton = document.querySelector('.integration-toggle[onclick*=
+"environments
+"]');
+const envSection = document.getElementById('environments-section');                    selectedIntegrations.delete('environments');                    envButton.classList.remove('active');                    envSection.classList.add('hidden');                }
+ // Update button states                updateIntegrationButtonStates();            }        }        function enableDependentFeatures(integration) {
+ // Update button states when prerequisites are met            updateIntegrationButtonStates();        }        function updateIntegrationButtonStates() {
+const buttons = document.querySelectorAll('.integration-toggle');            buttons.forEach(button => {
+const onclick = button.getAttribute('onclick');
+const integration = onclick.match(/toggleIntegration\\('([^']+)'\\)/)?.[1];                if (integration && !canEnableIntegration(integration)) {                    button.classList.add('disabled');                    button.style.opacity = '0.5';                    button.style.cursor = 'not-allowed';                } else {                    button.classList.remove('disabled');                    button.style.opacity = '1';                    button.style.cursor = 'pointer';                }            });        }        /*        function updateMacOSDeployVisibility() {
+const card = document.getElementById('macosDeployCard');            if (!card) return;
+const stagingVal = document.getElementById('stagingUrl')?.value?.trim() || '';
+const prodVal = document.getElementById('prodUrl')?.value?.trim() || '';
+const shouldShow = Boolean(stagingVal || prodVal);            if (shouldShow) {                card.classList.remove('hidden');            } else {                card.classList.add('hidden');            }        }            */        function updateProjectFields() {
+const nameEl = document.getElementById('projectName');
+const raw = nameEl ? nameEl.value : '';
+ // Robust slugify (lowercase, hyphenate, collapse dashes, trim)            let devProject = (raw || '').toLowerCase().replace(/[^a-z0-9-]/g, '-');            devProject = devProject.replace(/-+/g, '-').replace(/^-+|-+$/g, '');
+ // Update read-only environment name preview
+ //
+const devSpan = document.getElementById('devProject');
+ //
+const stageSpan = document.getElementById('stagingProject');
+ //
+const prodSpan = document.getElementById('prodProject');
+ // if (devSpan) devSpan.textContent = devProject || '-';
+ // if (stageSpan) stageSpan.textContent = devProject ? `${devProject}-staging` : '\u2014';
+ // if (prodSpan) prodSpan.textContent = devProject ? `${devProject}-prod` : '\u2014';
+ // Update read-only previews (supports multiple locations)            document.querySelectorAll('.devProject').forEach(el => {                el.textContent = devProject || '\u2014';            });            document.querySelectorAll('.stagingProject').forEach(el => {                el.textContent = devProject ? `${devProject}-staging` : '\u2014';            });            document.querySelectorAll('.prodProject').forEach(el => {                el.textContent = devProject ? `${devProject}-prod` : '\u2014';            });
+ // === INPUT AUTOFILL (only if empty) ===
+ // supports either a single #id or many .class            document.querySelectorAll('.devProject').forEach(el => {                if (el.tagName === 'INPUT' && !el.value) el.value = devProject;            });            document.querySelectorAll('.stagingProject').forEach(el => {                if (el.tagName === 'INPUT' && !el.value) el.value = devProject ? `${devProject}-staging` : '';            });            document.querySelectorAll('.prodProject').forEach(el => {                if (el.tagName === 'INPUT' && !el.value) el.value = devProject ? `${devProject}-prod` : '';            });            }
+ // events (safe if elements exist)document.getElementById('projectName')?.addEventListener('input', updateProjectFields);
+ // Handle GitLab host selection        document.getElementById('gitlabHost').addEventListener('change', function() {
+const customGroup = document.getElementById('customHostGroup');            if (this.value === 'custom') {                customGroup.style.display = 'block';            } else {                customGroup.style.display = 'none';            }        });
+ // Handle repository type selection        document.getElementById('repoType').addEventListener('change', function() {
+const groupNameGroup = document.getElementById('groupNameGroup');            if (this.value === 'group') {                groupNameGroup.style.display = 'block';            } else {                groupNameGroup.style.display = 'none';            }        });
+ // Auto-update fields when project name changes        document.getElementById('projectName').addEventListener('input', updateProjectFields);
+ // Form submission with live progress tracking        document.getElementById('projectForm').addEventListener('submit', async function(e) {            e.preventDefault();            if (isSubmitting) return;            isSubmitting = true;
+ // Show progress            document.getElementById('progressContainer').classList.remove('hidden');            document.getElementById('submitButton').disabled = true;            document.getElementById('submitButton').textContent = '\ud83d\udd04 Creating Project...';
+ // Update localhost.run hidden fields before form submission            updateLocalhostRunPreview();
+ // Capture localhost.run preview text content for storage in blotter
+const liveUrlDiv = document.getElementById('liveUrlPreview');
+const builtUrlDiv = document.getElementById('builtUrlPreview');
+const sshCommandDiv = document.getElementById('sshCommandPreview');
+ // Remove any existing localhost.run fields to avoid duplicates            this.querySelectorAll('input[name^=
+"lhrun
+"]').forEach(el => el.remove());
+ // Create hidden fields with actual preview text content            if (liveUrlDiv && liveUrlDiv.textContent.trim()) {
+const liveUrlField = document.createElement('input');                liveUrlField.type = 'hidden';                liveUrlField.name = 'lhrunLiveUrl';                liveUrlField.value = liveUrlDiv.textContent.trim();                this.appendChild(liveUrlField);            }            if (builtUrlDiv && builtUrlDiv.textContent.trim()) {
+const builtUrlField = document.createElement('input');                builtUrlField.type = 'hidden';                builtUrlField.name = 'lhrunBuiltUrl';                builtUrlField.value = builtUrlDiv.textContent.trim();                this.appendChild(builtUrlField);            }            if (sshCommandDiv && sshCommandDiv.textContent.trim()) {
+const liveCommandField = document.createElement('input');                liveCommandField.type = 'hidden';                liveCommandField.name = 'lhrunLiveCommand';                liveCommandField.value = sshCommandDiv.textContent.trim();                this.appendChild(liveCommandField);
+ // Create built command by replacing port 5173 with 9847
+const builtCommandField = document.createElement('input');                builtCommandField.type = 'hidden';                builtCommandField.name = 'lhrunBuiltCommand';                builtCommandField.value = sshCommandDiv.textContent.trim().replace(':5173 ', ':9847 ');                this.appendChild(builtCommandField);            }
+ // Also capture form field values for backend processing
+const subdomainInput = document.getElementById('localhostRunSubdomain');
+const domainInput = document.getElementById('localhostRunDomain');
+const shareModeRadio = document.querySelector('input[name=
+"lhrunShareMode
+"]:checked');            if (subdomainInput && subdomainInput.value.trim()) {
+const field = document.createElement('input');                field.type = 'hidden';                field.name = 'lhrunSubdomain';                field.value = subdomainInput.value.trim();                this.appendChild(field);            }            if (domainInput && domainInput.value.trim()) {
+const field = document.createElement('input');                field.type = 'hidden';                field.name = 'lhrunCustomDomain';                field.value = domainInput.value.trim();                this.appendChild(field);            }            if (shareModeRadio) {
+const field = document.createElement('input');                field.type = 'hidden';                field.name = 'lhrunShareMode';                field.value = shareModeRadio.value;                this.appendChild(field);            }
+ // Recalculate project names from current form values FIRST
+const projectName = document.getElementById('projectName').value || '';            let devProject = projectName.toLowerCase().replace(/[^a-z0-9-]/g, '-');            devProject = devProject.replace(/-+/g, '-').replace(/^-+|-+$/g, '');
+ // Add hidden inputs for form submission BEFORE capturing FormData
+const form = document.getElementById('projectForm');
+ // Remove any existing hidden project fields            form.querySelectorAll('input[name=
+"devProject
+"], input[name=
+"stagingProject
+"], input[name=
+"prodProject
+"]').forEach(el => el.remove());
+ // Create new hidden inputs
+const devInput = document.createElement('input');            devInput.type = 'hidden';            devInput.name = 'devProject';            devInput.value = devProject;            form.appendChild(devInput);
+const stagingInput = document.createElement('input');            stagingInput.type = 'hidden';            stagingInput.name = 'stagingProject';            stagingInput.value = devProject ? `${devProject}-staging` : '';            form.appendChild(stagingInput);
+const prodInput = document.createElement('input');            prodInput.type = 'hidden';            prodInput.name = 'prodProject';            prodInput.value = devProject ? `${devProject}-prod` : '';            form.appendChild(prodInput);
+ // NOW capture form data with all fields included
+const formData = new FormData(this);
+ // Handle custom GitLab host            if (formData.get('gitlabHost') === 'custom') {                formData.set('gitlabHost', formData.get('customGitlabHost'));            }            try {
+console.log('\ud83d\ude80 Submitting project creation...');
+const response = await fetch('/create-project', {                    method: 'POST',                    body: formData                });
+const result = await response.json();
+console.log('\ud83d\udce6 Server response:', result);                if (result.success) {
+console.log('\u2705 Project created successfully!');
+console.log('\ud83c\udff7\ufe0f Server returned dev_project:', result.dev_project);                    currentDevProject = result.dev_project;
+ // Set the dev_project from server response
+console.log('\ud83d\udd17 Set currentDevProject to:', currentDevProject);                    startStatusPolling();                } else {                    console.error('\u274c Project creation failed:', result.error);                    showStatus('error', `\u274c Error: ${result.error}`);                    updateProgress(0);                    resetForm();                }            } catch (error) {                console.error('\ud83c\udf10 Network error:', error);                showStatus('error', `\u274c Network error: ${error.message}`);                updateProgress(0);                resetForm();            }        });        function startStatusPolling() {            if (!currentDevProject) {                console.error('\u274c Cannot start polling - no currentDevProject set');                return;            }
+console.log('\ud83d\udd04 Starting status polling for dev_project:', currentDevProject);
+ // Show initial progress            updateProgress(10);            showStatus('info', '\ud83d\ude80 Starting project creation...');            statusInterval = setInterval(async () => {                try {
+console.log('\ud83d\udce1 Polling logs for dev_project:', currentDevProject);
+const response = await fetch(`/project/${currentDevProject}/logs`);                    if (!response.ok) {                        console.error('\u274c Logs request failed:', response.status, response.statusText);                        return;                    }
+const data = await response.json();                    updateLogs(data.logs);
+ // Get project status
+console.log('\ud83d\udce1 Polling project status for dev_project:', currentDevProject);
+const projectResponse = await fetch(`/api/project/${currentDevProject}`);                    if (!projectResponse.ok) {                        console.error('\u274c Project status request failed:', projectResponse.status, projectResponse.statusText);                        return;                    }
+const projectData = await projectResponse.json();
+console.log('\ud83d\udcca Project status:', projectData.project?.status);                    if (projectData.project.status === 'completed') {
+console.log('\ud83c\udf89 Project completed!');                        clearInterval(statusInterval);                        updateProgress(100);                        showStatus('success', `\u2705 Project
+"${projectData.project.project_name}
+" created successfully!`);
+ // Show success info instead of redirect                        /*setTimeout(() => {                            showStatus('success', `\u2705 Project folder: data/${projectData.project.folder_name}/`);                        }, 2000);                        */
+ // Redirect to _trip page instead of project success                        setTimeout(() => {
+const redirectUrl = projectData.redirect_url || `/project/${currentDevProject}`;                            window.location.href = redirectUrl;                        }, 2000);                        return;                    } else if (projectData.project.status === 'failed') {
+console.log('\ud83d\udca5 Project failed!');                        clearInterval(statusInterval);                        updateProgress(0);                        showStatus('error', '\u274c Project creation failed. Check logs for details.');                        resetForm();                    } else {
+ // Still in progress - update progress based on log count
+const progressPercent = Math.min(90, data.logs.length * 10);                        updateProgress(progressPercent);                    }                } catch (error) {                    console.error('\ud83d\udea8 Status polling error:', error);                }            }, 1000);        }        function updateLogs(logEntries) {
+const statusMessage = document.getElementById('statusMessage');            if (logEntries && logEntries.length > 0) {
+const latestLog = logEntries[logEntries.length - 1];                statusMessage.textContent = latestLog.message;
+ // Add all logs to a details section if needed                let logsContainer = document.getElementById('logsContainer');                if (!logsContainer) {                    logsContainer = document.createElement('div');                    logsContainer.id = 'logsContainer';                    logsContainer.style.marginTop = '1rem';                    logsContainer.innerHTML = '<details><summary>View detailed logs</summary><div
+ id="logsList
+"></div></details>';                    document.getElementById('progressContainer').appendChild(logsContainer);                }
+const logsList = document.getElementById('logsList');                logsList.innerHTML = '';                logEntries.forEach(entry => {
+const logDiv = document.createElement('div');                    logDiv.style.padding = '0.25rem';                    logDiv.style.fontSize = '0.9rem';                    logDiv.style.color = entry.status === 'error' ? '#dc3545' : '#666';                    logDiv.textContent = `${entry.timestamp ? new Date(entry.timestamp).toLocaleTimeString() : ''} ${entry.message}`;                    logsList.appendChild(logDiv);                });            }        }        function resetForm() {            isSubmitting = false;            document.getElementById('submitButton').disabled = false;            document.getElementById('submitButton').textContent = '\ud83d\ude80 Create Project';            setTimeout(() => {                document.getElementById('progressContainer').classList.add('hidden');            }, 5000);        }        function showStatus(type, message) {
+const statusDiv = document.getElementById('statusMessage');            statusDiv.className = `status-message status-${type}`;            statusDiv.textContent = message;        }        function updateProgress(percent) {            document.getElementById('progressBar').style.width = `${percent}%`;        }
+ // Auto-fill email based on GitLab user        document.getElementById('gitlabUser').addEventListener('input', function() {
+const emailField = document.getElementById('ownerEmail');
+const hostField = document.getElementById('gitlabHost');            if (this.value && !emailField.value) {
+const host = hostField.value === 'custom' ?                    document.getElementById('customGitlabHost').value :                    hostField.value;                if (host) {                    emailField.value = `${this.value}@${host}`;                }            }        });
+ // ============================================================================
+ // GITLAB URL PARSER - Auto-fill form from GitLab clone URL
+ // ============================================================================        function parseGitLabURL(url) {            if (!url) return null;
+const result = {                host: null,                user: null,                group: null,                project: null,                protocol: null            };            try {
+ // SSH format: git@host:path/project.git
+const sshMatch = url.match(/^git@([^:]+):(.+)\\.git$/);                if (sshMatch) {                    result.protocol = 'ssh';                    result.host = sshMatch[1];
+const path = sshMatch[2];
+ // Check if path has group (contains /)                    if (path.includes('/')) {
+const pathParts = path.split('/');                        result.group = pathParts[0];                        result.project = pathParts[1];                    } else {                        result.user = path.split('/')[0];                        result.project = path;                    }                    return result;                }
+ // HTTPS format: https://host/user/project.git or https://host/group/project.git
+const httpsMatch = url.match(/^https:\\/\\/([^\\/]+)\\/(.+?)(?:\\.git)?$/);                if (httpsMatch) {                    result.protocol = 'https';                    result.host = httpsMatch[1];
+const path = httpsMatch[2];
+const pathParts = path.split('/');                    if (pathParts.length >= 2) {
+ // Could be user/project or group/project
+ // We'll determine based on the repo type selection
+const repoType = document.getElementById('repoType').value;                        if (repoType === 'group') {                            result.group = pathParts[0];                        } else {                            result.user = pathParts[0];                        }                        result.project = pathParts[1];                    }                    return result;                }            } catch (e) {                console.error('URL parsing error:', e);            }            return null;        }        function updateFieldsFromParsing(parsed) {            if (!parsed) return;
+const resultDiv = document.getElementById('parseResult');
+const hostSelect = document.getElementById('gitlabHost');
+const customHostInput = document.getElementById('customGitlabHost');
+const groupInput = document.getElementById('gitlabGroup');
+const userInput = document.getElementById('gitlabUser');
+const projectInput = document.getElementById('projectName');
+const repoTypeSelect = document.getElementById('repoType');
+ // Update repo type based on what we detected            if (parsed.group) {                repoTypeSelect.value = 'group';                document.getElementById('groupNameGroup').style.display = 'block';            } else if (parsed.user) {                repoTypeSelect.value = 'personal';                document.getElementById('groupNameGroup').style.display = 'none';            }
+ // Update host            if (parsed.host) {                if (parsed.host === 'gitlab.com') {                    hostSelect.value = 'gitlab.com';                    document.getElementById('customHostGroup').style.display = 'none';                } else {                    hostSelect.value = 'custom';                    document.getElementById('customHostGroup').style.display = 'block';                    customHostInput.value = parsed.host;                    flashField(customHostInput);                }            }
+ // Update user            if (parsed.user) {                userInput.value = parsed.user;                flashField(userInput);            }
+ // Update group (if detected)            if (parsed.group) {                groupInput.value = parsed.group;                flashField(groupInput);            }
+ // Update project name
+ // if (parsed.project) {
+ //     if (!projectInput.value) {
+ //        projectInput.value = parsed.project;
+ //        flashField(projectInput);
+ //    }
+ //   if (!devProjectInput.value) {
+ //       devProjectInput.value = parsed.project;
+ //        flashField(devProjectInput);
+ //    }
+ //  }
+ // Show parsing result            resultDiv.className = 'parse-result success';            resultDiv.classList.remove('hidden');            resultDiv.innerHTML = `                \u2705 <strong>Successfully parsed GitLab URL!</strong><br>                \ud83c\udf10 <strong>Host:</strong> ${parsed.host}<br>                ${parsed.group ? `\ud83d\udc65 <strong>Group:</strong> ${parsed.group}<br>` : ''}                ${parsed.user ? `\ud83d\udc64 <strong>User:</strong> ${parsed.user}<br>` : ''}                \ud83d\udcc1 <strong>Project:</strong> ${parsed.project}<br>                \ud83d\udd27 <strong>Protocol:</strong> ${parsed.protocol.toUpperCase()}                <div style=
+"margin-top: 10px; font-size: 0.85rem; opacity: 0.8;
+">                    \ud83d\udca1 Fields have been auto-filled! You can still edit them manually.                </div>            `;        }        function showParsingError(message) {
+const resultDiv = document.getElementById('parseResult');            resultDiv.className = 'parse-result error';            resultDiv.classList.remove('hidden');            resultDiv.innerHTML = `                \u274c <strong>Could not parse GitLab URL:</strong><br>                ${message}<br>                <div style=
+"margin-top: 10px; font-size: 0.85rem;
+">                    \ud83d\udca1 Please check the URL format or enter details manually.                </div>            `;        }        function flashField(element) {            element.classList.add('auto-filled');            setTimeout(() => element.classList.remove('auto-filled'), 2000);        }
+ // GitLab URL input handler        document.getElementById('gitlabRemote').addEventListener('input', function() {
+const url = this.value.trim();            if (!url) {                document.getElementById('parseResult').classList.add('hidden');                return;            }
+const parsed = parseGitLabURL(url);            if (parsed) {                updateFieldsFromParsing(parsed);            } else {                showParsingError('URL format not recognized. Expected SSH (git@host:path.git) or HTTPS (https://host/path.git) format.');            }        });
+ // Re-parse when repo type changes        document.getElementById('repoType').addEventListener('change', function() {
+const gitRemoteInput = document.getElementById('gitlabRemote');
+ if (gitRemoteInput.value.trim()) {
+ // Trigger re-parsing
+  gitRemoteInput.dispatchEvent(new Event('input'));
+    }
+ });
+ // Make GitLab username required only when GitLab section is visible
+ //
+      function updateGitLabRequirements() {
+const gitlabSection = document.getElementById('gitlab-section');
+const gitlabUserInput = document.getElementById('gitlabUser');
+const gitlabUserLabel = document.getElementById('gitlabUserLabel');
+const isGitLabVisible = !gitlabSection.classList.contains('hidden');            if (isGitLabVisible) {
+ // GitLab section is visible - make username required
+ //
+           gitlabUserInput.setAttribute('required', 'required');
+               gitlabUserLabel.classList.add('required');            } else {
+ // GitLab section is hidden - remove requirement
+ //
+     gitlabUserInput.removeAttribute('required');
+            gitlabUserLabel.classList.remove('required');
+         }
+
+ // Monitor GitLab section visibility changes
+const gitlabSection = document.getElementById('gitlab-section');
+     if (gitlabSection) {
+ // Use MutationObserver to watch for class changes
+const observer = new MutationObserver(function(mutations) {
+         mutations.forEach(function(mutation) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                          updateGitLabRequirements();
+                                    }
+                                      });
+                                         });
+                                            observer.observe(gitlabSection, {
+                                                      attributes: true,
+                                                          attributeFilter: ['class']
+
+                                                        });
+ // Initial check
+ //
+updateGitLabRequirements();        }
+ // Initialize gating logic on page load        document.addEventListener('DOMContentLoaded', function() {            updateIntegrationButtonStates();        });    </script>    <script>    function showInstructions() {
+const instructionsDiv = document.getElementById('instructions');
+  if (instructionsDiv) {
+      instructionsDiv.style.display = 'block';
+const button = document.querySelector('.close-button');
+       if (button) {
+            button.innerHTML = '\u2728 HIDE INSTRUCTIONS \u2728';
+                      button.onclick = closeInstructions();            }        }    }    function closeInstructions() {
+const instructionsDiv = document.getElementById('instructions');
+      if (instructionsDiv) {
+            instructionsDiv.style.display = 'none';
+const button = document.querySelector('.close-button');
+      if (button) {
+            button.innerHTML = '<span>\uf8ff MACOS USERS:</span> You have 1 extra step to ensure success!';
+        button.onclick = showInstructions;
+
+  }
+     }
+      }
+
+      /*    function showInstructionsBtm() {
+const instructionsDiv = document.getElementById('instructionsBtm');        if (instructionsDiv) {            instructionsDiv.style.display = 'block';
+const button = document.querySelector('.macos-button-bottom');            if (button) {                button.innerHTML = '\u2728 HIDE INSTRUCTIONS \u2728';                button.onclick = closeInstructionsBtm;            }        }    }    function closeInstructionsBtm() {
+const instructionsDiv = document.getElementById('instructionsBtm');        if (instructionsDiv) {            instructionsDiv.style.display = 'none';
+const button = document.querySelector('.macos-button-bottom');            if (button) {                button.innerHTML = '<span>\uf8ff MACOS USERS:</span> You have 1 extra step to ensure success!';                button.onclick = showInstructionsBtm;            }        }    }*/
+</script>
+<!-- Footer Include -->
+<div id="footer-mount" style="margin-top: 2rem;"></div>
+<script>
+    (function(){
+const ensureOnce=()=>{
+const m=document.getElementById('footer-mount');
+ if(!m||m.dataset.loaded) return;
+  fetch('/static/components/footer.html',{cache:'no-cache'})
+      .then(r=>r.ok?r.text():'')
+          .then(html=>{ if(!html)
+             return; m.innerHTML=html; m.dataset.loaded='1'; })        .catch(()=>{});    };    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ensureOnce); else ensureOnce();  })();  </script></body></html>

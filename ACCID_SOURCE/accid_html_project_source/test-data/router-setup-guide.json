@@ -1,0 +1,88 @@
+{
+  "modules": [
+    {
+      "type": "text",
+      "content": "<h2>🌐 Router Setup Guide</h2><p>Follow this guide to set up your home network. Click connected topics to explore!</p>",
+      "infoTerms": ["router", "setup", "intro", "network"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>📦 Unboxing</h3><p>Carefully remove your router from the box. You should find: router unit, power adapter, ethernet cable, quick start guide.</p>",
+      "infoTerms": ["router", "unboxing", "hardware", "setup"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🔌 Power Connection</h3><p>Plug the power adapter into the router and a wall outlet. Wait for the power LED to turn solid (not blinking).</p>",
+      "infoTerms": ["setup", "power", "hardware", "troubleshooting"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🔗 Connect to Modem</h3><p>Use the ethernet cable to connect the WAN/Internet port on your router to your modem. Wait 30 seconds.</p>",
+      "infoTerms": ["setup", "modem", "connection", "hardware", "network"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>💻 Admin Panel Access</h3><p>Connect to the router's default WiFi (check label). Open browser to 192.168.1.1 or router.local</p>",
+      "infoTerms": ["configuration", "admin", "setup", "network"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🔐 Change Default Password</h3><p>IMPORTANT: Change the default admin password immediately. Use a strong, unique password.</p>",
+      "infoTerms": ["security", "configuration", "password", "setup"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>📡 WiFi Network Setup</h3><p>Set your WiFi name (SSID) and password. Use WPA3 encryption if available, otherwise WPA2.</p>",
+      "infoTerms": ["wifi", "configuration", "security", "network"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🌍 Guest Network (Optional)</h3><p>Create a separate guest network for visitors. Isolate it from your main network for security.</p>",
+      "infoTerms": ["wifi", "guest network", "security", "advanced"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>⚡ Firmware Update</h3><p>Check for and install firmware updates. This fixes security vulnerabilities and adds features.</p>",
+      "infoTerms": ["maintenance", "security", "firmware", "advanced"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🎮 Port Forwarding</h3><p>Need to host game servers or access devices remotely? Set up port forwarding rules here.</p>",
+      "infoTerms": ["advanced", "port forwarding", "gaming", "configuration"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>👨‍👩‍👧‍👦 Parental Controls</h3><p>Set screen time limits and content filters for kids' devices. Schedule internet access times.</p>",
+      "infoTerms": ["advanced", "parental controls", "security", "family"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🚨 Troubleshooting: No Internet</h3><p>1. Check all cables are secure<br>2. Restart modem first, then router<br>3. Check ISP status<br>4. Try wired connection</p>",
+      "infoTerms": ["troubleshooting", "connection", "help", "network"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🐌 Troubleshooting: Slow WiFi</h3><p>1. Check device distance from router<br>2. Change WiFi channel<br>3. Update firmware<br>4. Check for interference</p>",
+      "infoTerms": ["troubleshooting", "wifi", "performance", "help"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🔒 Security Checklist</h3><p>✓ Changed admin password<br>✓ WPA3 encryption<br>✓ Firmware updated<br>✓ Guest network isolated<br>✓ Remote access disabled</p>",
+      "infoTerms": ["security", "checklist", "best practices", "advanced"],
+      "imageUrl": null
+    }
+  ]
+}

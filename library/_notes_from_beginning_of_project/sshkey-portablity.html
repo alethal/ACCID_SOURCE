@@ -1,0 +1,67 @@
+<h2 id='ssh-key-portability'>SSH KEY PORTABILITY</h2>
+<h4 id='keys-are-portable'>KEYS ARE PORTABLE</h4>
+<p>&nbsp;</p>
+<pre><code>/projects/
+├── myproject/                    # Clean project code only
+│   ├── src/
+│   ├── dist/
+│   ├── package.json
+│   └── node_modules/
+└── myproject_config/             # All ACCID infrastructure
+    ├── .accid_blotter.json
+    ├── ssh_keys/
+    ├── status/
+    └── private/
+</code></pre>
+<h2 id='ssh-keys-are-designed-to-be-portable'>SSH KEYS ARE DESIGNED TO BE PORTABLE:</h2>
+<p><strong>WHAT&#39;S IN THE CONFIG FOLDER:</strong></p>
+<pre><code>myproject_config/
+├── ssh_keys/
+│   ├── id_rsa_myproject_staging     # Private key for staging
+│   ├── id_rsa_myproject_staging.pub # Public key for staging
+│   ├── id_rsa_myproject_production  # Private key for production
+│   └── id_rsa_myproject_production.pub
+</code></pre>
+<p><strong>HOW THEY CAN REUSE THEM:</strong></p>
+<p><strong>OPTION 1: Copy to standard SSH folder</strong></p>
+<p>bash</p>
+<pre><code class='language-shell' lang='shell'># On any machine
+cp myproject_config/ssh_keys/id_rsa_myproject_staging ~/.ssh/
+chmod 600 ~/.ssh/id_rsa_myproject_staging
+
+# Use directly
+ssh -i ~/.ssh/id_rsa_myproject_staging user@staging-server.com
+</code></pre>
+<p><strong>OPTION 2: Use from project folder</strong></p>
+<p>bash</p>
+<pre><code class='language-shell' lang='shell'># No copying needed - use directly from config folder
+ssh -i /path/to/myproject_config/ssh_keys/id_rsa_myproject_staging user@staging-server.com
+</code></pre>
+<p><strong>OPTION 3: Add to SSH config</strong></p>
+<p>bash</p>
+<pre><code class='language-shell' lang='shell'># Add to ~/.ssh/config
+Host myproject-staging
+    HostName staging-server.com
+    User deploy
+    IdentityFile /path/to/myproject_config/ssh_keys/id_rsa_myproject_staging
+
+# Then just use
+ssh myproject-staging
+</code></pre>
+<p><strong>WITH ANOTHER ACCID INSTANCE:</strong></p>
+<ul>
+<li>✅ <strong>Copy entire <code>myproject_config/</code> folder</strong> to new ACCID</li>
+<li>✅ <strong>SSH keys work immediately</strong> - no regeneration needed</li>
+<li>✅ <strong>Same access to all servers</strong> as original setup</li>
+
+</ul>
+<p><strong>BENEFITS OF YOUR CONFIG STRUCTURE:</strong></p>
+<ul>
+<li>✅ <strong>Self-contained</strong> - everything needed is in the config folder</li>
+<li>✅ <strong>Backup-friendly</strong> - zip config folder = portable credentials</li>
+<li>✅ <strong>Team sharing</strong> - share config folder = shared server access</li>
+<li>✅ <strong>Multi-machine</strong> - same keys work everywhere</li>
+
+</ul>
+<p><strong>SECURITY NOTE:</strong> Private keys should be kept secure (600 permissions), but they&#39;re absolutely meant to be portable between machines the user controls.</p>
+<p><strong>Your config folder approach makes SSH key portability super clean!</strong> 🎯</p>

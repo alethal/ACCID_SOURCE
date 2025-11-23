@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test ImgBB Upload</title>
+  <link rel="stylesheet" href="/static/components/imgbb-uploader.css">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .test-container {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-top: 0;
+    }
+    .test-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-block;
+      margin: 20px 0;
+    }
+    .test-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+    .result-area {
+      margin-top: 30px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+      display: none;
+    }
+    .result-area.show {
+      display: block;
+    }
+    .uploaded-image {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .url-display {
+      background: #222;
+      color: #0f0;
+      padding: 12px;
+      border-radius: 4px;
+      font-family: monospace;
+      word-break: break-all;
+      margin-top: 12px;
+    }
+    .status {
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+    .status.success {
+      background: #d1e7dd;
+      color: #0f5132;
+      border: 1px solid #28a745;
+    }
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #dc3545;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-container">
+    <h1>🎯 ImgBB Upload Test</h1>
+    <p>Click the button below to test the ImgBB image upload system.</p>
+
+    <button class="test-btn" onclick="testUpload()">
+      🚀 Test Image Upload
+    </button>
+
+    <div id="resultArea" class="result-area">
+      <div id="status"></div>
+      <div id="imagePreview"></div>
+      <div id="urlDisplay"></div>
+    </div>
+
+    <hr style="margin: 40px 0; border: none; border-top: 2px solid #eee;">
+
+    <h2>Setup Instructions:</h2>
+    <ol style="line-height: 1.8;">
+      <li>Get your API key from <a href="https://api.imgbb.com/" target="_blank">api.imgbb.com</a></li>
+      <li>Save it to: <code>security/imgbb_api_key.txt</code></li>
+      <li>Restart ACCID server</li>
+      <li>Click "Test Image Upload" above</li>
+    </ol>
+
+    <h2>Expected Flow:</h2>
+    <ul style="line-height: 1.8;">
+      <li>✅ Modal appears with 3 options (ImgBB, Dropbox, Direct URL)</li>
+      <li>✅ Choose image → Uploads to ImgBB</li>
+      <li>✅ Returns public URL instantly</li>
+      <li>✅ Image preview appears below</li>
+    </ul>
+  </div>
+
+  <!-- Load ImgBB Uploader -->
+  <script src="/static/components/imgbb-uploader.js"></script>
+
+  <script>
+    function testUpload() {
+      console.log('🧪 Starting ImgBB upload test...');
+
+      window.accidImageUploader.show({
+        allowDropbox: false, // Just test ImgBB for now
+        onSelect: (imageUrl) => {
+          console.log('✅ Got image URL:', imageUrl);
+          displayResult(imageUrl);
+        }
+      });
+    }
+
+    function displayResult(url) {
+      const resultArea = document.getElementById('resultArea');
+      const status = document.getElementById('status');
+      const imagePreview = document.getElementById('imagePreview');
+      const urlDisplay = document.getElementById('urlDisplay');
+
+      resultArea.classList.add('show');
+
+      status.className = 'status success';
+      status.innerHTML = '✅ <strong>Upload Successful!</strong>';
+
+      // Show loading state for image
+      imagePreview.innerHTML = '<div style="text-align:center; padding:20px;">⏳ Loading image from ImgBB...</div>';
+
+      // Create image and handle load events
+      const img = document.createElement('img');
+      img.className = 'uploaded-image';
+      img.alt = 'Uploaded Image';
+
+      img.onload = () => {
+        imagePreview.innerHTML = '';
+        imagePreview.appendChild(img);
+        console.log('🎉 Image loaded successfully!');
+      };
+
+      img.onerror = () => {
+        imagePreview.innerHTML = '<div style="color:red; padding:20px;">❌ Image failed to load. URL might be invalid.</div>';
+        console.error('Failed to load image from:', url);
+      };
+
+      img.src = url;
+
+      urlDisplay.innerHTML = `<strong>Image URL:</strong><div class="url-display">${url}</div><small style="color:#666;">Click to test: <a href="${url}" target="_blank">${url}</a></small>`;
+
+      console.log('🎉 Test complete! Image URL:', url);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D. Project Switcher</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="../../style.css">
+     <link rel="stylesheet" href="../../dashboard.css">
+<script>
+
+
+
+
+
+
+</head>
+
+<body>
+<div id="site-demo-banner" class="announcement-banner demo" style="display:none;">
+🎬 DEMO MODE: This configuration will NOT be saved when you close ACCID!
+    <br><small>💡 Use this to explore features, then run in production mode to save your work.</small>
+</div>
+<div class="page-container" style="position: relative; min-height: 100vh;">
+          <!-- Demo Mode Banner -->
+
+        <div class="container">
+   <!-- Universal Announcements -->
+
+            <div class="header">
+                <h1>🚀 <span>Welcome to A.C.C.I.D.</span></h1>
+                <div class="subtitle"><span>A</span>ccessible <span>C</span>ross <span>C</span>loud <span>I</span>nfrastructure & <span>D</span>eployment</div>
+            </div>
+
+
+
+
+  <!-- Include the main navigation component -->
+    ${TEMPLATE_INCLUDE:components/mainnav.html.template}
+
+
+  <h2 id="current_project">📋 Current Project: ${window.DEV_PROJECT}</h2>
+
+
+
+
+
+  <!-- Include the main navigation component -->
+    ${TEMPLATE_INCLUDE:components/project-managment-form.htrml.template}
+
+
+
+
+
+<!------ |||||||||||||||||||||||| FORM ADDITOIN END ||||||||||||||||||||| -->
+
+
+     <!-- PROJECT MANAGEMENT -->
+        <div id="project_management" class="export-section">
+            <h3>📁 Project Management</h3>
+
+             <div style="background: #e8f5e8; padding: 15px; border-radius: 6px; margin: 15px 0 20px 0;">
+                    <h5>🎯 ULTIMATE SIMPLICITY:</h5>
+                    <div class="command-line">1. Download ACCID anywhere</div>
+                    <div class="command-line">2. Extract ${DEV_PROJECT}-portable.zip into ACCID folder</div>
+                    <div class="command-line">3. Copy: cp ${DEV_PROJECT}/.accid_blotter.json dashboard/private/</div>
+                    <div class="command-line">4. Copy: cp -r ${DEV_PROJECT}/.accid_keys/* ssh_keys/</div>
+                    <div class="command-line">5. Run: ./template_builder.sh</div>
+                    <div class="command-line">6. INSTANT DEV ENVIRONMENT! 💥</div>
+                </div>
+
+
+
+        <div class="project-card">
+            <h3>🚀 Server Info</h3>
+            <p><strong>GitLab:</strong> <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" target="_blank">${GITLAB_PATH}/${DEV_PROJECT}</a></p>
+            <p><strong>ACCID Path:</strong> ${ACCID_DIR}</p>
+            <p><strong>Project Path:</strong> ${PROJECT_DIR}</p>
+
+            <div class="project-links">
+                <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" class="btn btn-success">🚀 Open Project</a>
+                <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" target="_blank" class="btn">🦊 GitLab Repo</a>
+                <a href="status/" class="btn btn-danger">📊 Status Files</a>
+            </div>
+        </div>
+
+
+
+<!--
+        <div id="start_server" class="startup-section">
+            <h3>🚀 Start Your Server</h3>
+            <div class="startup-commands">
+                <h4>🐍 Enhanced Python Server</h4>
+                <div class="command-line">cd ${ACCID_DIR}</div>
+                <div class="command-line">python3 start_server.py</div>
+                <p style="margin-top: 10px; color: #666;">✅ Auto-opens browser, enhanced server</p>
+            </div>
+        </div>
+        -->
+
+
+
+
+       <div id="localhost_access" class="server-info">
+            <!-- LOCALHOST SECTION -->
+            <div class="section-header">
+                🏠 LOCALHOST ACCESS
+            </div>
+
+            <div class="localhost-grid">
+                <div class="service-card">
+                    <h5>🎛️ ACCID Dashboard</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/" target="_blank" class="access-link">
+                        http://localhost:${ACCID_DASHBOARD_PORT}/
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        Main control panel
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h5>📊 Status Files</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/status/" target="_blank" class="access-link">
+                        http://localhost:${ACCID_DASHBOARD_PORT}/status/
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        System status & logs
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h5>📁 Project Source</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}/" target="_blank" class="access-link">
+                        Raw Project Files
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        Development workspace
+                    </p>
+                </div>
+
+                  <div class="service-card">
+                    <h5>🎬 ${DEV_PROJECT} Built-in-Preview</h5>
+            <p><a href="http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/" target="_blank" class="access-link">
+            Built in Preview</a></p>
+            <ol>
+            <li><strong>run:</strong> <code>npm run build</code></li>
+            <li><a href="http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/" target="_blank" class="txt-link">http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/</a> updates!</li>
+        </ol>
+                    </p>
+                </div>
+
+
+            </div>
+
+
+
+    <!-- REACT/VITE COMMANDS -->
+    <div class="react-dashboard-section">
+    <h4 id="development_commands">⚛️ React Development (Vite)</h4>
+     <div class="command-group first-time-setup">
+      <h5>🏃‍♂️ First Time Setup</h5>
+            <div class="command-line">cd ${PROJECT_DIR}</div>
+            <div class="command-line">npm install</div>
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Install dependencies first, then run dev commands
+            </p>
+            </div>
+
+    <div class="command-group-grid">
+
+
+        <div class="command-group">
+            <h5>🔄 Development Server</h5>
+            <div class="command-line">npm run dev</div>
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Hot-reload development • <a href="http://localhost:${PROJECT_DEV_SERVER_PORT}" target="_blank">http://localhost:${PROJECT_DEV_SERVER_PORT}</a>
+            </p>
+        </div>
+
+        <div class="command-group">
+            <h5>🔨 Build & Preview</h5>
+            <div class="command-line">npm run build</div>
+
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Production preview • <a href="http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/" target="_blank">http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/</a>
+            </p>
+        </div>
+
+      </div><!-- end command-group-grid -->
+
+   </div>
+
+    <!-- HTML COMMANDS -->
+<div class="html-dashboard-section">
+        <h4>🌐 HTML Development</h4>
+
+    <div class="command-group-grid">
+
+
+
+        <div class="command-group">
+            <h5>⚡ Live Server (Auto-refresh)</h5>
+            <div class="command-line">npx live-server --port=8080</div>
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Auto-refresh on file changes • <a href="http://localhost:8080" target="_blank">http://localhost:8080</a>
+            </p>
+        </div>
+
+        <div class="command-group">
+            <h5>📁 Simple HTTP Server</h5>
+            <div class="command-line">python3 -m http.server 8081</div>
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Basic file serving • <a href="http://localhost:8081" target="_blank">http://localhost:8081</a>
+            </p>
+        </div>
+    </div>
+
+
+ </div>
+
+            <!-- REMOTE ACCESS SECTION -->
+            <div id="localhostrun_tunnel" class="section-header">
+                🌐 REMOTE ACCESS (Localhost.run Tunneling)
+            </div>
+
+
+            <div class="remote-option">
+                <h5>💎 Custom Domain (Recommended)</h5>
+                <p style="color: #666; margin-bottom: 15px;">Professional URLs using your registered domain</p>
+
+ <div class="command-group-grid">
+ <div class="command-group">
+                    <strong>ACCID Dashboard:</strong>
+                    <div class="command-line">ssh -R ${LHRUN_CUSTOM_DOMAIN}:80:localhost:${ACCID_DASHBOARD_PORT} ssh.localhost.run</div>
+                    <p>Access at: <a href="https://${LHRUN_CUSTOM_DOMAIN}" target="_blank" class="access-link">https://${LHRUN_CUSTOM_DOMAIN}</a></p>
+                    <p>Check out the /dist build preview at:<a href="https://${LHRUN_CUSTOM_DOMAIN}/${DEV_PROJECT}-built-in-preview/" target="_blank">https://${LHRUN_CUSTOM_DOMAIN}/${DEV_PROJECT}-built-in-preview/</a></p>
+                </div>
+
+
+                <div class="command-group">
+                    <strong>React Dev Server:</strong>
+                    <div class="command-line">ssh -R ${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}:80:localhost:${PROJECT_DEV_SERVER_PORT} ssh.localhost.run</div>
+                    <p>Access at: <a href="https://${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}" target="_blank" class="access-link">https://${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}</a></p>
+                </div>
+            </div>
+            </div>
+
+            <div class="remote-option">
+                <h5>🆓 Free Tier (Random Subdomains)</h5>
+                <p style="color: #666; margin-bottom: 15px;">Quick sharing with auto-generated URLs</p>
+
+ <div class="command-group-grid">
+                <div class="command-group">
+                    <strong>ACCID Dashboard:</strong>
+                    <div class="command-line">ssh -R 80:localhost:${ACCID_DASHBOARD_PORT} localhost.run</div>
+                </div>
+
+              <div class="command-group">
+                    <strong>React Development (Port 5173):</strong>
+                    <div class="command-line">ssh -R 80:localhost:5173 localhost.run</div>
+                </div>
+            </div>
+
+        </div>
+
+
+</div>
+
+
+
+
+
+
+
+
+        <div class="highlight-banner">
+            <div class="highlight-content">
+            <h2 id='🚀-exported'>🚀 What Gets Exported:</h2>
+            <p><strong>You get a complete, self-contained project!</strong></p>
+            <ul>
+            <li>✅ Complete project code (excluding node_modules)</li>
+            <li>✅ Project's .accid_blotter.json config</li>
+            <li>✅ Project's .accid_keys/ folder (all 8 SSH keys)</li>
+            <li>✅ Self-contained and ready to run anywhere!</li>
+            </ul>
+            <p>Your project is now ready to be exported and used on any machine with Python 3!</p>
+            </div>
+        </div>
+
+
+
+
+
+        <div id="current_project_ssh_keys" class="gitlab-setup">
+            <h3>🔑 GitLab SSH Keys Setup</h3>
+            <p>Copy these keys to GitLab for automatic deployment across all environments:</p>
+
+            <!-- Personal Key (shared across all environments) -->
+            <div class="key-section">
+                <h4>👤 Personal Key (Your GitLab Profile)</h4>
+                <div class="key-links">
+                    <a href="status/personal_key.txt" target="_blank" class="btn">
+                        🔑 GET PERSONAL KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/-/user_settings/ssh_keys" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO GITLAB PROFILE
+                    </a>
+                </div>
+            </div>
+
+            <!-- Development Environment -->
+            <div class="key-section">
+                <h4>🚀 Development Environment</h4>
+                <div class="key-links">
+                    <a href="status/dev_deploy_key.txt" target="_blank" class="btn">
+                        🔑 GET DEV DEPLOY KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO DEV REPOSITORY
+                    </a>
+                </div>
+            </div>
+
+            <!-- Staging Environment  -->
+            <div class="key-section">
+                <h4>🎭 Staging Environment</h4>
+                <div class="key-links">
+                    <a href="status/staging_personal_key.txt" target="_blank" class="btn">
+                        🔑 GET STAGING PERSONAL KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/-/user_settings/ssh_keys" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO GITLAB PROFILE
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/staging_deploy_key.txt" target="_blank" class="btn">
+                        🔑 GET STAGING DEPLOY KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${STAGING_PROJECT}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO STAGING REPOSITORY
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/staging_server_key.txt" target="_blank" class="btn">
+                        🔑 GET STAGING SERVER KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${STAGING_PROJECT}/-/settings/ci_cd#js-cicd-variables-settings" target="_blank" class="btn btn-warning">
+                        ⚙️ ADD TO STAGING CI/CD VARIABLES
+                    </a>
+                </div>
+            </div>
+
+            <!-- Production Environment -->
+            <div class="key-section">
+                <h4>🏭 Production Environment</h4>
+                <div class="key-links">
+                    <a href="status/prod_personal_key.txt" target="_blank" class="btn">
+                        🔑 GET PROD PERSONAL KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/-/user_settings/ssh_keys" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO GITLAB PROFILE
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/prod_deploy_key.txt" target="_blank" class="btn">
+                        🔑 GET PROD DEPLOY KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${PROD_PROJECT}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO PROD REPOSITORY
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/prod_server_key.txt" target="_blank" class="btn">
+                        🔑 GET PROD SERVER KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${PROD_PROJECT}/-/settings/ci_cd#js-cicd-variables-settings" target="_blank" class="btn btn-warning">
+                        ⚙️ ADD TO PROD CI/CD VARIABLES
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="footer">
+            <p>A.C.C.I.D. Development Portal • Project: ${DEV_PROJECT}</p>
+            <p>Environment: ${OS_TYPE} • User: ${CURRENT_USER} • Python Server Ready</p>
+        </div>
+    </div>
+
+</div> <!-- end page-container -->
+
+
+
+</body>
+</html>
+
+

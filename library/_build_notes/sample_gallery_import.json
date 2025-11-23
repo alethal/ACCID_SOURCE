@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://i.ibb.co/example1.jpg",
+    "title": "Sunset at the Beach",
+    "description": "Beautiful sunset view from the coastal beach",
+    "tags": ["nature", "beach", "sunset", "landscape"],
+    "album": "travel-2024",
+    "category": "photography"
+  },
+  {
+    "url": "https://i.ibb.co/example2.jpg",
+    "title": "Mountain Peak",
+    "description": "Snowy mountain peak during winter",
+    "tags": ["nature", "mountain", "winter", "snow"],
+    "album": "travel-2024",
+    "category": "photography"
+  },
+  {
+    "url": "https://i.ibb.co/example3.jpg",
+    "title": "City Lights",
+    "description": "Downtown cityscape at night",
+    "tags": ["urban", "city", "night", "architecture"],
+    "album": "travel-2024",
+    "category": "photography"
+  }
+]

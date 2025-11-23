@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCID Performance Monitor</title>
+    <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0e27;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #00ff41;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        .refresh-info {
+            color: #888;
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background: #151a2e;
+            border: 1px solid #00ff41;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .section-title {
+            color: #00ff41;
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #00ff41;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #1a2035;
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            color: #888;
+            flex: 1;
+        }
+
+        .metric-value {
+            color: #00ff41;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .metric-value.warning {
+            color: #ffaa00;
+        }
+
+        .metric-value.danger {
+            color: #ff4444;
+        }
+
+        .process-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .process-table th {
+            background: #1a2035;
+            color: #00ff41;
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #00ff41;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .process-table td {
+            padding: 8px 10px;
+            border: 1px solid #2a3555;
+            font-size: 12px;
+        }
+
+        .process-table tr:hover {
+            background: #1a2540;
+        }
+
+        .timestamp {
+            color: #666;
+            font-size: 11px;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .loading {
+            color: #888;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .error {
+            color: #ff4444;
+            background: #2a1515;
+            padding: 20px;
+            border: 1px solid #ff4444;
+            border-radius: 4px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        button {
+            background: #00ff41;
+            color: #0a0e27;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            background: #00cc33;
+        }
+    </style>
+</head>
+<body>
+<body id="performancePage" style="margin: 0; padding: 0;">
+    <!-- Header Include -->
+    <div id="header-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+        (function () {
+            const ensureOnce = () => {
+                const mount = document.getElementById('header-mount');
+                if (!mount || mount.dataset.loaded) return;
+                fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+                    .then(r => r.ok ? r.text() : '')
+                    .then(html => {
+                        if (!html) return;
+                        mount.innerHTML = html;
+                        mount.dataset.loaded = '1';
+                        if (!document.getElementById('accid-header-css')) {
+                            const link = document.createElement('link');
+                            link.id = 'accid-header-css';
+                            link.rel = 'stylesheet';
+                            link.href = '/static/components/header_logo_nav.css';
+                            document.head.appendChild(link);
+                        }
+                        /*if (!document.getElementById('accid-pm-js')) {
+                            const s = document.createElement('script');
+                            s.id = 'accid-pm-js';
+                            s.src = '/static/components/project-manager.js';
+                            document.body.appendChild(s);
+                        }*/
+                    })
+                    .catch(() => { });
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', ensureOnce);
+            } else {
+                ensureOnce();
+            }
+        })();
+    </script>
+
+
+
+
+    <div class="container">
+        <h1>⚡ ACCID Performance Monitor</h1>
+        <div class="subtitle">Real-time system metrics and process monitoring</div>
+        <div class="refresh-info">Auto-refreshing every 5 seconds | <span id="last-update">Loading...</span></div>
+
+        <button onclick="loadMetrics()">🔄 Refresh Now</button>
+
+        <div id="content">
+            <div class="loading">⏳ Loading metrics...</div>
+        </div>
+    </div>
+
+    <script>
+        let refreshInterval;
+
+        async function loadMetrics() {
+            try {
+                const response = await fetch('/api/system/performance');
+                const data = await response.json();
+
+                if (data.error) {
+                    document.getElementById('content').innerHTML = `
+                        <div class="error">
+                            <strong>Error:</strong> ${data.error}
+                        </div>
+                    `;
+                    return;
+                }
+
+
+            renderMetrics(data);
+                    document.getElementById('last-update').textContent =
+                        new Date().toLocaleTimeString();
+
+            } catch (error) {
+                    document.getElementById('content').innerHTML = `
+                            <div class="error">
+                                <strong>Failed to load metrics:</strong> ${error.message}
+                            </div>
+                        `;
+                }
+         }
+
+    // NOT async - just builds HTML synchronously
+    function renderMetrics(data) {
+        let html = `<div class="grid">`;
+
+                // Show current process section if we have the data
+                if (data.process && data.process.pid) {
+                    const memoryClass = data.process.memory_mb > 1000 ? 'danger' :
+                        data.process.memory_mb > 500 ? 'warning' : '';
+
+                    html += `
+            <div class="section">
+                <div class="section-title">📊 Current Process</div>
+                <div class="metric">
+                    <span class="metric-label">Process ID (PID)</span>
+                    <span class="metric-value">${data.process.pid}</span>
+                </div>`;
+
+                    // Only show memory if available
+                    if (data.process.memory_mb) {
+                        html += `
+                <div class="metric">
+                    <span class="metric-label">Memory Usage</span>
+                    <span class="metric-value ${memoryClass}">${data.process.memory_mb.toFixed(1)} MB</span>
+                </div>`;
+                    }
+
+                    // Only show CPU if available
+                    if (data.process.cpu_user) {
+                        html += `
+                <div class="metric">
+                    <span class="metric-label">CPU Time (User)</span>
+                    <span class="metric-value">${data.process.cpu_user.toFixed(2)}s</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">CPU Time (System)</span>
+                    <span class="metric-value">${data.process.cpu_system.toFixed(2)}s</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">CPU Time (Total)</span>
+                    <span class="metric-value">${data.process.cpu_total.toFixed(2)}s</span>
+                </div>`;
+                    }
+
+                    html += `</div>`;
+                }
+
+                // Disk section (always available)
+                const diskClass = data.disk.used_percent > 90 ? 'danger' :
+                    data.disk.used_percent > 80 ? 'warning' : '';
+
+                html += `
+        <div class="section">
+            <div class="section-title">💾 Disk Usage</div>
+            <div class="metric">
+                <span class="metric-label">Total Space</span>
+                <span class="metric-value">${data.disk.total_gb} GB</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Used Space</span>
+                <span class="metric-value ${diskClass}">${data.disk.used_gb} GB</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Free Space</span>
+                <span class="metric-value">${data.disk.free_gb} GB</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Usage Percent</span>
+                <span class="metric-value ${diskClass}">${data.disk.used_percent}%</span>
+            </div>
+        </div>`;
+
+                html += `</div>`;
+
+                // System memory section (Mac only - only show if data exists)
+                if (data.memory && data.memory.pages_free) {
+                    html += `
+            <div class="section">
+                <div class="section-title">🧠 System Memory</div>
+                <div class="metric">
+                    <span class="metric-label">Pages Free</span>
+                    <span class="metric-value">${data.memory.pages_free}</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Pages Active</span>
+                    <span class="metric-value">${data.memory.pages_active}</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Pages Wired</span>
+                    <span class="metric-value">${data.memory.pages_wired}</span>
+                </div>
+            </div>`;
+                }
+
+                // ACCID processes section (Mac/Linux only - only show if data exists)
+                if (data.accid_processes && data.accid_processes.length > 0) {
+                    const processCountClass = data.accid_processes.length > 1 ? 'warning' : '';
+
+                    html += `
+            <div class="section">
+                <div class="section-title">
+                    🔧 ACCID Processes
+                    <span class="metric-value ${processCountClass}" style="float: right;">
+                        ${data.accid_processes.length} process${data.accid_processes.length !== 1 ? 'es' : ''}
+                    </span>
+                </div>
+                ${data.accid_processes.length > 1 ?
+                            '<div style="color: #ffaa00; margin-bottom: 10px; font-size: 12px;">⚠️ Multiple ACCID processes detected - this may cause performance issues!</div>'
+                            : ''}
+                <table class="process-table">
+                    <thead>
+                        <tr>
+                            <th>PID</th>
+                            <th>CPU%</th>
+                            <th>MEM%</th>
+                            <th>VSZ</th>
+                            <th>RSS</th>
+                            <th>Command</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${data.accid_processes.map(proc => `
+                            <tr>
+                                <td>${proc.pid}</td>
+                                <td>${proc.cpu_percent}</td>
+                                <td>${proc.mem_percent}</td>
+                                <td>${proc.vsz}</td>
+                                <td>${proc.rss}</td>
+                                <td style="color: #00ff41;">${proc.command}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>`;
+                }
+
+                html += `<div class="timestamp">Last updated: ${data.timestamp}</div>`;
+
+                document.getElementById('content').innerHTML = html;
+            }
+
+        // Initial load
+        loadMetrics();
+
+        // Auto-refresh every 5 seconds
+        refreshInterval = setInterval(loadMetrics, 5000);
+
+        // Clean up on page unload
+        window.addEventListener('beforeunload', () => {
+            clearInterval(refreshInterval);
+        });
+    </script>
+
+
+<!-- Footer Include -->
+<div id="footer-mount" style="margin-top: 2rem;"></div>
+<script>
+    (function () {
+        const ensureOnce = () => {
+            const m = document.getElementById('footer-mount');
+            if (!m || m.dataset.loaded) return;
+            fetch('/static/components/footer.html', { cache: 'no-cache' })
+                .then(r => r.ok ? r.text() : '')
+                .then(html => { if (!html) return; m.innerHTML = html; m.dataset.loaded = '1'; })
+                .catch(() => { });
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOnce); else ensureOnce();
+    })();
+</script>
+
+<script src="/static/js/quitACCID.js"></script>
+</body>
+</html>

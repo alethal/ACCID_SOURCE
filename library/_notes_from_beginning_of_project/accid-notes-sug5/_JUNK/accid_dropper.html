@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to A.C.C.I.D. - Portable Development Setup</title>
+    <!-- 1️⃣ SVG first so modern browsers prefer it -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- 2️⃣ PNG fallback for SVG-incompatible modern browsers -->
+    <link rel="icon" type="image/png" href="favicon.png" sizes="32x32">
+    <!-- 3️⃣ .ico for legacy support (e.g. old Safari, Windows) -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+        <!-- Announcement System CSS -->
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        a, a:link { text-decoration: none; color: #4c4caf; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        textarea {
+        width: 100%;
+        height: 75px;
+        padding: 12px 20px;
+        box-sizing: border-box;
+        border: 2px solid #ccc;
+        border-radius: 4px;
+        background-color: #f8f8f8;
+        font-size: 16px;
+        resize: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 0px;
+            padding-bottom: 5px;
+            border-bottom: 0px solid #eee;
+        }
+
+        .header h1 {
+            font-size: 2.75em;
+            margin-bottom: -8px;
+            padding-bottom: 0;
+        }
+        .header h1 span {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: .85em;
+            font-weight:600;
+            margin-bottom: 10px;
+        }
+        .subtitle span {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .highlight-banner {
+            background: linear-gradient(180deg, #6660d1, #4945A0);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+.required { font-size: 1.15rem; color: #6600ff; font-weight: bold;}
+
+.recommended { font-size: 1rem; color: #ff0066; font-weight: bold;}
+
+    .prod-highlight-banner {
+            background: linear-gradient(180deg, #B0794C, #855C39);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+        .prod-highlight-content {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.);
+        border-radius: 15px;
+        margin-top: 20px;
+        margin-bottom: 20px
+        }
+
+        .prod-highlight-content h2 {
+        color: #ffffff;
+        font-size: 2em;
+        margin-bottom: 10px;
+        }
+
+        .prod-highlight-content ul {
+        list-style: none;
+        padding: 0;
+        max-width: 350px;
+        margin: 0 auto;
+        }
+        .prod-highlight-content ul li {
+        margin: 10px 0;
+        text-align: left
+        }
+        .prod-highlight-content p:nth-last-of-type(1) {
+      font-size: 1.4em;
+      color: #ffffff;
+      margin-top: 20px;
+      font-style: italic;
+        }
+
+        /* NEW: Project Type Selection Styles */
+        .project-type-section {
+            background: #e8f5e8;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+            margin-bottom: 30px;
+        }
+
+        .project-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .project-type {
+      background: #d9d9d9;
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid #cacaca;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+        }
+
+        .project-type:hover {
+             background: #cefbd0;
+            border-color: #b8fbba;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-type.selected {
+            border-color: #4CAF50;
+            background: #b4f7b7;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+        }
+
+        .project-type-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .project-type h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .project-type-description {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .project-type-features {
+            list-style: none;
+            text-align: center;
+            font-size: 0.85em;
+        }
+
+        .project-type-features li {
+            margin: 3px 0;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .project-type-features li::before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            position: relative;
+            margin-right: 5px;
+        }
+
+        .config-form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .form-help {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+            .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+            border-radius: 6px;
+            background-color: #d1d1d1;
+            margin: 10px 0 10px 0;
+            padding: 10px 10px 0 10px;
+        }
+
+        .btn {
+        background: linear-gradient(180deg, #4CAF50, #45a049);
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1.1em;
+        transition: all 0.3s ease;
+        width: 100%;
+        border: 2px solid #00a907;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(0px);
+        }
+
+        .setup-steps {
+            background: transparent;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .step-number {
+            background: #2196F3;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .step-number.complete {
+            background: #4CAF50;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .portable-info {
+            background: linear-gradient(180deg, #ff9800, #f57c00);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 0px;
+            text-align: center;
+        }
+
+        .config-preview {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin-top: 20px;
+            white-space: pre;
+            display: none;
+        }
+
+        /* React-specific fields - hidden by default */
+        .react-fields {
+            display: none;
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #2196F3;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-types {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+
+
+
+        /* Info Box Styles */
+        .info-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #007bff;
+            font-size: .75rem;
+            line-height:.85rem;
+        }
+        .info-box h3 {
+            color: #007bff;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .info-box h4 {
+            color: #495057;
+            margin: 15px 0 10px 0;
+            font-size: 1.1em;
+        }
+
+        .info-box ul {
+        list-style: none;
+        padding: 0;
+        }
+        .info-box ul li {
+        margin: 10px 0;
+        text-align: left
+        }
+
+        .tip {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        .decision-helper {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .mac_sec {
+           font-size: .85rem;
+           line-height:.9rem;
+        }
+
+  /* Close button styles */
+  .close-btn {
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            margin: -10px -15px 0 0;
+            background: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+        }
+        .close-btn:hover {
+            background: #ff3742;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+        }
+        #instructions {margin: 20px auto; display: block; max-width: 85%; width: 100%; position: absolute; z-index:1000;padding: 20px; top: 40px;border: 3px solid rgb(76, 175, 80); background: rgb(248, 249, 250); border-radius: 10px; box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5); max-width: 600px; transform: translateX(40%);}
+
+
+        #instructionsBtm {margin:-200px auto; display: block; max-width: 85%; width: 100%; position: absolute; z-index:1000;padding: 20px;border: 3px solid rgb(76, 175, 80); background: rgb(248, 249, 250); border-radius: 10px; box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5); max-width: 600px; transform: translateX(40%);}
+
+        @media (max-width: 768px) {
+            #instructions { font-size: .85em;}
+        }
+.macos-button, .macos-button-bottom { border: 0; background: none; color: #333333; font-size:1em; cursor: pointer; margin: 20px auto; width: 100%;  transition: all 0.3s ease;}
+.macos-button span,.macos-button:visited span, .macos-button-bottom span, .macos-button-bottom:visited span { color: rgba(255, 0, 102, 1); font-weight: bold; font-size: 1.2em;  transition: all 0.3s ease;}
+
+.macos-button:hover, .macos-button-bottom:hover { color: rgba(255, 0, 102, 1); font-weight: bold; font-size: 1.2em; margin: 10 auto;  transition: all 0.3s ease;}
+.macos-button:hover span, .macos-button-bottom:hover span { color: rgba(0, 0, 0, 1); font-weight: bold; font-size: 1.2em; transition: all 0.3s ease; }
+
+.macos-inner {margin: 100px auto; display: block; max-width: 85%; width: 100%; position: relative; padding: 20px; border: 3px solid rgb(76, 175, 80); background: rgb(248, 249, 250); border-radius: 10px; box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5); max-width: 600px; }
+
+.setup-instructions {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    border-left: 4px solid #4CAF50;
+}
+
+.command-box {
+    margin: 15px 0;
+    padding: 10px;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.command-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.command-line {
+    display: flex;
+    align-items: center;
+    background: #f0f0f0;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.command-line code {
+    flex: 1;
+    font-family: monospace;
+    overflow-x: auto;
+}
+
+.copy-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.BasicSettingFrame {background: rgba(149, 202, 152, .6); padding: 1px 10px 4px 10px; border-radius: 8px; margin:10px 0 20px 0;}
+
+h3 {border-bottom: 1px solid #555555;
+margin: 10px 0 10px 0;
+    padding: 0 0 5px 0;
+}
+
+h4 {  padding: 0 0 0px 0; margin: 10px 0 0px 0;  }
+
+
+.lhrun-config { font-size: .85em; margin-top:10px; }
+
+#useCustomDomain {
+    display: none; /* Hide the default checkbox */
+}
+
+#useCustomDomain + label {
+    display: inline-block; /* Make the label behave like a block element */
+    padding: 10px 20px;
+    border-color: #dfdfdf;
+    background: #979797;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: .85em;
+    font-weight: 400;
+    margin: 10px 0 0 0;
+    color: #ffffff;
+    width: 100%;
+    text-align: center;
+}
+
+#useCustomDomain:checked + label {
+    background-color: #bababa; /* Green background when checked */
+    color: white; /* White text when checked */
+}
+
+
+#listPassInfoEntries {
+    display: none; /* Hide the default checkbox */
+}
+
+#listPassInfoEntries + label {
+    display: inline-block; /* Make the label behave like a block element */
+    padding: 10px 20px;
+    border-color: #dfdfdf;
+    background: #8d8d8d;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: .85em;
+    font-weight: 400;
+    margin: 10px 0 0 0;
+    color: #ffffff;
+    width: 100%;
+    text-align: center;
+}
+
+#listPassInfoEntries:checked + label {
+    background-color: #bababa; /* Green background when checked */
+    color: white; /* White text when checked */
+}
+
+
+.post_header { margin: 0 0 10px 0; }
+
+
+ .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 0.9em;
+            color: #333333;
+             background:  linear-gradient(174deg,rgba(102, 126, 234, .1) 0%, rgba(76, 175, 80, .72) 40%, rgba(245, 124, 0, .6) 73%, #764ba2 100%);  border-radius: 8px; padding: 20px; margin: 10px auto;
+             max-width: 1200px;
+        }
+
+
+
+
+ .announcement-banner.demo
+ {
+   background: #6600FF;
+background: linear-gradient(124deg,rgba(102, 0, 255, 1) 34%, rgba(255, 0, 102, 1) 81%);
+    color: white;
+}
+
+.announcement-banner {
+    padding: 12px 20px;
+    text-align: center;
+    position: fixed;
+    width: calc(100vw + 20px);
+    left: 0;
+    top: 0;
+    font-weight: 500;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    animation: slideDown 0.3s ease-out; }
+
+
+/* Animation */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+
+    </style>
+
+<script>
+// ===== CONFIGURATION LOADER =====
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Initializing ACCID form...');
+
+    // Load existing config or use defaults
+    loadExistingConfig();
+});
+
+// ===== CONFIG LOADER =====
+function loadExistingConfig() {
+    fetch('dashboard/private/.accid_blotter.json')
+        .then(r => r.json())
+        .then(populateFormFromConfig)
+        .catch(() => {
+            console.log('� No existing config found, using defaults');
+            // Use default values - form will be empty
+        });
+}
+
+function populateFormFromConfig(config) {
+    console.log('�📖 Loading existing config:', config);
+
+    // Git configuration
+    const gitRemote = `git@${config.GITLAB_HOST}:${config.GITLAB_PATH}/${config.DEV_PROJECT}.git`;
+    setFieldValue('gitRemote', gitRemote);
+    setFieldValue('GITLAB_USER', config.GITLAB_USER);
+    setFieldValue('gitlabGroup', config.GITLAB_GROUP);
+    setSelectValue('gitlabHost', config.GITLAB_HOST);
+    setRadioValue('repoType', config.GITLAB_GROUP ? 'group' : 'personal');
+
+    // Project configuration
+    setFieldValue('devProject', config.DEV_PROJECT);
+    setFieldValue('stagingProject', config.STAGING_PROJECT);
+    setFieldValue('prodProject', config.PROD_PROJECT);
+    setFieldValue('stagingUrl', config.STAGING_URL);
+    setFieldValue('prodUrl', config.PROD_URL);
+
+    // Localhost.run configuration
+    setFieldValue('lhrun_customDomain', config.LHRUN_CUSTOM_DOMAIN);
+    setFieldValue('lhrun_subDomain', config.LHRUN_SUB_DOMAIN);
+
+    // Project type and build settings
+    setFieldValue('projectType', config.PROJECT_TYPE);
+    selectProjectType(config.PROJECT_TYPE);
+    setSelectValue('nodeVersion', config.NODE_VERSION);
+    setSelectValue('packageManager', config.PACKAGE_MANAGER);
+
+    console.log('✅ Form populated with existing config');
+}
+
+
+// ===== SHARED UTILITY FUNCTIONS =====
+function setFieldValue(id, value) {
+    const field = document.getElementById(id);
+    if (field) {
+        field.value = value;
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+        field.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+    }
+    return false;
+}
+
+function setRadioValue(name, value) {
+    const radio = document.querySelector(`input[name="${name}"][value="${value}"]`);
+    if (radio) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+    }
+    return false;
+}
+
+function setSelectValue(id, value) {
+    const select = document.getElementById(id);
+    if (select) {
+        const option = select.querySelector(`option[value="${value}"]`);
+        if (option) {
+            select.value = value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            return true;
+        }
+    }
+    return false;
+}
+
+// ===== PROJECT TYPE SELECTION =====
+function selectProjectType(type) {
+    document.querySelectorAll('.project-type').forEach(el => {
+        el.classList.remove('selected');
+    });
+    document.querySelector(`[data-type="${type}"]`).classList.add('selected');
+
+    setFieldValue('projectType', type);
+
+    const reactFields = document.getElementById('reactFields');
+    if (reactFields) {
+        reactFields.style.display = type === 'react' ? 'block' : 'none';
+    }
+
+    console.log('Project type selected:', type);
+}
+
+// ===== FORM HANDLER =====
+function attachFormHandler() {
+    const configForm = document.getElementById('configForm');
+    if (configForm) {
+        console.log('✅ Form found, attaching submit handler');
+
+        configForm.addEventListener('submit', function(e) {
+            console.log('🛑 Form submission intercepted!');
+            e.preventDefault();
+            e.stopPropagation();
+
+            const formData = new FormData(this);
+            const config = {};
+
+            // Build config object from form data
+            console.log('📊 Processing form data...');
+            for (let [key, value] of formData.entries()) {
+                config[key] = value;
+            }
+
+            // Handle custom GitLab host
+            if (config.gitlabHost === 'other') {
+                config.gitlabHost = config.customGitlabHost;
+            }
+            delete config.customGitlabHost;
+
+            // Set defaults for empty fields
+            config.devTunnel = config.devTunnel || (config.devProject ? config.devProject.toLowerCase().replace(/[^a-z0-9]/g, '') + '-dev' : '');
+            config.stagingUrl = config.stagingUrl || '';
+            config.prodUrl = config.prodUrl || '';
+            config.gitlabGroup = config.gitlabGroup || '';
+            config.projectType = config.projectType || 'standard';
+            config.lhrun_customDomain = config.lhrun_customDomain || '';
+            config.lhrun_subDomain = config.lhrun_subDomain || '';
+
+            // Auto-generate staging/prod project names
+            /*if (!config.stagingProject && config.devProject) {
+                config.stagingProject = config.devProject.includes('-dev') ?
+                    config.devProject.replace('-dev', '-stage') : config.devProject + '-stage';
+            }
+            if (!config.prodProject && config.devProject) {
+                config.prodProject = config.devProject.includes('-dev') ?
+                    config.devProject.replace('-dev', '-prod') : config.devProject + '-prod';
+            }
+                    */
+
+            // Add localFolder field that your backend expects
+            config.localFolder = config.devProject;
+
+            console.log('📄 Final generated config:', config);
+
+            // Show preview
+            const preview = document.getElementById('configPreview');
+            const content = document.getElementById('configContent');
+            if (content) {
+                content.textContent = JSON.stringify(config, null, 2);
+                console.log('📺 Preview updated');
+            }
+            if (preview) {
+                preview.style.display = 'block';
+                console.log('📺 Preview shown');
+            }
+
+            // Create and download JSON file
+            try {
+                const configJson = JSON.stringify(config, null, 2);
+                const blob = new Blob([configJson], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'accid_config.json';
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                console.log('💾 Config file downloaded successfully!');
+            } catch (error) {
+                console.error('❌ Download failed:', error);
+                alert('Download failed. Check console for details.');
+            }
+
+            // Show setup instructions
+            showSetupInstructions(config);
+
+            return false;
+        });
+
+        console.log('🎯 Submit handler attached successfully');
+    } else {
+        console.error('❌ Form not found!');
+    }
+}
+
+// ===== MAIN INITIALIZATION =====
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Initializing ACCID form...');
+
+    // Load existing config first
+    loadExistingConfig();
+
+
+
+    // Attach form handler
+    attachFormHandler();
+
+    // ===== GITLAB HOST SELECTION =====
+    const gitlabHostSelect = document.getElementById('gitlabHost');
+    if (gitlabHostSelect) {
+        gitlabHostSelect.addEventListener('change', function() {
+            const customInput = document.getElementById('customGitlabHost');
+            if (customInput) {
+                if (this.value === 'other') {
+                    customInput.style.display = 'block';
+                    customInput.required = true;
+                } else {
+                    customInput.style.display = 'none';
+                    customInput.required = false;
+                    customInput.value = '';
+                }
+            }
+        });
+    }
+
+    // ===== GITLAB REMOTE PARSING =====
+    const gitRemoteField = document.getElementById('gitRemote');
+    if (gitRemoteField) {
+        gitRemoteField.addEventListener('input', function() {
+            const gitRemote = this.value.trim();
+            const verificationDiv = document.getElementById('gitVerification');
+            const parsedInfoDiv = document.getElementById('parsedInfo');
+
+            if (!gitRemote) {
+                if (verificationDiv) verificationDiv.style.display = 'none';
+                return;
+            }
+
+            let match = gitRemote.match(/git@([^:]+):([^\/]+)\/([^\/]+)\.git/) ||
+                       gitRemote.match(/https:\/\/([^\/]+)\/([^\/]+)\/([^\/]+)\.git/);
+
+            if (match) {
+                const [, host, group, project] = match;
+
+                setSelectValue('gitlabHost', host === 'gitlab.com' ? 'gitlab.com' : 'other');
+
+                if (host !== 'gitlab.com') {
+                    const customInput = document.getElementById('customGitlabHost');
+                    if (customInput) {
+                        customInput.style.display = 'block';
+                        customInput.value = host;
+                    }
+                }
+
+                const repoType = document.querySelector('input[name="repoType"]:checked')?.value;
+                if (repoType === 'group') {
+                    setFieldValue('gitlabGroup', group);
+                    setFieldValue('GITLAB_USER', '');
+                } else {
+                    setFieldValue('GITLAB_USER', group);
+                    setFieldValue('gitlabGroup', '');
+                }
+
+                setFieldValue('devProject', project);
+                setFieldValue('devTunnel', project.toLowerCase().replace(/[^a-z0-9]/g, '') + '-dev');
+
+                if (parsedInfoDiv) {
+                    parsedInfoDiv.innerHTML = `
+                        <strong>✅ Successfully parsed:</strong><br>
+                        <strong>🌐 GitLab Host:</strong> ${host}<br>
+                        <strong>🏢 Group/User:</strong> ${group}<br>
+                        <strong>📁 Project:</strong> ${project}
+                    `;
+                }
+                if (verificationDiv) verificationDiv.style.display = 'block';
+            } else {
+                if (parsedInfoDiv) {
+                    parsedInfoDiv.innerHTML = `
+                        <span style="color: #f44336;">❌ Could not parse git remote</span><br>
+                        <small>Expected format: git@hostname:group/project.git</small>
+                    `;
+                }
+                if (verificationDiv) verificationDiv.style.display = 'block';
+            }
+        });
+    }
+
+
+    // ===== FORM VALIDATION =====
+    const requiredFields = document.querySelectorAll('input[required]');
+    requiredFields.forEach(field => {
+        field.addEventListener('blur', function() {
+            this.style.borderColor = this.value ? '#4CAF50' : '#f44336';
+        });
+    });
+});
+
+// ===== HELPER FUNCTIONS =====
+function showSetupInstructions(config) {
+    const setupInstructions = document.getElementById('setupInstructions');
+    if (setupInstructions) {
+        setupInstructions.innerHTML = `
+            <div class="command-box">
+                <div class="command-title">Run this command in your terminal from the /ACCID root directory.</div>
+                <div class="command-line">
+                    <code>chmod +x dashboard/private/setup_accid_script.sh && bash dashboard/private/setup_accid_script.sh</code>
+                    <button onclick="copyToClipboard('chmod +x dashboard/private/setup_accid_script.sh && bash dashboard/private/setup_accid_script.sh')" class="copy-btn">Copy</button>
+                </div>
+            </div>
+        `;
+        setupInstructions.style.display = 'block';
+        setupInstructions.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        alert('Command copied to clipboard!');
+    }).catch(err => {
+        console.error('Failed to copy: ', err);
+    });
+}
+
+function showInstructions() {
+    const instructionsDiv = document.getElementById('instructions');
+    if (instructionsDiv) {
+        instructionsDiv.style.display = 'block';
+        const button = document.querySelector('.macos-button');
+        if (button) {
+            button.innerHTML = '✨ HIDE INSTRUCTIONS ✨';
+            button.onclick = closeInstructions;
+        }
+    }
+}
+
+function closeInstructions() {
+    const instructionsDiv = document.getElementById('instructions');
+    if (instructionsDiv) {
+        instructionsDiv.style.display = 'none';
+        const button = document.querySelector('.macos-button');
+        if (button) {
+            button.innerHTML = '<span> MACOS USERS:</span> You have 1 extra step to ensure success!';
+            button.onclick = showInstructions;
+        }
+    }
+}
+
+
+
+function showInstructionsBtm() {
+    const instructionsDiv = document.getElementById('instructionsBtm');
+    if (instructionsDiv) {
+        instructionsDiv.style.display = 'block';
+        const button = document.querySelector('.macos-button-bottom');
+        if (button) {
+            button.innerHTML = '✨ HIDE INSTRUCTIONS ✨';
+            button.onclick = closeInstructionsBtm;
+        }
+    }
+}
+
+function closeInstructionsBtm() {
+    const instructionsDiv = document.getElementById('instructionsBtm');
+    if (instructionsDiv) {
+        instructionsDiv.style.display = 'none';
+        const button = document.querySelector('.macos-button-bottom');
+        if (button) {
+            button.innerHTML = '<span> MACOS USERS:</span> You have 1 extra step to ensure success!';
+            button.onclick = showInstructionsBtm;
+        }
+    }
+}
+
+
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  fetch('/.demo_mode', { method: 'HEAD' })
+    .then(response => {
+      if (response.ok) {
+        document.getElementById('site-demo-banner').style.display = 'block';
+      }
+    })
+    .catch(err => {
+      console.error('Demo‐mode check failed:', err);
+    });
+});
+</script>
+</head>
+
+<body>
+
+<div class="page-container" style="position: relative; min-height: 100vh;">
+          <!-- Demo Mode Banner -->
+<div id="site-demo-banner" class="announcement-banner demo" style="display:none;">
+🎬 DEMO MODE: This configuration will NOT be saved when you close ACCID!
+    <br><small>💡 Use this to explore features, then run in production mode to save your work.</small>
+</div>
+        <div class="container">
+   <!-- Universal Announcements -->
+
+            <div class="header">
+                <h1>🚀 <span>Welcome to A.C.C.I.D.</span></h1>
+                <div class="subtitle"><span>A</span>ccessible <span>C</span>ross <span>C</span>loud <span>I</span>nfrastructure & <span>D</span>eployment</div>
+            </div>
+
+            <div class="portable-info">
+                <h2>📦 Python Server Edition - Portable Development Anywhere!</h2>
+                <p>Your entire development environment in one folder! No installation, no admin rights, no Apache setup required.
+                <p>Just Python (pre-installed on macOS/Linux) and you're ready to develop anywhere!</p>
+                    <p>Built-in Preview System - EVEN WORKS WITH REACT!</p>
+            </div>
+
+
+
+            <div id="instructions" style="display: none;">
+
+                           <!-- Close Button -->
+                           <button class="close-btn" onclick="closeInstructions()" title="Close Instructions">×</button>
+                    <h2 style="color: rgba(76, 175, 80, 1); font-weight: bold;"><span> MACOS USERS</span>  - Please Create A "deploy" User</h2>
+                <div style="background: #e8f5e8; padding: 15px; border-radius: 8px;">
+                    <h4>Creating a new user is easy:</h4><br>
+                    <ul style="list-style: none; padding-left: 20px; line-height: 1.5; max-width: 300px; margin: 0 auto; text-align: left;">
+                        <li>✅ Open System Preferences</li>
+                        <li>✅ Users &amp; Groups</li>
+                        <li>✅ Add User</li>
+                        <li>✅ Use these settings:<ul style=" padding-left: 30px;">
+                                <li>Username: deploy</li>
+                                <li>Password: ***** (your choice)</li>
+                                <li>Account Type: Administrator</li>
+                                </ul>
+                            </li><br>
+                            <h4>That's it!</h4>
+                    </ul>
+                    <br>
+                    <p class="mac_sec">Due to mac's security settings and limits on creating users with command line, we would like to request that you make a new admin user with the name "deploy". This user will ONLY be used to move files from your local machine to the cloud. <strong>Creating this user bumps our chances of getting you and your code up into the cloud to 94%.</strong> </p>
+               </div>
+            </div>
+
+  <button class="macos-button" onclick="showInstructions()"><span> MACOS USERS</span> -  You have 1 extra step to ensure success!</button>
+
+            <form class="config-form" id="configForm">
+                <h2>📋 Project Configuration</h2>
+                <p style="margin-bottom: 20px; color: #666;">Configure your development environment. All  <span class="required">required</span> fields are marked with a <span class="required">*</span> and are needed for proper setup.</p>
+
+
+
+                <!-- NEW: Project Type Selection -->
+
+                    <h3>🎯 Choose Your Project Type <span class="required">*</span></h3>
+                    <p style="margin-bottom: 15px; color: #666;">Select the type of project you're building:</p>
+
+                    <div class="project-types">
+                        <div class="project-type selected" data-type="standard" onclick="selectProjectType('standard')">
+                            <div class="project-type-icon">🌐</div>
+                            <h4>Standard Web Project</h4>
+                            <div class="project-type-description">HTML, CSS, JavaScript websites</div>
+                            <ul class="project-type-features">
+                                <li>Simple file validation</li>
+                                <li>Manual deployment stages</li>
+                                <li>Works with any static files</li>
+                            </ul>
+                        </div>
+
+                        <div class="project-type" data-type="react" onclick="selectProjectType('react')">
+                            <div class="project-type-icon">⚛️</div>
+                            <h4>React Application</h4>
+                            <div class="project-type-description">Modern React apps with build processes</div>
+                            <ul class="project-type-features">
+                                <li>Node.js dependency management</li>
+                                <li>Automated testing with Jest</li>
+                                <li>Production build optimization</li>
+                                <li>Code coverage reports</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Hidden field to store project type -->
+                    <input type="hidden" id="projectType" name="projectType" value="standard">
+
+
+
+
+
+                     <!-- NEW: React-specific fields (hidden by default) -->
+                <div id="reactFields" class="react-fields">
+                    <h4>⚛️ React Configuration</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nodeVersion">Node.js Version</label>
+                            <select id="nodeVersion" name="nodeVersion">
+                                <option value="18">Node.js 18 (Recommended)</option>
+                                <option value="20">Node.js 20 (Latest LTS)</option>
+                                <option value="16">Node.js 16 (Legacy)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="packageManager">Package Manager</label>
+                            <select id="packageManager" name="packageManager">
+                                <option value="npm">npm (Default)</option>
+                                <option value="yarn">Yarn</option>
+                                <option value="pnpm">pnpm</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                 <h3 class="BasicSetupHeader">Basic Project Setup <em>(most users only need this 1 project)</em></h3>
+                <div class="BasicSettingFrame">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="devProject">Project Name <span class="required">*</span></label>
+                            <input type="text" id="devProject" name="devProject" required placeholder="e.g., flap-dev">
+                            <div class="form-help">GitLab: Name of your development environment</div>
+                        </div>
+
+                          <div class="form-group">
+
+                                 <strong>OPTIONAL:</strong> Using <a href="https://localhost.run" target="_blank">localhost.run</a> for tunneling?
+                                  <input type="checkbox" id="useCustomDomain"  onchange="toggleCustomDomain()">
+                                    <label class="lhrun-config-btn" for="useCustomDomain">Using a custom domain in localhost.run<br>please click here to confgure.</label>
+
+
+                                <div id="customDomainFields" class="lhrun-config" style="display: none;">
+                                <div class="form-group">
+                                    <label for="lhrun_customDomain">Pre-Registered Custom Domain</label>
+                                    <input type="text" id="lhrun_customDomain" name="lhrun_customDomain"
+                                        placeholder="e.g., shawneee-mini.com">
+                                    <div class="form-help">Your custom domain set up in localhost.run</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="lhrun_subDomain">Subdomain to use for your project</label>
+                                    <input type="text" id="lhrun_subDomain" name="lhrun_subDomain"
+                                        placeholder="(generally the name of your project)">
+                                    <div class="form-help">Creates: project-name.yourcustomdomain.com</div>
+                                </div>
+
+                                <button type="button" onclick="saveTunnelConfig()" class="btn btn-small">Save Localhost.run custom domain configuration</button>
+                            </div>
+
+                               </div>
+
+                    </div>
+                </div>
+
+
+
+
+                <h3>Gitlab Configurations </h3>
+               <h4>Multi Environment Settings</h4>
+                <p class="post_header">Please create separate GitLab Projects for each environment</p>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="stagingProject">Staging Project Name (Optional)</label>
+                        <input type="text" id="stagingProject" name="stagingProject" placeholder="e.g., flap-stage">
+                        <div class="form-help">Separate GitLab project for staging environment</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stagingUrl">Staging URL (Optional)</label>
+                        <input type="url" id="stagingUrl" name="stagingUrl" placeholder="https://flap.shawns-machine.com">
+                        <div class="form-help">Your staging server URL</div>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="prodProject">Production Project Name (Optional)</label>
+                        <input type="text" id="prodProject" name="prodProject" placeholder="e.g., flap-prod">
+                        <div class="form-help">Separate GitLab project for production environment</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodUrl">Production URL (Optional)</label>
+                        <input type="url" id="prodUrl" name="prodUrl" placeholder="https://flap-flap.ferociousbutterfly.com">
+                        <div class="form-help">Your production server URL</div>
+                    </div>
+                </div>
+
+<div style="border-radius: 6px;
+    background-color: #d1d1d1;
+    margin: 10px 0 10px 0;
+    padding: 10px 10px 0 10px;">
+                 <h4>Repository Type</h4>
+                <div class="form-group" style="text-align:center;">
+                    <label>🤔 Is this a group or personal repository?</label>
+                    <div style="margin-top: 12px;">
+                        <label style="display: inline-block; margin-right: 20px; font-weight: normal;">
+                            <input type="radio" name="repoType" value="personal" checked style="margin-right: 5px;">
+                            👤 Personal repo | git@host:username/project.git<br>
+                           <strong> (most common - use if unsure)</strong>
+                        </label>
+                        <label style="display: inline-block; margin-left: 20px;font-weight: normal;">
+                            <input type="radio" name="repoType" value="group" style="margin-right: 5px;">
+                            👥 Group repo | git@host:groupname/project.git
+                            <br>&nbsp;
+                        </label>
+                    </div>
+
+                </div>
+
+                <!-- GitLab Remote URL Parsing (SECOND) -->
+                 <h4>GitLab Remote URL <span class="recommended">(HIGHLY RECOMMENDED)</span><h4>
+                <div class="form-group">
+                    <label for="gitRemote"></label>
+                    <textarea id="gitRemote" name="gitRemote" placeholder="git@gitlab.com:username/project.git" style="font-family: monospace;"></textarea>
+                    <div class="form-help">Paste from GitLab → Clone → SSH. Will auto-fill fields below based on repo type above.</div>
+
+                    <div id="gitVerification" style="display: none; margin-top: 10px; padding: 10px; border-radius: 5px; background: #f8fff8; border: 1px solid #4CAF50;">
+                        <div id="parsedInfo"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="gitlabHost">GitLab Host</label>
+                    <select id="gitlabHost" name="gitlabHost">
+                        <option value="gitlab.com">gitlab.com (Default)</option>
+                        <option value="other">Custom GitLab Instance</option>
+                    </select>
+                    <input type="text" id="customGitlabHost" name="customGitlabHost" placeholder="e.g., gitlab.company.com" style="display: none; margin-top: 10px;">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="GITLAB_USER">GitLab Username <span class="required">*</span></label>
+                        <input type="text" id="GITLAB_USER" name="GITLAB_USER" required>
+                        <div class="form-help">Your GitLab username (e.g., 'john.smith')</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gitlabGroup">GitLab Group (Optional)</label>
+                        <input type="text" id="gitlabGroup" name="gitlabGroup">
+                        <div class="form-help">Leave empty for personal projects</div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+
+<!--
+                <div class="form-group" style="margin-top: 20px; background: #f0f8ff; padding: 15px; border-radius: 8px;">
+                    <h3>Python Server Port for local development <em>(change only if needed)</em></h3>
+                    <label for="pythonServerPort"></label>
+                    <input type="number" id="pythonServerPort" name="pythonServerPort" placeholder="8000" value="8000">
+                    <div class="form-help">Port for the Python development server (default: 8000)</div>
+                </div>
+            -->
+ <div class="form-group" style="margin-top: 20px; background: #f0f8ff; padding: 15px; border-radius: 8px;">
+      <h3>🚀 Next Steps:</h3>
+     <h3>Generate the ACCID_Configuration.json file, and place it in 'ACCID/dashboard/private/' <br>In terminal navigate to the 'ACCID/' root directory and run the below command </h3>
+     <code>chmod +x dashboard/private/setup_accid_script.sh && bash dashboard/private/setup_accid_script.sh</code>
+     </div>
+                <button type="submit" class="btn">
+                    📦 Generate the  ACCID_Configuration.json file
+                </button>
+
+
+
+            </form>
+
+
+
+            <div class="setup-steps">
+                <h2>⏭️ ACCIDS Stages</h2>
+
+                    <p><button class="macos-button-bottom" onclick="showInstructionsBtm(event)"><span> MACOS USERS</span>:  You have 1 extra step to ensure success!</button></p>
+                    <div id="instructionsBtm" style="display: none;">
+                        <!-- Close Button -->
+                        <button class="close-btn" onclick="closeInstructionsBtm()" title="Close Instructions">×</button>
+                        <h2 style="color: rgba(76, 175, 80, 1); font-weight: bold;">🍎 MacOS Users - Please Create A "deploy" User</h2>
+                        <div style="background: #e8f5e8; padding: 15px; border-radius: 8px;">
+                            <h4>Creating a new user is easy:</h4><br>
+                            <ul style="list-style: none; padding-left: 20px; line-height: 1.5; max-width: 300px; margin: 0 auto; text-align: left;">
+                                <li>✅ Open System Preferences</li>
+                                <li>✅ Users &amp; Groups</li>
+                                <li>✅ Add User</li>
+                                <li>✅ Use these settings:<ul style=" padding-left: 30px;">
+                                        <li>Username: deploy</li>
+                                        <li>Password: ***** (your choice)</li>
+                                        <li>Account Type: Administrator</li>
+                                        </ul>
+                                    </li><br>
+                                    <h4>That's it!</h4>
+                            </ul>
+                            <br>
+                            <p class="mac_sec">Due to mac's security settings and limits on creating users with command line, we would like to request that you make a new admin user with the name "deploy". This user will ONLY be used to move files from your local machine to the cloud. <strong>Creating this user bumps our chances of getting you and your code up into the cloud to 94%.</strong> </p>
+                        </div>
+                    </div>
+
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Click Generate & Run ACCID Configuration</strong> export a <code>accid_config.json</code> file with your project settings.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Download your <code>accid_config.json</code></strong> and save it to your <code>ACCID/dashboard/private</code> folder.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+
+                        <strong>In Terminal navigate to the ACCID folder</strong> and run setup_accid_script.sh from root level of ACCID folder with:</strong>
+                         <div id="setupInstructions" class="setup-instructions" style="display: none; margin-top: 30px;"></div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>You may have to input your user password in terminal</strong> to grant secure permissions to the deploy user.
+                        <br>
+                          <input type="checkbox" id="listPassInfoEntries"  onchange="togglePassInfoEntries()">
+                         <label for="listPassInfoEntries">(CLICK) - for a breakdown of all the passwords / info you may need to enter -</label>
+
+                                <div id="passInfo" style="display: none;">
+                                <h3>🔐 Password Prompts + Other Info You May Need</h3>
+                                <h3>NECESSARY INFO</h3>
+                                <h4>1. Your Local Password <span class="required">*</span></h4>
+                                <p>You'll be asked for <strong>your macOS/Linux password</strong> to set up the deploy user.</p>
+                                <p>Deploy user can only be used to push code from your local machine to gitlab. It does not have sudo access.</p>
+                                <h3>OPTIONAL INFO</h3>
+                                <h4>2. Remote Server Passwords (Optional)</h4>
+                                <p>If you choose to set up staging/production servers, you'll need:</p>
+                                <ul>
+                                    <li><strong>Staging server:</strong>Url or IP, SSH username and password</li>
+                                    <li><strong>Production server:</strong> Url or IP, SSH username</li>
+                                </ul>
+
+                                <div class="tip">
+                                    <strong>💡 Tip:</strong> Have your server credentials ready, or choose "No" to skip remote setup you have an option to do it manually later.
+                                </div>
+
+                                <h4>🛡️ Security Notes: Why your passwords are safe.</h4>
+                                <ul>
+                                    <li>All passwords entered in secure terminal (not web forms)</li>
+                                    <li>Passwords never stored or logged</li>
+                                </ul>
+
+                                <div class="decision-helper">
+                                    <strong>🤔 Not sure about server passwords?</strong>
+                                    <p>Remote setup is completely optional. <em>(just say "no" when prompted)</em></p>
+                                    <p>You can always run setup_staging.sh or setup_production.sh (inside ACCID/dashboard/private) securely on the servers later to gain the same benefits.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                        <script>
+                       // function toggleTunnelConfig() {
+                        //    const config = document.getElementById('tunnelConfig');
+                          //  config.style.display = document.getElementById('enableTunnel').checked ? 'block' : 'none';
+                       // }
+
+                            function togglePassInfoEntries() {
+                            const passInfo = document.getElementById('passInfo');
+                            passInfo.style.display = document.getElementById('listPassInfoEntries').checked ? 'block' : 'none';
+                        }
+
+                        function toggleCustomDomain() {
+                            const fields = document.getElementById('customDomainFields');
+                            fields.style.display = document.getElementById('useCustomDomain').checked ? 'block' : 'none';
+                        }
+
+                        function saveTunnelConfig() {
+                            // Save values and close
+                            document.getElementById('customDomainFields').style.display = 'none';
+                            document.getElementById('useCustomDomain').checked = false;
+                            alert('Tunnel configuration saved!');
+                        }
+                        </script>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <strong>Browser will open automatically</strong> to reveal your personalized project kit.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div>
+                        <strong>Start developing!</strong> Your project is ready to use.
+                    </div>
+                </div>
+
+            </div><!-- end setup-steps -->
+
+
+
+
+                <h2>🚀 What Happens After Setup?</h2>
+                <p>Once your ACCID environment is configured:</p>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin: 0px 0 15px 0;">
+                    <div style="flex: 1; min-width: 250px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <h4>1️⃣ Automatic Server Launch</h4>
+                        <p>The Python server will start automatically and open your browser to the dashboard</p>
+                    </div>
+
+                    <div style="flex: 1; min-width: 250px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <h4>2️⃣ Project Structure Created</h4>
+                        <p>Your project files and GitLab CI configuration will be ready to use</p>
+                    </div>
+
+                    <div style="flex: 1; min-width: 250px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <h4>3️⃣ SSH Keys Generated</h4>
+                        <p>SSH keys for GitLab deployment will be created automatically</p>
+                    </div>
+                </div>
+
+
+
+                  <div id="configPreview" class="config-preview">
+                    <div style="margin-bottom: 10px; font-weight: bold;">📄 Configuration Preview:</div>
+                    <div id="configContent"></div>
+                </div>
+
+
+
+
+
+
+                <div class="highlight-banner">
+                    🎯 NEW: Personalized Project Documentation<br>
+                    <strong>💡 Pro Tip:</strong> After setup check out the personalized README.md file in your project directory for project-specific instructions.
+                </div>
+
+            <h2>🧚 A.C.C.I.D's Trippy Features </h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🐍</div>
+                    <h3>Python Server</h3>
+                    <p>Uses built-in Python HTTP server. No Apache/nginx setup needed!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Fully Portable</h3>
+                    <p>Copy entire ACCID folder to USB, cloud, or any computer. Works instantly!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌈</div>
+                    <h3>Clear Concise Personalized Documentation</h3>
+                    <p>See your project breakdown right at launch!</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>localhost.run Tunneling</h3>
+                    <p>Share your local server with anyone:</p>
+                    <p style="font-size: 0.75em; margin: 10px 0;;">Creates: https://your-custom-domain.com - which points to your local server</p>
+                    <p>Step by step instructions provided on the ACCID Dashboard.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>No Admin Rights</h3>
+                    <p>Everything runs in user space, following the principle of least privilege. Perfect for restricted environments!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🪐</div>
+                    <h3>DDNS Ready</h3>
+                    <p>Set up a free DDNS service for staging and production:</p>
+                   <p>Perfect for staging environments and client demos!</p>
+                </div>
+            </div>
+
+
+
+        <div class="prod-highlight-banner">
+            <div class="prod-highlight-content">
+            <h2 id='🎯-production-control-built-in'>🎯 Production Control Built-In</h2>
+            <p><strong>You control what goes to production!</strong></p>
+            <ul>
+            <li>✅ GitLab pipeline with clickable deploy button</li>
+            <li>✅ Deploy history (who, what, when)</li>
+            <li>✅ Same tested build: staging → production</li>
+            <li>✅ No custom infrastructure needed</li>
+
+            </ul>
+            <p>Your CI templates automatically create professional deployment controls with manual approval gates - just like enterprise systems, but built into GitLab for free!</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>A.C.C.I.D. - Making development accessible and portable everywhere!</p>
+            <p>Python Server Edition • No Apache Required • Works Anywhere</p>
+        </div>
+    </div>
+
+
+
+
+</div> <!-- end page-container -->
+
+
+
+</body>
+</html>

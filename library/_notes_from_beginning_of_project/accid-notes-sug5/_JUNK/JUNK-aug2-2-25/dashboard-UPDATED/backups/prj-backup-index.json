@@ -1,0 +1,14 @@
+{
+  "project": "prj",
+  "type": "html",
+  "latest_backup": "prj-20250731_203310.zip",
+  "backup_date": "2025-07-31T20:33:10-07:00",
+  "includes": [
+    "source_code",
+    "ssh_keys",
+    "configuration",
+    "restore_scripts",
+    "deployment_scripts"
+  ],
+  "restore_command": "unzip prj-latest.zip && cd prj && ./.accid_restore.sh"
+}

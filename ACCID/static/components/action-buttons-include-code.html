@@ -1,0 +1,36 @@
+
+                <div id="actionbtns-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+    (function(){
+        const ensureOnce = () => {
+            const mount = document.getElementById('actionbtns-mount');
+            if (!mount || mount.dataset.loaded) return;
+            fetch('/static/components/action-buttons.html', { cache: 'no-cache' })
+                .then(r => r.ok ? r.text() : '')
+                .then(html => {
+                    if (!html) return;
+                    mount.innerHTML = html;
+                    mount.dataset.loaded = '1';
+                    if (!document.getElementById('actionbtns-css')) {
+                        const link = document.createElement('link');
+                        link.id = 'actionbtns-css';
+                        link.rel = 'stylesheet';
+                        link.href = '/static/components/action-buttons.css';
+                        document.head.appendChild(link);
+                    }
+                   // if (!document.getElementById('accid-pm-js')) {
+                     //   const s = document.createElement('script');
+                     //   s.id = 'accid-pm-js';
+                     //   s.src = '/static/components/project-manager.js';
+                     //   document.body.appendChild(s);
+                   // }
+                })
+                .catch(()=>{});
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', ensureOnce);
+        } else {
+            ensureOnce();
+        }
+    })();
+    </script>

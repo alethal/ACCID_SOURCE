@@ -1,0 +1,129 @@
+<!-- ============================================================================ -->
+<!-- DASHBOARD TEMPLATE USAGE EXAMPLES -->
+<!-- ============================================================================ -->
+
+<!-- SERVER INFO SECTION -->
+<div class="server-info">
+    <h3>🚀 Server Info</h3>
+    <p><strong>GitLab:</strong>
+        <span data-project-template="spiffy_set/${CURRENT_PROJECT}">spiffy_set/none</span>
+    </p>
+    <p><strong>ACCID Path:</strong>
+        <span data-project-template="${ACCID_PATH}">/Volumes/SpiffyMagic/ACCID</span>
+    </p>
+    <p><strong>Project Path:</strong>
+        <span data-project-template="${PROJECT_PATH}">No project selected</span>
+    </p>
+</div>
+
+<!-- BUILT-IN PREVIEW SECTION -->
+<div class="preview-info">
+    <h3 data-project-template="🎬 ${CURRENT_PROJECT} Built-in-Preview">🎬 No Project Built-in-Preview</h3>
+    <p><strong>Built in Preview</strong></p>
+    <ol>
+        <li><strong>run:</strong> <code>npm run build</code></li>
+        <li><strong>URL:</strong>
+            <code data-project-template="http://localhost:8000/${CURRENT_PROJECT}/${CURRENT_PROJECT}-built-in-preview/">
+                http://localhost:8000/none/none-built-in-preview/
+            </code>
+        </li>
+    </ol>
+</div>
+
+<!-- REACT DEVELOPMENT SECTION -->
+<div class="react-dev">
+    <h3>⚛️ React Development (Vite)</h3>
+    <h4>🏃‍♂️ First Time Setup</h4>
+    <pre><code data-project-template="cd ${PROJECT_PATH}/
+npm install">cd No project selected/
+npm install</code></pre>
+    <p>✅ Install dependencies first, then run dev commands</p>
+</div>
+
+<!-- DYNAMIC LINKS -->
+<div class="project-links">
+    <a data-project-attr="href"
+       data-template="/dashboard/projects/${CURRENT_PROJECT}/"
+       href="/dashboard/projects/none/">
+        📁 Project Dashboard
+    </a>
+
+    <a data-project-attr="href"
+       data-template="/exports/${CURRENT_PROJECT}/"
+       href="/exports/none/">
+        📦 Export Project
+    </a>
+</div>
+
+<!-- CURRENT PROJECT INDICATOR -->
+<div class="current-project-bar">
+    <span>Current Project: </span>
+    <strong data-project-template="${CURRENT_PROJECT}">none</strong>
+
+    <button onclick="setNewProjectMode()">🆕 New Project</button>
+    <button onclick="clearCurrentProject()">🔄 Switch Project</button>
+</div>
+
+<!-- COMMAND EXAMPLES -->
+<div class="commands">
+    <h4>📋 Common Commands</h4>
+    <ul>
+        <li><strong>Navigate to project:</strong>
+            <code data-project-template="cd ${PROJECT_PATH}">cd No project selected</code>
+        </li>
+        <li><strong>Start development:</strong>
+            <code>npm run dev</code>
+        </li>
+        <li><strong>Build project:</strong>
+            <code>npm run build</code>
+        </li>
+        <li><strong>SSH to staging:</strong>
+            <code data-project-template="ssh ${CURRENT_PROJECT}_staging">ssh none_staging</code>
+        </li>
+    </ul>
+</div>
+
+<!-- BACKUP/EXPORT PATHS -->
+<div class="backup-info">
+    <h4>💾 Backup Information</h4>
+    <p><strong>Project Config:</strong>
+        <code data-project-template="${PROJECT_PATH}/.accid_blotter.json">No project selected/.accid_blotter.json</code>
+    </p>
+    <p><strong>Export Location:</strong>
+        <code data-project-template="${ACCID_PATH}/exports/${CURRENT_PROJECT}/">/Volumes/SpiffyMagic/ACCID/exports/none/</code>
+    </p>
+</div>
+
+<!-- CONDITIONAL CONTENT -->
+<div class="project-specific-content">
+    <!-- This content only shows when a real project is selected -->
+    <div class="has-current-project" style="display: none;">
+        <h4>🚀 Project Actions</h4>
+        <button data-project-template="Export ${CURRENT_PROJECT}">Export none</button>
+        <button data-project-template="Deploy ${CURRENT_PROJECT}">Deploy none</button>
+    </div>
+
+    <!-- This content shows when no project is selected -->
+    <div class="no-current-project">
+        <h4>📂 No Project Selected</h4>
+        <p>Select a project from the dropdown above or create a new one.</p>
+    </div>
+
+    <!-- This content shows in new project mode -->
+    <div class="new-project-mode" style="display: none;">
+        <h4>🆕 Creating New Project</h4>
+        <p>Fill out the form below to create your new project.</p>
+    </div>
+</div>
+
+<!-- CSS for conditional display -->
+<style>
+body.has-current-project .has-current-project { display: block !important; }
+body.has-current-project .no-current-project { display: none !important; }
+
+body.new-project-mode .new-project-mode { display: block !important; }
+body.new-project-mode .no-current-project { display: none !important; }
+
+body.no-current-project .no-current-project { display: block !important; }
+body.no-current-project .has-current-project { display: none !important; }
+</style>

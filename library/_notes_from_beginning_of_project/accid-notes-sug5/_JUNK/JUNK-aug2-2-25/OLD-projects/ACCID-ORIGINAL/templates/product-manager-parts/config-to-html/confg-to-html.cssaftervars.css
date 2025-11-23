@@ -1,0 +1,63 @@
+/* ============================================================================ */
+/* CSS CONTENT SYSTEM - Dynamic Project Information */
+/* ============================================================================ */
+
+/* Hide placeholder text */
+.project-name span,
+.project-title span,
+.project-path span {
+  display: none;
+}
+
+/* Default states */
+.project-name::after { content: "No Project Selected"; }
+.project-title::after { content: "No Project Title"; }
+.project-path::after { content: "No Project Path"; }
+.project-type::after { content: "unknown"; }
+
+/* Project-specific content */
+body.has-current-project .project-name::after { content: var(--current-project, "Unknown"); }
+body.has-current-project .project-title::after { content: var(--project-title, "Untitled Project"); }
+body.has-current-project .project-path::after { content: var(--project-path, "No Path"); }
+body.has-current-project .project-type::after { content: var(--project-type, "unknown"); }
+
+/* New project mode */
+body.new-project-mode .project-name::after { content: "NEW PROJECT"; }
+body.new-project-mode .project-title::after { content: "New Project (Untitled)"; }
+
+/* Demo mode */
+body.demo-mode .project-name::after { content: "DEMO PROJECT"; }
+
+/* GitLab user */
+.gitlab-user span { display: none; }
+.gitlab-user::after { content: var(--gitlab-user, "none"); }
+
+/* URLs */
+.staging-url span { display: none; }
+.staging-url::after { content: var(--staging-url, "Not set"); }
+
+.prod-url span { display: none; }
+.prod-url::after { content: var(--prod-url, "Not set"); }
+
++++++++
+
+
+
+
+<!-- METHOD 2: CSS Content (Cleanest HTML) -->
+<h1 class="page-title">
+  <span>Placeholder Title</span> <!-- Hidden by CSS -->
+</h1>
+
+<div class="project-info">
+  <div class="project-name"><span>Placeholder</span></div>
+  <div class="project-title"><span>Placeholder</span></div>
+  <div class="project-path"><span>Placeholder</span></div>
+</div>
+
+<div class="server-info">
+  <p>GitLab User: <span class="gitlab-user"><span>none</span></span></p>
+  <p>Staging: <span class="staging-url"><span>none</span></span></p>
+  <p>Production: <span class="prod-url"><span>none</span></span></p>
+</div>
+EXAMPLES

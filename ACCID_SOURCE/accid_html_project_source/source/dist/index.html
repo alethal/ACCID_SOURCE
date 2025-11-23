@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCID HTML Builder</title>
+    <link rel="stylesheet" href="css/modules-styles.css">
+    <link rel="stylesheet" href="creator/creator.css">
+    <link rel="stylesheet" href="css/waypoint-editor.css">
+    <link rel="stylesheet" href="css/spatial-mode.css">
+    <link rel="stylesheet" href="css/zoom-modal.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Set edit mode FIRST before anything else loads -->
+    <script>
+        // CRITICAL: Set this BEFORE page renders
+        window.ACCID_EDIT_MODE = new URLSearchParams(window.location.search).has('edit');
+        console.log(`🔧 Edit mode initialized EARLY: ${window.ACCID_EDIT_MODE}`);
+    </script>
+
+    <!-- CREATOR UI - Only visible when ?edit=1 -->
+    <div id="creatorUI" style="display: none;">
+<!-- Slide-out Modules Panel -->
+<div id="modulesPanel" class="modules-panel">
+        <div class="panel-header">
+            <h2>📦 Modules</h2>
+            <button id="closePanel">✕</button>
+        </div>
+    <div class="module-palette">
+                <div class="module-item" data-module-type="text" draggable="true">
+                    📝 <span>Text</span>
+                </div>
+                <div class="module-item" data-module-type="image" draggable="true">
+                    🖼️ <span>Image</span>
+                </div>
+                <div class="module-item" data-module-type="button" draggable="true">
+                    🔘 <span>Button</span>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+
+
+                    <button id="jsonImportBtn" class="json-import-btn" title="Import JSON data"
+                        onclick="window.jsonImporter.openImporter()">📥 Import JSON</button>
+                        <p style="padding:20px 0;"><button id="exportPages" class="export-btn" title="Export as static HTML">📦 Export</button></p>
+            </div>
+        </div>
+
+        <!-- History Panel (Photoshop-style) -->
+        <div id="historyPanel" class="history-panel">
+            <div class="panel-header">
+                <h2>🕰️ History</h2>
+                <button id="closeHistoryPanel">✕</button>
+            </div>
+
+            <div class="history-controls">
+                <button id="historyUndo" class="btn-secondary" title="Undo (Cmd/Ctrl+Z)">↩️ Undo</button>
+                <button id="historyRedo" class="btn-secondary" title="Redo (Cmd/Ctrl+Shift+Z)">↪️ Redo</button>
+            </div>
+
+            <div id="historyInfo" class="history-info">
+                No actions yet
+            </div>
+
+            <div id="historyList" class="history-list">
+                <!-- History items render here -->
+            </div>
+
+            <div class="panel-footer">
+                <button id="clearHistory" class="btn-danger-outline">🗑️ Clear History</button>
+            </div>
+        </div>
+
+        <!-- Blob Actions Panel -->
+        <div id="blobPanel" class="blob-panel">
+            <div class="panel-header">
+                <h2>✨ Blobs</h2>
+                <button id="closeBlobPanel">✕</button>
+            </div>
+
+            <div class="blob-controls">
+                <button id="saveBlobBtn" class="btn-primary">💾 Save as Blob</button>
+                <button id="importBlobBtn" class="btn-secondary">📥 Import</button>
+            </div>
+
+            <div class="blob-info-text">
+                Select modules below and click "Save as Blob" to create reusable components!
+            </div>
+
+            <div id="blobList" class="blob-list">
+                <!-- Blob items render here -->
+            </div>
+        </div>
+
+        <!-- ZAPP Panel (Instant Page Builder) -->
+        <div id="zappPanel" class="zapp-panel">
+            <div class="panel-header">
+                <h2>⚡ ZAPP</h2>
+                <button id="closeZappPanel">✕</button>
+            </div>
+
+            <div class="zapp-controls">
+                <button id="exportZappBtn" class="btn-primary" title="Export current page as ZAPP pack">📤 Export Page</button>
+                <label for="importZappFile" class="btn-secondary" style="margin: 0; cursor: pointer; display: inline-block;">📥 Import File</label>
+                <input type="file" id="importZappFile" accept=".json,.zapp.json" style="display: none;">
+            </div>
+
+            <div class="zapp-info">
+                Click a pack below for instant page creation! ⚡
+            </div>
+
+            <div class="zapp-search">
+                <input type="text" id="zappSearch" placeholder="🔍 Search packs..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+
+            <div id="zappList" class="zapp-list">
+                <!-- ZAPP packs render here -->
+            </div>
+        </div>
+
+        <!-- Left Side Tab (for opening modules panel) -->
+        <div class="left-side-tabs">
+            <button id="togglePanel" class="side-tab-left" title="Modules">📦 Modules</button>
+        </div>
+
+        <!-- Vertical Side Tabs (Right Side) -->
+        <div class="creator-side-tabs">
+            <button id="toggleZapp" class="side-tab" title="ZAPP - Instant Page Builder">⚡ ZAPP</button>
+            <button id="toggleBlobs" class="side-tab" title="Blobs">✨ Blobs</button>
+            <button id="toggleHistory" class="side-tab" title="History">🕰️ History</button>
+        </div>
+
+        <!-- Canvas Header (Edit Mode) - Page Manager -->
+        <div class="canvas-header">
+            <div class="page-manager">
+                <!-- Left: Page Switcher -->
+                <div class="page-switcher">
+                    <label>📄 Page:</label>
+                    <select id="pageSelect" class="page-select">
+                        <option value="index">Home</option>
+                    </select>
+                    <button id="newPageBtn" class="btn-new-page" title="Create New Page">+</button>
+                </div>
+
+                <!-- Center: Page Settings (collapsible) -->
+                <div class="page-settings">
+                    <button id="togglePageSettings" class="btn-toggle-settings">⚙️ Page Settings</button>
+                    <div id="pageSettingsPanel" class="settings-panel" style="display: none;">
+                        <div class="setting-group">
+                            <label>Title:</label>
+                            <input type="text" id="pageTitle" placeholder="My Awesome Page" />
+                        </div>
+                        <div class="setting-group">
+                            <label>URL:</label>
+                            <input type="text" id="pageSlug" placeholder="about.html" />
+                        </div>
+                        <div class="setting-group">
+                            <label>Description:</label>
+                            <input type="text" id="pageDescription" placeholder="SEO description..." />
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button id="savePageSettings" class="btn-save-settings" style="flex: 1;">💾 Save</button>
+                            <button id="deletePageBtn" class="btn-danger" style="flex: 1;">🗑️ Delete Page</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Action Buttons -->
+                <div style="display: flex; gap: 10px;">
+
+
+
+                    <button id="spatialToggle" class="spatial-toggle-btn" title="Toggle Spatial Mode">🌌 Spatial</button>
+
+                    <button id="previewMode" class="preview-btn">👁️ Preview</button>
+
+                    <button id="saveAll" class="btn-primary">💾 Save All</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inline Editor Popup -->
+        <div id="inlineEditor" class="inline-editor" style="display: none;">
+            <div class="editor-header">
+                <h3>Edit Module</h3>
+                <div class="editor-header-controls">
+                    <button id="shrinkEditor" class="btn-secondary">—</button>
+                    <button id="closeEditor">✕</button>
+                </div>
+            </div>
+            <div id="editorFields" class="editor-fields">
+                <!-- Dynamic fields based on module type -->
+            </div>
+            <div class="editor-footer">
+                <button id="saveModule" class="btn-primary">Save</button>
+                <button id="deleteModule" class="btn-danger">Delete</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CONTENT AREA - Always visible, modules render here -->
+    <div id="moduleContainer" class="module-container">
+        <!-- Always-visible drop zone at top -->
+        <div id="topDropZone" class="top-drop-zone">
+            📦 Drop modules here
+        </div>
+        <!-- Modules from content-data.json render here -->
+    </div>
+
+    <!-- Load all module definitions -->
+    <script src="js/modules/text-module.js"></script>
+    <script src="js/modules/image-module.js"></script>
+    <script src="js/modules/waypoint-image-module.js"></script>
+    <script src="js/modules/button-module.js"></script>
+    <script src="js/modules/link-module.js"></script>
+    <script src="js/modules/row-module.js"></script>
+    <script src="js/modules/section-module.js"></script>
+    <script src="js/modules/navigation-module.js"></script>
+    <script src="js/modules/form-module.js"></script>
+    <script src="js/modules/code-screenshot-module.js"></script>
+
+    <!-- ===================================================================
+         ACCID Simple Storage - localStorage is source of truth
+         Server is only for persistence when user clicks Save
+         ================================================================== -->
+    <script>
+    // No cache clearing! localStorage is always trusted.
+    // If localStorage exists, use it (fast!)
+    // If empty, blobber will fetch from server once
+    console.log('💾 Using localStorage as source of truth - fast and simple!');
+    </script>
+
+    <!-- Load pattern templates and manager -->
+    <script src="creator/pattern-templates.js"></script>
+    <script src="creator/pattern-manager.js"></script>
+
+    <!-- Load core systems -->
+    <script src="js/html-module-blobber.js"></script>
+    <script src="js/module-registry.js"></script>
+    <script src="js/waypoint-editor.js"></script>
+    <script src="js/spatial-mode.js"></script>
+    <script src="js/json-importer.js"></script>
+
+    <!-- Global render function -->
+    <script>
+    // Global renderModule function used by page-renderer
+    window.renderModule = function(moduleData, moduleRegistry, isEditMode = false) {
+        // BACKWARD COMPATIBILITY: Check if old 2-param call (moduleData, isEditMode)
+        if (typeof moduleRegistry === 'boolean') {
+            isEditMode = moduleRegistry;
+            moduleRegistry = window.moduleRegistry;
+        }
+
+        const moduleDef = moduleRegistry.get(moduleData.type);
+        if (!moduleDef || !moduleDef.render) {
+            console.warn(`No renderer found for module type: ${moduleData.type}`);
+            return `<div>Unknown module type: ${moduleData.type}</div>`;
+        }
+        return moduleDef.render(moduleData, moduleRegistry, isEditMode);
+    };
+    </script>
+
+    <!-- Load action history (undo/redo tracking) -->
+    <script src="creator/action-history.js"></script>
+
+    <!-- Load ZAPP engine (instant page builder) -->
+    <script src="creator/zapp-engine.js"></script>
+
+    <!-- Load page renderer -->
+    <script src="js/page-renderer.js"></script>
+
+    <!-- ACCID Universal Image Picker -->
+    <script src="js/accid-image-picker.js"></script>
+
+    <!-- Load creator functionality (only activates in edit mode) -->
+    <script src="creator/creator.js"></script>
+
+    <!-- Load page manager (multi-page support) -->
+    <script>
+        const pageManagerScript = document.createElement('script');
+        pageManagerScript.src = 'creator/page-manager.js';
+        document.head.appendChild(pageManagerScript);
+    </script>
+
+    <!-- Mode Toggle Script -->
+    <script>
+        // SECURE EDIT MODE - Check via server (owner OR token)
+        const urlParams = new URLSearchParams(window.location.search);
+        const editToken = urlParams.get('edit');
+
+        let isEditMode = false;
+        window.ACCID_EDIT_MODE = false;
+
+        // Get project name from hostname
+        const hostname = window.location.hostname;
+        const projectMatch = hostname.match(/^([^.]+)\.localhost/);
+        const projectName = projectMatch ? projectMatch[1] : 'html';
+
+        // LOCALHOST SHORTCUT: If on localhost with ?edit param, just enable edit mode!
+        const isLocalhost = hostname.includes('localhost') || hostname.includes('127.0.0.1');
+
+        if (isLocalhost && editToken) {
+            // You're on localhost with ?edit - you're the owner, enable editing!
+            isEditMode = true;
+            window.ACCID_EDIT_MODE = true;
+            document.getElementById('creatorUI').style.display = 'block';
+            document.body.classList.add('creator-mode');
+            console.log('✏️ Edit mode active - Local development (owner)');
+        } else if (isLocalhost) {
+            // Localhost but no ?edit param - view mode
+            document.body.classList.add('preview-mode');
+            console.log('👁️ View mode - Add ?edit=1 to enable editing');
+        } else {
+            // LIVE SITE: Need to validate token via API
+            const checkUrl = editToken
+                ? `/api/project/${projectName}/check-edit-access?edit_token=${encodeURIComponent(editToken)}`
+                : `/api/project/${projectName}/check-edit-access`;
+
+            fetch(checkUrl)
+                .then(r => r.json())
+                .then(result => {
+                    if (result.can_edit) {
+                        // EDIT MODE - User has valid token
+                        isEditMode = true;
+                        window.ACCID_EDIT_MODE = true;
+                        document.getElementById('creatorUI').style.display = 'block';
+                        document.body.classList.add('creator-mode');
+                        console.log('✏️ Edit mode active - Valid token');
+                    } else {
+                        // VIEW MODE - No access
+                        document.body.classList.add('preview-mode');
+                        if (editToken) {
+                            console.log('🚫 Invalid token - View mode only');
+                        } else {
+                            console.log('👁️ View mode - Read-only');
+                        }
+                    }
+                })
+                .catch(err => {
+                    console.error('❌ Error checking edit access:', err);
+                    document.body.classList.add('preview-mode');
+                    console.log('👁️ View mode - Error checking access');
+                });
+        }
+
+        // Preview button functionality
+        document.getElementById('previewMode')?.addEventListener('click', () => {
+            // Remove ?edit=1 to see preview
+            const url = new URL(window.location);
+            url.searchParams.delete('edit');
+            window.location.href = url.toString();
+        });
+
+        // Spatial mode toggle
+        document.getElementById('spatialToggle')?.addEventListener('click', function() {
+            if (window.spatialMode) {
+                window.spatialMode.toggle();
+                this.classList.toggle('active');
+            }
+        });
+
+        // Add "Edit" button in preview mode
+        if (!isEditMode) {
+            const editBtn = document.createElement('button');
+            editBtn.textContent = '✏️ Edit';
+            editBtn.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 24px;
+                background: linear-gradient(135deg,   #ff6600 0%, #6600ff 100%);
+                color: white;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                font-weight: 600;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+                z-index: 9999;
+            `;
+            editBtn.onclick = async () => {
+                // LOCALHOST CHECK FIRST - if inside ACCID, just enable editing!
+                if (isLocalhost) {
+                    // You're inside ACCID - instant edit access
+                    const url = new URL(window.location);
+                    url.searchParams.set('edit', '1');
+                    window.location.href = url.toString();
+                    return;
+                }
+
+                // LIVE SITE - Need token validation
+                const token = prompt('🔐 Enter your edit token:\n\n(Get this from your ACCID Project Success page)');
+                if (token) {
+                    const url = new URL(window.location);
+                    url.searchParams.set('edit', token);
+                    window.location.href = url.toString();
+                } else {
+                    alert('Edit token required to edit on live sites.\n\nGenerate one from your ACCID dashboard.');
+                }
+            };
+            document.body.appendChild(editBtn);
+        }
+    </script>
+
+    <!-- LIVE SITE EDITING SYSTEM -->
+    <script>
+    (function() {
+        // Detect if this is a live site (not localhost)
+        const isLiveSite = !window.location.hostname.includes('localhost') &&
+                          !window.location.hostname.includes('127.0.0.1');
+
+        if (!isLiveSite) {
+            console.log('🏠 Running on localhost - using local editing mode');
+            return; // Use the existing local editing system
+        }
+
+        console.log('🌐 Live site detected - initializing remote editing system');
+
+        // Get project data from embedded script
+        const projectData = window.ACCID_PROJECT_DATA;
+        const projectName = window.ACCID_PROJECT_NAME;
+
+        if (!projectData || !projectName) {
+            console.warn('⚠️ No embedded project data found');
+            return;
+        }
+
+        // Check if edit mode is requested
+        const urlParams = new URLSearchParams(window.location.search);
+        const editParam = urlParams.get('edit');
+
+        if (!editParam) {
+            // View mode - add edit button
+            addLiveEditButton();
+            return;
+        }
+
+        // Edit mode requested - validate token
+        validateAndEnableEditMode(editParam);
+
+        async function validateAndEnableEditMode(token) {
+            // Get passphrase from user
+            const passphrase = prompt('Enter passphrase to unlock editing:');
+            if (!passphrase) {
+                alert('Passphrase required for editing');
+                window.location.href = window.location.pathname;
+                return;
+            }
+
+            // Validate token client-side
+            const editConfig = projectData.edit_config;
+            if (!editConfig || !editConfig.token_hash || !editConfig.expires) {
+                alert('This project is not configured for live editing');
+                return;
+            }
+
+            // Check expiration
+            const expires = new Date(editConfig.expires);
+            if (expires < new Date()) {
+                alert('Edit token has expired. Please contact the site owner for a new token.');
+                window.location.href = window.location.pathname;
+                return;
+            }
+
+            // Compute hash and validate
+            const computedHash = await sha256(token + passphrase + projectName);
+            if (computedHash !== editConfig.token_hash) {
+                alert('Invalid token or passphrase');
+                window.location.href = window.location.pathname;
+                return;
+            }
+
+            // Valid! Enable edit mode
+            console.log('✅ Valid edit token - enabling live editing');
+            enableLiveEditMode(token, passphrase);
+        }
+
+        function enableLiveEditMode(token, passphrase) {
+            // Show creator UI
+            window.ACCID_EDIT_MODE = true;
+            document.getElementById('creatorUI').style.display = 'block';
+            document.body.classList.add('creator-mode');
+
+            // Replace the save button with "Save & Publish"
+            const saveBtn = document.getElementById('saveAll');
+            if (saveBtn) {
+                saveBtn.textContent = '💾 Save & Publish to Live Server';
+                saveBtn.onclick = () => saveAndPublish(token, passphrase);
+            }
+
+            // Add notification
+            showNotification('🌐 Live editing mode active! Changes will be published to your server.', 'info', 5000);
+        }
+
+        async function saveAndPublish(token, passphrase) {
+            try {
+                showNotification('⏳ Saving and publishing...', 'info');
+
+                // Collect current project data (this function should already exist in the page)
+                const updatedData = collectProjectData ? collectProjectData() : projectData;
+
+                // Get ACCID backend URL from edit config
+                const accidUrl = projectData.edit_config?.accid_url || prompt('Enter your ACCID backend URL (e.g., http://localhost:5001):');
+                if (!accidUrl) {
+                    throw new Error('ACCID backend URL required');
+                }
+
+                // Send to ACCID for validation and publishing
+                const response = await fetch(`${accidUrl}/api/project/${projectName}/save-and-publish`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        token: token,
+                        passphrase: passphrase,
+                        project_data: updatedData
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showNotification('✅ ' + result.message, 'success');
+
+                    // Update local embedded data
+                    window.ACCID_PROJECT_DATA = updatedData;
+
+                    // Offer to refresh
+                    if (confirm('Changes published! Refresh the page to see updates?')) {
+                        window.location.reload();
+                    }
+                } else {
+                    throw new Error(result.error || 'Publish failed');
+                }
+
+            } catch (error) {
+                showNotification('❌ Error: ' + error.message, 'error');
+                console.error('Publish error:', error);
+            }
+        }
+
+        function addLiveEditButton() {
+            const editBtn = document.createElement('button');
+            editBtn.textContent = '✏️ Edit Site';
+            editBtn.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 24px;
+                background: #007bff;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                font-weight: 600;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+                z-index: 9999;
+            `;
+            editBtn.onclick = () => {
+                const token = prompt('Enter your edit token:');
+                if (token) {
+                    const url = new URL(window.location);
+                    url.searchParams.set('edit', token);
+                    window.location.href = url.toString();
+                }
+            };
+            document.body.appendChild(editBtn);
+        }
+
+        function showNotification(message, type = 'info', duration = 4000) {
+            const colors = {
+                success: '#28a745',
+                error: '#dc3545',
+                info: '#17a2b8'
+            };
+
+            const div = document.createElement('div');
+            div.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${colors[type]};
+                color: white;
+                padding: 1rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                font-weight: 600;
+                max-width: 300px;
+                z-index: 10000;
+            `;
+            div.textContent = message;
+            document.body.appendChild(div);
+
+            setTimeout(() => div.remove(), duration);
+        }
+
+        // Simple SHA-256 implementation for client-side validation
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+    })();
+    </script>
+</body>
+
+</html>

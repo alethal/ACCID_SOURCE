@@ -1,0 +1,17 @@
+{
+  "accid_version": "2.0",
+  "accid_port": "9847",
+  "accid_host": "localhost",
+  "accid_dir": "/Volumes/SpiffyMagic/ACCID_SINGLE",
+  "node_version_recommended": "18",
+  "package_manager_default": "npm",
+  "trip_suffix": "_trip",
+  "os_type": "posix",
+  "current_user": "spiffy",
+  "hostname": "shawneee-mini",
+  "base_config_created": "2025-08-15T22:49:32.059616",
+   "trash-status": "active",  
+  "trashed-at": null,               
+  "restored-at": null,              
+  "trash-history": [] 
+}

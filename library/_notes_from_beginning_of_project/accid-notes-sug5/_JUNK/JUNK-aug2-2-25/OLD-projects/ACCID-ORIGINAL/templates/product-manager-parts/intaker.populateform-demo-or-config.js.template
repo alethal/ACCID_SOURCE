@@ -1,0 +1,45 @@
+// START * intaker.populateform-demo-or-config.js.template
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('🚀 Initializing ACCID form…');
+
+  // Check for demo-mode flag
+  fetch('/.demo_mode', { method: 'HEAD' })
+    .then(response => {
+      if (response.ok) {
+        loadDemoConfig();
+      } else {
+        loadExistingConfig();
+      }
+    })
+    .catch(err => {
+      console.error('Demo-mode check failed:', err);
+      loadExistingConfig();
+    });
+});
+
+// === EXISTING CONFIG LOADER ===
+function loadExistingConfig() {
+  fetch('dashboard/private/.accid_blotter.json')
+    .then(r => r.json())
+    .then(populateFormFromConfig)
+    .catch(() => {
+      console.log('⚠️ No existing config found, using defaults');
+      // form stays empty (defaults)
+    });
+}
+
+// === DEMO CONFIG LOADER ===
+function loadDemoConfig() {
+  fetch('dashboard/private/.accid_demo_blotter.json')
+    .then(r => r.json())
+    .then(populateFormFromConfig)
+    .catch(() => {
+      console.log('⚠️ No demo config found, using defaults');
+      // form stays empty (defaults)
+    });
+}
+
+
+// END * intaker.populateform-demo-or-config.js.template

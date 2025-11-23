@@ -1,0 +1,167 @@
+# ============================================================================
+# FIX 1: In setup_accid_script.sh - REPLACE the export section (~line 750)
+# ============================================================================
+
+# ✅ 7. WRITE VARIABLES TO PERSISTENCE FILE (RELIABLE)
+echo "📋 Writing template variables to persistence file..."
+
+# Create variables file that template_builder.sh can source
+VARS_FILE="$ACCID_DIR/.template_vars.sh"
+
+cat > "$VARS_FILE" << 'VARS_EOF'
+#!/bin/bash
+# ACCID Template Variables - Auto-generated
+# This file is sourced by template_builder.sh
+
+# Basic project variables
+DEV_PROJECT="__DEV_PROJECT__"
+STAGING_PROJECT="__STAGING_PROJECT__"
+PROD_PROJECT="__PROD_PROJECT__"
+DEV_PROJECT="__DEV_PROJECT__"
+GITLAB_HOST="__GITLAB_HOST__"
+GITLAB_PATH="__GITLAB_PATH__"
+GITLAB_USER="__GITLAB_USER__"
+GITLAB_GROUP="__GITLAB_GROUP__"
+PROJECT_TYPE="__PROJECT_TYPE__"
+NODE_VERSION="__NODE_VERSION__"
+PACKAGE_MANAGER="__PACKAGE_MANAGER__"
+
+# Path variables
+ACCID_DIR="__ACCID_DIR__"
+PROJECT_DIR="__PROJECT_DIR__"
+CURRENT_USER="__CURRENT_USER__"
+OS_TYPE="__OS_TYPE__"
+DATE="__DATE__"
+
+# SSH key paths (all 8)
+DEV_PERSONAL_KEY_PATH="__DEV_PERSONAL_KEY_PATH__"
+DEV_DEPLOY_KEY_PATH="__DEV_DEPLOY_KEY_PATH__"
+STAGING_PERSONAL_KEY_PATH="__STAGING_PERSONAL_KEY_PATH__"
+STAGING_DEPLOY_KEY_PATH="__STAGING_DEPLOY_KEY_PATH__"
+STAGING_SERVER_KEY_PATH="__STAGING_SERVER_KEY_PATH__"
+PROD_PERSONAL_KEY_PATH="__PROD_PERSONAL_KEY_PATH__"
+PROD_DEPLOY_KEY_PATH="__PROD_DEPLOY_KEY_PATH__"
+PROD_SERVER_KEY_PATH="__PROD_SERVER_KEY_PATH__"
+
+# Host variables (conditional)
+STAGING_HOST="__STAGING_HOST__"
+PROD_HOST="__PROD_HOST__"
+
+# Environment flags
+STAGING_CHOSEN="__STAGING_CHOSEN__"
+PROD_CHOSEN="__PROD_CHOSEN__"
+
+# URL variables
+DEV_TUNNEL="__DEV_TUNNEL__"
+STAGING_URL="__STAGING_URL__"
+PROD_URL="__PROD_URL__"
+VARS_EOF
+
+# Now substitute actual values into the variables file
+sed -i.bak "s|__DEV_PROJECT__|$DEV_PROJECT|g" "$VARS_FILE"
+sed -i.bak "s|__STAGING_PROJECT__|$STAGING_PROJECT|g" "$VARS_FILE"
+sed -i.bak "s|__PROD_PROJECT__|$PROD_PROJECT|g" "$VARS_FILE"
+sed -i.bak "s|__DEV_PROJECT__|$DEV_PROJECT|g" "$VARS_FILE"
+sed -i.bak "s|__GITLAB_HOST__|$GITLAB_HOST|g" "$VARS_FILE"
+sed -i.bak "s|__GITLAB_PATH__|$GITLAB_PATH|g" "$VARS_FILE"
+sed -i.bak "s|__GITLAB_USER__|$GITLAB_USER|g" "$VARS_FILE"
+sed -i.bak "s|__GITLAB_GROUP__|$GITLAB_GROUP|g" "$VARS_FILE"
+sed -i.bak "s|__PROJECT_TYPE__|$PROJECT_TYPE|g" "$VARS_FILE"
+sed -i.bak "s|__NODE_VERSION__|$NODE_VERSION|g" "$VARS_FILE"
+sed -i.bak "s|__PACKAGE_MANAGER__|$PACKAGE_MANAGER|g" "$VARS_FILE"
+sed -i.bak "s|__ACCID_DIR__|$ACCID_DIR|g" "$VARS_FILE"
+sed -i.bak "s|__PROJECT_DIR__|$PROJECT_DIR|g" "$VARS_FILE"
+sed -i.bak "s|__CURRENT_USER__|$CURRENT_USER|g" "$VARS_FILE"
+sed -i.bak "s|__OS_TYPE__|$OS_TYPE|g" "$VARS_FILE"
+sed -i.bak "s|__DATE__|$DATE|g" "$VARS_FILE"
+sed -i.bak "s|__DEV_PERSONAL_KEY_PATH__|$DEV_PERSONAL_KEY_PATH|g" "$VARS_FILE"
+sed -i.bak "s|__DEV_DEPLOY_KEY_PATH__|$DEV_DEPLOY_KEY_PATH|g" "$VARS_FILE"
+sed -i.bak "s|__STAGING_PERSONAL_KEY_PATH__|$STAGING_PERSONAL_KEY_PATH|g" "$VARS_FILE"
+sed -i.bak "s|__STAGING_DEPLOY_KEY_PATH__|$STAGING_DEPLOY_KEY_PATH|g" "$VARS_FILE"
+sed -i.bak "s|__STAGING_SERVER_KEY_PATH__|$STAGING_SERVER_KEY_PATH|g" "$VARS_FILE"
+sed -i.bak "s|__PROD_PERSONAL_KEY_PATH__|$PROD_PERSONAL_KEY_PATH|g" "$VARS_FILE"
+sed -i.bak "s|__PROD_DEPLOY_KEY_PATH__|$PROD_DEPLOY_KEY_PATH|g" "$VARS_FILE"
+sed -i.bak "s|__PROD_SERVER_KEY_PATH__|$PROD_SERVER_KEY_PATH|g" "$VARS_FILE"
+sed -i.bak "s|__STAGING_HOST__|$STAGING_HOST|g" "$VARS_FILE"
+sed -i.bak "s|__PROD_HOST__|$PROD_HOST|g" "$VARS_FILE"
+sed -i.bak "s|__STAGING_CHOSEN__|$STAGING_CHOSEN|g" "$VARS_FILE"
+sed -i.bak "s|__PROD_CHOSEN__|$PROD_CHOSEN|g" "$VARS_FILE"
+sed -i.bak "s|__DEV_TUNNEL__|$DEV_TUNNEL|g" "$VARS_FILE"
+sed -i.bak "s|__STAGING_URL__|$STAGING_URL|g" "$VARS_FILE"
+sed -i.bak "s|__PROD_URL__|$PROD_URL|g" "$VARS_FILE"
+
+# Clean up backup file
+rm -f "$VARS_FILE.bak"
+
+echo "✅ Template variables written to: $VARS_FILE"
+
+# Write SSH key content to separate files (handles special characters better)
+echo "🔑 Writing SSH key content files..."
+
+# Create key content files
+cat "$DEV_PERSONAL_KEY_PATH.pub" > "$ACCID_DIR/.personal_key_content"
+cat "$DEV_DEPLOY_KEY_PATH.pub" > "$ACCID_DIR/.dev_deploy_key_content"
+cat "$STAGING_PERSONAL_KEY_PATH.pub" > "$ACCID_DIR/.staging_personal_key_content"
+cat "$STAGING_DEPLOY_KEY_PATH.pub" > "$ACCID_DIR/.staging_deploy_key_content"
+cat "$STAGING_SERVER_KEY_PATH.pub" > "$ACCID_DIR/.staging_server_key_content"
+cat "$PROD_PERSONAL_KEY_PATH.pub" > "$ACCID_DIR/.prod_personal_key_content"
+cat "$PROD_DEPLOY_KEY_PATH.pub" > "$ACCID_DIR/.prod_deploy_key_content"
+cat "$PROD_SERVER_KEY_PATH.pub" > "$ACCID_DIR/.prod_server_key_content"
+
+echo "✅ SSH key content files created"
+
+# ✅ 8. BUILD ALL FILES FROM TEMPLATES (now variables are guaranteed available)
+echo "🎨 Building all files from templates..."
+cd "$ACCID_DIR"
+./template_builder.sh
+
+# ============================================================================
+# FIX 2: In template_builder.sh - ADD at the top (after configuration parsing)
+# ============================================================================
+
+# Load template variables if they exist
+VARS_FILE="$ACCID_DIR/.template_vars.sh"
+if [ -f "$VARS_FILE" ]; then
+    echo "📋 Loading template variables from $VARS_FILE"
+    source "$VARS_FILE"
+    echo "✅ Template variables loaded"
+else
+    echo "⚠️ Template variables file not found - using config values only"
+fi
+
+# ============================================================================
+# FIX 3: In template_builder.sh - REPLACE SSH key content section (~line 180)
+# ============================================================================
+
+    # SSH Key content variables (read from content files - BULLETPROOF)
+    if [[ -f "$ACCID_DIR/.personal_key_content" ]]; then
+        PERSONAL_KEY_CONTENT=$(cat "$ACCID_DIR/.personal_key_content")
+        # Escape for sed
+        PERSONAL_KEY_CONTENT_ESCAPED=$(echo "$PERSONAL_KEY_CONTENT" | sed 's/[[\.*^$()+?{|]/\\&/g')
+        sed -i.bak "s|${PERSONAL_KEY_CONTENT}|$PERSONAL_KEY_CONTENT_ESCAPED|g" "$output_file"
+    fi
+
+    if [[ -f "$ACCID_DIR/.dev_deploy_key_content" ]]; then
+        DEV_DEPLOY_KEY_CONTENT=$(cat "$ACCID_DIR/.dev_deploy_key_content")
+        DEV_DEPLOY_KEY_CONTENT_ESCAPED=$(echo "$DEV_DEPLOY_KEY_CONTENT" | sed 's/[[\.*^$()+?{|]/\\&/g')
+        sed -i.bak "s|${DEV_DEPLOY_KEY_CONTENT}|$DEV_DEPLOY_KEY_CONTENT_ESCAPED|g" "$output_file"
+    fi
+
+    if [[ -f "$ACCID_DIR/.staging_deploy_key_content" ]]; then
+        STAGING_DEPLOY_KEY_CONTENT=$(cat "$ACCID_DIR/.staging_deploy_key_content")
+        STAGING_DEPLOY_KEY_CONTENT_ESCAPED=$(echo "$STAGING_DEPLOY_KEY_CONTENT" | sed 's/[[\.*^$()+?{|]/\\&/g')
+        sed -i.bak "s|${STAGING_DEPLOY_KEY_CONTENT}|$STAGING_DEPLOY_KEY_CONTENT_ESCAPED|g" "$output_file"
+    fi
+
+    if [[ -f "$ACCID_DIR/.prod_deploy_key_content" ]]; then
+        PROD_DEPLOY_KEY_CONTENT=$(cat "$ACCID_DIR/.prod_deploy_key_content")
+        PROD_DEPLOY_KEY_CONTENT_ESCAPED=$(echo "$PROD_DEPLOY_KEY_CONTENT" | sed 's/[[\.*^$()+?{|]/\\&/g')
+        sed -i.bak "s|${PROD_DEPLOY_KEY_CONTENT}|$PROD_DEPLOY_KEY_CONTENT_ESCAPED|g" "$output_file"
+    fi
+
+    # Continue for all 8 keys...
+    if [[ -f "$ACCID_DIR/.staging_personal_key_content" ]]; then
+        STAGING_PERSONAL_KEY_CONTENT=$(cat "$ACCID_DIR/.staging_personal_key_content")
+        STAGING_PERSONAL_KEY_CONTENT_ESCAPED=$(echo "$STAGING_PERSONAL_KEY_CONTENT" | sed 's/[[\.*^$()+?{|]/\\&/g')
+        sed -i.bak "s|${STAGING_PERSONAL_KEY_CONTENT}|$STAGING_PERSONAL_KEY_CONTENT_ESCAPED|g" "$output_file"
+    fi

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D Learning Center | Welcome to HELL!!!!</title>
+    <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+    <link rel="stylesheet" href="/static/css/prism.css">
+    <script src="/static/js/prism.js"></script>
+
+    <link rel="stylesheet" href="/static/css/learning_center.css">
+
+</head>
+
+<body id="learningPage" style="margin: 0; padding: 0;">
+    <!-- Header Include -->
+    <div id="header-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+        (function () {
+            const ensureOnce = () => {
+                const mount = document.getElementById('header-mount');
+                if (!mount || mount.dataset.loaded) return;
+                fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+                    .then(r => r.ok ? r.text() : '')
+                    .then(html => {
+                        if (!html) return;
+                        mount.innerHTML = html;
+                        mount.dataset.loaded = '1';
+                        if (!document.getElementById('accid-header-css')) {
+                            const link = document.createElement('link');
+                            link.id = 'accid-header-css';
+                            link.rel = 'stylesheet';
+                            link.href = '/static/components/header_logo_nav.css';
+                            document.head.appendChild(link);
+                        }
+                    })
+                    .catch(() => { });
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', ensureOnce);
+            } else {
+                ensureOnce();
+            }
+        })();
+    </script>
+
+
+
+    <div class="container">
+
+        <!-- Navigation -->
+        <!-- Learn Nav Include -->
+        <div id="learning-nav-mount" style="margin-top: 0rem;"></div>
+        <script>
+            (function () {
+                const ensureOnce = () => {
+                    const m = document.getElementById('learning-nav-mount');
+                    if (!m || m.dataset.loaded) return;
+                    fetch('/static/components/learning_center_nav.html', { cache: 'no-cache' })
+                        .then(r => r.ok ? r.text() : '')
+                        .then(html => { if (!html) return; m.innerHTML = html; m.dataset.loaded = '1'; })
+                        .catch(() => { });
+                };
+                if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOnce); else ensureOnce();
+            })();
+        </script>
+
+
+
+        <!-- Overview Section -->
+        <div class="learning-content active" id="overview">
+    <h1 id='pyinstaller-for-macos-complete-guide'>Troubleshooting</h1>
+</ol>
+<h2 id='common-issues--solutions'>Common Issues &amp; Solutions {#troubleshooting}</h2>
+<h3 id='app-wont-launch-when-double-clicked'>App Won&#39;t Launch When Double-Clicked</h3>
+
+
+<h4 id='1-is-it-accepted-by-gatekeeper'>1) Is it accepted by Gatekeeper?</h4>
+<pre><code>spctl --assess --type execute -vvv /path/YourApp.app
+</code></pre>
+<p>&nbsp;</p>
+<h4 id='2-is-the-ticket-stapled'>2) Is the ticket stapled?</h4>
+<pre><code>xcrun stapler validate /path/YourApp.app
+</code></pre>
+<h4 id='3-any-quarantine-left'>3) Any quarantine left?</h4>
+<pre><code>xattr -l /path/YourApp.app | grep -i quarantine || echo &quot;No quarantine&quot;
+</code></pre>
+<h4 id='4-is-code-signing-intact-including-nested'>4) Is code signing intact (including nested)?</h4>
+<pre><code>codesign --verify --deep --strict --verbose=2 /path/YourApp.app
+</code></pre>
+<h4 id='5-gatekeeper--code-sign-logs-from-last-5-minutes'>5) Gatekeeper / code-sign logs from last 5 minutes</h4>
+<pre><code>log show --last 5m --predicate &#39;subsystem == &quot;com.apple.securityd&quot; OR process == &quot;syspolicyd&quot;&#39; --info
+</code></pre>
+<p>&nbsp;</p>
+<p><strong>What to look for</strong></p>
+<ul>
+    <li>spctl … accepted = Gatekeeper check passes; if it still dies at launch, it’s usually <strong>runtime
+            code-sign</strong> or a missing dylib.</li>
+    <li>codesign --verify errors like <em>code signature invalid</em> / <em>a sealed resource is missing or invalid</em>
+        point to modified or unsigned nested files.</li>
+    <li>Logs with <em>Library Validation</em>, <em>amfid</em>, <em>code signature invalid</em>, <em>not entitled</em>
+        indicate runtime enforcement.</li>
+
+</ul>
+
+
+
+<h3>enable console in ACCID.spec</h3>
+<pre><code class="language-python">
+console=True, # Temporarily set to True
+</code>
+</pre>
+<h3>add startup logging to app.py</h3>
+<pre><code class="language-python">
+    import sys
+    print("="*50, file=sys.stderr)
+    print("ACCID STARTING...", file=sys.stderr)
+    print(f"Python: {sys.version}", file=sys.stderr)
+    print(f"Executable: {sys.executable}", file=sys.stderr)
+    print(f"Frozen: {getattr(sys, 'frozen', False)}", file=sys.stderr)
+    print("="*50, file=sys.stderr)
+</code>
+</pre>
+<h3>logging on the .app</h3>
+<p><strong>To see logs when your PyInstaller app starts:</strong></p>
+<p><strong>1. Enable console window (easiest for debugging):</strong></p>
+<p>In <code>ACCID.spec</code>, change:</p>
+<p>python</p>
+<pre><code class='language-python' lang='python'>console=False,  # Change to True
+</code></pre>
+<p><strong>2. Log to file (better for production):</strong></p>
+<p>Add at the top of <code>app.py</code>:</p>
+<p>python</p>
+<pre><code class='language-python' lang='python'>import logging
+from pathlib import Path
+
+# Set up logging
+log_file = Path.home() / &quot;accid_startup.log&quot;
+logging.basicConfig(
+    level=logging.INFO,
+    format=&#39;%(asctime)s - %(levelname)s - %(message)s&#39;,
+    handlers=[
+        logging.FileHandler(log_file, encoding=&#39;utf-8&#39;),
+        logging.StreamHandler()  # Also print to console
+    ]
+)
+
+logging.info(&quot;ACCID Starting...&quot;)
+logging.info(f&quot;CODE_ROOT: {CODE_ROOT}&quot;)
+logging.info(f&quot;DATA_ROOT: {DATA_ROOT}&quot;)
+</code></pre>
+<p><strong>3. Run from terminal to see output:</strong></p>
+<p><strong>Mac:</strong></p>
+<p>bash</p>
+<pre><code class='language-shell' lang='shell'>/Applications/ACCID.app/Contents/MacOS/ACCID
+</code></pre>
+<p><strong>Windows:</strong></p>
+<p>bat</p>
+<pre><code class='language-bat' lang='bat'>ACCID.exe
+</code></pre>
+<p><strong>Linux:</strong></p>
+<p>bash</p>
+<pre><code class='language-shell' lang='shell'>./ACCID
+</code></pre>
+
+
+
+<p><strong>Symptom:</strong> Terminal launch works, double-click does nothing</p>
+<p><strong>Cause:</strong> <code>console=True</code> in ACCID.spec</p>
+<p><strong>Fix:</strong></p>
+<pre><code class='language-python' lang='python'># In ACCID.spec
+exe = EXE(
+    ...
+    console=False,  # Change to False
+    ...
+)
+</code></pre>
+<h3 id='failed-to-load-python-shared-library'>&quot;Failed to load Python shared library&quot;</h3>
+<p><strong>Symptom:</strong> Error about missing Python framework</p>
+<p><strong>Cause:</strong> Using onedir mode incorrectly, or paths wrong</p>
+<p><strong>Fix:</strong> Use onefile mode - put <code>a.binaries</code> and <code>a.datas</code> inside <code>EXE()</code></p>
+<h3 id='directory-static-does-not-exist'>&quot;Directory &#39;/static&#39; does not exist&quot;</h3>
+<p><strong>Symptom:</strong> App crashes looking for templates or static files</p>
+<p><strong>Cause:</strong> Missing <code>sys._MEIPASS</code> path fix</p>
+<p><strong>Fix:</strong></p>
+<pre><code class='language-python' lang='python'>def get_code_root() -&gt; Path:
+    if getattr(sys, &#39;frozen&#39;, False):
+        return Path(sys._MEIPASS)  # Critical!
+    else:
+        return Path(__file__).parent
+</code></pre>
+<h3 id='browser-doesnt-auto-open'>Browser Doesn&#39;t Auto-Open</h3>
+<p><strong>Symptom:</strong> App starts but browser doesn&#39;t open</p>
+<p><strong>Cause:</strong> Need to explicitly open browser from launcher</p>
+<p><strong>Fix:</strong> Add to launcher script:</p>
+<pre><code class='language-shell' lang='shell'>(sleep 3 &amp;&amp; /usr/bin/open &quot;http://localhost:9847&quot;) &amp;
+&quot;$DIR/ACCID_bin&quot; &quot;$@&quot;
+</code></pre>
+<h3 id='app-size-is-huge->200mb'>App Size is Huge (&gt;200MB)</h3>
+<p><strong>Normal!</strong> Includes:</p>
+<ul>
+<li>Python runtime (~50MB)</li>
+<li>All dependencies</li>
+<li>Your app code and resources</li>
+
+</ul>
+<p><strong>To reduce size:</strong></p>
+<ul>
+<li>Enable UPX compression: <code>upx=True</code></li>
+<li>Exclude unnecessary packages</li>
+<li>Use onefile mode (compressed)</li>
+
+</ul>
+<h3 id='cannot-verify-developer-on-other-macs'>&quot;Cannot verify developer&quot; on Other Macs</h3>
+<p><strong>Cause:</strong> App not notarized</p>
+<p><strong>Fix:</strong> Complete notarization process (see above)</p>
+<h3 id='build-works-on-your-mac-fails-on-others'>Build Works on Your Mac, Fails on Others</h3>
+<p><strong>Cause:</strong> Hardcoded paths or missing notarization</p>
+<p><strong>Checklist:</strong></p>
+<ul style="list-style: none;">
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Using <code>sys._MEIPASS</code> for all paths</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">No absolute paths in code</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">App is signed</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">App is notarized</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Tested on clean Mac</p>
+    </li>
+
+</ul>
+<hr />
+<h2 id='quick-reference-checklist'>Quick Reference Checklist</h2>
+<h3 id='development'>Development</h3>
+<ul style="list-style: none;">
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">app.py uses <code>sys._MEIPASS</code> for paths</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">requirements.txt includes <code>pyinstaller&gt;=6.16.0</code></p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">ACCID.spec configured with <code>console=False</code></p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">AppIcon.icns present</p>
+    </li>
+
+</ul>
+<h3 id='building'>Building</h3>
+<ul style="list-style: none;">
+    <li><input type='checkbox' />
+        <p style="display: inline-block;"><code>pyinstaller ACCID.spec --clean</code> succeeds</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Executable in dist/ folder</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">.app bundle created with proper structure</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Info.plist and icon added</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Launcher script executable (<code>chmod +x</code>)</p>
+    </li>
+
+</ul>
+<h3 id='testing'>Testing</h3>
+<ul style="list-style: none;">
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Launches from terminal</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Double-click launch works</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Browser auto-opens</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Icon appears in dock</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Works in /Applications folder</p>
+    </li>
+
+</ul>
+<h3 id='distribution'>Distribution</h3>
+<ul style="list-style: none;">
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">App signed with Developer ID</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Signature verified</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">DMG created and signed</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Submitted for notarization</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Notarization accepted</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Ticket stapled to DMG</p>
+    </li>
+    <li><input type='checkbox' />
+        <p style="display: inline-block;">Tested on another Mac</p>
+    </li>
+</ul>
+<hr />
+<h2 id='resources'>Resources</h2>
+<ul>
+<li><a href='https://pyinstaller.org/'>PyInstaller Documentation</a></li>
+<li><a href='https://developer.apple.com/'>Apple Developer Program</a></li>
+<li><a href='https://developer.apple.com/support/code-signing/'>Code Signing Guide</a></li>
+<li><a href='https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution'>Notarization Guide</a></li>
+
+</ul>
+<hr />
+<p><em>This guide documents the build process used for ACCID v1.0.0</em></p>
+</div>
+</div><!-- container -->
+
+<!-- Footer Include -->
+<div id="footer-mount" style="margin-top: 2rem;"></div>
+<script>
+    (function () {
+        const ensureOnce = () => {
+            const m = document.getElementById('footer-mount');
+            if (!m || m.dataset.loaded) return;
+            fetch('/static/components/footer.html', { cache: 'no-cache' })
+                .then(r => r.ok ? r.text() : '')
+                .then(html => { if (!html) return; m.innerHTML = html; m.dataset.loaded = '1'; })
+                .catch(() => { });
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOnce); else ensureOnce();
+    })();
+</script>
+
+<script src="/static/js/quitACCID.js"></script>
+</body>
+
+</html>

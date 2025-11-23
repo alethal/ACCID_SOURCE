@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D Learning Center | Welcome to HELL!!!!</title>
+    <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+    <link rel="stylesheet" href="/static/css/prism.css">
+<script src="/static/js/prism.js"></script>
+
+<link rel="stylesheet" href="/static/css/learning_center.css">
+
+</head>
+
+<body id="learningPage" style="margin: 0; padding: 0;">
+    <!-- Header Include -->
+    <div id="header-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+        (function () {
+            const ensureOnce = () => {
+                const mount = document.getElementById('header-mount');
+                if (!mount || mount.dataset.loaded) return;
+                fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+                    .then(r => r.ok ? r.text() : '')
+                    .then(html => {
+                        if (!html) return;
+                        mount.innerHTML = html;
+                        mount.dataset.loaded = '1';
+                        if (!document.getElementById('accid-header-css')) {
+                            const link = document.createElement('link');
+                            link.id = 'accid-header-css';
+                            link.rel = 'stylesheet';
+                            link.href = '/static/components/header_logo_nav.css';
+                            document.head.appendChild(link);
+                        }
+                    })
+                    .catch(() => { });
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', ensureOnce);
+            } else {
+                ensureOnce();
+            }
+        })();
+    </script>
+
+    <div class="hero">
+        <h1><img src="/static/img/AppIcon.png" style="max-height: 70px; width: auto;"> HOW A.C.C.I.D. WAS BUILT</h1>
+        <div class="tagline">
+        PyInstaller, macOS Distribution & More
+        </div>
+        <p class="subtitle">
+        Everything you need to understand how ACCID was built and distributed.<br>
+            A month ago I thought I was done. There was my project running along happily on my MAC. <strong>Little did I know what awaited me.</strong><br><em>(Did it SUCK? YES! Did it make me want to cry? OFTEN! But learn from my pain!!!)</em>
+        </p>
+    </div>
+
+    <div class="container">
+
+<!-- Navigation -->
+    <!-- Learn Nav Include -->
+    <div id="learning-nav-mount" style="margin-top: 0rem;"></div>
+    <script>
+        (function () {
+            const ensureOnce = () => {
+                const m = document.getElementById('learning-nav-mount');
+                if (!m || m.dataset.loaded) return;
+                fetch('/static/components/learning_center_nav.html', { cache: 'no-cache' })
+                    .then(r => r.ok ? r.text() : '')
+                    .then(html => { if (!html) return; m.innerHTML = html; m.dataset.loaded = '1'; })
+                    .catch(() => { });
+            };
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOnce); else ensureOnce();
+        })();
+    </script>
+
+
+
+<!-- Overview Section -->
+<div class="learning-content active" id="overview">
+    <h2>Welcome to the ACCID Learning Center</h2>
+
+
+
+
+
+    <p>This learning center documents the complete journey of building ACCID into a distributable Mac application.
+        Everything you see here was learned through real-world experience, trial and error, and months of fighting with
+        PyInstaller and Apple's security systems.</p>
+
+    <h3>What You'll Learn</h3>
+    <ul>
+        <li><strong>PyInstaller Fundamentals:</strong> How to convert Python apps into executables</li>
+        <li><strong>macOS Distribution:</strong> Code signing, notarization, and DMG creation</li>
+        <li><strong>Path Resolution:</strong> Why <code>sys._MEIPASS</code> is critical</li>
+        <li><strong>Common Pitfalls:</strong> Errors we encountered and how to fix them</li>
+        <li><strong>Build Systems:</strong> Clean, reproducible build processes</li>
+    </ul>
+
+    <h3>Quick Start</h3>
+    <p>Choose a section from the navigation above based on what you need:</p>
+
+    <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+        <div style="border: 2px solid #667eea; padding: 1rem; border-radius: 8px;">
+            <h4>📚 New to PyInstaller?</h4>
+            <p>Start with <strong>Glossary</strong> to understand key terms</p>
+        </div>
+
+        <div style="border: 2px solid #764ba2; padding: 1rem; border-radius: 8px;">
+            <h4>🍎 Building for Mac?</h4>
+            <p>Go to the <strong>macOS Guide</strong> for complete instructions</p>
+        </div>
+
+        <div style="border: 2px solid #e74c3c; padding: 1rem; border-radius: 8px;">
+            <h4>❌ Having Issues?</h4>
+            <p>Check <strong>Troubleshooting</strong> for solutions</p>
+        </div>
+    </div>
+
+    <p style="margin-top: 2rem; padding: 1rem; background: #f8f9fa; border-left: 4px solid #667eea;">
+        <strong>Note:</strong> This documentation reflects ACCID v1.0.0 build process. Some details may change with
+        future versions of PyInstaller or macOS.
+    </p>
+</div>
+
+<!-- Glossary Section -->
+<div class="learning-content" id="glossary">
+    <h2>Loading glossary...</h2>
+    <p>Content will be loaded dynamically</p>
+</div>
+
+<!-- macOS Section -->
+<div class="learning-content" id="macos">
+    <h2>Loading macOS guide...</h2>
+    <p>Content will be loaded dynamically</p>
+</div>
+
+<!-- PyInstaller Section -->
+<div class="learning-content" id="pyinstaller">
+    <h2>PyInstaller Basics</h2>
+    <p>Coming soon - extracted from the macOS guide</p>
+</div>
+
+<!-- Signing Section -->
+<div class="learning-content" id="signing">
+    <h2>Code Signing</h2>
+    <p>Coming soon - extracted from the macOS guide</p>
+</div>
+
+<!-- Troubleshooting Section -->
+<div class="learning-content" id="troubleshooting">
+    <h2>Common Issues & Solutions</h2>
+    <p>Coming soon - extracted from the macOS guide</p>
+</div>
+</div>
+
+
+
+
+    </div><!-- container -->
+
+    <!-- Footer Include -->
+    <div id="footer-mount" style="margin-top: 2rem;"></div>
+    <script>
+        (function () {
+            const ensureOnce = () => {
+                const m = document.getElementById('footer-mount');
+                if (!m || m.dataset.loaded) return;
+                fetch('/static/components/footer.html', { cache: 'no-cache' })
+                    .then(r => r.ok ? r.text() : '')
+                    .then(html => { if (!html) return; m.innerHTML = html; m.dataset.loaded = '1'; })
+                    .catch(() => { });
+            };
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOnce); else ensureOnce();
+        })();
+    </script>
+
+    <script src="/static/js/quitACCID.js"></script>
+</body>
+
+</html>

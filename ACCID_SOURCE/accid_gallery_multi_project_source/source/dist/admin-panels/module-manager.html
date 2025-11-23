@@ -1,0 +1,142 @@
+<!-- ACCID Admin Panel: Module Manager -->
+<div id="module-manager-panel" style="margin: 2rem 0; padding: 2rem; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px;">
+    <h2 style="margin: 0 0 1.5rem 0; color: #495057;">🔧 Module Manager</h2>
+    <p style="margin: 0 0 2rem 0; color: #6c757d;">Enable or disable site modules. Changes will be visible immediately with auto-reload.</p>
+
+    <div id="module-list" style="display: flex; flex-direction: column; gap: 1rem;">
+        <!-- Modules will be loaded here -->
+    </div>
+
+    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #dee2e6;">
+        <button onclick="moduleManager.reloadConfig()" style="background: #007bff; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; margin-right: 1rem;">
+            🔄 Reload Config
+        </button>
+        <button onclick="moduleManager.testModuleSystem()" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">
+            🧪 Test Module System
+        </button>
+        <span id="module-manager-status" style="margin-left: 1rem; font-size: 0.9rem; color: #6c757d;"></span>
+    </div>
+</div>
+
+<script id="module-manager-script">
+(function(){
+    console.log('🔧 Module Manager loaded');
+
+    window.moduleManager = {
+        config: null,
+
+        init: function() {
+            this.loadConfig();
+        },
+
+        loadConfig: function() {
+            fetch('../accid_dropper.json', { cache: 'no-cache' })
+                .then(r => r.ok ? r.json() : {})
+                .then(config => {
+                    this.config = config;
+                    this.renderModules();
+                    this.updateStatus('Config loaded ✅');
+                })
+                .catch(err => {
+                    console.error('Failed to load config:', err);
+                    this.updateStatus('Failed to load config ❌');
+                });
+        },
+
+        renderModules: function() {
+            const container = document.getElementById('module-list');
+            const modules = this.config.admin_modules || {};
+
+            container.innerHTML = '';
+
+            Object.keys(modules).forEach(moduleId => {
+                const module = modules[moduleId];
+                const moduleDiv = this.createModuleControl(moduleId, module);
+                container.appendChild(moduleDiv);
+            });
+        },
+
+        createModuleControl: function(moduleId, module) {
+            const div = document.createElement('div');
+            div.style.cssText = 'display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: white; border: 1px solid #dee2e6; border-radius: 6px;';
+
+            div.innerHTML = `
+                <div>
+                    <h4 style="margin: 0 0 0.5rem 0; color: #495057;">${module.name}</h4>
+                    <p style="margin: 0; font-size: 0.9rem; color: #6c757d;">${module.description}</p>
+                    <small style="color: #adb5bd;">v${module.version} • ${moduleId}.html</small>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" ${module.enabled ? 'checked' : ''}
+                               onchange="moduleManager.toggleModule('${moduleId}', this.checked)"
+                               style="transform: scale(1.2);">
+                        <span style="font-weight: 500; color: ${module.enabled ? '#28a745' : '#6c757d'};">
+                            ${module.enabled ? 'Enabled' : 'Disabled'}
+                        </span>
+                    </label>
+                </div>
+            `;
+
+            return div;
+        },
+
+        toggleModule: function(moduleId, enabled) {
+            if (!this.config.admin_modules[moduleId]) return;
+
+            this.config.admin_modules[moduleId].enabled = enabled;
+            this.saveConfig();
+            this.updateStatus(`${moduleId} ${enabled ? 'enabled' : 'disabled'} ✅`);
+        },
+
+        saveConfig: function() {
+            // In a real implementation, this would save to the server
+            // For now, we'll just update the global config and trigger module reloads
+            window.accidDropperModules = this.config;
+
+            // Trigger individual module reloads
+            if (window.reloadHelloWorldModule) {
+                setTimeout(() => {
+                    window.reloadHelloWorldModule();
+                }, 100);
+            }
+
+            this.updateStatus('Config updated - modules will reload ✅');
+        },
+
+        reloadConfig: function() {
+            this.updateStatus('Reloading...');
+            this.loadConfig();
+        },
+
+        testModuleSystem: function() {
+            this.updateStatus('Testing module system...');
+
+            if (window.AccidModules) {
+                window.AccidModules.reload();
+                this.updateStatus('Module system test complete ✅');
+            } else {
+                this.updateStatus('Module system not found ❌');
+            }
+        },
+
+        updateStatus: function(message) {
+            const status = document.getElementById('module-manager-status');
+            if (status) {
+                status.textContent = message;
+                setTimeout(() => {
+                    status.textContent = '';
+                }, 3000);
+            }
+        }
+    };
+
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => moduleManager.init());
+    } else {
+        moduleManager.init();
+    }
+})();
+</script>
+<!-- END ACCID Admin Panel: Module Manager -->

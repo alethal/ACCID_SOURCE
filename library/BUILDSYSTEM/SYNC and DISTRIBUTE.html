@@ -1,0 +1,17 @@
+<h2>SYNC and DISTRIBUTE</h2>
+<p><strong>1. Sync files to distribution:</strong></p>
+<pre><code>bash
+/Volumes/SpiffyMagic/ACCID/sync_to_distribution.sh
+</code></pre>
+<p>This gets everything into <code>ACCID_Distribution/</code>.</p>
+<p><strong>2. Run your signing reminder script:</strong></p>
+<pre><code>bash
+./sign_ACCID_app_reminder.sh
+</code></pre>
+<p>This will walk you through:</p>
+<ul>
+<li>Locating <code>ACCID_Distribution/ACCID.app</code> (or custom path)</li>
+<li>Checking if it&#39;s unzipped</li>
+<li>Getting your signing identity (<code>security find-identity -v -p codesigning</code>)</li>
+
+</ul>

@@ -1,0 +1,54 @@
+# A.C.C.I.D. Pipeline for accid-demo
+# Standalone project CI - ready for extraction from ACCID
+
+stages:
+  - test
+  - deploy-staging
+  - deploy-prod
+
+variables:
+  PROJECT_NAME: "accid-demo"
+  GITLAB_USER: "demo-user"
+  GITLAB_HOST: "gitlab.com"
+
+test-project:
+  stage: test
+  script:
+    - echo "🧪 Testing  project files..."
+    - echo "🔍 File existence checks:"
+    - test -f index.html && echo "✅ index.html found" || echo "❌ index.html missing"
+    - test -f styles.css && echo "✅ styles.css found" || echo "❌ styles.css missing"
+    - test -f project.js && echo "✅ project.js found" || echo "❌ project.js missing"
+    - echo "📋 Content validation:"
+    - grep -q "" index.html && echo "✅ Project name in HTML" || echo "❌ Project name missing"
+    - grep -q "A.C.C.I.D." index.html && echo "✅ A.C.C.I.D. branding found" || echo "❌ A.C.C.I.D. branding missing"
+    - echo "🎉 All tests passed for !"
+  only:
+    - main
+    - develop
+
+deploy-staging:
+  stage: deploy-staging
+  script:
+    - echo "🏠 Deploying  to staging"
+    - echo "🌐 Staging URL: "
+    # Add actual deployment commands here
+  when: manual
+  only:
+    - main
+  environment:
+    name: staging
+    url: ""
+
+deploy-production:
+  stage: deploy-prod
+  script:
+    - echo "💎 Deploying  to production"
+    - echo "🌐 Production URL: "
+    # Add actual deployment commands here
+  when: manual
+  only:
+    - main
+  environment:
+    name: production
+    url: ""

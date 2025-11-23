@@ -1,0 +1,51 @@
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [counter, setCounter] = useState(0);
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>🚀 ${DEV_PROJECT}</h1>
+        <p>React Application powered by A.C.C.I.D.</p>
+
+        <div className="status-banner">
+          ✅ REACT DEVELOPMENT ACTIVE
+        </div>
+
+        <div className="content-grid">
+          <div className="card">
+            <h2>⚛️ React Info</h2>
+            <p><strong>Project:</strong> ${DEV_PROJECT}</p>
+            <p><strong>Type:</strong> React Application</p>
+            <p><strong>Node Version:</strong> ${NODE_VERSION}</p>
+            <p><strong>Package Manager:</strong> ${PACKAGE_MANAGER}</p>
+          </div>
+
+          <div className="card">
+            <h2>🧮 Interactive Counter</h2>
+            <div className="counter-display">{counter}</div>
+            <div className="counter-controls">
+              <button onClick={() => setCounter(counter - 1)}>-</button>
+              <button onClick={() => setCounter(0)}>Reset</button>
+              <button onClick={() => setCounter(counter + 1)}>+</button>
+            </div>
+          </div>
+        </div>
+
+        <div className="links">
+          <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" target="_blank" rel="noopener noreferrer">
+            🦊 Open GitLab
+          </a>
+          <span> | </span>
+          <a href="http://localhost:8000/" target="_blank" rel="noopener noreferrer">
+            🏠 Dashboard
+          </a>
+        </div>
+      </header>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D Learning Center | Welcome to HELL!!!!</title>
+    <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+    <link rel="stylesheet" href="/static/css/prism.css">
+    <script src="/static/js/prism.js"></script>
+
+    <link rel="stylesheet" href="/static/css/learning_center.css">
+
+</head>
+
+<body id="learningPage" style="margin: 0; padding: 0;">
+    <!-- Header Include -->
+    <div id="header-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+        (function () {
+            const ensureOnce = () => {
+                const mount = document.getElementById('header-mount');
+                if (!mount || mount.dataset.loaded) return;
+                fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+                    .then(r => r.ok ? r.text() : '')
+                    .then(html => {
+                        if (!html) return;
+                        mount.innerHTML = html;
+                        mount.dataset.loaded = '1';
+                        if (!document.getElementById('accid-header-css')) {
+                            const link = document.createElement('link');
+                            link.id = 'accid-header-css';
+                            link.rel = 'stylesheet';
+                            link.href = '/static/components/header_logo_nav.css';
+                            document.head.appendChild(link);
+                        }
+                    })
+                    .catch(() => { });
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', ensureOnce);
+            } else {
+                ensureOnce();
+            }
+        })();
+    </script>
+
+
+
+    <div class="container">
+
+        <!-- Navigation -->
+        <!-- Learn Nav Include -->
+        <div id="learning-nav-mount" style="margin-top: 0rem;"></div>
+        <script>
+            (function () {
+                const ensureOnce = () => {
+                    const m = document.getElementById('learning-nav-mount');
+                    if (!m || m.dataset.loaded) return;
+                    fetch('/static/components/learning_center_nav.html', { cache: 'no-cache' })
+                        .then(r => r.ok ? r.text() : '')
+                        .then(html => { if (!html) return; m.innerHTML = html; m.dataset.loaded = '1'; })
+                        .catch(() => { });
+                };
+                if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOnce); else ensureOnce();
+            })();
+        </script>
+
+
+<!----------------
+content
+---------------------->
+
+
+
+
+
+</div><!-- container -->
+
+<!-- Footer Include -->
+<div id="footer-mount" style="margin-top: 2rem;"></div>
+<script>
+    (function () {
+        const ensureOnce = () => {
+            const m = document.getElementById('footer-mount');
+            if (!m || m.dataset.loaded) return;
+            fetch('/static/components/footer.html', { cache: 'no-cache' })
+                .then(r => r.ok ? r.text() : '')
+                .then(html => { if (!html) return; m.innerHTML = html; m.dataset.loaded = '1'; })
+                .catch(() => { });
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOnce); else ensureOnce();
+    })();
+</script>
+
+<script src="/static/js/quitACCID.js"></script>
+</body>
+
+</html>

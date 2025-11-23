@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D Vision</title>
+    <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            /*background: linear-gradient(135deg, var(--c6-75) 0%, var(--c6-25) 100%);*/
+            background: radial-gradient(ellipse at top, var(--c3-75), transparent),
+                radial-gradient(ellipse at bottom, var(--c1-75), transparent);
+            min-height: 100vh;
+
+        }
+
+        .hero {
+
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            font-family: "Oswald", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #333;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .philosophy {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .philosophy h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .philosophy ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .philosophy li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .philosophy li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .section {
+            margin: 3rem 0;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .project-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .project-card .emoji {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .project-card .tagline {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .use-cases {
+            background: var(--light);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .use-cases strong {
+            color: var(--primary);
+        }
+
+        .feature-highlight {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-highlight h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-section {
+            margin: 1.5rem 0;
+        }
+
+        .feature-section h4 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 12px;
+            margin: 3rem 0;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            border: none;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .cta a:hover {
+            transform: scale(1.05);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid var(--border);
+            margin: 3rem 0;
+        }
+
+        code {
+            background: var(--light);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: var(--primary);
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: #eff6ff;
+            border-color: #3b82f6;
+            color: #1e40af;
+        }
+    </style>
+</head>
+
+<body id="visionPage" style="margin: 0; padding: 0;">
+    <!-- Header Include -->
+    <div id="header-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+        (function () {
+            const ensureOnce = () => {
+                const mount = document.getElementById('header-mount');
+                if (!mount || mount.dataset.loaded) return;
+                fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+                    .then(r => r.ok ? r.text() : '')
+                    .then(html => {
+                        if (!html) return;
+                        mount.innerHTML = html;
+                        mount.dataset.loaded = '1';
+                        if (!document.getElementById('accid-header-css')) {
+                            const link = document.createElement('link');
+                            link.id = 'accid-header-css';
+                            link.rel = 'stylesheet';
+                            link.href = '/static/components/header_logo_nav.css';
+                            document.head.appendChild(link);
+                        }
+                    })
+                    .catch(() => { });
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', ensureOnce);
+            } else {
+                ensureOnce();
+            }
+        })();
+    </script>
+
+    <div class="hero">
+        <h1>🚀 A.C.C.I.D.s TRIPPY VISION</h1>
+        <div class="tagline">
+            <!--Automated Code Creation, Integration & Deployment--><!--AI-Assisted Complete Creative Interface Development-->
+        </div>
+        <p class="subtitle">
+            A local-first development environment that spins up ready-to-deploy web projects faster than you can say
+            "npm install" — with zero configuration, built-in time travel, and the ability to deploy to actual servers
+            (remember those?).
+        </p>
+    </div>
+
+    <div class="container">
+        <div class="philosophy">
+            <h2>📊 Core Philosophy</h2>
+            <p style="margin-bottom: 1rem; font-size: 1.1rem;">
+                Think: <strong>"Create React App"</strong> meets <strong>"Time Machine"</strong> meets <strong>"Visual
+                    Editor"</strong>
+                — but running entirely on your local machine, because we respect your files and your data doesn't need
+                to live in someone else's cloud.
+            </p>
+            <ul>
+                <li><strong>Local-first:</strong> Your machine, your rules, your data</li>
+                <li><strong>JSON-based:</strong> Simple project files (<code>.accid_blotter.json</code>)</li>
+                <li><strong>Non-destructive:</strong> Trash system + Time Machine = never lose work again</li>
+                <li><strong>Progressive security:</strong> Start simple, add SSH when you're ready</li>
+                <li><strong>Optional cloud sync:</strong> Dropbox and GitLab when you want them</li>
+            </ul>
+        </div>
+
+        <div class="alert alert-info" style="font-size: 1.05rem;">
+            <strong>🌐 GitLab Instance:</strong> We run a GitLab instance at
+            <a href="https://spiffydesign.com" target="_blank"
+                style="color: #1e40af; font-weight: 600;">spiffydesign.com</a>
+            for complete deployment workflows. ACCID handles SSH keys, connects your staging and live environments,
+            and basically does all the Git stuff you were going to Google anyway. Just reach out to get set up.
+        </div>
+
+        <hr>
+
+        <div class="section">
+            <h2>🎯 Four Project Types</h2>
+            <p style="margin-bottom: 2rem; color: var(--text-light);">
+                (ACCID itself is built with Python/Flask, but these are what <em>you</em> build with it)
+            </p>
+
+            <div class="project-grid">
+                <div class="project-card">
+                    <span class="emoji">🌐</span>
+                    <h3>HTML Projects</h3>
+                    <p class="tagline">Web Development Like It's 1999 (But Better)</p>
+                    <p>Pure HTML, CSS, and JavaScript. No webpack. No babel. No existential crisis about which build
+                        tool to use.
+                        Just make websites and deploy them. Now with Adobe-style history panel and pre-built components.
+                    </p>
+
+                    <ul class="features-list">
+                        <li>Zero build tools (seriously, none)</li>
+                        <li>📜 <strong>Adobe History Panel</strong> - visual undo/redo timeline</li>
+                        <li>🧩 <strong>Special Pieces</strong> - drop in hero sections, cards, etc.</li>
+                        <li>FTP deployment that actually works</li>
+                        <li>Built-in admin panel</li>
+                        <li>SEO analyzer (because Google still matters)</li>
+                        <li>Folder size tracker & health monitoring</li>
+                        <li>Dropbox image integration</li>
+                        <li>Static export for pure simplicity</li>
+                    </ul>
+
+                    <div class="use-cases">
+                        <strong>Best For:</strong> Portfolios, landing pages, blogs, small business sites, explaining
+                        code to humans
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="emoji">⚛️</span>
+                    <h3>React Applications</h3>
+                    <p class="tagline">Enterprise-Ready in 30 Seconds Flat</p>
+                    <p>Full React environment with testing, builds, and hot reload.
+                        Skip the three days of setup and get straight to building. We DO NOT "molest" your code —
+                        remove it from ACCID and it's just a normal React project.</p>
+
+                    <ul class="features-list">
+                        <li>Node 18.14 + React 18 + Vite 5</li>
+                        <li>Testing framework included</li>
+                        <li>Production builds you can preview first</li>
+                        <li>Hot reload that actually works</li>
+                        <li>Component architecture ready to go</li>
+                        <li>Full npm ecosystem access</li>
+                        <li>Code coverage reports</li>
+                        <li>SSH keys auto-configured for GitLab</li>
+                    </ul>
+
+                    <div class="use-cases">
+                        <strong>Best For:</strong> Dashboards, interactive tools, SaaS apps, things that need React
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="emoji">📸</span>
+                    <h3>Gallery Projects</h3>
+                    <p class="tagline">Your Images Live in Dropbox, Not in Git</p>
+                    <p>Multiple gallery templates, Dropbox integration so you're not duplicating massive image files,
+                        and the ability to export everything as static HTML. Plus drag-and-drop reordering that
+                        actually persists.</p>
+
+                    <ul class="features-list">
+                        <li>Timeline, grid, mystery dots, location-based views</li>
+                        <li>Files stay in Dropbox (OAuth 2.0 + PKCE)</li>
+                        <li>Smart usage tracking</li>
+                        <li>Real-time updates</li>
+                        <li>Static HTML export</li>
+                        <li>ImgBB hosting option</li>
+                        <li>No server required for deployment</li>
+                        <li>Fully editable after export</li>
+                    </ul>
+
+                    <div class="use-cases">
+                        <strong>Best For:</strong> Travel blogs, photography portfolios, event documentation, visual
+                        storytelling
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="emoji">🌌</span>
+                    <h3>Waypoint Builder</h3>
+                    <p class="tagline">Connect Ideas Across Images and Projects</p>
+                    <p>Mark regions on images and link them to other waypoints. ACCID finds visual similarities and
+                        semantic connections using Jaccard similarity clustering. Your personal creative brain,
+                        optionally connected to the collective creative web.</p>
+
+                    <ul class="features-list">
+                        <li>Visual editor with rich text + code syntax</li>
+                        <li>Mark image regions, link to other points</li>
+                        <li>Automatic similarity detection</li>
+                        <li>🌀 Galaxy (local): your projects</li>
+                        <li>🌌 Universe (opt-in): the entire web</li>
+                        <li>💡 <strong>Multi-Stakeholder Decision Maps</strong></li>
+                        <li>✅/❌ Agreement tracking per perspective</li>
+                        <li>Visual consensus/conflict mapping</li>
+                        <li>Spatial viewer (semantic clustering)</li>
+                        <li>Standalone HTML export</li>
+                        <li>Lightweight JSON files</li>
+                    </ul>
+
+                    <div class="use-cases">
+                        <strong>Best For:</strong> Tutorials, repair guides, recipes, educational content, process
+                        mapping,
+                        inspiration boards, <strong>team decision-making</strong>, product reviews, connecting ideas you
+                        didn't know were related
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="section">
+            <div class="feature-highlight"
+                style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);">
+                <h3 style="color: var(--secondary);">🌌 Waypoint Deep Dive</h3>
+                <p style="font-size: 1.15rem; margin-bottom: 2rem; color: var(--dark);">
+                    Because "clicking through linked images" is more fun than it sounds
+                </p>
+
+                <div class="grid-2">
+                    <div>
+                        <h4>🌀 Waypoint Galaxy (Local)</h4>
+                        <p style="color: var(--text); margin-bottom: 1rem;">
+                            Your <strong>personal creative brain</strong> that connects waypoints across all your local
+                            projects in real-time.
+                        </p>
+                        <ul class="features-list">
+                            <li>Link art direction → assets → inspiration</li>
+                            <li>Connect concepts across mini-sites</li>
+                            <li>Build visual knowledge graphs</li>
+                            <li>Discover relationships as you create</li>
+                            <li>Auto-finds commonalities (colors, concepts, techniques)</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4>🌌 Waypoint Universe (Opt-in Public)</h4>
+                        <p style="color: var(--text); margin-bottom: 1rem;">
+                            The <strong>collective creative web</strong> — when galleries go live, they can join the
+                            Universe.
+                            The more people who try it, the better it gets.
+                        </p>
+                        <ul class="features-list">
+                            <li>Find connections across the entire web</li>
+                            <li>Your cooking tutorial → someone's repair guide</li>
+                            <li>All via lightweight JSON files</li>
+                            <li>Images stay on user sites</li>
+                            <li><strong>Network effect:</strong> grows with participation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div
+                    style="background: white; padding: 1.5rem; border-radius: 8px; margin-top: 2rem; border-left: 4px solid var(--secondary);">
+                    <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">🎁 Bonus: Waypoint Creator (Standalone)
+                    </h4>
+                    <p style="color: var(--text);">
+                        Python CLI for creating waypoint galleries without the full ACCID app.
+                        Templates for cooking, travel, repair, tutorials. Generates portable JSON files that import
+                        directly into ACCID or Universe. Perfect for pre-production planning.
+                    </p>
+                </div>
+
+                <div
+                    style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(251, 191, 36, 0.1) 100%); padding: 2rem; border-radius: 12px; margin-top: 2rem; border-left: 4px solid var(--warning);">
+                    <h4 style="color: var(--warning); margin-bottom: 1rem; font-size: 1.3rem;">💡 Multi-Stakeholder
+                        Decision Maps</h4>
+                    <p style="color: var(--dark); margin-bottom: 1.5rem; font-size: 1.05rem;">
+                        <strong>Same project, different perspectives, opposing views — all visualized.</strong>
+                    </p>
+
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                        <p style="color: var(--text); margin-bottom: 1rem;"><strong>Example: New Feature Review</strong>
+                        </p>
+
+                        <div style="margin-bottom: 1rem;">
+                            <strong style="color: #8b5cf6;">Designer Perspective:</strong>
+                            <ul style="list-style: none; padding-left: 1rem; margin: 0.5rem 0;">
+                                <li style="color: var(--success);">✅ "Beautiful UI" - aesthetics, user-friendly, modern
+                                </li>
+                                <li style="color: var(--success);">✅ "Smooth animations" - polished, delightful,
+                                    engaging</li>
+                                <li style="color: var(--danger);">❌ "Too much data" - cluttered, overwhelming,
+                                    cognitive-load</li>
+                            </ul>
+                        </div>
+
+                        <div style="margin-bottom: 1rem;">
+                            <strong style="color: #0ea5e9;">Developer Perspective:</strong>
+                            <ul style="list-style: none; padding-left: 1rem; margin: 0.5rem 0;">
+                                <li style="color: var(--danger);">❌ "Beautiful UI" - performance-heavy, render-cost,
+                                    tech-debt</li>
+                                <li style="color: var(--danger);">❌ "Smooth animations" - janky-on-mobile, battery-drain
+                                </li>
+                                <li style="color: var(--success);">✅ "Data architecture" - scalable, maintainable,
+                                    solid-foundation</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <strong style="color: #f59e0b;">Marketing Perspective:</strong>
+                            <ul style="list-style: none; padding-left: 1rem; margin: 0.5rem 0;">
+                                <li style="color: var(--success);">✅ "Beautiful UI" - sellable, competitive-edge,
+                                    premium-feel</li>
+                                <li style="color: var(--success);">✅ "Smooth animations" - demo-ready, wow-factor,
+                                    viral-potential</li>
+                                <li style="color: var(--success);">✅ "Too much data" - feature-rich, enterprise-ready,
+                                    value-packed</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <h5 style="color: var(--dark); margin-bottom: 0.5rem;">What This Enables:</h5>
+                            <ul class="features-list" style="font-size: 0.95rem;">
+                                <li>Visual Consensus/Conflict Maps</li>
+                                <li>Filter by any perspective</li>
+                                <li>Find where alignment exists</li>
+                                <li>Identify conflict zones</li>
+                                <li>Understand different reasoning</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 style="color: var(--dark); margin-bottom: 0.5rem;">How It Works:</h5>
+                            <ul class="features-list" style="font-size: 0.95rem;">
+                                <li>Photos with all ✅ = far apart (everyone agrees)</li>
+                                <li>Mixed ✅❌ = close together (shared concerns)</li>
+                                <li>Green/red dot visual coding</li>
+                                <li>Consensus overlay heatmap</li>
+                                <li>Perspective filtering in search</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="margin-top: 1.5rem; font-style: italic; color: var(--text-light); text-align: center;">
+                    Seriously though, the Universe concept gets more interesting the more people use it.
+                    Try it out and contribute your waypoint galleries! 🌠
+                </p>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="section">
+            <h2>✨ Universal Features (All Project Types)</h2>
+
+            <div class="grid-2">
+                <div class="feature-highlight">
+                    <h3>🔧 Development Tools</h3>
+                    <div class="feature-section">
+                        <ul class="features-list">
+                            <li>Auto-preview on code changes</li>
+                            <li>Live syntax checking</li>
+                            <li>Code coverage reports</li>
+                            <li>Automated testing</li>
+                            <li>Hot module replacement</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-highlight">
+                    <h3>🚀 Deployment</h3>
+                    <div class="feature-section">
+                        <ul class="features-list">
+                            <li>One-click FTP deployment</li>
+                            <li>localhost.run for live URLs</li>
+                            <li>View your project from anywhere</li>
+                            <li>Pre-configured SSH keys</li>
+                            <li>GitLab CI/CD at spiffydesign.com</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-highlight">
+                    <h3>🔒 Security</h3>
+                    <div class="feature-section">
+                        <ul class="features-list">
+                            <li>Local-first (your machine, your data)</li>
+                            <li>Automatic SSH key generation</li>
+                            <li>Secure credential storage</li>
+                            <li>No mandatory cloud dependencies</li>
+                            <li>Optional GitLab integration</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-highlight">
+                    <h3>🗂️ Project Management</h3>
+                    <div class="feature-section">
+                        <ul class="features-list">
+                            <li>Export/import as ZIP files</li>
+                            <li>Code stays clean (no ACCID lock-in)</li>
+                            <li>Works on any machine</li>
+                            <li>Trash system for oops moments</li>
+                            <li>Remove from ACCID = standalone project</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="section">
+            <div class="feature-highlight"
+                style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%);">
+                <h3 style="color: var(--success);">🕰️ ACCID Time Machine</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; color: var(--dark);">
+                    <strong>Never Lose Work Again</strong> — Because "undo" is for amateurs. We've got snapshots.
+                </p>
+
+                <div class="grid-2">
+                    <div>
+                        <h4>System-Wide Safety Net</h4>
+                        <ul class="features-list">
+                            <li>📸 Snapshot everything before changes</li>
+                            <li>🔍 Smart comparisons across all files</li>
+                            <li>⏪ Surgical file-level restores</li>
+                            <li>↩️ Undo restored versions instantly</li>
+                            <li>⭐ Milestone protection (never auto-deleted)</li>
+                            <li>📄 Detailed diff reports</li>
+                            <li>✂️ Smart cleanup & pruning</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4>Project-Level Version Control</h4>
+                        <ul class="features-list">
+                            <li>Independent project tracking</li>
+                            <li>Restore specific files only</li>
+                            <li>No impact on other projects</li>
+                            <li>Complete change history</li>
+                        </ul>
+
+                        <h4 style="margin-top: 1.5rem;">Rock-Solid Encoding</h4>
+                        <p style="color: var(--text); font-size: 0.95rem; margin-bottom: 0.5rem;">
+                            No more broken restores!
+                        </p>
+                        <ul class="features-list">
+                            <li>✅ Perfect Python indentation</li>
+                            <li>✅ Clean HTML (no more class="..." nonsense)</li>
+                            <li>✅ Error-free JSON</li>
+                            <li>✅ UTF-8 done right, every time</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p style="margin-top: 2rem; font-style: italic; color: var(--text-light); text-align: center;">
+                    You're basically a time traveler now. Experiment fearlessly, break things, learn fast — then restore
+                    when needed. ⏰✨
+                </p>
+            </div>
+        </div>
+
+        <div
+            style="text-align: center; margin: 3rem 0 2rem 0; padding: 2rem; background: var(--light); border-radius: 8px;">
+            <p style="color: var(--text-light); font-size: 0.9rem;">
+                Time Machine functionality developed with assistance from Claude (Anthropic)<br>
+                Built with Flask, React, Vite, and an unreasonable amount of coffee ☕
+            </p>
+            <p style="margin-top: 1rem; font-weight: 600; color: var(--primary); font-size: 1.1rem;">
+                Go forth and build fearlessly! 🚀
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer Include -->
+    <div id="footer-mount" style="margin-top: 2rem;"></div>
+    <script>
+        (function () {
+            const ensureOnce = () => {
+                const m = document.getElementById('footer-mount');
+                if (!m || m.dataset.loaded) return;
+                fetch('/static/components/footer.html', { cache: 'no-cache' })
+                    .then(r => r.ok ? r.text() : '')
+                    .then(html => { if (!html) return; m.innerHTML = html; m.dataset.loaded = '1'; })
+                    .catch(() => { });
+            };
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOnce); else ensureOnce();
+        })();
+    </script>
+<!-- added a change -->
+    <script src="/static/js/quitACCID.js"></script>
+</body>
+
+</html>

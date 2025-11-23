@@ -1,0 +1,548 @@
+<h1 id="pyinstaller-for-macos-complete-guide">PyInstaller for macOS: Complete Guide</h1>
+<p><strong>How ACCID was built into a distributable Mac application</strong></p>
+<hr/>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol start="">
+<li><a href="#understanding-pyinstaller">Understanding PyInstaller</a></li>
+<li><a href="#path-resolution">Path Resolution with sys._MEIPASS</a></li>
+<li><a href="#building-mac-apps">Building Mac Applications</a></li>
+<li><a href="#code-signing">Apple Code Signing</a></li>
+<li><a href="#notarization">Notarization Process</a></li>
+<li><a href="#troubleshooting">Common Issues &amp; Solutions</a></li>
+</ol>
+<hr/>
+<h2 id="understanding-pyinstaller">Understanding PyInstaller {#understanding-pyinstaller}</h2>
+<h3 id="what-is-pyinstaller">What is PyInstaller?</h3>
+<p>PyInstaller converts Python applications into standalone executables that users can run without installing Python.</p>
+<h3 id="two-build-modes">Two Build Modes</h3>
+<p><strong>Onedir Mode</strong> (<code>--onedir</code>)</p>
+<pre><code class="language-javascript">
+    MyApp/
+├── MyApp (executable)
+└── _internal/
+    ├── Python runtime (~50MB)
+    └── All dependencies
+</code></pre>
+<ul>
+<li><strong>Pros:</strong> Faster startup, easier debugging</li>
+<li><strong>Cons:</strong> Multiple files, larger folder</li>
+<li><strong>Use when:</strong> Development, or when users need to see/modify resources</li>
+</ul>
+<p><strong>Onefile Mode</strong> (<code>--onefile</code>)</p>
+<pre><code class="language-javascript">MyApp (single 150MB executable)
+</code></pre>
+<ul>
+<li><strong>Pros:</strong> Single file, cleaner distribution</li>
+<li><strong>Cons:</strong> Slower first launch (unpacks to temp), harder to debug</li>
+<li><strong>Use when:</strong> Final distribution, you want simplicity</li>
+</ul>
+<h3 id="how-onefile-works">How Onefile Works</h3>
+<ol start="">
+<li>User runs executable</li>
+<li>PyInstaller unpacks to <code>/tmp/_MEIxxxxxx/</code></li>
+<li>Runs Python code from temp directory</li>
+<li>On exit, cleans up temp files</li>
+</ol>
+<p><strong>This is why path resolution is critical!</strong></p>
+<hr/>
+<h2 id="path-resolution-with-sysmeipass">Path Resolution with sys._MEIPASS {#path-resolution}</h2>
+<h3 id="the-problem">The Problem</h3>
+<p>Your code needs to find <code>templates/</code> and <code>static/</code> folders:</p>
+<pre><code class="language-python" lang="python"># ❌ WRONG - Breaks when frozen
+TEMPLATES = Path("templates")
+
+# ❌ WRONG - Points to user's cwd, not your app
+TEMPLATES = Path.cwd() / "templates"
+
+# ❌ WRONG - Points to script location (works for .py, breaks when frozen)
+TEMPLATES = Path(__file__).parent / "templates"
+</code></pre>
+<h3 id="the-solution-sysmeipass">The Solution: sys._MEIPASS</h3>
+<pre><code class="language-python" lang="python">import sys
+from pathlib import Path
+
+def get_code_root() -&gt; Path:
+    """Where app code lives (templates, static, executables)"""
+    if getattr(sys, 'frozen', False):
+        # Running as compiled executable
+        return Path(sys._MEIPASS)
+    else:
+        # Running as .py script
+        return Path(__file__).parent.resolve()
+
+# Now use it
+CODE_ROOT = get_code_root()
+TEMPLATES = CODE_ROOT / "templates"
+STATIC = CODE_ROOT / "static"
+</code></pre>
+<h3 id="why-this-works">Why This Works</h3>
+<ul>
+<li><strong>When running as .py:</strong> <code>__file__</code> gives script location</li>
+<li><strong>When frozen:</strong> <code>sys._MEIPASS</code> gives temp extraction directory</li>
+<li><strong>Universal:</strong> Works in development and production</li>
+</ul>
+<h3 id="common-mistakes">Common Mistakes</h3>
+<pre><code class="language-python" lang="python"># ❌ Only checks frozen, doesn't handle script mode
+if getattr(sys, 'frozen', False):
+    BASE = sys._MEIPASS
+# Missing else clause!
+
+# ❌ Uses cwd instead of _MEIPASS
+if getattr(sys, 'frozen', False):
+    BASE = Path.cwd()  # Wrong! User's working directory
+
+# ✅ CORRECT
+if getattr(sys, 'frozen', False):
+    BASE = Path(sys._MEIPASS)
+else:
+    BASE = Path(__file__).parent
+</code></pre>
+<hr/>
+<h2 id="building-mac-applications">Building Mac Applications {#building-mac-apps}</h2>
+<h3 id="directory-structure">Directory Structure</h3>
+<pre><code class="language-javascript">ACCID/
+├── app.py (with sys._MEIPASS fix)
+├── ACCID.spec (PyInstaller config)
+├── build_for_dmg.sh (build script)
+├── requirements.txt (must include pyinstaller&gt;=6.16.0)
+├── templates/
+├── static/
+└── AppIcon.icns (Mac icon)
+</code></pre>
+<h3 id="step-1-create-accidspec">Step 1: Create ACCID.spec</h3>
+<pre><code class="language-python" lang="python"># -*- mode: python ; coding: utf-8 -*-
+
+a = Analysis(
+    ['app.py'],
+    pathex=[],
+    binaries=[],
+    datas=[
+        ('templates', 'templates'),  # Bundle templates
+        ('static', 'static'),        # Bundle static files
+    ],
+    hiddenimports=[],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    noarchive=False,
+    optimize=0,
+)
+
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    a.binaries,  # Include in single file
+    a.datas,     # Include in single file
+    [],
+    name='ACCID',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,  # Compress with UPX
+    upx_exclude=[],
+    runtime_tmpdir=None,
+    console=False,  # CRITICAL: GUI app, not console
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+    icon='AppIcon.icns',  # Mac icon
+)
+</code></pre>
+<p><strong>Key settings:</strong></p>
+<ul>
+<li><code>console=False</code> → GUI app (required for double-click launch)</li>
+<li><code>a.binaries</code> and <code>a.datas</code> in EXE() → Creates onefile</li>
+<li><code>icon='AppIcon.icns'</code> → Sets app icon</li>
+</ul>
+<h3 id="step-2-create-build-script">Step 2: Create Build Script</h3>
+<pre><code class="language-shell" lang="shell">#!/bin/bash
+set -e
+
+echo "🍎 Building ACCID for Mac"
+
+# Clean old builds
+rm -rf dist/ build/ ACCID.app
+
+# Create fresh venv
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Build with PyInstaller
+pyinstaller ACCID.spec --clean --noconfirm
+
+# Verify executable exists
+if [ ! -f "dist/ACCID" ]; then
+    echo "❌ Build failed"
+    exit 1
+fi
+
+echo "✅ Build complete: dist/ACCID"
+</code></pre>
+<h3 id="step-3-create-app-bundle">Step 3: Create .app Bundle</h3>
+<p>macOS apps aren't just executables - they're folders with a specific structure:</p>
+<pre><code class="language-javascript">ACCID.app/
+└── Contents/
+    ├── MacOS/
+    │   ├── ACCID (launcher script)
+    │   └── ACCID_bin (actual executable)
+    ├── Resources/
+    │   └── AppIcon.icns
+    └── Info.plist
+</code></pre>
+<p><strong>Why the launcher script?</strong>
+macOS applies "quarantine" flags to downloaded apps. The launcher removes these flags on first run.</p>
+<pre><code class="language-shell" lang="shell"># Create .app structure
+mkdir -p ACCID.app/Contents/MacOS
+mkdir -p ACCID.app/Contents/Resources
+
+# Copy executable
+cp dist/ACCID ACCID.app/Contents/MacOS/ACCID_bin
+
+# Create launcher script
+cat &gt; ACCID.app/Contents/MacOS/ACCID &lt;&lt;'EOF'
+#!/bin/zsh
+set -euo pipefail
+
+DIR="$(cd -- "$(dirname -- "$0")" &amp;&amp; pwd)"
+APP_BUNDLE="$(cd -- "$DIR/../.." &amp;&amp; pwd)"
+
+# Remove quarantine flags on first run
+if /usr/bin/xattr -p com.apple.quarantine "$APP_BUNDLE" &gt;/dev/null 2&gt;&amp;1; then
+  /usr/bin/xattr -dr com.apple.quarantine "$APP_BUNDLE" "$DIR" || true
+  /usr/bin/osascript -e 'display dialog "Security flags cleared.\nPlease reopen the app."'
+  exit 0
+fi
+
+# Launch actual app
+"$DIR/ACCID_bin" "$@"
+EOF
+
+chmod +x ACCID.app/Contents/MacOS/ACCID
+
+# Copy icon
+cp AppIcon.icns ACCID.app/Contents/Resources/
+
+# Create Info.plist
+cat &gt; ACCID.app/Contents/Info.plist &lt;&lt; 'EOF'
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;
+&lt;plist version="1.0"&gt;
+&lt;dict&gt;
+    &lt;key&gt;CFBundleExecutable&lt;/key&gt;
+    &lt;string&gt;ACCID&lt;/string&gt;
+    &lt;key&gt;CFBundleName&lt;/key&gt;
+    &lt;string&gt;ACCID&lt;/string&gt;
+    &lt;key&gt;CFBundleIdentifier&lt;/key&gt;
+    &lt;string&gt;com.yourcompany.accid&lt;/string&gt;
+    &lt;key&gt;CFBundleVersion&lt;/key&gt;
+    &lt;string&gt;1.0.0&lt;/string&gt;
+    &lt;key&gt;CFBundleIconFile&lt;/key&gt;
+    &lt;string&gt;AppIcon.icns&lt;/string&gt;
+    &lt;key&gt;CFBundlePackageType&lt;/key&gt;
+    &lt;string&gt;APPL&lt;/string&gt;
+    &lt;key&gt;NSHighResolutionCapable&lt;/key&gt;
+    &lt;true/&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;
+EOF
+</code></pre>
+<h3 id="step-4-test">Step 4: Test</h3>
+<pre><code class="language-shell" lang="shell"># Test from terminal
+open ACCID.app
+
+# Or run directly
+./ACCID.app/Contents/MacOS/ACCID
+</code></pre>
+<p><strong>What to check:</strong></p>
+<ul>
+<li>App launches without errors</li>
+<li>Browser opens automatically</li>
+<li>Icon appears in dock</li>
+<li>Server starts on expected port</li>
+</ul>
+<hr/>
+<h2 id="apple-code-signing">Apple Code Signing {#code-signing}</h2>
+<h3 id="why-sign-your-app">Why Sign Your App?</h3>
+<p><strong>Without signing:</strong></p>
+<ul>
+<li>macOS blocks the app: "Cannot be opened because it is from an unidentified developer"</li>
+<li>Users must right-click → Open to bypass</li>
+<li>Looks unprofessional and scary</li>
+</ul>
+<p><strong>With signing:</strong></p>
+<ul>
+<li>macOS recognizes you as a verified developer</li>
+<li>App launches normally</li>
+<li>Users trust it's not malware</li>
+</ul>
+<h3 id="prerequisites">Prerequisites</h3>
+<ol start="">
+<li><p><strong>Apple Developer Account</strong> ($99/year)</p>
+<ul>
+<li>Sign up at developer.apple.com</li>
+</ul>
+</li>
+<li><p><strong>Developer ID Certificate</strong></p>
+<ul>
+<li>In Xcode: Preferences → Accounts → Manage Certificates</li>
+<li>Create "Developer ID Application" certificate</li>
+</ul>
+</li>
+<li><p><strong>Certificate installed in Keychain</strong></p>
+<pre><code class="language-shell" lang="shell"># Verify it's there
+security find-identity -v -p codesigning
+</code></pre>
+<p>Should show: <code>Developer ID Application: Your Name (TEAMID)</code></p>
+</li>
+</ol>
+<h3 id="signing-process">Signing Process</h3>
+<pre><code class="language-shell" lang="shell"># 1. Clean macOS metadata (causes signing errors)
+xattr -cr ACCID.app
+find ACCID.app -name ".DS_Store" -delete
+
+# 2. Sign the app
+codesign --deep --force \
+  --sign "Developer ID Application: Your Name (TEAMID)" \
+  --options runtime \
+  ACCID.app
+
+# 3. Verify signature
+codesign -vvv --deep --strict ACCID.app
+# Should say: "valid on disk" and "satisfies its Designated Requirement"
+
+# 4. Check if Gatekeeper will accept it
+spctl -a -vvv ACCID.app
+# Shows: "rejected (Unnotarized)" - Expected! Notarization comes next
+</code></pre>
+<h3 id="common-signing-errors">Common Signing Errors</h3>
+<p><strong>"resource fork, Finder information, or similar detritus not allowed"</strong></p>
+<pre><code class="language-shell" lang="shell"># Fix: Clean metadata
+xattr -cr ACCID.app
+find ACCID.app -name ".DS_Store" -delete
+</code></pre>
+<p><strong>"this identity cannot be used for signing code"</strong></p>
+<ul>
+<li>You're using wrong certificate type</li>
+<li>Need "Developer ID Application" not "Developer ID Installer"</li>
+</ul>
+<p><strong>"User interaction is not allowed"</strong></p>
+<ul>
+<li>Keychain locked</li>
+<li>Run: <code>security unlock-keychain</code></li>
+</ul>
+<hr/>
+<h2 id="notarization-process">Notarization Process {#notarization}</h2>
+<h3 id="what-is-notarization">What is Notarization?</h3>
+<p>Apple scans your app for malware in the cloud. After approval, macOS fully trusts your app on all Macs.</p>
+<p><strong>Without notarization:</strong></p>
+<ul>
+<li>App shows "Unnotarized" in spctl</li>
+<li>May be blocked on other Macs</li>
+<li>Requires manual security bypass</li>
+</ul>
+<p><strong>With notarization:</strong></p>
+<ul>
+<li>Shows "Notarized Developer ID"</li>
+<li>Launches normally everywhere</li>
+<li>Professional appearance</li>
+</ul>
+<h3 id="prerequisites-2">Prerequisites</h3>
+<ol start="">
+<li><p><strong>Signed app</strong> (completed previous step)</p>
+</li>
+<li><p><strong>App-specific password</strong></p>
+<ul>
+<li>Create at appleid.apple.com</li>
+<li>Security → App-Specific Passwords</li>
+<li>Generate new password</li>
+<li><strong>Save it!</strong> You'll need it for every notarization</li>
+</ul>
+</li>
+</ol>
+<h3 id="notarization-steps">Notarization Steps</h3>
+<pre><code class="language-shell" lang="shell"># 1. Create DMG from signed app
+hdiutil create -volname "ACCID" \
+  -srcfolder ACCID.app \
+  -ov -format UDZO \
+  ACCID.dmg
+
+# 2. Sign the DMG
+codesign --sign "Developer ID Application: Your Name (TEAMID)" \
+  ACCID.dmg
+
+# 3. Submit to Apple for notarization
+xcrun notarytool submit ACCID.dmg \
+  --apple-id your@email.com \
+  --team-id TEAMID \
+  --password xxxx-xxxx-xxxx-xxxx \
+  --wait
+
+# Takes 2-15 minutes
+# Output will show: "status: Accepted" or "status: Invalid"
+
+# 4. Staple the ticket to DMG
+xcrun stapler staple ACCID.dmg
+
+# 5. Verify notarization
+xcrun stapler validate ACCID.dmg
+# Should say: "The validate action worked!"
+
+# 6. Check the app inside DMG
+open ACCID.dmg
+spctl -a -vvv /Volumes/ACCID/ACCID.app
+# Should show: "accepted" and "source=Notarized Developer ID"
+</code></pre>
+<h3 id="if-notarization-fails">If Notarization Fails</h3>
+<pre><code class="language-shell" lang="shell"># Get detailed failure info
+xcrun notarytool log SUBMISSION_ID \
+  --apple-id your@email.com \
+  --team-id TEAMID \
+  --password xxxx-xxxx-xxxx-xxxx
+</code></pre>
+<p><strong>Common rejection reasons:</strong></p>
+<ul>
+<li>App not properly signed</li>
+<li>Using deprecated APIs</li>
+<li>Hardened runtime issues</li>
+<li>Missing entitlements</li>
+</ul>
+<hr/>
+<h2 id="common-issues--solutions">Common Issues &amp; Solutions {#troubleshooting}</h2>
+<h3 id="app-wont-launch-when-double-clicked">App Won't Launch When Double-Clicked</h3>
+<p><strong>Symptom:</strong> Terminal launch works, double-click does nothing</p>
+<p><strong>Cause:</strong> <code>console=True</code> in ACCID.spec</p>
+<p><strong>Fix:</strong></p>
+<pre><code class="language-python" lang="python"># In ACCID.spec
+exe = EXE(
+    ...
+    console=False,  # Change to False
+    ...
+)
+</code></pre>
+<h3 id="failed-to-load-python-shared-library">"Failed to load Python shared library"</h3>
+<p><strong>Symptom:</strong> Error about missing Python framework</p>
+<p><strong>Cause:</strong> Using onedir mode incorrectly, or paths wrong</p>
+<p><strong>Fix:</strong> Use onefile mode - put <code>a.binaries</code> and <code>a.datas</code> inside <code>EXE()</code></p>
+<h3 id="directory-static-does-not-exist">"Directory '/static' does not exist"</h3>
+<p><strong>Symptom:</strong> App crashes looking for templates or static files</p>
+<p><strong>Cause:</strong> Missing <code>sys._MEIPASS</code> path fix</p>
+<p><strong>Fix:</strong></p>
+<pre><code class="language-python" lang="python">def get_code_root() -&gt; Path:
+    if getattr(sys, 'frozen', False):
+        return Path(sys._MEIPASS)  # Critical!
+    else:
+        return Path(__file__).parent
+</code></pre>
+<h3 id="browser-doesnt-auto-open">Browser Doesn't Auto-Open</h3>
+<p><strong>Symptom:</strong> App starts but browser doesn't open</p>
+<p><strong>Cause:</strong> Need to explicitly open browser from launcher</p>
+<p><strong>Fix:</strong> Add to launcher script:</p>
+<pre><code class="language-shell" lang="shell">(sleep 3 &amp;&amp; /usr/bin/open "http://localhost:9847") &amp;
+"$DIR/ACCID_bin" "$@"
+</code></pre>
+<h3 id="app-size-is-huge-&gt;200mb">App Size is Huge (&gt;200MB)</h3>
+<p><strong>Normal!</strong> Includes:</p>
+<ul>
+<li>Python runtime (~50MB)</li>
+<li>All dependencies</li>
+<li>Your app code and resources</li>
+</ul>
+<p><strong>To reduce size:</strong></p>
+<ul>
+<li>Enable UPX compression: <code>upx=True</code></li>
+<li>Exclude unnecessary packages</li>
+<li>Use onefile mode (compressed)</li>
+</ul>
+<h3 id="cannot-verify-developer-on-other-macs">"Cannot verify developer" on Other Macs</h3>
+<p><strong>Cause:</strong> App not notarized</p>
+<p><strong>Fix:</strong> Complete notarization process (see above)</p>
+<h3 id="build-works-on-your-mac-fails-on-others">Build Works on Your Mac, Fails on Others</h3>
+<p><strong>Cause:</strong> Hardcoded paths or missing notarization</p>
+<p><strong>Checklist:</strong></p>
+<ul>
+<li><input type="checkbox"/><p>Using <code>sys._MEIPASS</code> for all paths</p>
+</li>
+<li><input type="checkbox"/><p>No absolute paths in code</p>
+</li>
+<li><input type="checkbox"/><p>App is signed</p>
+</li>
+<li><input type="checkbox"/><p>App is notarized</p>
+</li>
+<li><input type="checkbox"/><p>Tested on clean Mac</p>
+</li>
+</ul>
+<hr/>
+<h2 id="quick-reference-checklist">Quick Reference Checklist</h2>
+<h3 id="development">Development</h3>
+<ul>
+<li><input type="checkbox"/><p>app.py uses <code>sys._MEIPASS</code> for paths</p>
+</li>
+<li><input type="checkbox"/><p>requirements.txt includes <code>pyinstaller&gt;=6.16.0</code></p>
+</li>
+<li><input type="checkbox"/><p>ACCID.spec configured with <code>console=False</code></p>
+</li>
+<li><input type="checkbox"/><p>AppIcon.icns present</p>
+</li>
+</ul>
+<h3 id="building">Building</h3>
+<ul>
+<li><input type="checkbox"/><p><code>pyinstaller ACCID.spec --clean</code> succeeds</p>
+</li>
+<li><input type="checkbox"/><p>Executable in dist/ folder</p>
+</li>
+<li><input type="checkbox"/><p>.app bundle created with proper structure</p>
+</li>
+<li><input type="checkbox"/><p>Info.plist and icon added</p>
+</li>
+<li><input type="checkbox"/><p>Launcher script executable (<code>chmod +x</code>)</p>
+</li>
+</ul>
+<h3 id="testing">Testing</h3>
+<ul>
+<li><input type="checkbox"/><p>Launches from terminal</p>
+</li>
+<li><input type="checkbox"/><p>Double-click launch works</p>
+</li>
+<li><input type="checkbox"/><p>Browser auto-opens</p>
+</li>
+<li><input type="checkbox"/><p>Icon appears in dock</p>
+</li>
+<li><input type="checkbox"/><p>Works in /Applications folder</p>
+</li>
+</ul>
+<h3 id="distribution">Distribution</h3>
+<ul>
+<li><input type="checkbox"/><p>App signed with Developer ID</p>
+</li>
+<li><input type="checkbox"/><p>Signature verified</p>
+</li>
+<li><input type="checkbox"/><p>DMG created and signed</p>
+</li>
+<li><input type="checkbox"/><p>Submitted for notarization</p>
+</li>
+<li><input type="checkbox"/><p>Notarization accepted</p>
+</li>
+<li><input type="checkbox"/><p>Ticket stapled to DMG</p>
+</li>
+<li><input type="checkbox"/><p>Tested on another Mac</p>
+</li>
+</ul>
+<hr/>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://pyinstaller.org/">PyInstaller Documentation</a></li>
+<li><a href="https://developer.apple.com/">Apple Developer Program</a></li>
+<li><a href="https://developer.apple.com/support/code-signing/">Code Signing Guide</a></li>
+<li><a href="https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution">Notarization Guide</a></li>
+</ul>
+<hr/>
+<p><em>This guide documents the build process used for ACCID v1.0.0</em></p>

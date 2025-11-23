@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tutorial Blobber Test</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 4px; }
+        .test-section h3 { margin-top: 0; color: #333; }
+        .json-output { background: #f8f8f8; padding: 10px; border-radius: 4px; font-family: monospace; white-space: pre-wrap; max-height: 400px; overflow-y: auto; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin: 5px; }
+        button:hover { background: #0056b3; }
+        .status { padding: 10px; border-radius: 4px; margin: 10px 0; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Tutorial Blobber Test</h1>
+        
+        <div class="test-section">
+            <h3>Test Controls</h3>
+            <button onclick="runBlobber()">🚀 Run Blobber</button>
+            <button onclick="showLocalStorage()">📱 Show localStorage</button>
+            <button onclick="clearLocalStorage()">🗑️ Clear localStorage</button>
+            <button onclick="showSourceFiles()">📁 Show Source Files</button>
+        </div>
+
+        <div id="status"></div>
+
+        <div class="test-section">
+            <h3>Blobber Output</h3>
+            <div id="blobberOutput" class="json-output">Click "Run Blobber" to see output...</div>
+        </div>
+
+        <div class="test-section">
+            <h3>Positions Extracted</h3>
+            <div id="positionsOutput" class="json-output">Positions will appear here...</div>
+        </div>
+
+        <div class="test-section">
+            <h3>Nodes Extracted</h3>
+            <div id="nodesOutput" class="json-output">Nodes will appear here...</div>
+        </div>
+
+        <div class="test-section">
+            <h3>localStorage Contents</h3>
+            <div id="localStorageOutput" class="json-output">localStorage contents will appear here...</div>
+        </div>
+    </div>
+
+    <script src="tutorial_blobber.js"></script>
+    <script>
+        let blobber = null;
+
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="${type}">${message}</div>`;
+        }
+
+        async function runBlobber() {
+            showStatus('🎯 Starting blobber...', 'info');
+            
+            try {
+                blobber = new TutorialBlobber();
+                const result = await blobber.blob();
+                
+                if (result) {
+                    showStatus('✅ Blobber completed successfully!', 'success');
+                    
+                    // Show the full blob
+                    document.getElementById('blobberOutput').textContent = JSON.stringify(result, null, 2);
+                    
+                    // Show positions
+                    document.getElementById('positionsOutput').textContent = JSON.stringify(result.positions, null, 2);
+                    
+                    // Show nodes
+                    document.getElementById('nodesOutput').textContent = JSON.stringify(result.nodes, null, 2);
+                    
+                    // Update localStorage display
+                    showLocalStorage();
+                    
+                } else {
+                    showStatus('❌ Blobber failed', 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Error: ${error.message}`, 'error');
+                console.error('Blobber error:', error);
+            }
+        }
+
+        function showLocalStorage() {
+            try {
+                const tutorialData = localStorage.getItem('tutorialData');
+                if (tutorialData) {
+                    const parsed = JSON.parse(tutorialData);
+                    document.getElementById('localStorageOutput').textContent = JSON.stringify(parsed, null, 2);
+                    showStatus(`📱 localStorage contains ${Object.keys(parsed).length} top-level keys`, 'info');
+                } else {
+                    document.getElementById('localStorageOutput').textContent = 'No tutorial data in localStorage';
+                    showStatus('📱 No tutorial data found in localStorage', 'info');
+                }
+            } catch (error) {
+                showStatus(`❌ Error reading localStorage: ${error.message}`, 'error');
+            }
+        }
+
+        function clearLocalStorage() {
+            localStorage.removeItem('tutorialData');
+            document.getElementById('localStorageOutput').textContent = 'localStorage cleared';
+            showStatus('🗑️ localStorage cleared', 'info');
+        }
+
+        async function showSourceFiles() {
+            showStatus('📁 Loading source files...', 'info');
+            
+            try {
+                const [blotterResponse, dropperResponse, galleryResponse] = await Promise.all([
+                    fetch('/accid_blotter.json'),
+                    fetch('/accid_dropper.json'), 
+                    fetch('/gallery-data.json')
+                ]);
+
+                const blotter = await blotterResponse.json();
+                const dropper = await dropperResponse.json();
+                const gallery = await galleryResponse.json();
+
+                const sourceInfo = {
+                    blotter: {
+                        keys: Object.keys(blotter).length,
+                        project_name: blotter.project_name,
+                        project_type: blotter.project_type
+                    },
+                    dropper: {
+                        keys: Object.keys(dropper).length,
+                        tutorial_enabled: dropper.tutorial_enabled,
+                        tutorial_node_types: dropper.tutorial_node_types
+                    },
+                    gallery: {
+                        trip_title: gallery.trip?.title,
+                        photos_count: gallery.photos?.length || 0,
+                        sub_points_count: gallery.trip?.['sub-points']?.length || 0
+                    }
+                };
+
+                document.getElementById('blobberOutput').textContent = JSON.stringify(sourceInfo, null, 2);
+                showStatus('✅ Source files loaded successfully', 'success');
+
+            } catch (error) {
+                showStatus(`❌ Error loading source files: ${error.message}`, 'error');
+            }
+        }
+
+        // Auto-show localStorage on page load
+        window.addEventListener('load', () => {
+            showLocalStorage();
+        });
+    </script>
+</body>
+</html>

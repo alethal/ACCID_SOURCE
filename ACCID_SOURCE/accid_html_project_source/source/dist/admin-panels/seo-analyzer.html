@@ -1,0 +1,252 @@
+<!-- ACCID Admin Panel: SEO Keyword Analyzer -->
+<div id="seo-analyzer-panel" style="margin: 2rem 0; position: relative;"></div>
+<script id="seo-analyzer-script">
+(function(){
+    const panel = document.getElementById('seo-analyzer-panel');
+    const self = document.getElementById('seo-analyzer-script');
+    if (!panel) return;
+
+    const projectName = window.location.hostname.split('.')[0];
+
+    // Keep track of listeners for cleanup
+    const disposers = [];
+    const on = (el, type, handler, opts) => {
+        el.addEventListener(type, handler, opts);
+        disposers.push(() => el.removeEventListener(type, handler, opts));
+    };
+
+    const destroy = () => {
+        disposers.forEach(fn => fn());
+        if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
+        if (self && self.parentNode) self.parentNode.removeChild(self);
+    };
+
+    function getMetaContent(name) {
+        const meta = document.querySelector(`meta[name="${name}"], meta[property="${name}"]`);
+        return meta ? meta.getAttribute('content') : '';
+    }
+
+    function getBreakpointValue(varName) {
+        const style = document.getElementById('accid-responsive-vars');
+        if (!style) return '';
+        const match = style.textContent.match(new RegExp(`${varName}:\\s*([^;]+)`));
+        return match ? match[1].trim() : '';
+    }
+
+    async function loadPanel() {
+        try {
+            // Read current meta tags from the page
+            const title = document.title || '';
+            const description = getMetaContent('description');
+            const keywords = getMetaContent('keywords');
+            const author = getMetaContent('author');
+            const ogTitle = getMetaContent('og:title');
+            const ogDesc = getMetaContent('og:description');
+            const ogImage = getMetaContent('og:image');
+            const twitterCard = getMetaContent('twitter:card');
+
+            // Read breakpoint values
+            const mobileMax = getBreakpointValue('--mobile-max');
+            const tabletMin = getBreakpointValue('--tablet-min');
+            const tabletMax = getBreakpointValue('--tablet-max');
+            const desktopMin = getBreakpointValue('--desktop-min');
+            const maxWidth = getBreakpointValue('--content-max-width');
+
+            // Get SEO analysis
+            const response = await fetch(`/api/project/${projectName}/seo-analysis`);
+            const data = await response.json();
+
+            const scoreColor = data.seo_score >= 70 ? '#28a745' : data.seo_score >= 40 ? '#ffc107' : '#dc3545';
+
+            let html = `
+                <button type="button" data-accid-dismiss
+                    style="border: 1px inset #FFF; color: #FFFFFF; padding: 4px 8px; border-radius: 8px; position: absolute; background: #ff0066cc; right: -10px; top: -10px; cursor: pointer; z-index: 10;">
+                    Remove this panel ✕
+                </button>
+                <div style="background: #f8f9fa; border-radius: 12px; padding: 2rem; border: 2px solid #dee2e6;">
+                    <h2 style="margin: 0 0 1rem 0;">🔍 SEO & Meta Manager</h2>
+
+                    <!-- SEO Score -->
+                    <div style="background: white; border-radius: 8px; padding: 1.5rem; text-align: center; margin-bottom: 1.5rem;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">${data.seo_score >= 70 ? '✅' : data.seo_score >= 40 ? '⚠️' : '❌'}</div>
+                        <h3 style="margin: 0 0 0.5rem 0; color: ${scoreColor};">SEO Score: ${data.seo_score}/100</h3>
+                        <p style="margin: 0; color: #6c757d;">${data.files_scanned} files scanned</p>
+                    </div>
+
+                    <!-- Meta Tags Section -->
+                    <div style="background: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem;">
+                        <h3 style="margin: 0 0 1rem 0;">📝 SEO Meta Tags</h3>
+
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Title:</label>
+                            <input type="text" id="meta-title" value="${title}" style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 4px;">
+                        </div>
+
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Description:</label>
+                            <textarea id="meta-description" rows="2" style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 4px;">${description}</textarea>
+                        </div>
+
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Keywords (comma separated):</label>
+                            <input type="text" id="meta-keywords" value="${keywords}" style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 4px;">
+                        </div>
+
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Author:</label>
+                            <input type="text" id="meta-author" value="${author}" style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 4px;">
+                        </div>
+
+                        <button onclick="updateMetaTags()" style="padding: 0.75rem 1.5rem; background: #0066ff; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                            💾 Update SEO Meta Tags
+                        </button>
+                    </div>
+
+                    <!-- Social Media Tags -->
+                    <div style="background: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem;">
+                        <h3 style="margin: 0 0 1rem 0;">📱 Social Media Tags</h3>
+
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Open Graph Title:</label>
+                            <input type="text" id="og-title" value="${ogTitle}" style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 4px;">
+                        </div>
+
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Open Graph Description:</label>
+                            <textarea id="og-description" rows="2" style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 4px;">${ogDesc}</textarea>
+                        </div>
+
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Open Graph Image URL:</label>
+                            <input type="text" id="og-image" value="${ogImage}" placeholder="/images/og-image.jpg" style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 4px;">
+                        </div>
+
+                        <button onclick="updateSocialTags()" style="padding: 0.75rem 1.5rem; background: #0066ff; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                            💾 Update Social Media Tags
+                        </button>
+                    </div>
+
+                    <!-- Responsive Breakpoints -->
+                    <div style="background: white; border-radius: 8px; padding: 1.5rem;">
+                        <h3 style="margin: 0 0 1rem 0;">📐 Responsive Breakpoints</h3>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                            <div>
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Mobile Max:</label>
+                                <input type="text" id="bp-mobile" value="${mobileMax}" placeholder="767px" style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 4px;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Tablet Min:</label>
+                                <input type="text" id="bp-tablet-min" value="${tabletMin}" placeholder="768px" style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 4px;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Tablet Max:</label>
+                                <input type="text" id="bp-tablet-max" value="${tabletMax}" placeholder="1023px" style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 4px;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Desktop Min:</label>
+                                <input type="text" id="bp-desktop" value="${desktopMin}" placeholder="1024px" style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 4px;">
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Max Content Width:</label>
+                            <input type="text" id="bp-max-width" value="${maxWidth}" placeholder="1200px" style="width: 100%; padding: 0.5rem; border: 1px solid #dee2e6; border-radius: 4px;">
+                        </div>
+
+                        <button onclick="updateBreakpoints()" style="padding: 0.75rem 1.5rem; background: #0066ff; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                            💾 Update Breakpoints
+                        </button>
+
+                        <div style="margin-top: 1rem; padding: 1rem; background: #e3f2fd; border-radius: 4px; font-size: 0.85rem;">
+                            <strong>How to use:</strong> In your CSS, use <code>@media (max-width: var(--mobile-max)) { }</code>
+                        </div>
+                    </div>
+                </div>
+            `;
+            panel.innerHTML = html;
+
+            // Bind dismiss button
+            const btn = panel.querySelector('[data-accid-dismiss]');
+            if (btn) on(btn, 'click', (e) => { e.stopPropagation(); destroy(); });
+
+            // Make update functions available globally (within this IIFE scope)
+            window.updateMetaTags = async function() {
+                const updates = {
+                    title: document.getElementById('meta-title').value,
+                    description: document.getElementById('meta-description').value,
+                    keywords: document.getElementById('meta-keywords').value,
+                    author: document.getElementById('meta-author').value
+                };
+
+                const resp = await fetch(`/api/project/${projectName}/update-meta-tags`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(updates)
+                });
+
+                if (resp.ok) {
+                    alert('✅ SEO meta tags updated!');
+                    location.reload();
+                } else {
+                    alert('❌ Failed to update meta tags');
+                }
+            };
+
+            window.updateSocialTags = async function() {
+                const updates = {
+                    og_title: document.getElementById('og-title').value,
+                    og_description: document.getElementById('og-description').value,
+                    og_image: document.getElementById('og-image').value
+                };
+
+                const resp = await fetch(`/api/project/${projectName}/update-social-tags`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(updates)
+                });
+
+                if (resp.ok) {
+                    alert('✅ Social media tags updated!');
+                    location.reload();
+                } else {
+                    alert('❌ Failed to update social tags');
+                }
+            };
+
+            window.updateBreakpoints = async function() {
+                const updates = {
+                    mobile_max: document.getElementById('bp-mobile').value,
+                    tablet_min: document.getElementById('bp-tablet-min').value,
+                    tablet_max: document.getElementById('bp-tablet-max').value,
+                    desktop_min: document.getElementById('bp-desktop').value,
+                    max_width: document.getElementById('bp-max-width').value
+                };
+
+                const resp = await fetch(`/api/project/${projectName}/update-breakpoints`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(updates)
+                });
+
+                if (resp.ok) {
+                    alert('✅ Responsive breakpoints updated!');
+                    location.reload();
+                } else {
+                    alert('❌ Failed to update breakpoints');
+                }
+            };
+
+        } catch (e) {
+            panel.innerHTML = '<div style="padding: 2rem; background: #f8d7da; border-radius: 8px;">Error loading SEO panel</div>';
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadPanel);
+    } else {
+        loadPanel();
+    }
+})();
+</script>
+<!-- END ACCID Admin Panel: SEO Keyword Analyzer -->

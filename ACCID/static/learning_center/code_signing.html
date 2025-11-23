@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D Learning Center | Welcome to HELL!!!!</title>
+    <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+    <link rel="stylesheet" href="/static/css/prism.css">
+    <script src="/static/js/prism.js"></script>
+
+    <link rel="stylesheet" href="/static/css/learning_center.css">
+
+</head>
+
+<body id="learningPage" style="margin: 0; padding: 0;">
+    <!-- Header Include -->
+    <div id="header-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+        (function () {
+            const ensureOnce = () => {
+                const mount = document.getElementById('header-mount');
+                if (!mount || mount.dataset.loaded) return;
+                fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+                    .then(r => r.ok ? r.text() : '')
+                    .then(html => {
+                        if (!html) return;
+                        mount.innerHTML = html;
+                        mount.dataset.loaded = '1';
+                        if (!document.getElementById('accid-header-css')) {
+                            const link = document.createElement('link');
+                            link.id = 'accid-header-css';
+                            link.rel = 'stylesheet';
+                            link.href = '/static/components/header_logo_nav.css';
+                            document.head.appendChild(link);
+                        }
+                    })
+                    .catch(() => { });
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', ensureOnce);
+            } else {
+                ensureOnce();
+            }
+        })();
+    </script>
+
+
+
+    <div class="container">
+
+        <!-- Navigation -->
+        <!-- Learn Nav Include -->
+        <div id="learning-nav-mount" style="margin-top: 0rem;"></div>
+        <script>
+            (function () {
+                const ensureOnce = () => {
+                    const m = document.getElementById('learning-nav-mount');
+                    if (!m || m.dataset.loaded) return;
+                    fetch('/static/components/learning_center_nav.html', { cache: 'no-cache' })
+                        .then(r => r.ok ? r.text() : '')
+                        .then(html => { if (!html) return; m.innerHTML = html; m.dataset.loaded = '1'; })
+                        .catch(() => { });
+                };
+                if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOnce); else ensureOnce();
+            })();
+        </script>
+
+
+
+        <!-- Overview Section -->
+        <div class="learning-content active" id="overview">
+    <h1 id='pyinstaller-for-macos-complete-guide'>Code Signing</h1>
+<h2 id='table-of-contents'>Table of Contents</h2>
+<ol start='' >
+<li><a href='#code-signing'>Apple Code Signing</a></li>
+<li><a href='#notarization'>Notarization Process</a></li>
+
+
+</ol>
+
+<h2 id='apple-code-signing'>Apple Code Signing {#code-signing}</h2>
+<h3 id='why-sign-your-app'>Why Sign Your App?</h3>
+<p><strong>Without signing:</strong></p>
+<ul>
+<li>macOS blocks the app: &quot;Cannot be opened because it is from an unidentified developer&quot;</li>
+<li>Users must right-click → Open to bypass</li>
+<li>Looks unprofessional and scary</li>
+
+</ul>
+<p><strong>With signing:</strong></p>
+<ul>
+<li>macOS recognizes you as a verified developer</li>
+<li>App launches normally</li>
+<li>Users trust it&#39;s not malware</li>
+
+</ul>
+<h3 id='prerequisites'>Prerequisites</h3>
+<ol start='' >
+<li><p><strong>Apple Developer Account</strong> ($99/year)</p>
+<ul>
+<li>Sign up at developer.apple.com</li>
+
+</ul>
+</li>
+<li><p><strong>Developer ID Certificate</strong></p>
+<ul>
+<li>In Xcode: Preferences → Accounts → Manage Certificates</li>
+<li>Create &quot;Developer ID Application&quot; certificate</li>
+
+</ul>
+</li>
+<li><p><strong>Certificate installed in Keychain</strong></p>
+<pre><code class='language-shell' lang='shell'># Verify it&#39;s there
+security find-identity -v -p codesigning
+</code></pre>
+<p>Should show: <code>Developer ID Application: Your Name (TEAMID)</code></p>
+</li>
+
+</ol>
+<h3 id='signing-process'>Signing Process</h3>
+<pre><code class='language-shell' lang='shell'># 1. Clean macOS metadata (causes signing errors)
+xattr -cr ACCID.app
+find ACCID.app -name &quot;.DS_Store&quot; -delete
+
+# 2. Sign the app
+codesign --deep --force \
+  --sign &quot;Developer ID Application: Your Name (TEAMID)&quot; \
+  --options runtime \
+  ACCID.app
+
+# 3. Verify signature
+codesign -vvv --deep --strict ACCID.app
+# Should say: &quot;valid on disk&quot; and &quot;satisfies its Designated Requirement&quot;
+
+# 4. Check if Gatekeeper will accept it
+spctl -a -vvv ACCID.app
+# Shows: &quot;rejected (Unnotarized)&quot; - Expected! Notarization comes next
+</code></pre>
+<h3 id='common-signing-errors'>Common Signing Errors</h3>
+<p><strong>&quot;resource fork, Finder information, or similar detritus not allowed&quot;</strong></p>
+<pre><code class='language-shell' lang='shell'># Fix: Clean metadata
+xattr -cr ACCID.app
+find ACCID.app -name &quot;.DS_Store&quot; -delete
+</code></pre>
+<p><strong>&quot;this identity cannot be used for signing code&quot;</strong></p>
+<ul>
+<li>You&#39;re using wrong certificate type</li>
+<li>Need &quot;Developer ID Application&quot; not &quot;Developer ID Installer&quot;</li>
+
+</ul>
+<p><strong>&quot;User interaction is not allowed&quot;</strong></p>
+<ul>
+<li>Keychain locked</li>
+<li>Run: <code>security unlock-keychain</code></li>
+
+</ul>
+<hr />
+<h2 id='notarization-process'>Notarization Process {#notarization}</h2>
+<h3 id='what-is-notarization'>What is Notarization?</h3>
+<p>Apple scans your app for malware in the cloud. After approval, macOS fully trusts your app on all Macs.</p>
+<p><strong>Without notarization:</strong></p>
+<ul>
+<li>App shows &quot;Unnotarized&quot; in spctl</li>
+<li>May be blocked on other Macs</li>
+<li>Requires manual security bypass</li>
+
+</ul>
+<p><strong>With notarization:</strong></p>
+<ul>
+<li>Shows &quot;Notarized Developer ID&quot;</li>
+<li>Launches normally everywhere</li>
+<li>Professional appearance</li>
+
+</ul>
+<h3 id='prerequisites-2'>Prerequisites</h3>
+<ol start='' >
+<li><p><strong>Signed app</strong> (completed previous step)</p>
+</li>
+<li><p><strong>App-specific password</strong></p>
+<ul>
+<li>Create at appleid.apple.com</li>
+<li>Security → App-Specific Passwords</li>
+<li>Generate new password</li>
+<li><strong>Save it!</strong> You&#39;ll need it for every notarization</li>
+
+</ul>
+</li>
+
+</ol>
+<h3 id='notarization-steps'>Notarization Steps</h3>
+<pre><code class='language-shell' lang='shell'># 1. Create DMG from signed app
+hdiutil create -volname &quot;ACCID&quot; \
+  -srcfolder ACCID.app \
+  -ov -format UDZO \
+  ACCID.dmg
+
+# 2. Sign the DMG
+codesign --sign &quot;Developer ID Application: Your Name (TEAMID)&quot; \
+  ACCID.dmg
+
+# 3. Submit to Apple for notarization
+xcrun notarytool submit ACCID.dmg \
+  --apple-id your@email.com \
+  --team-id TEAMID \
+  --password xxxx-xxxx-xxxx-xxxx \
+  --wait
+
+# Takes 2-15 minutes
+# Output will show: &quot;status: Accepted&quot; or &quot;status: Invalid&quot;
+
+# 4. Staple the ticket to DMG
+xcrun stapler staple ACCID.dmg
+
+# 5. Verify notarization
+xcrun stapler validate ACCID.dmg
+# Should say: &quot;The validate action worked!&quot;
+
+# 6. Check the app inside DMG
+open ACCID.dmg
+spctl -a -vvv /Volumes/ACCID/ACCID.app
+# Should show: &quot;accepted&quot; and &quot;source=Notarized Developer ID&quot;
+</code></pre>
+<h3 id='if-notarization-fails'>If Notarization Fails</h3>
+<pre><code class='language-shell' lang='shell'># Get detailed failure info
+xcrun notarytool log SUBMISSION_ID \
+  --apple-id your@email.com \
+  --team-id TEAMID \
+  --password xxxx-xxxx-xxxx-xxxx
+</code></pre>
+<p><strong>Common rejection reasons:</strong></p>
+<ul>
+<li>App not properly signed</li>
+<li>Using deprecated APIs</li>
+<li>Hardened runtime issues</li>
+<li>Missing entitlements</li>
+
+</ul>
+
+<hr />
+<h2 id='polish--safety-tweaks'>Polish / Safety Tweaks</h2>
+<ol>
+    <li>
+        <p><strong>Also staple the app itself (optional but recommended)</strong></p>
+        <p>This makes the app resilient if it ever leaves the DMG (AirDrop, re-zip, copied by a helper tool, etc.).</p>
+    </li>
+
+</ol>
+<p>&nbsp;</p>
+<pre><code class="language-javascript">s# submit the APP (zip the .app for submission)
+ditto -c -k --keepParent ACCID.app ACCID.zip
+xcrun notarytool submit ACCID.zip --keychain-profile AC_NOTARY --wait
+xcrun stapler staple ACCID.app
+xcrun stapler validate ACCID.app
+</code></pre>
+<ol>
+    <li>
+        <p><strong>Add a timestamp when signing</strong></p>
+        <p>You’re already using hardened runtime; add --timestamp so the signature remains valid long-term:</p>
+    </li>
+
+</ol>
+<p>&nbsp;</p>
+<pre><code class="language-javascript">scodesign --deep --force --options runtime --timestamp \
+  --sign &quot;Developer ID Application: Shawn Palmer (2SN54V9RU9)&quot; ACCID.app
+</code></pre>
+<ol>
+    <li>
+        <p><strong>Verify after copying to /Applications</strong></p>
+        <p>Users should drag out of the DMG before first run (avoids translocation weirdness). Quick sanity check:</p>
+    </li>
+
+</ol>
+<p>&nbsp;</p>
+<pre><code class="language-javascript">spctl --assess --type execute -vv /Applications/ACCID.app
+codesign --verify --deep --strict -v=2 /Applications/ACCID.app
+</code></pre>
+<ol>
+    <li>
+        <p><strong>Don’t run</strong> <strong>xattr -cr</strong> <strong>after signing</strong></p>
+        <p>You used it <em>before</em> signing (good). Running it after would strip attrs and invalidate signatures.</p>
+    </li>
+    <li>
+        <p><strong>Keep “no changes after signing” discipline</strong></p>
+        <p>Sign → notarize → staple → <strong>don’t touch</strong> the bundle you ship. Repackaging or editing anything
+            inside requires a re-sign + re-notarize.</p>
+    </li>
+
+</ol>
+<p>If you’re always distributing the <strong>stapled DMG</strong>, you’re effectively done. Stapling the app too just
+    future-proofs it if someone bypasses the DMG.</p>
+<hr/>
+<p><em>This guide documents the build process used for ACCID v1.0.0</em></p>
+</div>
+</div><!-- container -->
+
+<!-- Footer Include -->
+<div id="footer-mount" style="margin-top: 2rem;"></div>
+<script>
+    (function () {
+        const ensureOnce = () => {
+            const m = document.getElementById('footer-mount');
+            if (!m || m.dataset.loaded) return;
+            fetch('/static/components/footer.html', { cache: 'no-cache' })
+                .then(r => r.ok ? r.text() : '')
+                .then(html => { if (!html) return; m.innerHTML = html; m.dataset.loaded = '1'; })
+                .catch(() => { });
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOnce); else ensureOnce();
+    })();
+</script>
+
+<script src="/static/js/quitACCID.js"></script>
+</body>
+
+</html>

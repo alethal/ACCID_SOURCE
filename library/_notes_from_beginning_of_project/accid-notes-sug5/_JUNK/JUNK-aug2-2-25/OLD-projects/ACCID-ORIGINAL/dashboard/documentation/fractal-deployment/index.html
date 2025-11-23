@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D. Deployment Fractal</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .stage-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .fractal-container {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .deployment-log {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            max-width: 200px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .fractal-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .branch {
+            stroke: #00ff88;
+            stroke-width: 2;
+            fill: none;
+            opacity: 0;
+            animation: growBranch 0.5s ease-out forwards;
+        }
+
+        .leaf {
+            fill: #00ff88;
+            opacity: 0;
+            animation: bloomLeaf 0.3s ease-out forwards;
+        }
+
+        .stage-1 { stroke: #ff6b6b; fill: #ff6b6b; }
+        .stage-2 { stroke: #4ecdc4; fill: #4ecdc4; }
+        .stage-3 { stroke: #45b7d1; fill: #45b7d1; }
+        .stage-4 { stroke: #96ceb4; fill: #96ceb4; }
+        .stage-5 { stroke: #ffeaa7; fill: #ffeaa7; }
+
+        @keyframes growBranch {
+            from { 
+                stroke-dasharray: 1000;
+                stroke-dashoffset: 1000;
+                opacity: 1;
+            }
+            to { 
+                stroke-dasharray: 1000;
+                stroke-dashoffset: 0;
+                opacity: 1;
+            }
+        }
+
+        @keyframes bloomLeaf {
+            from { 
+                opacity: 0;
+                transform: scale(0);
+            }
+            to { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #00ff88;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: rgba(0, 255, 136, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .stage-indicator {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin: 0 5px;
+            background: #333;
+            transition: all 0.3s ease;
+        }
+
+        .stage-indicator.active {
+            background: #00ff88;
+            box-shadow: 0 0 15px #00ff88;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌿 A.C.C.I.D. Deployment Fractal</h1>
+        <p>Watch the fractal grow as it passes through each deployment stage!</p>
+        
+        <div class="stage-info">
+            <strong>Current Stage:</strong> <span id="currentStage">Local Development</span><br>
+            <strong>Deployment:</strong> <span id="deploymentInfo">localhost.run tunnel</span><br>
+            <strong>Branches:</strong> <span id="branchCount">1</span> | 
+            <strong>Leaves:</strong> <span id="leafCount">0</span>
+        </div>
+
+        <div class="stage-indicators">
+            <span class="stage-indicator active" title="Local Dev"></span>
+            <span class="stage-indicator" title="Staging"></span>
+            <span class="stage-indicator" title="Pre-Production"></span>
+            <span class="stage-indicator" title="Production"></span>
+            <span class="stage-indicator" title="Live"></span>
+        </div>
+    </div>
+
+    <div class="fractal-container">
+        <svg class="fractal-svg" viewBox="0 0 800 600">
+            <!-- Fractal will be drawn here -->
+        </svg>
+        
+        <div class="deployment-log">
+            <div><strong>📋 Deployment Log:</strong></div>
+            <div id="logEntries">
+                <div>✅ Local build complete</div>
+                <div>🔄 Waiting for next stage...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="simulateStaging()">🚀 Deploy to Staging</button>
+        <button onclick="simulatePreProd()">🧪 Deploy to Pre-Prod</button>
+        <button onclick="simulateProduction()">🏆 Deploy to Production</button>
+        <button onclick="simulateLive()">🌍 Go Live</button>
+        <button onclick="resetFractal()">🔄 Reset</button>
+    </div>
+
+    <script>
+        // Fractal configuration
+        let currentStage = 1;
+        let branchCount = 1;
+        let leafCount = 0;
+        
+        const stages = [
+            { name: "Local Development", info: "M2 Mac Mini (localhost.run)", color: "#ff6b6b" },
+            { name: "Staging", info: "MacBook Pro (afraid.org)", color: "#4ecdc4" },
+            { name: "Pre-Production", info: "Validation & Testing", color: "#45b7d1" },
+            { name: "Production", info: "ferociousbutterfly.com VPS", color: "#96ceb4" },
+            { name: "Live", info: "Full A.C.C.I.D. Deployment", color: "#ffeaa7" }
+        ];
+
+        function updateUI() {
+            document.getElementById('currentStage').textContent = stages[currentStage - 1].name;
+            document.getElementById('deploymentInfo').textContent = stages[currentStage - 1].info;
+            document.getElementById('branchCount').textContent = branchCount;
+            document.getElementById('leafCount').textContent = leafCount;
+            
+            // Update stage indicators
+            const indicators = document.querySelectorAll('.stage-indicator');
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index < currentStage);
+            });
+        }
+
+        function addLogEntry(message) {
+            const logEntries = document.getElementById('logEntries');
+            const entry = document.createElement('div');
+            entry.textContent = message;
+            logEntries.appendChild(entry);
+            logEntries.scrollTop = logEntries.scrollHeight;
+        }
+
+        function drawFractalBranch(svg, startX, startY, angle, length, depth, stageClass) {
+            if (depth <= 0 || length < 5) return;
+
+            const endX = startX + Math.cos(angle) * length;
+            const endY = startY + Math.sin(angle) * length;
+
+            // Create branch line
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', startX);
+            line.setAttribute('y1', startY);
+            line.setAttribute('x2', endX);
+            line.setAttribute('y2', endY);
+            line.setAttribute('class', `branch ${stageClass}`);
+            line.style.animationDelay = `${(5 - depth) * 0.1}s`;
+            svg.appendChild(line);
+
+            // Add leaf at the end of branch
+            if (depth <= 2) {
+                const leaf = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                leaf.setAttribute('cx', endX);
+                leaf.setAttribute('cy', endY);
+                leaf.setAttribute('r', Math.max(2, depth * 2));
+                leaf.setAttribute('class', `leaf ${stageClass}`);
+                leaf.style.animationDelay = `${(5 - depth) * 0.1 + 0.5}s`;
+                svg.appendChild(leaf);
+                leafCount++;
+            }
+
+            // Recursive branches
+            if (depth > 1) {
+                setTimeout(() => {
+                    drawFractalBranch(svg, endX, endY, angle - 0.5, length * 0.7, depth - 1, stageClass);
+                    drawFractalBranch(svg, endX, endY, angle + 0.5, length * 0.7, depth - 1, stageClass);
+                    branchCount += 2;
+                    updateUI();
+                }, (5 - depth) * 100);
+            }
+        }
+
+        function growFractal(stage) {
+            const svg = document.querySelector('.fractal-svg');
+            const stageClass = `stage-${stage}`;
+            const baseAngle = -Math.PI / 2; // Start pointing up
+            const baseLength = 80;
+            const startX = 400;
+            const startY = 550;
+            
+            // Add more complexity with each stage
+            drawFractalBranch(svg, startX, startY, baseAngle, baseLength, stage + 1, stageClass);
+        }
+
+        function simulateStaging() {
+            if (currentStage >= 2) return;
+            currentStage = 2;
+            addLogEntry("🚀 Deploying to staging...");
+            addLogEntry("✅ Staging deployment complete");
+            growFractal(2);
+            updateUI();
+        }
+
+        function simulatePreProd() {
+            if (currentStage >= 3) return;
+            currentStage = 3;
+            addLogEntry("🧪 Running pre-production tests...");
+            addLogEntry("✅ Pre-prod validation passed");
+            growFractal(3);
+            updateUI();
+        }
+
+        function simulateProduction() {
+            if (currentStage >= 4) return;
+            currentStage = 4;
+            addLogEntry("🏆 Deploying to production...");
+            addLogEntry("✅ Production deployment successful");
+            growFractal(4);
+            updateUI();
+        }
+
+        function simulateLive() {
+            if (currentStage >= 5) return;
+            currentStage = 5;
+            addLogEntry("🌍 Going live...");
+            addLogEntry("🎉 A.C.C.I.D. deployment complete!");
+            growFractal(5);
+            updateUI();
+        }
+
+        function resetFractal() {
+            currentStage = 1;
+            branchCount = 1;
+            leafCount = 0;
+            
+            const svg = document.querySelector('.fractal-svg');
+            svg.innerHTML = '';
+            
+            const logEntries = document.getElementById('logEntries');
+            logEntries.innerHTML = `
+                <div>✅ Local build complete</div>
+                <div>🔄 Waiting for next stage...</div>
+            `;
+            
+            updateUI();
+            
+            // Draw initial branch
+            setTimeout(() => {
+                growFractal(1);
+            }, 100);
+        }
+
+        // Initialize
+        updateUI();
+        setTimeout(() => {
+            growFractal(1);
+        }, 500);
+
+        // Auto-detect deployment stage from URL or environment
+        function detectDeploymentStage() {
+            const hostname = window.location.hostname;
+            
+            if (hostname.includes('localhost.run')) {
+                addLogEntry("🌐 Detected: localhost.run tunnel");
+                addLogEntry("📍 Environment: Development");
+            } else if (hostname.includes('shawns-machine.com')) {
+                addLogEntry("🖥️ Detected: staging server");
+                addLogEntry("📍 Environment: Staging");
+                simulateStaging();
+            } else if (hostname.includes('ferociousbutterfly.com')) {
+                addLogEntry("🏆 Detected: production server");
+                addLogEntry("📍 Environment: Production");
+                simulateStaging();
+                setTimeout(simulatePreProd, 1000);
+                setTimeout(simulateProduction, 2000);
+                setTimeout(simulateLive, 3000);
+            }
+        }
+
+        // Run detection after page loads
+        setTimeout(detectDeploymentStage, 1000);
+    </script>
+</body>
+</html>

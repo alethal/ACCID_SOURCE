@@ -1,0 +1,36 @@
+{
+  "screenshot": {
+    "id": "code-screenshot-1",
+    "title": "Login Form Component",
+    "image_url": "placeholder/login-form-screenshot.png",
+    "width": 800,
+    "height": 600,
+    "description": "React login form with validation"
+  },
+  "hotspots": [
+    {
+      "id": "hotspot-1",
+      "shape": "rect",
+      "coords": "100,150,300,200",
+      "title": "Email Input Field",
+      "explanation": "This input takes the user's email. It validates on blur using a regex pattern.",
+      "code": "const [email, setEmail] = useState('');"
+    },
+    {
+      "id": "hotspot-2",
+      "shape": "rect",
+      "coords": "100,220,300,270",
+      "title": "Password Field",
+      "explanation": "Password input with show/hide toggle. Uses type='password' and switches to type='text'.",
+      "code": "const [password, setPassword] = useState('');\nconst [showPassword, setShowPassword] = useState(false);"
+    },
+    {
+      "id": "hotspot-3",
+      "shape": "rect",
+      "coords": "100,300,250,350",
+      "title": "Submit Button",
+      "explanation": "Triggers form validation and API call. Disabled until both fields are valid.",
+      "code": "onClick={handleSubmit}\ndisabled={!isFormValid}"
+    }
+  ]
+}

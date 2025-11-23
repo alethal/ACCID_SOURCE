@@ -1,0 +1,295 @@
+{
+  "trip": {
+    "title": "Adventure 2025",
+    "subtitle": "Our best trip yet",
+    "duration": "7 days",
+    "travelers": [
+      "mom",
+      "dad",
+      "sister",
+      "me"
+    ],
+    "overall-point": "it",
+    "sub-points": [
+      {
+        "name": "Rome",
+        "xPercent": 53.75,
+        "yPercent": 45,
+        "gridPosition": "53.8%, 45.0%"
+      },
+      {
+        "name": "FLorence",
+        "xPercent": 50.125,
+        "yPercent": 28.111111111111107,
+        "gridPosition": "50.1%, 28.1%"
+      },
+      {
+        "name": "Venice",
+        "xPercent": 55.25,
+        "yPercent": 11.666666666666666,
+        "gridPosition": "55.3%, 11.7%"
+      },
+      {
+        "name": "Airport",
+        "xPercent": 37.625,
+        "yPercent": 12.777777777777777,
+        "gridPosition": "37.6%, 12.8%"
+      }
+    ],
+    "mapImage": "",
+    "textBlocks": [
+      {
+        "id": "text-1760239220557-uedaxpwkd",
+        "type": "text",
+        "order": 2,
+        "content": "text four.. ",
+        "fontSize": "16px",
+        "textAlign": "left"
+      }
+    ]
+  },
+  "photos": [
+    {
+      "filename": "ponte-vecchio-florence.jpg",
+      "location": "Florence",
+      "day": 2,
+      "title": "Ponte Vecchio",
+      "notes": "The famous bridge with all the jewelry shops. Mom went a little crazy here.",
+      "faces": [
+        "mom",
+        "sister"
+      ],
+      "back_of_pic": "Three hours and four bags later, we finally crossed the bridge.",
+      "mood": "happy",
+      "emoji": "\ud83c\udf09",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/ponte-vecchio-florence.jpg",
+      "size": 281769,
+      "modified": "2025-09-04T13:52:13Z",
+      "caption": "Ponte Vecchio",
+      "sub-point-name": "FLorence",
+      "sub-point-position": "50.1%, 28.1%",
+      "sub-point-row": 2,
+      "sub-point-col": 3,
+      "sub-point-x": 50.125,
+      "sub-point-y": 28.111111111111107,
+      "order": 0
+    },
+    {
+      "filename": "airport-departure.jpg",
+      "location": "Airport",
+      "day": 1,
+      "title": "Ready for Adventure!",
+      "notes": "Peace sign at the gate - we're finally doing this trip!",
+      "faces": [
+        "me"
+      ],
+      "back_of_pic": "Mom made us get to the airport 3 hours early. Worth it for this excitement!",
+      "mood": "excited",
+      "emoji": "\u2708\ufe0f",
+      "favorite": true,
+      "color": "var(--c3)",
+      "aspect_ratio": "16:9",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/airport-departure.jpg",
+      "size": 87679,
+      "modified": "2025-09-04T13:52:13Z",
+      "caption": "Ready for Adventure!",
+      "sub-point-name": "Airport",
+      "sub-point-position": "37.6%, 12.8%",
+      "sub-point-row": 2,
+      "sub-point-col": 3,
+      "sub-point-x": 37.625,
+      "sub-point-y": 12.777777777777777,
+      "order": 1
+    },
+    {
+      "filename": "colosseum-rome.jpg",
+      "location": "Rome",
+      "day": 1,
+      "title": "The Colosseum",
+      "notes": "First stop! The crowds were insane but totally worth it.",
+      "faces": [
+        "everyone"
+      ],
+      "back_of_pic": "Dad kept making gladiator jokes. Sister rolled her eyes 47 times.",
+      "mood": "awestruck",
+      "emoji": "\ud83c\udfdb\ufe0f",
+      "favorite": true,
+      "color": "var(--c1)",
+      "aspect_ratio": "16:9",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/colosseum-rome.jpg",
+      "size": 293952,
+      "modified": "2025-09-04T13:52:14Z",
+      "caption": "The Colosseum",
+      "sub-point-name": "Rome",
+      "sub-point-position": "53.8%, 45.0%",
+      "sub-point-row": 2,
+      "sub-point-col": 3,
+      "sub-point-x": 53.75,
+      "sub-point-y": 45,
+      "order": 3
+    },
+    {
+      "filename": "duomo-florence.jpg",
+      "location": "Florence",
+      "day": 2,
+      "title": "Duomo di Firenze",
+      "notes": "Climbed all 463 steps to the top! The view was incredible.",
+      "faces": [
+        "dad",
+        "me"
+      ],
+      "back_of_pic": "Sister complained about the stairs for exactly 462 steps.",
+      "mood": "accomplished",
+      "emoji": "\u26ea",
+      "favorite": true,
+      "color": "var(--c2)",
+      "aspect_ratio": "3:4",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/duomo-florence.jpg",
+      "size": 592127,
+      "modified": "2025-09-04T13:50:26Z",
+      "caption": "Duomo di Firenze",
+      "sub-point-name": "FLorence",
+      "sub-point-position": "50.1%, 28.1%",
+      "sub-point-row": 5,
+      "sub-point-col": 3,
+      "sub-point-x": 50.125,
+      "sub-point-y": 28.111111111111107,
+      "order": 4
+    },
+    {
+      "filename": "venice-grand-canal.jpg",
+      "location": "Venice",
+      "day": 3,
+      "title": "Grand Canal",
+      "notes": "Gondola ride at sunset. Pure magic!",
+      "faces": [
+        "everyone"
+      ],
+      "back_of_pic": "The gondolier serenaded us. Dad tried to tip him with leftover pizza.",
+      "mood": "romantic",
+      "emoji": "\ud83d\udea3",
+      "favorite": true,
+      "color": "var(--c5)",
+      "aspect_ratio": "16:9",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/venice-grand-canal.jpg",
+      "size": 207062,
+      "modified": "2025-09-04T13:52:13Z",
+      "caption": "Grand Canal",
+      "sub-point-name": "Venice",
+      "sub-point-position": "55.3%, 11.7%",
+      "sub-point-row": 5,
+      "sub-point-col": 3,
+      "sub-point-x": 55.25,
+      "sub-point-y": 11.666666666666666,
+      "order": 5
+    },
+    {
+      "filename": "trevi-fountain-rome.jpg",
+      "location": "Rome",
+      "day": 4,
+      "title": "Trevi Fountain",
+      "notes": "Made our wishes and threw coins. Hoping they come true!",
+      "faces": [
+        "mom",
+        "dad",
+        "sister"
+      ],
+      "back_of_pic": "We each threw three coins. Dad threw his wallet by accident.",
+      "mood": "hopeful",
+      "emoji": "\u26f2",
+      "favorite": true,
+      "color": "var(--c1)",
+      "aspect_ratio": "1:1",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/trevi-fountain-rome.jpg",
+      "size": 2554083,
+      "modified": "2025-09-04T13:52:13Z",
+      "caption": "Trevi Fountain",
+      "sub-point-name": "Venice",
+      "sub-point-position": "55.3%, 11.7%",
+      "sub-point-row": 0,
+      "sub-point-col": 3,
+      "sub-point-x": 55.25,
+      "sub-point-y": 11.666666666666666,
+      "order": 6
+    },
+    {
+      "filename": "carbonara-pasta.jpg",
+      "location": "Rome",
+      "day": 4,
+      "title": "Carbonara Perfection",
+      "notes": "The best carbonara of our lives! Found this tiny place off the beaten path.",
+      "faces": [],
+      "back_of_pic": "Sister Instagram'd this for 20 minutes before letting us eat.",
+      "mood": "satisfied",
+      "emoji": "\ud83c\udf5d",
+      "favorite": false,
+      "color": "var(--c4)",
+      "aspect_ratio": "1:1",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/carbonara-pasta.jpg",
+      "size": 849913,
+      "modified": "2025-09-04T13:50:24Z",
+      "caption": "Carbonara Perfection",
+      "sub-point-name": "Rome",
+      "sub-point-position": "53.8%, 45.0%",
+      "sub-point-row": 2,
+      "sub-point-col": 4,
+      "sub-point-x": 53.75,
+      "sub-point-y": 45,
+      "order": 7
+    }
+  ],
+  "locations": {
+    "": {
+      "color": "var(--c1)",
+      "emoji": "\ud83d\udccd"
+    }
+  },
+  "dropbox_folder": {
+    "path": "",
+    "shared_link": ""
+  },
+  "last_modified": "2025-10-11T20:21:47.395350",
+  "sub-points": [
+    {
+      "name": "Rome",
+      "xPercent": 53.75,
+      "yPercent": 45,
+      "gridPosition": "53.8%, 45.0%"
+    },
+    {
+      "name": "FLorence",
+      "xPercent": 50.125,
+      "yPercent": 28.111111111111107,
+      "gridPosition": "50.1%, 28.1%"
+    },
+    {
+      "name": "Venice",
+      "xPercent": 55.25,
+      "yPercent": 11.666666666666666,
+      "gridPosition": "55.3%, 11.7%"
+    },
+    {
+      "name": "Airport",
+      "xPercent": 37.625,
+      "yPercent": 12.777777777777777,
+      "gridPosition": "37.6%, 12.8%"
+    }
+  ]
+}

@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCID Project Switcher</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .current-project {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--success);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .project-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .project-card.current {
+            border-left: 4px solid var(--success);
+            background: linear-gradient(135deg, #f0f9ff, #ffffff);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .project-type {
+            background: var(--bg);
+            color: var(--muted);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .project-meta {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #15803d;
+            transform: translateY(-1px);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #b45309;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        .actions-bar {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status-message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--muted);
+        }
+
+        .empty-state h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 10% auto;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .utility-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 0 auto;
+            font-size: .85rem;
+            background: #cccccc;
+            width: 100%;
+            padding: 4px;
+            border-radius: 4px;
+        }
+        .utility-buttons .btn {
+            font-size: .65rem;
+        }
+        .project-card.deleted { display: none; }
+
+        .marked-for-deletion { opacity: 0.5; }
+.fade-out { transition: opacity 0.5s; opacity: 0; }
+.is-deleting { pointer-events: none; }
+.project-card.deleted {
+    display: none !important;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔄 Project Switcher</h1>
+            <p>Manage and switch between your ACCID projects</p>
+        </div>
+
+        <div id="statusMessage" class="status-message"></div>
+
+        <div class="actions-bar">
+            <!--button onclick="refreshProjects()" class="btn btn-primary">
+                🔄 Refresh
+            </button--><strong>PROJECT ACTIONS:</strong>
+            <a href="/" class="btn btn-success">
+                ➕ Create New Project
+            </a>
+            <button onclick="showExportModal()" class="btn btn-warning">
+                📦 Export Project
+            </button>
+            <a href="/dashboard" class="btn btn-primary">
+                📊 Dashboard
+            </a>
+
+            <!--  utility buttons  -->
+                                <div class="utility-buttons"><strong>PAGE UTILITIES:</strong>
+                                    <button onclick="manualRefresh()" class="btn btn-secondary">
+                                        🔄 Refresh
+                                    </button>
+                                    <button onclick="forceRefresh()" class="btn btn-warning">
+                                        ⚡ Force Refresh
+                                    </button>
+                                    <button onclick="cleanupDemo()" class="btn btn-danger">
+                                        🧹 Cleanup Demos
+                                    </button>
+                                </div>
+
+        </div>
+
+        <div id="currentProject" class="current-project" style="display: none;">
+            <h3>📍 Current Project</h3>
+            <div id="currentProjectContent"></div>
+        </div>
+
+        <div id="projectsContainer">
+            <div class="empty-state">
+                <h3>Loading Projects...</h3>
+                <p>Please wait while we load your projects</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('exportModal')">&times;</button>
+            <h3>📦 Export Project</h3>
+            <div class="form-group">
+                <label for="exportProject">Select Project:</label>
+                <select id="exportProject" class="form-group input">
+                    <option value="">-- Select Project --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="exportPath">Export Path:</label>
+                <input type="text" id="exportPath" placeholder="/path/to/export/directory" value="~/Downloads/ACCID_Export">
+            </div>
+            <div style="text-align: right; margin-top: 1.5rem;">
+                <button onclick="closeModal('exportModal')" class="btn btn-muted">Cancel</button>
+                <button onclick="exportProject()" class="btn btn-success">📦 Export</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+let projects = {};
+let currentProjectId = null;
+
+async function loadProjects() {
+    try {
+        const response = await fetch('/api/projects');
+        if (response.ok) {
+            const data = await response.json();
+            projects = data.projects || {};
+            renderProjects();
+
+            // Load current project AFTER projects are rendered
+            await loadCurrentProject();
+
+        } else {
+            showStatus('Failed to load projects', 'error');
+        }
+    } catch (error) {
+        showStatus(`Error loading projects: ${error.message}`, 'error');
+    }
+}
+
+function renderProjects() {
+    const container = document.getElementById('projectsContainer');
+    const projectIds = Object.keys(projects);
+
+    if (projectIds.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <h3>No Projects Yet</h3>
+                <p>Create your first project to get started with ACCID development.</p>
+                <a href="/" class="btn btn-primary" style="margin-top: 1rem;">
+                    ➕ Create Your First Project
+                </a>
+            </div>
+        `;
+        return;
+    }
+
+    // Sort projects by last modified
+    const sortedProjects = projectIds.sort((a, b) => {
+        const dateA = new Date(projects[a].created_at || 0);
+        const dateB = new Date(projects[b].created_at || 0);
+        return dateB - dateA;
+    });
+
+    container.innerHTML = `
+        <div class="project-grid">
+            ${sortedProjects.map(pid => renderProjectCard(pid, projects[pid])).join('')}
+        </div>
+    `;
+
+    // Update export dropdown
+    updateExportDropdown();
+}
+// ============================================================================
+// 🃏 RENDER PROJECT CARD - THE MISSING FUNCTION
+// ============================================================================
+
+function renderProjectCard(pid, project) {
+    // Skip deleted projects
+    const deletedProjects = JSON.parse(localStorage.getItem('deletedProjects') || '[]');
+    if (deletedProjects.includes(pid)) {
+        return '';
+    }
+
+    // 🐛 DEBUG: Log the entire project structure
+    console.log(`🃏 Rendering ${pid}:`, project);
+    console.log(`📋 Blotter for ${pid}:`, project.blotter);
+
+    // Get data from blotter or fallback
+    const blotter = project.blotter || {};
+    const project_name = blotter.project_name || pid;
+    const project_type = blotter.project_type || 'unknown';
+    const folder_name = blotter.folder_name || pid;
+    const created_at = blotter.created_at;
+    const preview_url = blotter.preview_url || `http://${pid}.localhost:9847/`;
+
+    // 🐛 DEBUG: Log what we extracted
+    console.log(`📊 ${pid} extracted:`, {
+        project_name,
+        project_type,
+        folder_name,
+        preview_url
+    });
+
+    return `
+        <div class="project-card ${CSS.escape(pid)}">
+            <div class="project-header">
+                <div>
+                    <div class="project-title">${project_name}</div>
+                    <div class="project-meta">
+                        📁 ${folder_name}
+                    </div>
+                </div>
+                <span class="project-type">${project_type}</span>
+            </div>
+
+            <div class="project-meta">
+                ${created_at ? `📅 Created: ${new Date(created_at).toLocaleDateString()}` : '📅 Created: Unknown'}
+                <br>🌐 <a href="${preview_url}" target="_blank">${preview_url}</a>
+            </div>
+            <div class="project-actions">
+               <button onclick="switchToProject('${pid}')" class="btn btn-primary">
+                    🔄 Switch To ${pid}
+                </button>
+                <a href="/project/${pid}" class="btn btn-success">
+                    📊 Details
+                </a>
+                <a href="${preview_url}" target="_blank" class="btn btn-success">
+                    👁️ Preview
+                </a>
+                <button onclick="deployProject('${pid}')" class="btn btn-warning">
+                    🚀 Deploy
+                </button>
+                <button onclick="removeProject('${pid}')" class="btn btn-danger">
+                    🗑️ Remove
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+// ============================================================================
+// 📍 CURRENT PROJECT HIGHLIGHTING
+// ============================================================================
+
+async function loadCurrentProject() {
+    console.log('📍 Starting loadCurrentProject...');
+
+    try {
+        console.log('📍 Fetching /.micro-dot...');
+        const response = await fetch('/.micro-dot');
+
+        console.log('📍 Response status:', response.status);
+        console.log('📍 Response ok:', response.ok);
+
+        if (response.ok) {
+            const currentProject = await response.text();
+            console.log('📍 Raw response from .micro-dot:', `"${currentProject}"`);
+
+            currentProjectId = currentProject.trim();
+            console.log(`📍 Current project ID set to: "${currentProjectId}"`);
+
+            // Highlight the current project card
+            highlightCurrentProject();
+        } else {
+            console.log('📍 No .micro-dot file or error response');
+            currentProjectId = null;
+        }
+    } catch (error) {
+        console.log('📍 Error loading current project:', error);
+        currentProjectId = null;
+    }
+}
+
+function highlightCurrentProject() {
+    console.log(`🎨 Starting highlightCurrentProject with ID: "${currentProjectId}"`);
+
+    // Remove current-project class from all cards
+    const currentCards = document.querySelectorAll('.project-card.current-project');
+    console.log(`🎨 Found ${currentCards.length} cards with current-project class`);
+
+    currentCards.forEach(card => {
+        card.classList.remove('current-project');
+        console.log(`🎨 Removed current-project from:`, card.className);
+    });
+
+    // Add current-project class to the matching card
+    if (currentProjectId && currentProjectId !== 'NONE' && currentProjectId !== 'NEW') {
+        console.log(`🎨 Looking for card with class: .project-card.${currentProjectId}`);
+
+        const currentCard = document.querySelector(`.project-card.${CSS.escape(currentProjectId)}`);
+        console.log(`🎨 Found card:`, currentCard);
+
+        if (currentCard) {
+            currentCard.classList.add('current-project');
+            console.log(`🎨 Added current-project class. New className:`, currentCard.className);
+        } else {
+            console.log(`⚠️ Could not find card for: ${currentProjectId}`);
+
+            // Debug: List all project cards that exist
+            const allCards = document.querySelectorAll('.project-card');
+            console.log(`🔍 All project cards found:`, Array.from(allCards).map(card => card.className));
+        }
+    } else {
+        console.log(`🎨 Not highlighting - currentProjectId is: "${currentProjectId}"`);
+    }
+}
+
+// ============================================================================
+// 🔄 SWITCH TO PROJECT
+// ============================================================================
+
+function switchToProject(pid) {
+    console.log(`🔄 Switch to: ${pid}`);
+
+    // Write to .micro-dot
+    fetch('/.micro-dot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: pid
+    })
+    .then(response => {
+        if (response.ok) {
+            console.log(`✅ Set current project to: ${pid}`);
+            currentProjectId = pid;
+            highlightCurrentProject();
+
+            // Navigate to project details after setting current project
+            setTimeout(() => {
+                window.location.href = `/project/${pid}`;
+            }, 300);
+
+        } else {
+            console.error('❌ Failed to set current project');
+        }
+    })
+    .catch(error => {
+        console.error('❌ Error setting current project:', error);
+    });
+}
+
+// ============================================================================
+// 🗑️ REMOVE PROJECT
+// ============================================================================
+
+function removeProject(pid) {
+    console.log(`🗑️ Remove clicked for: ${pid}`);
+
+    if (!confirm(`Remove project "${pid}"?`)) {
+        return;
+    }
+
+    // Find and hide the card
+    const card = document.querySelector(`.project-card.${CSS.escape(pid)}`);
+    if (card) {
+        card.classList.add('deleted');
+        console.log(`✅ Added 'deleted' class to ${pid}`);
+
+        // Store for cleanup
+        const deletedProjects = JSON.parse(localStorage.getItem('deletedProjects') || '[]');
+        if (!deletedProjects.includes(pid)) {
+            deletedProjects.push(pid);
+            localStorage.setItem('deletedProjects', JSON.stringify(deletedProjects));
+        }
+
+        showStatus(`✅ Project "${pid}" hidden`, 'success');
+    } else {
+        console.error(`❌ Could not find card for ${pid}`);
+    }
+}
+
+// ============================================================================
+// 🧹 CLEANUP DELETED PROJECTS
+// ============================================================================
+
+function cleanupDeletedProjects() {
+    const deletedProjects = JSON.parse(localStorage.getItem('deletedProjects') || '[]');
+
+    deletedProjects.forEach(pid => {
+        const card = document.querySelector(`.project-card.${CSS.escape(pid)}`);
+        if (card) {
+            card.remove();
+            console.log(`🗑️ Removed ${pid} from DOM`);
+        }
+    });
+
+    if (deletedProjects.length > 0) {
+        console.log(`🧹 Cleaned up ${deletedProjects.length} deleted projects`);
+    }
+}
+
+
+
+// ============================================================================
+// 🔄 DEPLOY (FUTURE)
+// ============================================================================
+
+// 🚀 DEPLOY - WHEN WE IMPLEMENT IT, USE ♻️ REFRESH ENHANCED
+async function deployProject(pid) {
+    // For when we implement deploy later
+    showStatus(`🚀 Deploy feature coming soon for project: ${pid}`, 'info');
+
+    // Future implementation would use:
+    // refreshProjects('🚀 Updating after deployment...', 1000);
+}
+
+    // TODO: Uncomment when deploy route is ready
+    /*
+    try {
+        showStatus(`🚀 Deploying project: ${pid}...`, 'info');
+
+        const response = await fetch(`/api/project/${pid}/deploy`, {
+            method: 'POST'
+        });
+
+        if (response.ok) {
+            showStatus(`✅ Project ${pid} deployed successfully!`, 'success');
+        } else {
+            showStatus(`❌ Failed to deploy project: ${pid}`, 'error');
+        }
+    } catch (error) {
+        showStatus(`❌ Error deploying project: ${error.message}`, 'error');
+    }
+    */
+
+
+// 🗑️ REMOVE - USING ♻️ REFRESH ENHANCED
+/*
+async function removeProject(pid) {
+    const projectName = projects[pid].project_name || pid;
+
+    if (!confirm(`Are you sure you want to remove "${projectName}"?\n\nThis will delete all project files and cannot be undone.`)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/project/${pid}/remove`, {
+            method: 'POST'
+        });
+
+        if (response.ok) {
+            // Remove from local cache immediately
+            delete projects[pid];
+
+            showStatus(`✅ Project "${projectName}" removed successfully`, 'success');
+
+            // Use ♻️ REFRESH ENHANCED with custom message
+            refreshProjects('🗑️ Updating project list...', 1000);
+
+        } else {
+            const errorData = await response.json();
+            showStatus(`❌ Failed to remove project: ${errorData.error || 'Unknown error'}`, 'error');
+        }
+    } catch (error) {
+        showStatus(`❌ Error removing project: ${error.message}`, 'error');
+    }
+}
+*/
+
+/*
+async function removeProject(pid) {
+    const projectName = projects[pid].project_name || pid;
+
+    if (!confirm(`Are you sure you want to remove "${projectName}"?\n\nThis will delete all project files and cannot be undone.`)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/project/${pid}/remove`, {
+            method: 'POST'  // This should work now
+        });
+
+        if (response.ok) {
+            // Remove from local projects object
+            delete projects[pid];
+            showStatus(`✅ Project "${projectName}" removed successfully`, 'success');
+
+            // Force a complete page refresh to update the registry
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+
+        } else {
+            const errorData = await response.json();
+            showStatus(`❌ Failed to remove project: ${errorData.error || 'Unknown error'}`, 'error');
+        }
+    } catch (error) {
+        showStatus(`❌ Error removing project: ${error.message}`, 'error');
+    }
+}
+*/
+// 📦 EXPORT -
+function showExportModal() {
+    document.getElementById('exportModal').style.display = 'block';
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = 'none';
+}
+
+function updateExportDropdown() {
+    const select = document.getElementById('exportProject');
+    select.innerHTML = '<option value="">-- Select Project --</option>';
+
+    Object.keys(projects).forEach(pid => {
+        const option = document.createElement('option');
+        option.value = pid;
+        option.textContent = `${projects[pid].project_name || pid} (${projects[pid].project_type || 'unknown'})`;
+        select.appendChild(option);
+    });
+}
+
+// 📦 EXPORT - ENHANCED WITH ♻️ REFRESH ENHANCED
+async function exportProject() {
+    const projectId = document.getElementById('exportProject').value;
+    const exportPath = document.getElementById('exportPath').value;
+
+    if (!projectId || !exportPath) {
+        showStatus('Please select a project and export path', 'error');
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/utilities/export/${projectId}?export_path=${encodeURIComponent(exportPath)}`, {
+            method: 'POST'
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            showStatus(`✅ Project exported successfully! ${result.exported_files} files exported.`, 'success');
+            closeModal('exportModal');
+
+            // Optional refresh - exports don't usually change project list
+            // refreshProjects('📦 Export complete...', 800);
+
+        } else {
+            showStatus(`❌ Export failed: ${result.error || 'Unknown error'}`, 'error');
+        }
+    } catch (error) {
+        showStatus(`❌ Export error: ${error.message}`, 'error');
+    }
+}
+
+// 🧹 CLEANUP DEMO - USING ♻️ REFRESH ENHANCED
+/*
+async function cleanupDemo() {
+    if (!confirm('Remove all demo/test projects?\n\nThis will free up disk space but cannot be undone.')) {
+        return;
+    }
+
+    try {
+        const response = await fetch('/api/utilities/cleanup-demo', {
+            method: 'POST'
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            showStatus(`✅ Cleanup complete! Removed ${result.removed_projects} projects and ${result.removed_trips} trip folders.`, 'success');
+
+            // Use ♻️ REFRESH ENHANCED
+            refreshProjects('🧹 Updating after cleanup...', 1500);
+
+        } else {
+            showStatus(`❌ Cleanup failed: ${result.error || 'Unknown error'}`, 'error');
+        }
+    } catch (error) {
+        showStatus(`❌ Cleanup error: ${error.message}`, 'error');
+    }
+}
+    */
+
+// ============================================================================
+// ◉ buttons using ♻️ REFRESH ENHANCED
+// ============================================================================
+
+// 🔄 MANUAL REFRESH BUTTON
+function manualRefresh() {
+    cleanupDeletedProjects();
+    refreshProjects('🔄 Manual refresh requested...', 200);
+}
+
+// ⚡ FORCE REFRESH - FOR WHEN THINGS GET STUCK
+function forceRefresh() {
+    showStatus('⚡ Force refreshing...', 'info');
+
+    // Clear local cache
+    projects = {};
+    cleanupDeletedProjects();
+    // Force reload from server
+    setTimeout(() => {
+        loadProjects();
+    }, 300);
+}
+
+// ============================================================================
+// ⚐ page actions using ♻️ REFRESH ENHANCED
+// ============================================================================
+
+
+// 🎯 REFRESH WITH PROJECT SWITCHING
+function refreshAndSwitch(pid) {
+    refreshProjects(`🔄 Switching to ${pid}...`, 500);
+    console.log(`🔄 refreshAndSwitch: Switching to ${pid}...`);
+
+
+    // Write to .micro-dot
+    fetch('/.micro-dot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: pid
+    })
+    .then(response => {
+        if (response.ok) {
+            console.log(`✅ Set current project to: ${pid}`);
+            currentProjectId = pid;
+            highlightCurrentProject();
+        } else {
+            console.error('❌ Failed to set current project');
+        }
+    })
+    .catch(error => {
+        console.error('❌ Error setting current project:', error);
+    });
+
+    // Navigate after refresh
+    setTimeout(() => {
+        window.location.href = `/project/${pid}`;
+    }, 800);
+}
+
+
+// 📝 FUTURE: CREATE PROJECT (after form submission)
+function onProjectCreated(pid) {
+    showStatus(`✅ Project "${pid}" created successfully!`, 'success');
+    refreshProjects('📝 Adding new project to list...', 1000);
+}
+
+// ✏️ FUTURE: EDIT PROJECT (after form update)
+function onProjectUpdated(pid) {
+    showStatus(`✅ Project "${pid}" updated successfully!`, 'success');
+    refreshProjects('✏️ Updating project details...', 800);
+}
+
+// 🔒 FUTURE: ENCRYPTION OPERATIONS
+function onKeysLocked(pid) {
+    showStatus(`🔒 Keys locked for project "${pid}"`, 'success');
+    refreshProjects('🔒 Updating security status...', 600);
+}
+
+function onKeysUnlocked(pid) {
+    showStatus(`🔓 Keys unlocked for project "${pid}"`, 'success');
+    refreshProjects('🔓 Updating security status...', 600);
+}
+
+
+
+// ============================================================================
+// ♻️ REFRESH ENHANCED SYSTEM - USE FOR ALL OPERATIONS
+// ============================================================================
+
+// 🔄 ENHANCED REFRESH - NOW HANDLES ALL PROJECT UPDATES
+function refreshProjects(message = '🔄 Refreshing projects...', delay = 500) {
+    showStatus(message, 'info');
+
+    // Add small delay for better UX (lets user see the success message)
+    setTimeout(() => {
+        loadProjects();
+    }, delay);
+}
+
+
+// 📢 STATUS -
+function showStatus(message, type) {
+    const statusDiv = document.getElementById('statusMessage');
+    statusDiv.className = `status-message status-${type}`;
+    statusDiv.textContent = message;
+    statusDiv.style.display = 'block';
+
+    // Auto-hide after 5 seconds
+    setTimeout(() => {
+        statusDiv.style.display = 'none';
+    }, 5000);
+}
+
+// ============================================================================
+// 🎬 INITIALIZATION
+// ============================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('🎬 Project Switcher initializing...');
+
+    // Clean up deleted projects first
+    cleanupDeletedProjects();
+
+    // Load projects (which will also load current project)
+    loadProjects();
+});
+
+    </script>
+    <script src="/static/js/quitACCID.js"></script>
+</body>
+</html>

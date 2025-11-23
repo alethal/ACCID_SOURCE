@@ -1,0 +1,76 @@
+{
+  "project": "flap-dev-storage-accid-file",
+  "accid_version": "1.0.0",
+  "last_build": "2025-07-28 18:36:58",
+  "last_update": "2025-07-28 18:36:58",
+  "config": {
+    "gitlab": {
+      "host": "other",
+      "path": "spiffy_set",
+      "user": "spiffy",
+      "group": "spiffy_set",
+      "repo_url": "https://other/spiffy_set/flap-dev-storage-accid-file"
+    },
+    "local": {
+      "folder": "flap-dev-storage-accid-file",
+      "project_dir": "/Volumes/SpiffyMagic/ACCID/flap-dev-storage-accid-file",
+      "accid_dir": "/Volumes/SpiffyMagic/ACCID"
+    },
+    "urls": {
+      "dev_tunnel": "",
+      "staging": "",
+      "production": ""
+    }
+  },
+  "system": {
+    "user": "spiffy",
+    "os": "Darwin",
+    "python_server": true,
+    "port": 8000
+  },
+  "status": {
+    "setup_complete": true,
+    "ssh_keys_generated": true,
+    "templates_built": true,
+    "server_ready": true
+  },
+  "deployment": {
+    "environments": {
+      "development": {
+        "url": "http://localhost:8000/flap-dev-storage-accid-file/",
+        "status": "active",
+        "last_deploy": "2025-07-28 18:36:58"
+      },
+      "staging": {
+        "url": "",
+        "status": "configured",
+        "last_deploy": null
+      },
+      "production": {
+        "url": "",
+        "status": "configured",
+        "last_deploy": null
+      }
+    }
+  },
+  "health": {
+    "status": "healthy",
+    "checks": {
+      "templates": "ok",
+      "ssh_keys": "ok",
+      "project_files": "ok",
+      "server": "ok"
+    }
+  },
+  "stats": {
+    "total_builds": 1,
+    "files_generated": [
+      "index.html",
+      "flap-dev-storage-accid-file/index.html",
+      "flap-dev-storage-accid-file/styles.css",
+      "flap-dev-storage-accid-file/app.js",
+      ".htaccess",
+      "flap-dev-storage-accid-file/.htaccess"
+    ]
+  }
+}

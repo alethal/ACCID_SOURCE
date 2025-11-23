@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+    <title>ACCID Status Files - ${DEV_PROJECT}</title>
+    <style>
+        body { font-family: monospace; background: #f5f5f5; padding: 20px; }
+        .container { background: white; padding: 20px; border-radius: 8px; }
+        .file-list { list-style: none; }
+        .file-list li { margin: 10px 0; }
+        .file-list a { color: #0066cc; text-decoration: none; }
+        .file-list a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 ACCID Status Files</h1>
+        <p>Project: <strong>${DEV_PROJECT}</strong></p>
+        <p>Generated: ${CURRENT_DATE}</p>
+
+        <h2>Available Files:</h2>
+        <ul class="file-list">
+            <li>📄 <a href="setup_status.json">setup_status.json</a> - Setup configuration</li>
+            <li>📄 <a href="environment_info.json">environment_info.json</a> - Environment details</li>
+            <li>🔑 <a href="dev_deploy_key.txt">dev_deploy_key.txt</a> - Dev Deploy SSH key</li>
+            <li>🔑 <a href="personal_key.txt">personal_key.txt</a> - Personal SSH key</li>
+        </ul>
+
+        <h2>Quick Start Commands:</h2>
+        <pre>
+# Enhanced server (recommended)
+cd ${ACCID_DIR} && ./start_server.sh
+
+# Python script
+cd ${ACCID_DIR} && python3 start_server.py
+
+# Basic server
+cd ${ACCID_DIR} && python3 -m http.server 8000
+
+# View dashboard
+open http://localhost:8000/
+
+# View project
+open http://localhost:8000/${DEV_PROJECT}/
+        </pre>
+    </div>
+</body>
+</html>

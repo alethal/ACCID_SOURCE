@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>Exports</title>
+</head>
+<body><h2>Exports</h2>
+<p><strong>EXPORTS DIRECTORY STRUCTURE:</strong></p>
+<pre><code>/root/accid/
+├── exports/
+│   ├── myproject-sub-project/     # Pure React/HTML project
+│   │   ├── src/
+│   │   ├── dist/
+│   │   ├── package.json
+│   │   └── ...
+│   ├── myproject-config/          # All ACCID infrastructure
+│   │   ├── .apple_blotter.json
+│   │   ├── ssh_keys/
+│   │   ├── status/
+│   │   ├── private/
+│   │   └── dashboard/
+│   └── myproject-FULL.zip         # Combined package for deployment
+</code></pre>
+<p><strong>EXPORT BENEFITS:</strong></p>
+<p><strong>1. CLEAN SEPARATION:</strong></p>
+<ul>
+<li>✅ <strong>-sub-project</strong> = Pure development files (what they actually built)</li>
+<li>✅ <strong>-config</strong> = ACCID infrastructure (deployment &amp; management)</li>
+<li>✅ <strong>-FULL.zip</strong> = Ready-to-deploy package</li>
+
+</ul>
+<p><strong>2. DEPLOYMENT OPTIONS:</strong></p>
+<ul>
+<li>🚀 <strong>Dev handoff</strong>: Give them <code>-sub-project</code> only</li>
+<li>🚀 <strong>Full deployment</strong>: Use <code>-FULL.zip</code> on new server</li>
+<li>🚀 <strong>Config migration</strong>: Transfer <code>-config</code> to update existing</li>
+
+</ul>
+<p><strong>3. LIVE PROJECTS:</strong></p>
+<ul>
+<li>✅ <strong>Active development</strong> continues in <code>/root/accid/projects/myproject/</code></li>
+<li>✅ <strong>Export snapshots</strong> capture state at any moment</li>
+<li>✅ <strong>Version control</strong> through timestamped exports</li>
+
+</ul>
+<p><strong>EXPORT WORKFLOW:</strong></p>
+<p>bash</p>
+<pre><code class='language-shell' lang='shell'>export_project() {
+    local project=&quot;$1&quot;
+    
+    # 1. Create export directories
+    mkdir -p &quot;exports/${project}-sub-project&quot;
+    mkdir -p &quot;exports/${project}-config&quot;
+    
+    # 2. Copy pure project files
+    cp -r &quot;projects/${project}/src&quot; &quot;exports/${project}-sub-project/&quot;
+    cp -r &quot;projects/${project}/dist&quot; &quot;exports/${project}-sub-project/&quot;
+    
+    # 3. Copy ACCID infrastructure
+    cp -r &quot;projects/${project}/.apple_blotter.json&quot; &quot;exports/${project}-config/&quot;
+    cp -r &quot;projects/${project}/ssh_keys&quot; &quot;exports/${project}-config/&quot;
+    
+    # 4. Create deployment package
+    cd exports &amp;&amp; zip -r &quot;${project}-FULL.zip&quot; &quot;${project}-sub-project&quot; &quot;${project}-config&quot;
+}
+</code></pre>
+<p><strong>This makes ACCID a proper &quot;project factory&quot; that produces clean, deployable packages!</strong></p>
+</body>
+</html>

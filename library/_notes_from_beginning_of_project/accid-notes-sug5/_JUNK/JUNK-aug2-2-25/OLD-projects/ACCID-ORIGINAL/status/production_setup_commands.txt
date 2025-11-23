@@ -1,0 +1,11 @@
+# Production Server Setup Commands
+# Run these on your production server: 192.168.1.22
+
+sudo mkdir -p /home/deploy/.ssh
+echo 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCuQW+1VvMiGQXIqxSla+lMPv9xbxmM1fgfK2x/ZG9p9+gnMGs2J6yxWgWyl+tyDMgUQ/GGs+45qGgG++glOhH1cFKSuanA2vKYQ7R0Ww9EXgqSomASXWdTCvieo08drcHU+/ZalSBTLseHieihS62yh9I8QaHJofX/8hEtLi9M8IWu672qNrIul+vElGpER9vY+wjLJve8fSHp/CytjMVmFGw/IxbzRo6HvtYWCtXQiIerQQR6dwq+0dnyiOwkEhqIp19Ak+EL7iCOrQuLMXJ0/RjXCdNgMbVAD6dA18ESvgFnCRBKvxWRxeYpyRUEdVayrkSUsHiqILNS+XuHepKH3bvSel+JbzYoQoonjPvDW//K8GXhaoC0J3O+ZyDJVDggVs5nmVjjvFoqXgG9iPPjh2ezibsJkqtR+Co9NIG6XJflaFFSHY7UX2yBs1iJygOY9MSE3Qj/DF2IO2UxDWIUO2b/DpyUMzyAYnRkA++0sSTAJ2dcEaL+yxsWH2RXP8JkicwH5epUVDbw+QG07mkqggTcPvuilWgd6CEhPny8vG5gn7nKPfPFrQmRxa5ptmunTSOO21Dwa4U5+iVYzXPRsnYVB8+kpA4Ku3SXHvoPdkNS+lnP2T1rtPj5qKu/X4H3olT+8jiUx0ZYcEOeboQ+WtsRAgDPByAl2Dou1vfWRQ== _server@accid-20250728' | sudo tee -a /home/deploy/.ssh/authorized_keys
+sudo chown -R deploy:deploy /home/deploy/.ssh
+sudo chmod 700 /home/deploy/.ssh
+sudo chmod 600 /home/deploy/.ssh/authorized_keys
+
+# Test from local machine:
+ssh -i /Volumes/SpiffyMagic/ACCID/flap-dev-storage-accid-file/ssh_keys/_server deploy@192.168.1.22 'whoami'

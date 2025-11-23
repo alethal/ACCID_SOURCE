@@ -1,0 +1,60 @@
+
+<div id="accid-next-steps" style="position: fixed; top: 150px; right: 70px; background: #00060dd4; color: #FFFFFF; padding: 14px; border-radius: 8px; font-size: 14px; z-index: 1000; max-width: 300px; width: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Oxygen-Sans', Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;">
+  <button type="button" data-accid-dismiss
+          style="border: 1px inset #FFF; color: #FFFFFF; padding: 4px 8px; border-radius: 8px; position: absolute; background: #ff0066cc; right: -10px; top: -10px; cursor: pointer;">
+    Remove this box completely ✕
+  </button>
+
+  <h3 style="margin: 20px 0 5px 0; font-size: 15px;">🎯 GALLERY PROJECT NEXT STEPS:</h3>
+  <ol style="font-size: 14px; margin: 10px; padding:0;">
+    <li style="margin-bottom: 10px;"><strong>Connect to your <span style="color: #007bff;">Dropbox account</span>.</strong><br>Go to the project dashboard at:
+      <a href="http://localhost:9847/project/CURRENT_PROJECT#next-steps" target="_blank" class="preview-link" style="color: #FFFFFF;">http://localhost:9847/project/CURRENT_PROJECT</a>
+      and click on the "Connect Dropbox" button.</li>
+   <li style="margin-bottom: 10px;">📝 <strong>Import Images from Dropbox</strong><br>Once you are connected hop into the edit screen at: <br>
+      <a href="http://CURRENT_PROJECT.localhost:9847/grid?edit=1" target="_blank" class="preview-link" style="color:#ffffff;">http://CURRENT_PROJECT.localhost:9847/grid?edit=1</a><br>
+      and click on "Import Images from Dropbox" to see your photos.</li>
+    <li style="margin-bottom: 10px;">📝<strong>Edit Photos info for all Gallery Types</strong><br>Drag and drop to reorder, edit metadaa, setup locations etc. <br>
+      <a href="http://CURRENT_PROJECT.localhost:9847/grid?edit=1" target="_blank" class="preview-link"
+        style="color:#ffffff;">http://CURRENT_PROJECT.localhost:9847/grid?edit=1</a><br></li>
+    <li style="margin-bottom: 10px;"><strong>Export Standalone</strong><br>You can export a standalone version of your gallery that works offline. Click the "Export Standalone" button on the gallery page. </li>
+    <li style="margin-bottom: 10px;">Set up backups, time machine, and more on the project dashboard. </li>
+  </ol>
+  <p style="font-size: .85em; display: block; margin: 10px auto; text-align:center;">Click "remove this box completely" and this "next steps" content will NOT exported with your project. You code will be ACCID free on export!</p>
+</div>
+
+<script id="accid-next-steps-script">
+(() => {
+  const box   = document.getElementById('accid-next-steps');
+  if (!box) return;
+
+  const btn   = box.querySelector('[data-accid-dismiss]');
+  const self  = document.getElementById('accid-next-steps-script');
+
+  // Keep track of listeners we add so we can cleanly remove them
+  const disposers = [];
+
+  const on = (el, type, handler, opts) => {
+    el.addEventListener(type, handler, opts);
+    disposers.push(() => el.removeEventListener(type, handler, opts));
+  };
+
+  const destroy = () => {
+    // Remove listeners we added
+    disposers.forEach(fn => fn());
+
+    // Remove the banner
+    if (box && box.parentNode) box.parentNode.removeChild(box);
+
+    // Remove THIS script tag so no JS remains
+    if (self && self.parentNode) self.parentNode.removeChild(self);
+  };
+
+  // Click to remove
+  if (btn) on(btn, 'click', (e) => { e.stopPropagation(); destroy(); });
+
+  // Optional: allow Esc to remove
+  on(document, 'keydown', (e) => {
+    if (e.key === 'Escape') destroy();
+  });
+})();
+</script>

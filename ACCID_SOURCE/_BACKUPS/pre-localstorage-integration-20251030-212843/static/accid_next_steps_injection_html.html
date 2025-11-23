@@ -1,0 +1,49 @@
+<div id="accid-next-steps"
+    style="position: fixed; top: 150px; right: 70px; background: #00060dd4; color: #FFFFFF; padding: 14px; border-radius: 8px; font-size: 14px; z-index: 1000; max-width: 300px; width: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Oxygen-Sans', Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;">
+    <button type="button" data-accid-dismiss
+        style="border: 1px inset #FFF; color: #FFFFFF; padding: 4px 8px; border-radius: 8px; position: absolute; background: #ff0066cc; right: -10px; top: -10px; cursor: pointer;">
+        Remove this box completely ✕
+    </button>
+
+    <h3 style="margin: 20px 0 5px 0; font-size: 15px;">🎯 HTML PROJECT NEXT STEPS (static):</h3>
+    <p>1. 📝 Edit Files<br>Edit your html, css, and js files in<br><code class="filepath" style="color: #FFFFFF;">/data/CURRENT_PROJECT_trip/</code><br>editing there allows you to view your project on this url <a href="http://CURRENT_PROJECT.localhost:9847/" target="_blank" class="preview-link" style="color:#ffffff;">http://CURRENT_PROJECT.localhost:9847/</a>
+    <p>2. Project Dashboard: 🔧<a href="http://localhost:9847/project/CURRENT_PROJECT" target="_blank" class="preview-link" style="color: #FFFFFF;">http://localhost:9847/project/CURRENT_PROJECT</a></p>
+    <p style="font-size: .85em; display: block; margin: 10px auto; text-align:center;">This "next steps" content is NOT exported with your project. You code will be ACCID free on export!</p>
+</div>
+
+<script id="accid-next-steps-script">
+    (() => {
+        const box = document.getElementById('accid-next-steps');
+        if (!box) return;
+
+        const btn = box.querySelector('[data-accid-dismiss]');
+        const self = document.getElementById('accid-next-steps-script');
+
+        // Keep track of listeners we add so we can cleanly remove them
+        const disposers = [];
+
+        const on = (el, type, handler, opts) => {
+            el.addEventListener(type, handler, opts);
+            disposers.push(() => el.removeEventListener(type, handler, opts));
+        };
+
+        const destroy = () => {
+            // Remove listeners we added
+            disposers.forEach(fn => fn());
+
+            // Remove the banner
+            if (box && box.parentNode) box.parentNode.removeChild(box);
+
+            // Remove THIS script tag so no JS remains
+            if (self && self.parentNode) self.parentNode.removeChild(self);
+        };
+
+        // Click to remove
+        if (btn) on(btn, 'click', (e) => { e.stopPropagation(); destroy(); });
+
+        // Optional: allow Esc to remove
+        on(document, 'keydown', (e) => {
+            if (e.key === 'Escape') destroy();
+        });
+    })();
+</script>

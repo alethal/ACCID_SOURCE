@@ -1,0 +1,114 @@
+{
+  "trip": {
+    "title": "College Preparation Overview",
+    "subtitle": "Your path to success",
+    "duration": "Complete guide",
+    "travelers": ["student", "parent"],
+    "overall-point": "",
+    "sub-points": [],
+    "mapImage": "",
+    "textBlocks": []
+  },
+  "photos": [
+    {
+      "filename": "ponte-vecchio-florence.jpg",
+      "location": "School",
+      "day": 1,
+      "title": "Academic Preparation",
+      "notes": "Build a strong foundation",
+      "faces": [],
+      "back_of_pic": "Academics are the foundation",
+      "mood": "focused",
+      "emoji": "📚",
+      "favorite": true,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/ponte-vecchio-florence.jpg",
+      "size": 281769,
+      "modified": "2025-10-18T00:00:00Z",
+      "caption": "Academic Preparation",
+      "order": 0,
+      "sub-points": [
+        {
+          "name": "w1",
+          "xPercent": 50,
+          "yPercent": 50,
+          "gridPosition": "50%, 50%",
+          "type": "info",
+          "title": "SAT/ACT Prep",
+          "description": "Standardized test preparation and practice",
+          "infoTerms": ["sat", "act", "testing", "academics", "preparation"]
+        }
+      ]
+    },
+    {
+      "filename": "airport-departure.jpg",
+      "location": "School",
+      "day": 1,
+      "title": "Application Process",
+      "notes": "Tell your story effectively",
+      "faces": [],
+      "back_of_pic": "Your application tells your story",
+      "mood": "creative",
+      "emoji": "✍️",
+      "favorite": true,
+      "color": "var(--c2)",
+      "aspect_ratio": "16:9",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/airport-departure.jpg",
+      "size": 87679,
+      "modified": "2025-10-18T00:00:00Z",
+      "caption": "Application Process",
+      "order": 1,
+      "sub-points": [
+        {
+          "name": "a1",
+          "xPercent": 50,
+          "yPercent": 50,
+          "gridPosition": "50%, 50%",
+          "type": "info",
+          "title": "Essay Writing",
+          "description": "Craft compelling essays that stand out",
+          "infoTerms": ["essay", "application", "writing", "preparation", "strategy"]
+        }
+      ]
+    },
+    {
+      "filename": "colosseum-rome.jpg",
+      "location": "Home",
+      "day": 1,
+      "title": "Financial Planning",
+      "notes": "Plan for the investment",
+      "faces": [],
+      "back_of_pic": "Financial planning is crucial",
+      "mood": "practical",
+      "emoji": "💰",
+      "favorite": true,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "",
+      "backupUrl": "",
+      "localPath": "../placeholder/colosseum-rome.jpg",
+      "size": 156234,
+      "modified": "2025-10-18T00:00:00Z",
+      "caption": "Financial Planning",
+      "order": 2,
+      "sub-points": [
+        {
+          "name": "c1",
+          "xPercent": 50,
+          "yPercent": 50,
+          "gridPosition": "50%, 50%",
+          "type": "info",
+          "title": "FAFSA & Scholarships",
+          "description": "Funding your education through FAFSA and scholarships",
+          "infoTerms": ["fafsa", "scholarships", "financial", "funding", "planning"]
+        }
+      ]
+    }
+  ]
+}
+

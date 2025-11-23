@@ -1,0 +1,36 @@
+
+  <button onclick="changeAccidSectionalController('switcher')" class="btn btn-primary">🔄 Switch</button>
+
+      <button onclick="switchToProject('{{ pid }}')" class="btn btn-primary btn-sm">
+                        🔄 Switch To {{ pid }}  - swithch to ME basicialy
+                    </button>
+
+        function switchToProject(pid) {
+            console.log(`🔄 Switch to: ${pid}`);
+
+            // Write to .micro-dot
+            fetch('/.micro-dot', {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain' },
+                body: pid
+            })
+            .then(response => {
+                if (response.ok) {
+                    console.log(`✅ Set current project to: ${pid}`);
+                    currentProjectId = pid;
+                    highlightCurrentProject();
+                    showStatus(`✅ Switched to project: ${pid}`, 'success');
+                } else {
+                    console.error('❌ Failed to set current project');
+                    showStatus('❌ Failed to set current project', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('❌ Error setting current project:', error);
+                showStatus(`❌ Error: ${error.message}`, 'error');
+            });
+        }
+
+        function clearCurrentProject() {
+            switchToProject('NONE');
+        }

@@ -1,0 +1,484 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>GLOSSARY</title>
+</head>
+<body><h1 id='pyinstaller--mac-development-glossary'>PyInstaller &amp; Mac Development Glossary</h1>
+<p><strong>Terms you&#39;ll encounter when building distributable applications</strong></p>
+<hr />
+<h2 id='pyinstaller-concepts'>PyInstaller Concepts</h2>
+<h3 id='frozen'>Frozen</h3>
+<p><strong>What it means:</strong> Your Python code compiled into an executable</p>
+<p><strong>Example:</strong> </p>
+<pre><code class='language-python' lang='python'>if getattr(sys, &#39;frozen&#39;, False):
+    print(&quot;Running as executable&quot;)
+else:
+    print(&quot;Running as .py script&quot;)
+</code></pre>
+<p><strong>Why it matters:</strong> Code behaves differently when frozen (paths, imports, etc.)</p>
+<hr />
+<h3 id='sysmeipass'>sys._MEIPASS</h3>
+<p><strong>What it is:</strong> Temporary directory where PyInstaller extracts your app</p>
+<p><strong>Example path:</strong> <code>/tmp/_MEI123456/</code></p>
+<p><strong>Why it matters:</strong> Your app needs this to find bundled files (templates, static, etc.)</p>
+<p><strong>Usage:</strong></p>
+<pre><code class='language-python' lang='python'>if getattr(sys, &#39;frozen&#39;, False):
+    base_path = sys._MEIPASS  # Use this!
+</code></pre>
+<hr />
+<h3 id='onefile-mode'>Onefile Mode</h3>
+<p><strong>What it is:</strong> Everything packed into a single executable</p>
+<p><strong>Structure:</strong></p>
+<pre><code>MyApp  (170MB single file)
+</code></pre>
+<p><strong>Pros:</strong></p>
+<ul>
+<li>Clean distribution</li>
+<li>Single file to manage</li>
+<li>UPX compressed</li>
+
+</ul>
+<p><strong>Cons:</strong></p>
+<ul>
+<li>Slower first launch (unpacks to temp)</li>
+<li>Larger file size</li>
+<li>Harder to debug</li>
+
+</ul>
+<p><strong>When to use:</strong> Final distribution to end users</p>
+<hr />
+<h3 id='onedir-mode'>Onedir Mode</h3>
+<p><strong>What it is:</strong> Executable + folder of dependencies</p>
+<p><strong>Structure:</strong></p>
+<pre><code>MyApp/
+├── MyApp (executable, 5MB)
+└── _internal/
+    ├── Python runtime
+    └── Libraries (~150MB uncompressed)
+</code></pre>
+<p><strong>Pros:</strong></p>
+<ul>
+<li>Faster startup</li>
+<li>Easier debugging</li>
+<li>Can see what&#39;s included</li>
+
+</ul>
+<p><strong>Cons:</strong></p>
+<ul>
+<li>Multiple files</li>
+<li>Takes more space</li>
+<li>Users might delete _internal by mistake</li>
+
+</ul>
+<p><strong>When to use:</strong> Development, testing, or when users need access to resources</p>
+<hr />
+<h3 id='spec-file'>.spec File</h3>
+<p><strong>What it is:</strong> PyInstaller configuration file</p>
+<p><strong>Purpose:</strong> Defines what to bundle, how to bundle it, and with what settings</p>
+<p><strong>Example:</strong></p>
+<pre><code class='language-python' lang='python'>a = Analysis([&#39;app.py&#39;], datas=[(&#39;templates&#39;, &#39;templates&#39;)])
+exe = EXE(a.scripts, a.binaries, name=&#39;MyApp&#39;, console=False)
+</code></pre>
+<p><strong>Why it matters:</strong> </p>
+<ul>
+<li>Reproducible builds</li>
+<li>Version control friendly</li>
+<li>Better than CLI arguments</li>
+
+</ul>
+<hr />
+<h3 id='hidden-imports'>Hidden Imports</h3>
+<p><strong>What they are:</strong> Python modules PyInstaller can&#39;t auto-detect</p>
+<p><strong>Why they&#39;re needed:</strong> </p>
+<ul>
+<li>Dynamic imports (<code>importlib</code>)</li>
+<li>Plugin systems</li>
+<li>Conditional imports</li>
+
+</ul>
+<p><strong>How to add:</strong></p>
+<pre><code class='language-python' lang='python'># In .spec file
+hiddenimports=[&#39;my_module&#39;, &#39;another_module&#39;]
+
+# Or CLI
+pyinstaller --hidden-import=my_module app.py
+</code></pre>
+<hr />
+<h3 id='upx'>UPX</h3>
+<p><strong>What it is:</strong> Executable compression tool</p>
+<p><strong>Effect:</strong> Reduces file size by ~40%</p>
+<p><strong>Trade-off:</strong> Slightly slower startup (decompression time)</p>
+<p><strong>Usage:</strong></p>
+<pre><code class='language-python' lang='python'># In .spec
+exe = EXE(..., upx=True)
+</code></pre>
+<p><strong>Note:</strong> Some antivirus software flags UPX-compressed files as suspicious</p>
+<hr />
+<h3 id='bootloader'>Bootloader</h3>
+<p><strong>What it is:</strong> Small C program that launches your Python code</p>
+<p><strong>What it does:</strong></p>
+<ol start='' >
+<li>Extracts bundled files to temp</li>
+<li>Sets up Python environment</li>
+<li>Runs your main script</li>
+<li>Cleans up on exit</li>
+
+</ol>
+<p><strong>Why you care:</strong> Sometimes needs signing separately on macOS</p>
+<hr />
+<h3 id='runtime-hooks'>Runtime Hooks</h3>
+<p><strong>What they are:</strong> Scripts that run before your main app</p>
+<p><strong>Use cases:</strong></p>
+<ul>
+<li>Set environment variables</li>
+<li>Patch libraries</li>
+<li>Initialize systems</li>
+
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class='language-python' lang='python'># runtime_hook.py
+import os
+os.environ[&#39;MY_VAR&#39;] = &#39;value&#39;
+</code></pre>
+<hr />
+<h2 id='macos-concepts'>macOS Concepts</h2>
+<h3 id='app-bundle'>.app Bundle</h3>
+<p><strong>What it is:</strong> Folder that looks like a single app icon</p>
+<p><strong>Structure:</strong></p>
+<pre><code>MyApp.app/
+└── Contents/
+    ├── MacOS/
+    │   └── MyApp (executable)
+    ├── Resources/
+    │   └── AppIcon.icns
+    └── Info.plist
+</code></pre>
+<p><strong>Why it matters:</strong> Required structure for macOS applications</p>
+<p><strong>How to view:</strong> Right-click app → &quot;Show Package Contents&quot;</p>
+<hr />
+<h3 id='infoplist'>Info.plist</h3>
+<p><strong>What it is:</strong> XML file with app metadata</p>
+<p><strong>Contains:</strong></p>
+<ul>
+<li>App name and version</li>
+<li>Bundle identifier (com.company.app)</li>
+<li>Icon file name</li>
+<li>Minimum macOS version</li>
+<li>Executable name</li>
+
+</ul>
+<p><strong>Why it matters:</strong> macOS uses this to display and run your app</p>
+<p><strong>Example:</strong></p>
+<pre><code class='language-xml' lang='xml'>&lt;key&gt;CFBundleExecutable&lt;/key&gt;
+&lt;string&gt;MyApp&lt;/string&gt;
+&lt;key&gt;CFBundleIconFile&lt;/key&gt;
+&lt;string&gt;AppIcon.icns&lt;/string&gt;
+</code></pre>
+<hr />
+<h3 id='code-signing'>Code Signing</h3>
+<p><strong>What it is:</strong> Cryptographic signature proving app&#39;s origin</p>
+<p><strong>Purpose:</strong></p>
+<ul>
+<li>Verifies app came from you</li>
+<li>Proves app hasn&#39;t been tampered with</li>
+<li>Required for distribution</li>
+
+</ul>
+<p><strong>Command:</strong></p>
+<pre><code class='language-shell' lang='shell'>codesign --sign &quot;Developer ID Application: Name&quot; MyApp.app
+</code></pre>
+<p><strong>Result:</strong> macOS recognizes app as from verified developer</p>
+<hr />
+<h3 id='developer-id'>Developer ID</h3>
+<p><strong>What it is:</strong> Apple-issued certificate for distributing outside Mac App Store</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li>$99/year Apple Developer Program membership</li>
+<li>Identity verification</li>
+
+</ul>
+<p><strong>Types:</strong></p>
+<ul>
+<li><strong>Application:</strong> Signs .app bundles and executables</li>
+<li><strong>Installer:</strong> Signs .pkg installers (different!)</li>
+
+</ul>
+<p><strong>How to get:</strong> developer.apple.com → Certificates</p>
+<hr />
+<h3 id='notarization'>Notarization</h3>
+<p><strong>What it is:</strong> Apple scans your app for malware in the cloud</p>
+<p><strong>Process:</strong></p>
+<ol start='' >
+<li>Upload signed app to Apple</li>
+<li>Apple scans for malware/issues</li>
+<li>Apple returns &quot;ticket&quot; (approval)</li>
+<li>You &quot;staple&quot; ticket to app</li>
+
+</ol>
+<p><strong>Result:</strong> macOS fully trusts app on all Macs</p>
+<p><strong>Time:</strong> Usually 2-15 minutes</p>
+<p><strong>Command:</strong></p>
+<pre><code class='language-shell' lang='shell'>xcrun notarytool submit MyApp.dmg \
+  --apple-id email@example.com \
+  --team-id TEAMID \
+  --wait
+</code></pre>
+<hr />
+<h3 id='quarantine'>Quarantine</h3>
+<p><strong>What it is:</strong> Security flag macOS adds to downloaded files</p>
+<p><strong>Effect:</strong> App shows &quot;cannot be opened because it is from unidentified developer&quot;</p>
+<p><strong>Workaround in launcher:</strong></p>
+<pre><code class='language-shell' lang='shell'>xattr -dr com.apple.quarantine MyApp.app
+</code></pre>
+<p><strong>Proper solution:</strong> Code signing + notarization</p>
+<hr />
+<h3 id='gatekeeper'>Gatekeeper</h3>
+<p><strong>What it is:</strong> macOS security system that checks app signatures</p>
+<p><strong>What it checks:</strong></p>
+<ul>
+<li>Valid Developer ID signature</li>
+<li>Notarization status</li>
+<li>Quarantine flags</li>
+
+</ul>
+<p><strong>Command to check:</strong></p>
+<pre><code class='language-shell' lang='shell'>spctl -a -vvv MyApp.app
+</code></pre>
+<p><strong>Results:</strong></p>
+<ul>
+<li><code>accepted</code> + <code>Notarized Developer ID</code> = ✅ Good</li>
+<li><code>rejected</code> = ❌ Won&#39;t run on other Macs</li>
+
+</ul>
+<hr />
+<h3 id='hardened-runtime'>Hardened Runtime</h3>
+<p><strong>What it is:</strong> Security setting required for notarization</p>
+<p><strong>What it does:</strong></p>
+<ul>
+<li>Restricts app capabilities</li>
+<li>Prevents code injection</li>
+<li>Limits access to system resources</li>
+
+</ul>
+<p><strong>How to enable:</strong></p>
+<pre><code class='language-shell' lang='shell'>codesign --options runtime MyApp.app
+</code></pre>
+<hr />
+<h3 id='app-specific-password'>App-Specific Password</h3>
+<p><strong>What it is:</strong> Special password for command-line tools</p>
+<p><strong>Why it exists:</strong> Can&#39;t use Apple ID password from terminal</p>
+<p><strong>How to create:</strong></p>
+<ol start='' >
+<li>Go to appleid.apple.com</li>
+<li>Security → App-Specific Passwords</li>
+<li>Generate new password</li>
+<li><strong>Save it!</strong> (can&#39;t view again)</li>
+
+</ol>
+<p><strong>Usage:</strong></p>
+<pre><code class='language-shell' lang='shell'>xcrun notarytool submit ... --password xxxx-xxxx-xxxx-xxxx
+</code></pre>
+<hr />
+<h3 id='dmg'>DMG</h3>
+<p><strong>What it is:</strong> Disk image file (like a virtual disk)</p>
+<p><strong>Purpose:</strong> Standard macOS distribution format</p>
+<p><strong>Contains:</strong> Your .app bundle</p>
+<p><strong>User experience:</strong></p>
+<ol start='' >
+<li>Download DMG</li>
+<li>Double-click to mount</li>
+<li>Drag app to Applications</li>
+<li>Eject DMG</li>
+
+</ol>
+<p><strong>Create:</strong></p>
+<pre><code class='language-shell' lang='shell'>hdiutil create -volname &quot;MyApp&quot; \
+  -srcfolder MyApp.app \
+  -format UDZO \
+  MyApp.dmg
+</code></pre>
+<hr />
+<h3 id='stapling'>Stapling</h3>
+<p><strong>What it is:</strong> Attaching notarization ticket to your app/DMG</p>
+<p><strong>Why it matters:</strong> </p>
+<ul>
+<li>Allows offline verification</li>
+<li>Faster launches</li>
+<li>Better user experience</li>
+
+</ul>
+<p><strong>Command:</strong></p>
+<pre><code class='language-shell' lang='shell'>xcrun stapler staple MyApp.dmg
+</code></pre>
+<p><strong>Verify:</strong></p>
+<pre><code class='language-shell' lang='shell'>xcrun stapler validate MyApp.dmg
+</code></pre>
+<hr />
+<h3 id='team-id'>Team ID</h3>
+<p><strong>What it is:</strong> Unique identifier for your Apple Developer account</p>
+<p><strong>Format:</strong> 10 characters (e.g., <code>2SN54V9RU9</code>)</p>
+<p><strong>Find it:</strong></p>
+<pre><code class='language-shell' lang='shell'>security find-identity -v -p codesigning
+# Shows: Developer ID Application: Name (TEAM_ID)
+</code></pre>
+<p><strong>Used for:</strong> Code signing, notarization</p>
+<hr />
+<h2 id='path-concepts'>Path Concepts</h2>
+<h3 id='working-directory-cwd'>Working Directory (cwd)</h3>
+<p><strong>What it is:</strong> Directory where program was launched from</p>
+<p><strong>Python:</strong></p>
+<pre><code class='language-python' lang='python'>Path.cwd()  # ❌ Don&#39;t use for finding app files!
+</code></pre>
+<p><strong>Problem:</strong> Changes based on how user launches app</p>
+<ul>
+<li>Terminal: <code>/Users/name/</code></li>
+<li>Finder: <code>/</code></li>
+<li>Different every time!</li>
+
+</ul>
+<hr />
+<h3 id='file'><strong>file</strong></h3>
+<p><strong>What it is:</strong> Path to current Python file</p>
+<p><strong>Python:</strong></p>
+<pre><code class='language-python' lang='python'>Path(__file__).parent  # Works for scripts
+</code></pre>
+<p><strong>Problem:</strong> Doesn&#39;t exist when frozen!</p>
+<p><strong>Solution:</strong></p>
+<pre><code class='language-python' lang='python'>if getattr(sys, &#39;frozen&#39;, False):
+    base = Path(sys._MEIPASS)
+else:
+    base = Path(__file__).parent
+</code></pre>
+<hr />
+<h3 id='absolute-vs-relative-paths'>Absolute vs Relative Paths</h3>
+<p><strong>Absolute:</strong> Full path from root</p>
+<pre><code class='language-python' lang='python'>/Users/name/Documents/myfile.txt
+</code></pre>
+<p><strong>Relative:</strong> Path from current location</p>
+<pre><code class='language-python' lang='python'>../Documents/myfile.txt
+</code></pre>
+<p><strong>For bundled files:</strong> Always use <code>sys._MEIPASS</code> + relative path</p>
+<hr />
+<h2 id='file-formats'>File Formats</h2>
+<h3 id='icns'>.icns</h3>
+<p><strong>What it is:</strong> macOS icon file</p>
+<p><strong>Contains:</strong> Multiple resolutions (16x16 to 1024x1024)</p>
+<p><strong>Create from PNG:</strong></p>
+<pre><code class='language-shell' lang='shell'># Using iconutil (macOS built-in)
+mkdir MyIcon.iconset
+# Add various sizes: icon_16x16.png, icon_32x32.png, etc.
+iconutil -c icns MyIcon.iconset
+</code></pre>
+<p><strong>Or use:</strong> Icon generators online</p>
+<hr />
+<h3 id='ico'>.ico</h3>
+<p><strong>What it is:</strong> Windows icon file</p>
+<p><strong>Contains:</strong> Multiple resolutions</p>
+<p><strong>Create from PNG:</strong> Use online converter or ImageMagick</p>
+<hr />
+<h3 id='desktop-linux'>.desktop (Linux)</h3>
+<p><strong>What it is:</strong> Linux application launcher file</p>
+<p><strong>Example:</strong></p>
+<pre><code class='language-ini' lang='ini'>[Desktop Entry]
+Type=Application
+Name=MyApp
+Exec=/path/to/myapp
+Icon=/path/to/icon.png
+</code></pre>
+<hr />
+<h2 id='build-terms'>Build Terms</h2>
+<h3 id='clean-build'>Clean Build</h3>
+<p><strong>What it means:</strong> Delete all cached files before building</p>
+<p><strong>Why:</strong> Ensures changes are included, fixes weird bugs</p>
+<p><strong>Command:</strong></p>
+<pre><code class='language-shell' lang='shell'>pyinstaller --clean MyApp.spec
+</code></pre>
+<p><strong>Or manually:</strong></p>
+<pre><code class='language-shell' lang='shell'>rm -rf build/ dist/
+</code></pre>
+<hr />
+<h3 id='build-artifacts'>Build Artifacts</h3>
+<p><strong>What they are:</strong> Files generated during build</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li><code>build/</code> folder (cache)</li>
+<li><code>dist/</code> folder (output)</li>
+<li><code>*.spec</code> files</li>
+<li>Logs</li>
+
+</ul>
+<p><strong>Git:</strong> Add to <code>.gitignore</code></p>
+<hr />
+<h3 id='venv-virtual-environment'>venv (Virtual Environment)</h3>
+<p><strong>What it is:</strong> Isolated Python environment</p>
+<p><strong>Why use:</strong></p>
+<ul>
+<li>Separate dependencies per project</li>
+<li>Reproducible builds</li>
+<li>Clean slate</li>
+
+</ul>
+<p><strong>Create:</strong></p>
+<pre><code class='language-shell' lang='shell'>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+</code></pre>
+<hr />
+<h2 id='error-terms'>Error Terms</h2>
+<h3 id='cannot-be-opened-because-it-is-from-an-unidentified-developer'>&quot;cannot be opened because it is from an unidentified developer&quot;</h3>
+<p><strong>Cause:</strong> Not code signed</p>
+<p><strong>Fix:</strong> Sign with Developer ID</p>
+<hr />
+<h3 id='app-is-damaged-and-cant-be-opened'>&quot;app is damaged and can&#39;t be opened&quot;</h3>
+<p><strong>Cause:</strong> Quarantine flag or unsigned</p>
+<p><strong>Quick fix:</strong></p>
+<pre><code class='language-shell' lang='shell'>xattr -cr MyApp.app
+</code></pre>
+<p><strong>Real fix:</strong> Code sign + notarize</p>
+<hr />
+<h3 id='resource-fork-finder-information-or-similar-detritus-not-allowed'>&quot;resource fork, Finder information, or similar detritus not allowed&quot;</h3>
+<p><strong>Cause:</strong> macOS metadata in app bundle</p>
+<p><strong>Fix:</strong></p>
+<pre><code class='language-shell' lang='shell'>xattr -cr MyApp.app
+find MyApp.app -name &quot;.DS_Store&quot; -delete
+</code></pre>
+<hr />
+<h3 id='user-interaction-is-not-allowed'>&quot;User interaction is not allowed&quot;</h3>
+<p><strong>Cause:</strong> Keychain locked</p>
+<p><strong>Fix:</strong></p>
+<pre><code class='language-shell' lang='shell'>security unlock-keychain
+</code></pre>
+<hr />
+<h2 id='quick-reference'>Quick Reference</h2>
+<h3 id='check-if-frozen'>Check If Frozen</h3>
+<pre><code class='language-python' lang='python'>getattr(sys, &#39;frozen&#39;, False)
+</code></pre>
+<h3 id='get-base-path'>Get Base Path</h3>
+<pre><code class='language-python' lang='python'>Path(sys._MEIPASS) if frozen else Path(__file__).parent
+</code></pre>
+<h3 id='find-certificate'>Find Certificate</h3>
+<pre><code class='language-shell' lang='shell'>security find-identity -v -p codesigning
+</code></pre>
+<h3 id='sign-app'>Sign App</h3>
+<pre><code class='language-shell' lang='shell'>codesign --deep --force --sign &quot;Developer ID Application: Name&quot; \
+  --options runtime MyApp.app
+</code></pre>
+<h3 id='verify-signature'>Verify Signature</h3>
+<pre><code class='language-shell' lang='shell'>codesign -vvv --deep --strict MyApp.app
+spctl -a -vvv MyApp.app
+</code></pre>
+<h3 id='submit-for-notarization'>Submit for Notarization</h3>
+<pre><code class='language-shell' lang='shell'>xcrun notarytool submit MyApp.dmg \
+  --apple-id email \
+  --team-id TEAMID \
+  --password xxxx \
+  --wait
+</code></pre>
+<h3 id='staple-ticket'>Staple Ticket</h3>
+<pre><code class='language-shell' lang='shell'>xcrun stapler staple MyApp.dmg
+</code></pre>
+<hr />
+<p><em>This glossary covers terms used in ACCID&#39;s build process</em></p>
+</body>
+</html>

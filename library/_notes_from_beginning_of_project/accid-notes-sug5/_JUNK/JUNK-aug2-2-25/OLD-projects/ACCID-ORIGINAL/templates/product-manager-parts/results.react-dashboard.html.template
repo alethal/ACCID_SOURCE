@@ -1,0 +1,37 @@
+
+
+    <!-- REACT/VITE COMMANDS -->
+    <div class="react-dashboard-section">
+    <h4 id="development_commands">⚛️ React Development (Vite)</h4>
+     <div class="command-group first-time-setup">
+      <h5>🏃‍♂️ First Time Setup</h5>
+            <div class="command-line">cd ${PROJECT_DIR}</div>
+            <div class="command-line">npm install</div>
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Install dependencies first, then run dev commands
+            </p>
+            </div>
+
+    <div class="command-group-grid">
+
+
+        <div class="command-group">
+            <h5>🔄 Development Server</h5>
+            <div class="command-line">npm run dev</div>
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Hot-reload development • <a href="http://localhost:${PROJECT_DEV_SERVER_PORT}" target="_blank">http://localhost:${PROJECT_DEV_SERVER_PORT}</a>
+            </p>
+        </div>
+
+        <div class="command-group">
+            <h5>🔨 Build & Preview</h5>
+            <div class="command-line">npm run build</div>
+
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Production preview • <a href="http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/" target="_blank">http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/</a>
+            </p>
+        </div>
+
+      </div><!-- end command-group-grid -->
+
+   </div>

@@ -1,0 +1,66 @@
+# ACCID SSH Configuration Include
+Include ~/.ssh/accid_config
+
+# === 🐙 GitHub (with agent and macOS keychain support)
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_rsa
+  AddKeysToAgent yes
+  IgnoreUnknown UseKeychain
+  UseKeychain yes
+
+# === 🚀 WP Engine (multiple environments)
+Host *.ssh.wpengine.net
+  IdentityFile ~/.ssh/wpenginekey
+  IdentitiesOnly yes
+
+# === 💻 Mac Mini 2007 Dev Server
+Host mini2007
+  HostName 192.168.1.26
+  User spiffy-root
+
+# === 🐧 Local Gitea (on your dev network)
+Host gitea
+  HostName 192.168.1.24
+  User spiffy-root
+
+# === 🧠 Primary Dev Server (spiffynasty.com)
+Host spiffynasty
+  HostName 192.168.1.30
+  User spiffy
+  Port 558
+
+# === 🌍 LAN Proxy Server (macbook or alternate core box)
+Host proxy
+  HostName 192.168.1.44
+  User spiffy-root
+
+# === 🍓 Raspberry Pi / spiffberrypi.space
+Host spiffberrypi
+  HostName 192.168.1.50
+  User spiffy
+
+# === 🍅 Tomato R8000 Router (old Dropbear, special key support)
+Host sshtomato
+  HostName 192.168.1.77
+  User root
+  Port 2222
+  IdentityFile ~/.ssh/id_rsa_shawneee
+  PubkeyAcceptedAlgorithms +ssh-rsa
+  HostkeyAlgorithms +ssh-rsa
+
+# shawneee-mini.local config
+Host shawneee-mini
+    HostName shawneee-mini.local
+    User spiffy
+    IdentityFile ~/.ssh/id_rsa
+
+# script to check key type for (use for new connections)
+# ~/scripts/ssh-check-key-version.sh
+
+# Loop script to test access to all 
+#for h in mini2007 gitea spiffynasty proxy spiffberrypi sshtomato; do
+#  echo "== $h =="
+#  ssh -o ConnectTimeout=5 -T $h echo "Connected successfully"
+#dones

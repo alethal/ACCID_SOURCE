@@ -1,0 +1,83 @@
+<form class="accid-form" id="accid-form">
+ <!-- Cleaned version of user-provided form starts here -->
+ <!-- Hidden Fields -->
+ <input id="ACCID_DIR" name="ACCID_DIR" type="hidden" value=""/>
+ <input id="CREATED_DATE" name="CREATED_DATE" type="hidden" value=""/>
+ <input id="LAUNCHER_VERSION" name="LAUNCHER_VERSION" type="hidden" value="1.0"/>
+ <input id="LAST_MODIFIED" name="LAST_MODIFIED" type="hidden" value=""/>
+ <input id="PROJECT_TYPE" name="PROJECT_TYPE" type="hidden" value="standard"/>
+ <!-- Project Type Section -->
+ <h2>
+  🚀 Thanks for coming by! 3 questions and you are off to the races!
+ </h2>
+ <div class="form-grid">
+  <h3>
+   🎯 Choose Your Project Type
+   <span class="required">
+    *
+   </span>
+  </h3>
+  <p style="margin-bottom: 15px; color: #666;">
+   Select the type of project you're building:
+  </p>
+  <div class="form-group">
+   <input class="buttonhiderradio" id="proj-standard" name="proj" type="radio"/>
+   <label class="project-type-label" for="proj-standard">
+    <div class="project-type standard-proj selected" data-type="standard" onclick="selectPROJECT_TYPE('standard')">
+     <div class="project-type-icon">
+      🌐
+     </div>
+     <h4>
+      Standard Web Project
+     </h4>
+     <div class="project-type-description">
+      HTML, CSS, JavaScript websites
+     </div>
+     <ul class="project-type-features">
+      <li>
+       Simple file validation
+      </li>
+      <li>
+       Manual deployment stages
+      </li>
+      <li>
+       Works with any static files
+      </li>
+     </ul>
+    </div>
+   </label>
+  </div>
+  <div class="form-group">
+   <input class="buttonhiderradio" id="proj-react" name="proj" type="radio"/>
+   <label class="project-type-label" for="proj-react">
+    <div class="project-type react-proj" data-type="react" onclick="selectPROJECT_TYPE('react')">
+     <div class="project-type-icon">
+      ⚛️
+     </div>
+     <h4>
+      React Application
+     </h4>
+     <div class="project-type-description">
+      Modern React apps with build processes
+     </div>
+     <ul class="project-type-features">
+      <li>
+       Node.js dependency management
+      </li>
+      <li>
+       Automated testing with Jest
+      </li>
+      <li>
+       Production build optimization
+      </li>
+      <li>
+       Code coverage reports
+      </li>
+     </ul>
+    </div>
+   </label>
+  </div>
+ </div>
+ <!-- Additional content will follow here (project fields, GitLab, etc.) -->
+ <!-- End of form -->
+</form>

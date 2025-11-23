@@ -1,0 +1,221 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>crash-cart-suitcase-md</title>
+</head>
+<body><p>Perfect 👌 — let’s blueprint your <strong>Crash Cart Suitcase</strong> step by step. I’ll keep it practical, using what you already have (Pi 4, Zeuslap, Slim X1, Ploopy Nano, case).</p>
+<p><img src="https://i.imgur.com/m1UDaqH.jpeg" alt="image-20250825110152200"></p>
+<hr />
+<p><img src="https://i.imgur.com/fyHb4bz.jpeg" alt="image-20250825110310388"></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h1 id='🧰-crash-cart-suitcase-build-guide'><strong>🧰 Crash Cart Suitcase Build Guide</strong></h1>
+<h2 id='1-hardware-layout'><strong>1. Hardware layout</strong></h2>
+<ul>
+<li><p><strong>Case lid (upper)</strong></p>
+<ul>
+<li>Velcro or double-stick tape the <strong>Raspberry Pi 4</strong> to the inside top corner.</li>
+<li>Bundle short HDMI + USB cables with velcro straps so they don’t dangle.</li>
+<li>Add a small USB hub if you want both keyboard + Nano + Ethernet.</li>
+
+</ul>
+</li>
+<li><p><strong>Case base (lower)</strong></p>
+<ul>
+<li>Strap or foam-mount the <strong>Zeuslap touchscreen</strong> (screen facing up).</li>
+<li>Keep a short <strong>HDMI → micro-HDMI cable</strong> permanently attached to the Pi.</li>
+<li>Lay the <strong>Slim X1</strong> flat over the screen when storing — it’s slim enough not to press hard on it.</li>
+<li>Velcro the <strong>Ploopy Nano</strong> in the lower corner so it’s always available.</li>
+
+</ul>
+</li>
+
+</ul>
+<p>🔌 <strong>Power</strong>:</p>
+<ul>
+<li>Use a single USB-C PD power bank or wall brick with 2 outputs → one for Pi, one for the Zeuslap.</li>
+<li>Alternatively, get a <strong>multi-port PD hub</strong> inside the case, so one mains cable powers everything.</li>
+
+</ul>
+<h2 id='2-wiring-for-daily-use'><strong>2. Wiring for daily use</strong></h2>
+<ul>
+<li><p><strong>Permanent connections</strong></p>
+<ul>
+<li>Zeuslap HDMI + USB (touch input) → Pi 4.</li>
+<li>Ploopy Nano → Pi 4 (USB).</li>
+<li>Slim X1 → Bluetooth to Pi 4 (or wired if you prefer).</li>
+
+</ul>
+</li>
+<li><p><strong>Extra breakout</strong></p>
+<ul>
+<li>Keep a spare HDMI + USB-C cable coiled, so you can connect the Zeuslap directly to a Mac mini if needed.</li>
+
+</ul>
+<p>&nbsp;</p>
+</li>
+
+</ul>
+<h2 id='3-software-setup-pi-4'><strong>3. Software setup (Pi 4)</strong></h2>
+<h3 id='os'><strong>OS</strong></h3>
+<ul>
+<li><p>Install <strong>Raspberry Pi OS (64-bit)</strong> on a microSD card.</p>
+</li>
+<li><p>Enable:</p>
+<ul>
+<li><strong>SSH</strong> (sudo raspi-config → Interface Options)</li>
+<li><strong>Onboard virtual keyboard</strong> (sudo apt install onboard)</li>
+<li><strong>VNC</strong> (optional, if you want to remote in to the Pi itself).</li>
+
+</ul>
+<p>&nbsp;</p>
+</li>
+
+</ul>
+<h3 id='tools-for-rescue'><strong>Tools for rescue</strong></h3>
+<ul>
+<li>ssh + mosh (fast reconnecting shell)</li>
+<li>tmux or screen (session persistence)</li>
+<li>htop, iftop, iotop (live system monitors)</li>
+<li>usbip (if you ever want the Pi to act as USB-over-IP for peripherals)</li>
+<li><strong>Optional</strong>: PiKVM-lite setup for USB gadget mode (so the Pi can impersonate a keyboard/mouse to another machine).</li>
+
+</ul>
+<h2 id='4-everyday-workflow'><strong>4. Everyday workflow</strong></h2>
+<ol>
+<li><p>Open the case, power on the Pi (and Zeuslap).</p>
+</li>
+<li><p>Log into a Mac mini/Linux box via SSH from the Pi → poke around using the Slim X1 + Ploopy Nano.</p>
+</li>
+<li><p>If the machine is dead to network:</p>
+<ul>
+<li>Plug the Zeuslap + Slim X1 + Nano directly into the troubled Mini.</li>
+<li>Or put the Pi in USB gadget mode to emulate KB/mouse and still keep the Pi desktop running.</li>
+
+</ul>
+<p>Close the case → it’s self-contained and portable.</p>
+</li>
+
+</ol>
+<h2 id='5-quality-of-life-add-ons'><strong>5. Quality-of-life add-ons</strong></h2>
+<ul>
+<li><strong>Mini 5-port switch</strong> inside case if you want a dedicated Ethernet tap.</li>
+<li><strong>Labelled short cables</strong> (micro-HDMI, USB-C, USB-A).</li>
+<li><strong>Velcro cable straps</strong> → so nothing rattles.</li>
+<li><strong>USB-C PD battery bank</strong> → makes it a <em>true standalone crash cart</em>.</li>
+
+</ul>
+<h2 id='outcome'><strong>Outcome</strong></h2>
+<p>You’ll end up with:</p>
+<ul>
+<li><strong>Main cockpit</strong> = Crush 80 + L-Trac on your M2 (untouched).</li>
+<li><strong>Crash cart suitcase</strong> = Zeuslap + Pi + Slim X1 + Nano, always ready for quick rescue.</li>
+<li>You just slide the Crush 80 back, open the case, and drop the suitcase on the desk → instant secondary station.</li>
+
+</ul>
+<p>⚡ Want me to also walk you through enabling <strong>USB gadget mode</strong> on the Pi (so it can pretend to be a keyboard/mouse plugged into another Mac mini), or do you want to keep it simple at first (just Pi desktop + Zeuslap for SSH/VNC rescue)?</p>
+<p>&nbsp;</p>
+<p>each piece is offset from the othier by the tickness of each strut.</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img src="https://i.imgur.com/SRy2ag0.png" alt="image-20250825131803067"></p>
+<p>&nbsp;</p>
+<p><img src="https://i.imgur.com/q9C2Mz5.png" alt="legnotes"></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img src="https://i.imgur.com/aOErxLl.png" alt="image-20250825131737575"></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2 id='how-to-build-the-nested-flat-scissor-with-veneer'><strong>How to build the nested (flat) scissor with veneer</strong></h2>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<ol>
+<li><strong>Bars:</strong> Use flat aluminum (or your window-screen rails). Cut equal lengths for 3–4 stages (you need ~30” height from ~10” stow, so 3–4 X’s stacked vertically).</li>
+<li><strong>Offsets:</strong> At every crossing use a <strong>shoulder bolt</strong> with <strong>thin nylon washers</strong> so each bar sits in alternating planes: front/back/front/back. Aim for ~2–3 mm offset per plane.</li>
+<li><strong>Pivots to rails:</strong> Fasten the top and bottom ends to your back-plate rails with the <strong>same offset logic</strong> so the whole lattice can collapse into a single layer.</li>
+<li><strong>Veneer skin:</strong> Glue/screw thin veneer <strong>only to the outermost plane</strong> bars. When folded, those veneer strips line up to look like one wood back. (Leave 0.5–1 mm gaps between strips so it can articulate.)</li>
+<li><strong>Lock:</strong> Choose one of A–D above. For first build, <strong>A (center-pin)</strong> is the most forgiving and bomb-proof.</li>
+<li><strong>Feet &amp; stops:</strong> Add rubber feet at ground contact; add tiny <strong>open-position stops</strong> (set screws or tabs) so you hit the same desk height every time.</li>
+<li><strong>Smooth action:</strong> Deburr holes, use a drop of dry PTFE lube on pivots.</li>
+
+</ol>
+<p>&nbsp;</p>
+<p><img src="https://i.imgur.com/UqmhRoA.png" alt="image-20250825132529966"></p>
+<p>&nbsp;</p>
+<h3 id='quick-parts-list-all-hardware-store-stuff'><strong>Quick parts list (all hardware-store stuff)</strong></h3>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<ul>
+<li>1/2” or 5/8” wide × 1/16”–1/8” thick aluminum flat bar (or screen-frame rails)</li>
+<li>Shoulder bolts (or machine screws) + nyloc nuts</li>
+<li>Nylon spacer washers (0.5–1 mm)</li>
+<li>Quick-release pins (if using Option A)</li>
+<li>Small aluminum U-channel (if using Option C)</li>
+<li>Rubber feet, wood veneer strips (1–2 mm), contact cement/screws</li>
+<li>Cam cleat + 2 mm Dyneema (if trying Option D)</li>
+
+</ul>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>If you want, I can size the exact bar lengths &amp; hole positions for <strong>3-stage vs 4-stage</strong> so your open height hits 30” precisely and the folded bundle stays within your 10” back area.</p>
+<p>&nbsp;</p>
+<p>You’re really diving deep—nice. Let’s break this down:</p>
+<p>&nbsp;</p>
+<h3 id='unlocking-mechanically'><strong>Unlocking Mechanically</strong></h3>
+<p>You’ve got it: <strong>locking the top scissor joint locks the whole frame.</strong> Scissor-leg geometry means:</p>
+<p>&nbsp;</p>
+<ul>
+<li>Lock just one joint (or a pair) at the top.</li>
+<li>All other linked bars are held rigid by the fixed angles.</li>
+<li>So yes, just one locking point is enough to keep the structure stable.</li>
+
+</ul>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h3 id='option-c-the-sleekest-locking-method'><em>*Option C: The Sleekest Locking Method</em></h3>
+<p>&nbsp;</p>
+<p>Option C—the sliding channel lock—is the cleanest. Here’s why:</p>
+<figure class='table-figure'><table>
+<thead>
+<tr><th><strong>Feature</strong></th><th><strong>Benefit</strong></th></tr></thead>
+<tbody><tr><td><strong>Flat &amp; Hidden</strong></td><td>The channel and stud slot behind veneer. No bulk sticking out.</td></tr><tr><td><strong>Secure Snap</strong></td><td>The stud drops into a notch—physical lock, no wobble.</td></tr><tr><td><strong>Integrated</strong></td><td>No extra removable pieces or magnets.</td></tr><tr><td><strong>Reliable Ratio</strong></td><td>Uses just one lock; simplicity avoids failure points.</td></tr></tbody>
+</table></figure>
+<p>&nbsp;</p>
+<h3 id='sketch-walkthrough'><strong>Sketch Walkthrough</strong></h3>
+<p>The sketch I provided illustrates exactly how it works:</p>
+<p>&nbsp;</p>
+<ul>
+<li>Flat bars cross to form scissor X’s.</li>
+<li>A U-shaped metal channel is riveted to the <strong>outer</strong> bar near the top.</li>
+<li>A small stud (like a tiny bolt head) on the opposite bar slides inside the channel during deployment.</li>
+<li>At full extension, the stud falls into a notch at the channel end—locking it firm.</li>
+<li>To collapse, you lift slightly to free the stud from the notch, then fold.</li>
+
+</ul>
+<h3 id='materials---flat-bar-legs-ftw'><strong>Materials—Flat Bar Legs FTW</strong></h3>
+<p>Using <strong>aluminum flat bar</strong> is perfect:</p>
+<ul>
+<li>Strong enough for your desk setup.</li>
+<li>Light, easy to cut, drill, and recess-pocket for wood veneer.</li>
+<li>Staggering pivot points with spacers ensures nested folding.</li>
+
+</ul>
+<p>You can even laminate thin wooden veneer onto the outer bar so when it’s folded the case back looks like a solid panel.</p>
+<h3 id='so---yes-and-heres-the-recipe'><strong>So—Yes, and Here’s the Recipe:</strong></h3>
+<ol>
+<li><strong>Aluminum flat bars</strong> (lengths determined by your desired leg height; e.g., 4 panels for 30″ total).</li>
+<li><strong>Pivot bolts with nylon spacers</strong> for alternating front/back planes.</li>
+<li><strong>U-channel sleeve + stud + notched end</strong> on the top cross to lock in place.</li>
+<li><strong>Veneer layer</strong> on outermost bar to give that clean wooden back look when folded.</li>
+<li>(Optional) Rubber feet, pilot holes, and locking hinge at base for safe deployment.</li>
+
+</ol>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>Let me know if you’d like help calculating the exact bar lengths or drawing a folding diagram specific to your case dimensions!</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</body>
+</html>

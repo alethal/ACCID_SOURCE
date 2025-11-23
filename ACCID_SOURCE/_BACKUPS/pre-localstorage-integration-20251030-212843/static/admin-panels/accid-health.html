@@ -1,0 +1,133 @@
+<!-- ACCID Admin Panel: System Health -->
+<div id="accid-health-panel" style="margin: 2rem 0; position: relative;"></div>
+<script id="accid-health-script">
+(function(){
+    const panel = document.getElementById('accid-health-panel');
+    const self = document.getElementById('accid-health-script');
+    if (!panel) return;
+
+    // Keep track of listeners for cleanup
+    const disposers = [];
+    const on = (el, type, handler, opts) => {
+        el.addEventListener(type, handler, opts);
+        disposers.push(() => el.removeEventListener(type, handler, opts));
+    };
+
+    const destroy = () => {
+        disposers.forEach(fn => fn());
+        if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
+        if (self && self.parentNode) self.parentNode.removeChild(self);
+    };
+
+    // Categorize validation results
+    const categories = {
+        'System Requirements': ['Python version', 'FastAPI', 'uvicorn', 'Jinja2', 'Directory structure'],
+        'Architecture': ['ROOT directory', 'DATA directory', 'TEMPLATES directory', 'STATIC directory',
+                        'app.py exists', 'validation.py exists', 'project_registry.json', 'Server running'],
+        'Templates': ['base.html', 'index.html', 'create_project.html', 'project_success.html',
+                     'validation.html', 'time_machine.html', 'gallery_*.html files', 'All templates'],
+        'Project Structure': ['Blank HTML project', 'Blank React project', 'Gallery project templates',
+                             'Static assets', 'Utilities', 'Validation system'],
+        'SSH Configuration': ['SSH directory', 'SSH key generation', 'GitLab integration'],
+        'Node.js Environment': ['Node.js installed', 'npm available']
+    };
+
+    function getCategoryForResult(resultName) {
+        for (const [category, keywords] of Object.entries(categories)) {
+            if (keywords.some(k => resultName.toLowerCase().includes(k.toLowerCase()))) {
+                return category;
+            }
+        }
+        return 'Other';
+    }
+
+    async function loadPanel() {
+        try {
+            const response = await fetch('/api/validate');
+            const data = await response.json();
+
+            // Group results by category
+            const grouped = {};
+            data.results.forEach(result => {
+                const category = getCategoryForResult(result.name);
+                if (!grouped[category]) grouped[category] = [];
+                grouped[category].push(result);
+            });
+
+            let html = `
+                <button type="button" data-accid-dismiss
+                    style="border: 1px inset #FFF; color: #FFFFFF; padding: 4px 8px; border-radius: 8px; position: absolute; background: #ff0066cc; right: -10px; top: -10px; cursor: pointer; z-index: 10;">
+                    Remove this panel ✕
+                </button>
+                <div style="background: #f8f9fa; border-radius: 12px; padding: 2rem; border: 2px solid #dee2e6;">
+                    <h2 style="margin: 0 0 1rem 0;">🔍 ACCID System Health</h2>
+                    <div style="background: white; border-radius: 8px; padding: 1.5rem; text-align: center; margin-bottom: 1.5rem;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">${data.score >= 90 ? '✅' : data.score >= 70 ? '👍' : '⚠️'}</div>
+                        <h3 style="margin: 0 0 0.5rem 0;">${data.score}% System Health</h3>
+                        <p style="margin: 0; color: #6c757d;">${data.passed_checks}/${data.total_checks} checks passed</p>
+                    </div>
+            `;
+
+            // Render each category
+            const categoryOrder = ['System Requirements', 'Architecture', 'Templates', 'Project Structure', 'SSH Configuration', 'Node.js Environment'];
+            categoryOrder.forEach(category => {
+                const results = grouped[category] || [];
+                if (results.length === 0) return;
+
+                const passed = results.filter(r => r.passed).length;
+                const total = results.length;
+                const icon = passed === total ? '✅' : '⚠️';
+
+                html += `
+                    <div style="background: white; border-radius: 8px; margin-bottom: 1rem; overflow: hidden; border: 1px solid #dee2e6;">
+                        <div onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'"
+                             style="padding: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: ${passed === total ? '#d4edda' : '#fff3cd'};">
+                            <div>
+                                <strong>${icon} ${category}</strong>
+                                <div style="font-size: 0.85rem; color: #6c757d;">${passed}/${total} checks passed</div>
+                            </div>
+                            <span style="color: #6c757d;">▼</span>
+                        </div>
+                        <div style="display: none; padding: 1rem; background: #f8f9fa;">
+                `;
+
+                results.forEach(result => {
+                    html += `
+                        <div style="padding: 0.5rem; margin-bottom: 0.5rem; background: white; border-radius: 4px;">
+                            <div style="display: flex; align-items: start; gap: 0.5rem;">
+                                <span style="flex-shrink: 0;">${result.passed ? '✅' : '❌'}</span>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 500;">${result.message}</div>
+                                    ${result.details ? `<div style="font-size: 0.85rem; color: #6c757d; margin-top: 0.25rem;">${result.details}</div>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            panel.innerHTML = html;
+
+            // Bind dismiss button
+            const btn = panel.querySelector('[data-accid-dismiss]');
+            if (btn) on(btn, 'click', (e) => { e.stopPropagation(); destroy(); });
+
+        } catch (e) {
+            panel.innerHTML = '<div style="padding: 2rem; background: #f8d7da; border-radius: 8px;">Error loading ACCID health data</div>';
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadPanel);
+    } else {
+        loadPanel();
+    }
+})();
+</script>
+<!-- END ACCID Admin Panel: System Health -->

@@ -1,0 +1,40 @@
+
+  1. when I built this I was not organized and need to trace all steps to make a new one (and hopeuly form doing that
+  we can stip our some code we dont' nee)
+  2. want to create a html code screenshotter / expaliner tool for devs to use - that will take some already craetred
+  .json and bring it inot the html builder so that the can use it to assemble a site -
+  3. we already have a standalone tool that they COUJLD use to create the screensot and notes -just have to make sure
+  ti exports json the way we need (an dlook at it in general)
+
+  so how I woudl LIKE to do this is
+  1. ASSUME that our scrrenshot tool creates teh json we need (we can make and example one that works) - this is the
+  json that is currentl producted by it -
+  /Volumes/SpiffyMagic/ACCID_SINGLE/accid_tutorial_project_source/source/dist/gallery-data.json if yuou can see a way
+  to repale one of those entired with a scrrensot adn some notes great!! otherwiwselets just build a parctical one and
+  go with it for now-
+  2. then we go step by step thorugh the ucrrent code to "create"
+  /Volumes/SpiffyMagic/ACCID_SINGLE/accid_html_project_source/source/dist/creator
+   the import and how to sget it onthe buidler, save , exprot for fftp all steps html goes thorogh
+  3. THEN we look at the standalone pices na see how it is -
+
+  does that make sense?
+
+  basic how it works
+
+  the filews in the source file are what everyhthng forhtml starts from
+
+  there is a MASTER json doc. accid_blotter.json that shodl hold EVERHYING for the project they create -
+
+  /Volumes/SpiffyMagic/ACCID_SINGLE/accid_html_project_source
+
+  /Volumes/SpiffyMagic/ACCID_SINGLE/accid_html_project_source/source/dist when we copy the source file to build a
+  promect we juse this filder - rename it /data/{dev_project}_trip - the system takes any folder with _trip on it and
+  AUTOMATICLLY server teh content in that folder as thought itwere on the /root
+
+  in the sites wer ahve a local accid_dropper.json config so taht the sites do not have to "jump" ou tof theri current
+  directrory sturct - this copies info back to master blotter filole occasiaonally
+
+  we crate a sub doamin {dev_project}.localhost:{accid_port}/ for teh promect witha a config page at
+  http://localhost:{accid_port}/projects/{dev_project}
+
+  we never cahnge the port to void issues with CORS

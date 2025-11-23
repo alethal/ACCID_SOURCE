@@ -1,0 +1,734 @@
+
+
+<form id="configForm" class="accid-form">
+    <input type="hidden" id="ACCID_DIR" name="ACCID_DIR" value="">
+    <input type="hidden" id="CREATED_DATE" name="CREATED_DATE" value="">
+    <input type="hidden" id="LAUNCHER_VERSION" name="LAUNCHER_VERSION" value="1.0">
+    <input type="hidden" id="LAST_MODIFIED" name="LAST_MODIFIED" value="">
+    <input type="hidden" id="NODE_VERSION" name="NODE_VERSION" value="">
+    <input type="hidden" id="PACKAGE_MANAGER" name="PACKAGE_MANAGER" value="">
+    <input type="hidden" id="BLOTTER_DIR" name="BLOTTER_DIR" value="">
+
+    <!-- SHORT FORM-->
+
+    <!-- hidden radios -->
+    <input type="radio" name="proj" id="proj-standard" class="buttonhiderradio">
+    <input type="radio" name="proj" id="proj-react" class="buttonhiderradio">
+
+    <h3>🎯 Choose Your Project Type <span class="required">*</span></h3>
+    <p style="margin-bottom: 15px; color: #666;">Select the type of project you're building:</p>
+
+    <div class="project-types">
+        <label for="proj-standard" class="project-type-label">
+            <div class="project-type standard-proj selected" data-type="standard"
+                onclick="selectPROJECT_TYPE('standard')">
+                <div class="project-type-icon">🌐</div>
+                <h4>Standard Web Project</h4>
+                <div class="project-type-description">HTML, CSS, JavaScript websites</div>
+                <ul class="project-type-features">
+                    <li>Simple file validation</li>
+                    <li>Manual deployment stages</li>
+                    <li>Works with any static files</li>
+                </ul>
+            </div>
+        </label>
+        <label for="proj-react" class="project-type-label">
+            <div class="project-type react-proj" data-type="react" onclick="selectPROJECT_TYPE('react')">
+                <div class="project-type-icon">⚛️</div>
+                <h4>React Application</h4>
+                <div class="project-type-description">Modern React apps with build processes</div>
+                <ul class="project-type-features">
+                    <li>Node.js dependency management</li>
+                    <li>Automated testing with Jest</li>
+                    <li>Production build optimization</li>
+                    <li>Code coverage reports</li>
+                </ul>
+            </div>
+        </label>
+    </div>
+
+    <!-- Hidden field to store project type -->
+    <input type="hidden" id="PROJECT_TYPE" name="PROJECT_TYPE" value="standard">
+
+
+
+
+    <!-- Standard Project Sales STtuff -->
+    <div id="standardFields" class="project-choice-fields">
+        <div class="project-type-blurb">
+            <h3>🌐 HTML Projects in the A.C.C.I.D. are:</h3>
+            <strong>Perfect for developers who want zero complexity.</strong>
+            <p> Just write HTML, CSS, and JavaScript - ACCID handles the rest. No build tools, no dependencies, just
+                pure
+                web development with instant previews and one-click deployment.</p>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <h4>🤸 It's STUPID SIMPLE!</h4>
+                    <ul class="project-type-features">
+                        <li>Pure web development. </li>
+                        <li> Zero complexity.</li>
+                        <li>Instant deployment.</li>
+                    </ul>
+                    <h4>➕ All the usual stuff!</h4>
+                    <ul class="project-type-features">
+                        <li>Auto-Preview on Code Changes</li>
+                        <li>Live Syntax Checking</li>
+                        <li>Code Coverage Reports</li>
+                        <li>Automated Testing</li>
+                    </ul>
+                </div>
+                <div class="form-group">
+                    <h4>🚀 Live URL:</h4>
+                    <ul class="project-type-features">
+                        <li>Pre-Configured to work with Localhost.run</li>
+                        <li>Allows uses to have a live url to view their project from anywhere</li>
+                    </ul>
+                    <h4>🗂️ Project Management:</h4>
+                    <ul class="project-type-features">
+                        <li>A.C.C.I.D allow you to spin up a dev environment quickly anywhere. </li>
+                        <li>Export your project to a zip file and import it into A.C.C.I.D. on any machine </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: React-specific fields (hidden by default) -->
+    <div id="reactFields" class="project-choice-fields">
+
+        <div class="project-type-blurb">
+            <h3>⚛️ React Projects In A.C.C.I.D.</h3>
+            <strong>"Enterprise-Ready React, Zero Setup"</strong>
+            <p>Get a production-grade React environment in seconds. Built-in testing, automated builds, code coverage,
+                and
+                deployment pipelines. Skip weeks of configuration - start coding immediately with industry best
+                practices
+                baked in.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <div class="accid_confg_setup">
+                        <h4>⚡ A.C.C.I.D.'s React Starter configuration:</h4>
+                        <ul class="project-type-features">
+                            <li>Node 18.14 Compatible</li>
+                            <li>React 18</li>
+                            <li>Vite 5 (fast and stable)</li>
+                        </ul>
+                    </div>
+                    <h4>🍭 All of Vite &amp; A.C.C.I.D.'s built-in-preview system.</h4>
+                    <ul class="project-type-features">
+                        <li>Auto-Preview on Code Changes</li>
+                        <li>Live Syntax Checking</li>
+                        <li>Code Coverage Reports</li>
+                        <li>Automated Testing</li>
+                    </ul>
+                </div>
+                <div class="form-group">
+
+                    <h4>🗂️ All Necessary SSH Keys:</h4>
+                    <ul class="project-type-features">
+                        <li>Configured Locally</li>
+                        <li>In a dashboard with links to put them away in Gitlab</li>
+                        <li>A.C.C.I.D even connect your live and staging areas.</li>
+                    </ul>
+                    <h4>🗂️ Project Management:</h4>
+                    <ul class="project-type-features">
+                        <li>We DO NOT "molest' your code. Remove a project from A.C.C.I.D and it's just a normal React
+                            project.</li>
+                        <li>Export your project to a zip file - and use it as a standalone project - OR - and import it
+                            into
+                            A.C.C.I.D. on any machine and keep coding.</li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--<div id="reactFields" class="react-fields">
+                    <h4>⚛️ React Configuration</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="NODE_VERSION">Node.js Version</label>
+                            <select id="NODE_VERSION" name="NODE_VERSION">
+                                <option value="18">Node.js 18 (Recommended)</option>
+                                <option value="20">Node.js 20 (Latest LTS)</option>
+                                <option value="16">Node.js 16 (Legacy)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="PACKAGE_MANAGER">Package Manager</label>
+                            <select id="PACKAGE_MANAGER" name="PACKAGE_MANAGER">
+                                <option value="npm">npm (Default)</option>
+                                <option value="yarn">Yarn</option>
+                                <option value="pnpm">pnpm</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>-->
+
+
+
+
+    <!-- BASIC PROJECT INFO -->
+    <fieldset>
+        <h3>🎯 Name and Notes on Project</h3>
+        <legend></legend>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="PROJECT_NAME"><span class="required">Project Name *</span></label>
+                <input type="text" id="PROJECT_NAME" name="PROJECT_NAME" required placeholder="my-awesome-project">
+                <div class="form-help">Your project name</div>
+            </div>
+
+            <div class="form-group">
+                <label for="PROJECT_NOTE">Project Notes</label>
+                <textarea id="PROJECT_NOTE" name="PROJECT_NOTE" class="PROJECT_NOTE" rows="1"
+                    placeholder="Describe your project..."></textarea>
+                <div class="form-help">Optional notes about your project</div>
+            </div>
+            <!--div class="form-group">
+                <label for="PROJECT_TYPE">Project Type</label>
+                <select id="PROJECT_TYPE" name="PROJECT_TYPE">
+                    <option value="standard" selected>🌐 HTML/CSS/JS</option>
+                    <option value="react">⚛️ React App</option>
+                </select>
+                <div class="form-help">Choose your project type</div>
+            </div-->
+        </div>
+
+    </fieldset>
+
+
+
+
+
+
+
+
+    <fieldset class="git-remote-wrap">
+        <h3>🦊 GitLab Configuration Helper</h3>
+        <legend></legend>
+        <h4>GitLab Remote URL + Repository Type <span class="recommended">(HIGHLY RECOMMENDED)</span>
+            <h4>
+                <div class="form-group"
+                    style="text-align:center; margin: 0 0 20px 0; background: var(--dk-light-grey); padding: 20px; border-radius: 8px;">
+
+<div class="form-group">
+    <label for="GITLAB_REPO_TYPE">🤔 Is this a group or personal repository?</label>
+    <select id="GITLAB_REPO_TYPE" name="GITLAB_REPO_TYPE">
+        <option value="personal">👤 Personal Repository</option>
+        <option value="group">👥 Group Repository</option>
+    </select>
+    <div class="help-text">This helps us parse your Git URL correctly</div>
+    <div id="parse-result" class="parse-result"></div>
+</div>
+
+<div class="form-group">
+    <label for="git-remote">🔗 Git Remote URL (Paste from GitLab)</label>
+    <input type="text" id="git-remote" name="GIT_REMOTE"
+        placeholder="git@gitlab.com:username/project.git or https://gitlab.com/username/project.git">
+    <div class="help-text">
+        Copy from GitLab → Clone → SSH or HTTPS
+        <div class="url-example">
+            git@spiffydesign.com:spiffy_set/flap-dev.git<br>
+
+            Examples:<br>
+            SSH: git@gitlab.com:username/project.git<br>
+            HTTPS: https://gitlab.com/username/project.git<br>
+            Group: git@custom.com:groupname/project.git
+        </div>
+    </div>
+
+</div>
+
+<div class="form-group">
+    <label for="gitlab-host">🌐 GitLab Host</label>
+    <select id="gitlab-host" name="GITLAB_HOST">
+        <option value="gitlab.com">gitlab.com (Default)</option>
+        <option value="custom">Custom GitLab Instance</option>
+    </select>
+</div>
+
+<div id="custom-host-group" class="form-group" style="display:none;">
+    <label for="custom-gitlab-host">🏢 Custom GitLab Host</label>
+    <input type="text" id="custom-gitlab-host" name="CUSTOM_GITLAB_HOST_URL" placeholder="e.g., gitlab.company.com">
+</div>
+
+<div class="form-group">
+    <label for="gitlab-user" class="required">👤 GitLab Username *</label>
+    <input type="text" id="gitlab-user" name="GITLAB_USER" placeholder="Your GitLab login username" required>
+    <div class="help-text">Your actual GitLab username (required)</div>
+</div>
+
+<div class="form-group">
+    <label for="gitlab-group">👥 GitLab Group (Optional)</label>
+    <input type="text" id="gitlab-group" name="GITLAB_GROUP" placeholder="Leave empty for personal repos">
+    <div class="help-text">Only needed for group repositories</div>
+</div>
+
+<div class="form-group readonly-projectname">
+    <label for="project-name">📁 Project Name <span class="longnote_text">(read only)</span></label>
+
+
+
+    <input type="text" value="" id="READONLY_PROJECT_NAME" class="readonlyfield" name="PROJECT_NAME" placeholder="Your project name">
+    <div class="help-text">Used for local folder and configuration names</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ENVIRONMENTS -->
+    <fieldset>
+        <h3>🌐 Environments</h3>
+
+
+
+<h3>🚀 Development Environment</h3>
+        <div class="form-grid">
+             <div class="form-group">
+                <label for="DEV_PROJECT_DIR">Development Project Local Directory Name</label>
+                <input type="text" id="DEV_PROJECT_DIR" name="DEV_PROJECT_DIR" placeholder="">
+                <div class="form-help">Local folder name - how you name your local dev folder</div>
+            </div>
+
+
+
+            <div class="form-group">
+                <label for="DEV_PROJECT_GITLAB_ID">Gitlab Development Project Name</label>
+                <input type="text" id="DEV_PROJECT_GITLAB_ID" name="DEV_PROJECT_GITLAB_ID"
+                    placeholder="">
+                <div class="form-help">Development environment (match for "name" in gitlab)
+                </div>
+            </div>
+
+        </div>
+
+
+
+        <!-- TUNNELING -->
+        <div class="lhruninfo">
+        <fieldset>
+
+            <h4>🌍 Localhost.run Tunneling</h4>
+            <div class="longnote_text">
+                <p>Setting up a custom url - Localhost.run tunnel for your dev environment is the easiest
+                    way to share your dev work
+                    with others. If you are enter your pre-registered custom domain, we'll automatically
+                    create a subdomain for you.
+                </p>
+                <p> Or you can leave it blank and we'll create a random subdomain for you, and you can use
+                    the FREE version of
+                    localhost.run.</p>
+                </div>
+            <div class="form-grid">
+
+
+
+                <div class="form-group">
+                    <label for="LHRUN_CUSTOM_DOMAIN">Custom Domain</label>
+                    <input type="text" id="LHRUN_CUSTOM_DOMAIN" name="LHRUN_CUSTOM_DOMAIN" placeholder="mydomain.com">
+                    <div class="form-help">Your registered domain in localhost.run</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="LHRUN_SUB_DOMAIN">Subdomain</label>
+                    <input type="text" id="LHRUN_SUB_DOMAIN" name="LHRUN_SUB_DOMAIN" placeholder="myproject">
+                    <div class="form-help">Creates: myproject.mydomain.com</div>
+                </div>
+
+        </fieldset>
+        </div>
+
+
+        <fieldset>
+            <h3>🚀 Staging Environment</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="STAGE_PROJECT_DIR">Staging Project Local Directory Name</label>
+                    <input type="text" id="STAGE_PROJECT_DIR" name="STAGE_PROJECT_DIR" placeholder="">
+                    <div class="form-help">Staging folder name - how you name your local dev folder</div>
+                </div>
+                <div class="form-group">
+                    <label for="STAGE_PROJECT_GITLAB_ID">Gitlab Development Project Name</label>
+                    <input type="text" id="STAGE_PROJECT_GITLAB_ID" name="STAGE_PROJECT_GITLAB_ID"
+                        placeholder="">
+                    <div class="form-help">Staging environment (match for "name" in gitlab)</div>
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label for="STAGE_URL">Staging URL</label>
+                    <input type="url" id="STAGE_URL" name="STAGE_URL" placeholder="https://staging.myproject.com">
+                    <div class="form-help">URL for staging environment</div>
+                </div>
+            </div>
+        </fieldset>
+
+
+
+                <fieldset>
+                    <h3>🚀 Production (LIVE) Environment</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="PROD_PROJECT_DIR">Production Project Local Directory Name</label>
+                            <input type="text" id="PROD_PROJECT_DIR" name="PROD_PROJECT_DIR"
+                                placeholder="">
+                            <div class="form-help">Production folder name - how you name your local dev folder
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="PROD_PROJECT_GITLAB_ID">Gitlab Development Project Name</label>
+                            <input type="text" id="PROD_PROJECT_GITLAB_ID" name="PROD_PROJECT_GITLAB_ID"
+                                placeholder="">
+                            <div class="form-help">Production environment (match for "name" in gitlab)</div>
+                        </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                            <label for="PROD_URL">Production URL</label>
+                            <input type="url" id="PROD_URL" name="PROD_URL" placeholder="https://staging.myproject.com">
+                            <div class="form-help">URL for Production environment</div>
+                        </div>
+                    </div>
+                </fieldset>
+
+
+
+<style>
+    .form-section {
+        background: linear-gradient(135deg, var(--light-grey) 0%, #f3e5f5 100%);
+        padding: 25px;
+        border-radius: 10px;
+        margin: 20px 0;
+        border: 2px solid var(--yellow);
+        box-shadow: 0 4px 15px rgba(33, 150, 243, 0.2);
+    }
+
+    .three-column {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .three-column>div {
+        flex: 1 1 calc(33.333% - 20px);
+    }
+
+      .two-column>div {
+        flex: 1 1 calc(50% - 20px);
+    }
+
+    .form-group {
+        margin-bottom: 1em;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .visible {
+        display: block;
+    }
+</style>
+
+
+<h2>🧪 SSH Integration</h2>
+
+
+
+
+<div id="panel-one">
+<div id="ssh-testing-entry" class="form-section" style="position: relative;"><div style="top: -10px; position: absolute; right: 0px;"><div class="already-tested" style="margin-right: 30px; color: var(--orange); font-size: .65em; margin-top: -15px;">Already tested? <span>(click to close)</span></div><button type="button" class="close-btn" onclick="switchPanels()" title="Close Instructions">×</button></div>
+    <h3>Test Integration</h3>
+        <p class="longnote_text" style="margin-bottom: 20px;">This form tests if the SSH automation is working by sending both ACCID + SSH data together.</p>
+
+        <h4>ACCID Fields (Basic)</h4>
+        <div class="three-column" style="position:relative;">
+            <div class="form-group">
+                <label>Project Name:</label><br>
+                <input type="text" name="PROJECT_NAME" value="ssh-test-project" required />
+            </div>
+
+            <div class="form-group">
+                <label>GitLab User:</label><br>
+                <input type="text" name="GITLAB_USER" value="testuser" required />
+            </div>
+
+            <div class="form-group">
+                <label>Project Type:</label><br>
+                <select name="PROJECT_TYPE">
+                    <option value="standard">Standard</option>
+                    <option value="advanced">Advanced (REACT)</option>
+                </select>
+            </div>
+        </div>
+        <button style="background: var(--yellow-white-gradient); width: 100%; border: 2px solid var(--white); color: var(--off-black);padding: 10px; " type="submit" style="width: 100%;">🚀 Test Integration</button>
+        <div id="result" class="result hidden">✅ Test Passed!</div>
+
+</div>
+</div>
+
+<div id="panel-two" style="display:none;">
+<div id="ssh-live-entry"  class="form-section" style="position: relative;">
+
+    <form id="test-form">
+        <div class="three-column">
+            <div class="two-column" style="max-width: 45%;">
+<h3>Server One Configuration</h3>
+                <!-- ssh -->
+                 <div class="three-column" style="width: 100%; display: flex; justify-content: space-around;">
+                     <div>
+                        <div>
+
+
+                            <label>SSH Setup:</label>
+                            <div class="sshsetupyn">
+                                   <label><input type="radio" name="ssh" value="Y" /> Yes</label>
+                                    <label><input type="radio" name="ssh" value="N" checked /> No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label>SSH Server IP:</label>
+                    <input type="text" name="server1_user" value="server user 1" required />
+                   </div>
+                   <div>
+                    <label>SSH SSH Username"</label>
+                    <input type="text" name="server1_pass" value="pw1" required />
+                   </div>
+                <div>
+                    <label>SSH Password::</label>
+                    <input type="text" name="server1_pass" value="pw1" required />
+                </div>
+                </div>
+
+
+
+            <div class="two-column" style="max-width: 45%;">
+
+                    <h3>Server Two Configuration</h3>
+                    <!-- ssh -->
+                <div class="three-column" style="width: 100%; display: flex; justify-content: space-around;">
+                                     <div>
+                                        <div>
+                                            <label>SSH Setup:</label>
+                                            <div class="sshsetupyn">
+                                        <label><input type="radio" name="ssh" value="Y" /> Yes</label>
+                                    <label><input type="radio" name="ssh" value="N" checked /> No</label>
+                                            </div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    <div>
+                                        <label>Remote Server IP:
+                                       </label>
+                                        <input type="text" name="server1_user" value="server user 1" required />
+                                    </div>
+                                    <div>
+                                        <label>Remote Username:</label>
+                                        <input type="text" name="server1_pass" value="pw1" required />
+                                    </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+<!-- SSH + Remote only shows if first test passes -->
+<script>
+
+    document.getElementById('test-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // Simulated pass condition: always passes for now
+        const result = document.getElementById('result');
+        result.textContent = '✅ ACCID Test Passed!';
+        result.classList.remove('hidden');
+        result.classList.add('visible');
+
+        // Show advanced SSH/Remote section
+        document.getElementById('advanced-section').classList.remove('hidden');
+    });
+
+    // Toggle SSH Fields
+    document.querySelectorAll('input[name="ssh"]').forEach((el) => {
+        el.addEventListener('change', function () {
+            document.getElementById('ssh-fields').style.display =
+                this.value === 'Y' ? 'block' : 'none';
+        });
+    });
+
+    // Toggle Remote Fields
+    document.querySelectorAll('input[name="remote"]').forEach((el) => {
+        el.addEventListener('change', function () {
+            document.getElementById('remote-fields').style.display =
+                this.value === 'Y' ? 'block' : 'none';
+        });
+    });
+</script>
+
+</div>
+
+
+
+
+                        <!-- REACT SETTINGS (hidden by default) -->
+                        <!--
+                                 THIS IS STE FOR NOW  BU TIN FUTRE WE MIGHT HAVE OTHE RFREAMWOKS - so trakcing now
+                                <fieldset id="react-settings" style="display: none;">
+                                    <legend>⚛️ React Settings</legend>
+
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="NODE_VERSION">Node.js Version</label>
+                                            <select id="NODE_VERSION" name="NODE_VERSION">
+                                                <option value="16">Node 16</option>
+                                                <option value="18" selected>Node 18 (Recommended)</option>
+                                                <option value="20">Node 20</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="PACKAGE_MANAGER">Package Manager</label>
+                                            <select id="PACKAGE_MANAGER" name="PACKAGE_MANAGER">
+                                                <option value="npm" selected>npm</option>
+                                                <option value="yarn">Yarn</option>
+                                                <option value="pnpm">pnpm</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            -->
+                        <!-- BACKUP -->
+                        <fieldset>
+                            <h3>💾 Backup</h3>
+                            <legend></legend>
+                            <div class="form-grid">
+                                <div class="form-group">
+
+                                    <label for="OFFSITE_BACKUP_URL">Backup Location (Optional)</label>
+                                    <input type="url" id="OFFSITE_BACKUP_URL" name="OFFSITE_BACKUP_URL"
+                                        placeholder="https://dropbox.com/my-backups">
+                                    <div class="form-help">Where you store offsite project backups</div>
+                                </div>
+                                <div class="form-group">
+                                   <strong> CURRENT BACKUP LOCATION:</strong><a href="#">#</a><br>
+                                    <div class="longnote_text">A.C.C.I.D will automatically backup your project to a zip file every time
+                                        you run the setup script. You can optionally download that backup and
+                                        save it elsewhere. The field is so that you have a record of where you
+                                        store your backups.</div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+
+
+
+
+                        <fieldset>
+                            <h3>🎯 Group Projects by "nickname"</h3>
+                            <div class="longnote_text">
+                                <legend>Use these to group related projects together. Any way you want!</legend>
+                                    (not required) but consider "annoying-slider" you can put ALL the pices you
+                                    need to sort out how to fix the one slider that won't behave. All ANNOYING
+                                    SLIDER - test, checks, hail mary's in 1 place. Once it is fixed - TOSS IT
+                                    ALL AT ONCE! - or keep it - up to you.
+
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="PROJECT_GROUP_NAME"><span class="">Initial Group
+                                            Name</span></label>
+                                    <input type="text" id="PROJECT_GROUP_NAME" name="PROJECT_GROUP_NAME"
+                                        placeholder="groupies">
+                                    <div class="form-help">Initial Group Name </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="PROJECT_GROUP_NOTE">Notes Area:</label>
+                                    <textarea id="PROJECT_GROUP_NOTE" name="PROJECT_GROUP_NOTE"
+                                        class="PROJECT_GROUP_NOTE" rows="1"
+                                        placeholder="Describe this group..."></textarea>
+                                    <div class="form-help">Optional notes.</div>
+                                </div>
+
+                        </fieldset>
+
+
+
+
+
+
+
+                        <fieldset>
+                            <h3>⚙️ Custom Fields</h3>
+                            <div class="accid_taker_custom_fields">
+                                <legend></legend>
+                                <p style="color: #666; font-size: 0.9em;">Add your own fields to store any
+                                    project data you need.</p>
+
+                                <div id="custom-fields-container">
+                                    <!-- Custom fields will be added here -->
+                                </div>
+
+                                <button type="button" onclick="addCustomField()" class="btn btn-secondary">
+                                    ➕ Add Custom Field
+                                </button>
+                            </div>
+                        </fieldset>
+
+
+
+
+
+
+
+
+                        <!--
+                <div class="form-group" style="margin-top: 20px; background: #f0f8ff; padding: 15px; border-radius: 8px;">
+                    <h3>Python Server Port for local development <em>(change only if needed)</em></h3>
+                    <label for="pythonServerPort"></label>
+                    <input type="number" id="pythonServerPort" name="pythonServerPort" placeholder="8000" value="8000">
+                    <div class="form-help">Port for the Python development server (default: 8000)</div>
+                </div>
+            -->
+
+
+
+
+                        <div class="form-group pre-submit-next-steps">
+                            <h3>🚀 Next Steps:</h3>
+                            <ol>
+                                <li>Hit the button below to generate your accid_config.json file</li>
+                                <li>Save it right here in the ROOT of your ACCID directory</li>
+                                <li>Open Terminal - navigate to your ACCID root directory and run the code
+                                    below:</li>
+                            </ol>
+                            <div class="command-line">chmod +x
+                              setup_accid_script.sh && bash setup_accid_script.sh</div>
+                            </li>
+
+                        </div>
+
+
+
+
+                        <button onclick="openACCIDdrop()" class="start-up-acid">🚀 Generate ACCID  Configuration</button>
+
+
+
+
+</form>

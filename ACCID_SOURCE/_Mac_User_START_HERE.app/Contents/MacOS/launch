@@ -1,0 +1,24 @@
+#!/bin/bash
+# Get ACCID root directory (where templates/ and static/ are)
+ACCID_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+
+# CRITICAL: cd here so PyInstaller executable finds templates/ and static/
+cd "$ACCID_ROOT"
+
+echo "ACCID working directory: $(pwd)"
+
+# Remove quarantine
+xattr -dr com.apple.quarantine "executables/mac/ACCID/ACCID" 2>/dev/null || true
+chmod +x "executables/mac/ACCID/ACCID"
+
+# Launch from correct directory
+echo "Starting ACCID..."
+"./executables/mac/ACCID/ACCID" &
+
+sleep 2
+open "http://localhost:9847"
+
+echo "ACCID is running!"
+echo "Browser should open automatically"
+echo "Press Ctrl+C in this window to stop ACCID"
+wait

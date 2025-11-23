@@ -1,0 +1,512 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>BuildoujtPlatformDiffetrenceOnTHeFrontEND</title>
+</head>
+<body><p>&nbsp;</p>
+<p> <strong>Real scenarios where you&#39;ll need platform-specific frontend rendering:</strong></p>
+<h3 id='1-filefolder-operations-page'>1. <strong>File/Folder Operations Page</strong></h3>
+<p>javascript</p>
+<pre><code class='language-javascript' lang='javascript'>// Backend returns available operations
+{
+  &quot;platform&quot;: &quot;Windows&quot;,
+  &quot;can_open_folder&quot;: true,
+  &quot;can_open_terminal&quot;: true,
+  &quot;can_set_permissions&quot;: false,  // chmod doesn&#39;t exist on Windows
+  &quot;path_separator&quot;: &quot;\\&quot;,
+  &quot;project_path&quot;: &quot;C:\\Users\\...\\project&quot;
+}
+
+// Frontend renders accordingly
+if (data.can_set_permissions) {
+  html += `&lt;button onclick=&quot;setExecutable()&quot;&gt;Make Executable&lt;/button&gt;`;
+}
+
+if (data.platform === &quot;Windows&quot;) {
+  html += `&lt;button onclick=&quot;openCmd()&quot;&gt;Open Command Prompt&lt;/button&gt;`;
+} else {
+  html += `&lt;button onclick=&quot;openTerminal()&quot;&gt;Open Terminal&lt;/button&gt;`;
+}
+</code></pre>
+<h3 id='2-gitversion-control-integration'>2. <strong>Git/Version Control Integration</strong></h3>
+<p>javascript</p>
+<pre><code class='language-javascript' lang='javascript'>// Backend
+{
+  &quot;platform&quot;: &quot;Darwin&quot;,
+  &quot;git_available&quot;: true,
+  &quot;can_open_git_gui&quot;: true,      // Mac: SourceTree, GitKraken
+  &quot;can_open_git_bash&quot;: false,    // Windows only
+  &quot;default_shell&quot;: &quot;bash&quot;
+}
+
+// Frontend
+if (data.can_open_git_bash) {
+  html += `&lt;button&gt;Open in Git Bash&lt;/button&gt;`;
+} else if (data.can_open_git_gui) {
+  html += `&lt;button&gt;Open in SourceTree&lt;/button&gt;`;
+}
+</code></pre>
+<h3 id='3-project-launchpreview-page'>3. <strong>Project Launch/Preview Page</strong></h3>
+<p>javascript</p>
+<pre><code class='language-javascript' lang='javascript'>// Backend
+{
+  &quot;platform&quot;: &quot;Linux&quot;,
+  &quot;can_open_default_browser&quot;: true,
+  &quot;available_browsers&quot;: [&quot;firefox&quot;, &quot;chrome&quot;],
+  &quot;can_open_vscode&quot;: true,
+  &quot;can_open_sublime&quot;: false,
+  &quot;start_command&quot;: &quot;./start_server.sh&quot;  // vs &quot;start_server.bat&quot; on Windows
+}
+
+// Frontend - show only available editors
+data.available_browsers.forEach(browser =&gt; {
+  html += `&lt;button onclick=&quot;openIn(&#39;${browser}&#39;)&quot;&gt;${browser}&lt;/button&gt;`;
+});
+
+if (data.can_open_vscode) {
+  html += `&lt;button onclick=&quot;openVSCode()&quot;&gt;Open in VS Code&lt;/button&gt;`;
+}
+</code></pre>
+<h3 id='4-system-dependencies-check-page'>4. <strong>System Dependencies Check Page</strong></h3>
+<p>javascript</p>
+<pre><code class='language-javascript' lang='javascript'>// Backend checks what&#39;s installed
+{
+  &quot;platform&quot;: &quot;Windows&quot;,
+  &quot;python&quot;: {&quot;installed&quot;: true, &quot;version&quot;: &quot;3.11.0&quot;},
+  &quot;node&quot;: {&quot;installed&quot;: true, &quot;version&quot;: &quot;18.0.0&quot;},
+  &quot;git&quot;: {&quot;installed&quot;: true, &quot;version&quot;: &quot;2.40.0&quot;},
+  &quot;docker&quot;: {&quot;installed&quot;: false},
+  &quot;wsl&quot;: {&quot;installed&quot;: true},  // Windows-specific
+  &quot;homebrew&quot;: {&quot;installed&quot;: false}  // Mac-specific
+}
+
+// Frontend shows platform-specific install instructions
+if (!data.docker.installed) {
+  if (data.platform === &quot;Windows&quot;) {
+    html += `&lt;a href=&quot;https://docs.docker.com/desktop/install/windows-install/&quot;&gt;Install Docker Desktop&lt;/a&gt;`;
+  } else if (data.platform === &quot;Darwin&quot;) {
+    html += `&lt;code&gt;brew install --cask docker&lt;/code&gt;`;
+  } else {
+    html += `&lt;code&gt;sudo apt-get install docker.io&lt;/code&gt;`;
+  }
+}
+</code></pre>
+<h3 id='5-builddeploy-status-page'>5. <strong>Build/Deploy Status Page</strong></h3>
+<p>javascript</p>
+<pre><code class='language-javascript' lang='javascript'>// Backend
+{
+  &quot;platform&quot;: &quot;Darwin&quot;,
+  &quot;build_script&quot;: &quot;./build_mac.sh&quot;,
+  &quot;can_sign_app&quot;: true,           // Mac only - code signing
+  &quot;can_create_dmg&quot;: true,         // Mac only
+  &quot;can_create_installer&quot;: false,  // Windows .msi
+  &quot;can_create_appimage&quot;: false    // Linux only
+}
+
+// Frontend shows platform-specific actions
+if (data.can_sign_app) {
+  html += `
+    &lt;div class=&quot;action&quot;&gt;
+      &lt;button onclick=&quot;signApp()&quot;&gt;🔐 Sign App&lt;/button&gt;
+      &lt;span&gt;Required for macOS distribution&lt;/span&gt;
+    &lt;/div&gt;`;
+}
+
+if (data.can_create_installer) {
+  html += `&lt;button onclick=&quot;createMSI()&quot;&gt;Create Windows Installer&lt;/button&gt;`;
+}
+</code></pre>
+<h3 id='6-processservice-management'>6. <strong>Process/Service Management</strong></h3>
+<p>javascript</p>
+<pre><code class='language-javascript' lang='javascript'>// Backend
+{
+  &quot;platform&quot;: &quot;Linux&quot;,
+  &quot;running_processes&quot;: [...],
+  &quot;can_manage_systemd&quot;: true,     // Linux only
+  &quot;can_manage_launchd&quot;: false,    // Mac only
+  &quot;can_manage_services&quot;: false,   // Windows services
+  &quot;auto_start_available&quot;: true
+}
+
+// Frontend
+if (data.can_manage_systemd) {
+  html += `
+    &lt;div class=&quot;service-control&quot;&gt;
+      &lt;button onclick=&quot;enableAutoStart()&quot;&gt;Enable systemd service&lt;/button&gt;
+      &lt;code&gt;sudo systemctl enable accid&lt;/code&gt;
+    &lt;/div&gt;`;
+}
+
+if (data.can_manage_launchd) {
+  html += `&lt;button&gt;Create Launch Agent&lt;/button&gt;`;
+}
+</code></pre>
+<h3 id='7-networkfirewall-configuration'>7. <strong>Network/Firewall Configuration</strong></h3>
+<p>javascript</p>
+<pre><code class='language-javascript' lang='javascript'>// Backend
+{
+  &quot;platform&quot;: &quot;Windows&quot;,
+  &quot;firewall_status&quot;: &quot;enabled&quot;,
+  &quot;port_9847_open&quot;: false,
+  &quot;can_open_firewall_settings&quot;: true,  // Platform-specific UI
+  &quot;requires_admin&quot;: true  // Windows UAC
+}
+
+// Frontend
+if (!data.port_9847_open) {
+  if (data.platform === &quot;Windows&quot; &amp;&amp; data.requires_admin) {
+    html += `
+      &lt;div class=&quot;warning&quot;&gt;
+        ⚠️ Port 9847 blocked by Windows Firewall
+        &lt;button onclick=&quot;openFirewallInstructions()&quot;&gt;How to Allow&lt;/button&gt;
+      &lt;/div&gt;`;
+  } else {
+    html += `&lt;button onclick=&quot;openPort()&quot;&gt;Open Port in Firewall&lt;/button&gt;`;
+  }
+}
+</code></pre>
+<p><strong>The Pattern:</strong></p>
+<ol>
+<li>Backend tries operations, returns what&#39;s possible</li>
+<li>Backend includes <code>&quot;platform&quot;</code> in every response</li>
+<li>Frontend checks existence of fields before rendering</li>
+<li>Frontend shows platform-appropriate buttons/instructions</li>
+
+</ol>
+<p><strong>Benefits:</strong></p>
+<ul>
+<li>One codebase, works everywhere</li>
+<li>Users see only what&#39;s relevant to them</li>
+<li>Clear communication about platform limitations</li>
+<li>Easy to add platform-specific features later</li>
+
+</ul>
+<p>This approach will save you tons of headaches as ACCID grows!</p>
+<p>&nbsp;</p>
+<hr>
+<h2 id='performance-page---working-example'>Performance Page - working example</h2>
+<p><strong>Why frontend platform handling is better:</strong></p>
+<ol>
+<li><strong>One backend for all platforms</strong> - Python just returns whatever data it can get</li>
+<li><strong>Graceful degradation</strong> - Frontend shows what&#39;s available, hides what&#39;s not</li>
+<li><strong>Easier updates</strong> - Change UI without rebuilding executables</li>
+<li><strong>User can see what works</strong> - No mysterious failures</li>
+<li><strong>Future-proof</strong> - Every new feature follows the same pattern</li>
+
+</ol>
+<p><strong>The Pattern to Follow:</strong></p>
+<h3 id='backend-try-and-return-what-you-got'>Backend: &quot;Try and return what you got&quot;</h3>
+<p>python</p>
+<pre><code class='language-python' lang='python'>@app.get(&quot;/api/something&quot;)
+async def get_something():
+    data = {
+        &quot;platform&quot;: platform.system(),
+        &quot;feature_a&quot;: None,
+        &quot;feature_b&quot;: None,
+        &quot;feature_c&quot;: None
+    }
+    
+    # Try each feature, if it fails just skip it
+    try:
+        data[&quot;feature_a&quot;] = get_feature_a()  # Works everywhere
+    except:
+        pass
+    
+    try:
+        data[&quot;feature_b&quot;] = get_feature_b()  # Mac only
+    except:
+        pass
+    
+    try:
+        data[&quot;feature_c&quot;] = get_feature_c()  # Windows only  
+    except:
+        pass
+    
+    return JSONResponse(data)
+</code></pre>
+<h3 id='frontend-show-what-exists'>Frontend: &quot;Show what exists&quot;</h3>
+<p>javascript</p>
+<pre><code class='language-javascript' lang='javascript'>function render(data) {
+    let html = &#39;&#39;;
+    
+    // Only show sections if data exists
+    if (data.feature_a) {
+        html += `&lt;div&gt;Feature A: ${data.feature_a}&lt;/div&gt;`;
+    }
+    
+    if (data.feature_b) {
+        html += `&lt;div&gt;Feature B: ${data.feature_b}&lt;/div&gt;`;
+    }
+    
+    if (data.feature_c) {
+        html += `&lt;div&gt;Feature C: ${data.feature_c}&lt;/div&gt;`;
+    }
+    
+    // Or show platform-specific message
+    if (!data.feature_b &amp;&amp; data.platform === &quot;Windows&quot;) {
+        html += `&lt;div class=&quot;info&quot;&gt;Feature B is Mac/Linux only&lt;/div&gt;`;
+    }
+    
+    return html;
+}
+</code></pre>
+<p><strong>Benefits for your project:</strong></p>
+<ul>
+<li>✅ Build once, works everywhere</li>
+<li>✅ No platform-specific executables</li>
+<li>✅ Easy to add features: &quot;try in Python, check in JavaScript&quot;</li>
+<li>✅ Users understand limitations naturally</li>
+<li>✅ No crashes from missing features</li>
+
+</ul>
+<p><strong>For the performance page specifically:</strong> Use the backend code I showed (tries everything, returns what works) + the conditional frontend rendering. Mac users get the full dashboard, Windows users get the basics, everyone&#39;s happy.</p>
+<p><strong>This pattern will save you SO much time going forward.</strong> Smart call.</p>
+<p>Retry</p>
+<p>SP</p>
+<p>no async for renderMetrica?</p>
+<pre><code>      let refreshInterval;
+
+        async function loadMetrics() {
+            try {
+                const response = await fetch(&#39;/api/system/performance&#39;);
+                const data = await response.json();
+
+                if (data.error) {
+                    document.getElementById(&#39;content&#39;).innerHTML = `
+                        &lt;div class=&quot;error&quot;&gt;
+                            &lt;strong&gt;Error:&lt;/strong&gt; ${data.error}
+                        &lt;/div&gt;
+                    `;
+                    return;
+                }
+
+        function renderMetrics(data) {
+            const memoryClass = data.process.memory_mb &gt; 1000 ? &#39;danger&#39; :
+                               data.process.memory_mb &gt; 500 ? &#39;warning&#39; : &#39;&#39;;
+
+            const diskClass = data.disk.used_percent &gt; 90 ? &#39;danger&#39; :
+                             data.disk.used_percent &gt; 80 ? &#39;warning&#39; : &#39;&#39;;
+
+            const processCountClass = data.accid_processes.length &gt; 1 ? &#39;warning&#39; : &#39;&#39;;
+
+            function renderMetrics(data) {
+                let html = `&lt;div class=&quot;grid&quot;&gt;`;
+</code></pre>
+<p>Show more</p>
+<p>The user is asking about whether renderMetrics needs to be async. Looking at the code:</p>
+<ol>
+<li><code>loadMetrics()</code> is async because it does <code>await fetch()</code></li>
+<li><code>renderMetrics(data)</code> just builds HTML strings and sets innerHTML - it&#39;s synchronous</li>
+
+</ol>
+<p>So no, <code>renderMetrics</code> does NOT need to be async. It&#39;s a pure synchronous function that:</p>
+<ul>
+<li>Takes data</li>
+<li>Builds HTML strings</li>
+<li>Returns the HTML (or sets innerHTML)</li>
+
+</ul>
+<p>The user is showing me duplicate <code>function renderMetrics(data)</code> declarations in the code, which is a problem. They need ONE renderMetrics function.</p>
+<p>Also I see the old code still checks <code>data.process.memory_mb</code> directly which will crash if it doesn&#39;t exist. They need the conditional version I provided.</p>
+<p><strong>No, <code>renderMetrics()</code> does NOT need async</strong> - it&#39;s just building HTML strings, no awaiting needed.</p>
+<p><strong>But you have TWO problems in that code:</strong></p>
+<ol>
+<li><strong>Two <code>function renderMetrics(data)</code> declarations</strong> - delete the old one</li>
+<li><strong>Old code still crashes</strong> if <code>memory_mb</code> doesn&#39;t exist</li>
+
+</ol>
+<p><strong>Here&#39;s the clean version:</strong></p>
+<p>html</p>
+<pre><code class='language-html' lang='html'>&lt;script&gt;
+    let refreshInterval;
+
+    async function loadMetrics() {
+        try {
+            const response = await fetch(&#39;/api/system/performance&#39;);
+            const data = await response.json();
+
+            if (data.error) {
+                document.getElementById(&#39;content&#39;).innerHTML = `
+                    &lt;div class=&quot;error&quot;&gt;
+                        &lt;strong&gt;Error:&lt;/strong&gt; ${data.error}
+                    &lt;/div&gt;
+                `;
+                return;
+            }
+
+            renderMetrics(data);
+            document.getElementById(&#39;last-update&#39;).textContent =
+                new Date().toLocaleTimeString();
+
+        } catch (error) {
+            document.getElementById(&#39;content&#39;).innerHTML = `
+                &lt;div class=&quot;error&quot;&gt;
+                    &lt;strong&gt;Failed to load metrics:&lt;/strong&gt; ${error.message}
+                &lt;/div&gt;
+            `;
+        }
+    }
+
+    // NOT async - just builds HTML synchronously
+    function renderMetrics(data) {
+        let html = `&lt;div class=&quot;grid&quot;&gt;`;
+        
+        // Show current process section if we have the data
+        if (data.process &amp;&amp; data.process.pid) {
+            html += `&lt;div class=&quot;section&quot;&gt;
+                &lt;div class=&quot;section-title&quot;&gt;📊 Current Process&lt;/div&gt;
+                &lt;div class=&quot;metric&quot;&gt;
+                    &lt;span class=&quot;metric-label&quot;&gt;Process ID (PID)&lt;/span&gt;
+                    &lt;span class=&quot;metric-value&quot;&gt;${data.process.pid}&lt;/span&gt;
+                &lt;/div&gt;`;
+            
+            // Only show memory if available
+            if (data.process.memory_mb) {
+                const memoryClass = data.process.memory_mb &gt; 1000 ? &#39;danger&#39; :
+                                   data.process.memory_mb &gt; 500 ? &#39;warning&#39; : &#39;&#39;;
+                html += `
+                    &lt;div class=&quot;metric&quot;&gt;
+                        &lt;span class=&quot;metric-label&quot;&gt;Memory Usage&lt;/span&gt;
+                        &lt;span class=&quot;metric-value ${memoryClass}&quot;&gt;${data.process.memory_mb.toFixed(1)} MB&lt;/span&gt;
+                    &lt;/div&gt;`;
+            }
+            
+            // Only show CPU if available
+            if (data.process.cpu_user) {
+                html += `
+                    &lt;div class=&quot;metric&quot;&gt;
+                        &lt;span class=&quot;metric-label&quot;&gt;CPU Time (User)&lt;/span&gt;
+                        &lt;span class=&quot;metric-value&quot;&gt;${data.process.cpu_user.toFixed(2)}s&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;metric&quot;&gt;
+                        &lt;span class=&quot;metric-label&quot;&gt;CPU Time (System)&lt;/span&gt;
+                        &lt;span class=&quot;metric-value&quot;&gt;${data.process.cpu_system.toFixed(2)}s&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;metric&quot;&gt;
+                        &lt;span class=&quot;metric-label&quot;&gt;CPU Time (Total)&lt;/span&gt;
+                        &lt;span class=&quot;metric-value&quot;&gt;${data.process.cpu_total.toFixed(2)}s&lt;/span&gt;
+                    &lt;/div&gt;`;
+            }
+            
+            html += `&lt;/div&gt;`;
+        }
+
+        // Disk section (always available)
+        if (data.disk &amp;&amp; data.disk.total_gb) {
+            const diskClass = data.disk.used_percent &gt; 90 ? &#39;danger&#39; :
+                             data.disk.used_percent &gt; 80 ? &#39;warning&#39; : &#39;&#39;;
+            
+            html += `
+                &lt;div class=&quot;section&quot;&gt;
+                    &lt;div class=&quot;section-title&quot;&gt;💾 Disk Usage&lt;/div&gt;
+                    &lt;div class=&quot;metric&quot;&gt;
+                        &lt;span class=&quot;metric-label&quot;&gt;Total Space&lt;/span&gt;
+                        &lt;span class=&quot;metric-value&quot;&gt;${data.disk.total_gb} GB&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;metric&quot;&gt;
+                        &lt;span class=&quot;metric-label&quot;&gt;Used Space&lt;/span&gt;
+                        &lt;span class=&quot;metric-value ${diskClass}&quot;&gt;${data.disk.used_gb} GB&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;metric&quot;&gt;
+                        &lt;span class=&quot;metric-label&quot;&gt;Free Space&lt;/span&gt;
+                        &lt;span class=&quot;metric-value&quot;&gt;${data.disk.free_gb} GB&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;metric&quot;&gt;
+                        &lt;span class=&quot;metric-label&quot;&gt;Usage Percent&lt;/span&gt;
+                        &lt;span class=&quot;metric-value ${diskClass}&quot;&gt;${data.disk.used_percent}%&lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;`;
+        }
+
+        html += `&lt;/div&gt;`;
+
+        // System memory (Mac only)
+        if (data.memory &amp;&amp; data.memory.pages_free) {
+            html += `
+                &lt;div class=&quot;section&quot;&gt;
+                    &lt;div class=&quot;section-title&quot;&gt;🧠 System Memory&lt;/div&gt;
+                    &lt;div class=&quot;metric&quot;&gt;
+                        &lt;span class=&quot;metric-label&quot;&gt;Pages Free&lt;/span&gt;
+                        &lt;span class=&quot;metric-value&quot;&gt;${data.memory.pages_free}&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;metric&quot;&gt;
+                        &lt;span class=&quot;metric-label&quot;&gt;Pages Active&lt;/span&gt;
+                        &lt;span class=&quot;metric-value&quot;&gt;${data.memory.pages_active}&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;metric&quot;&gt;
+                        &lt;span class=&quot;metric-label&quot;&gt;Pages Wired&lt;/span&gt;
+                        &lt;span class=&quot;metric-value&quot;&gt;${data.memory.pages_wired}&lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;`;
+        }
+
+        // Process list (Mac/Linux only)
+        if (data.accid_processes &amp;&amp; data.accid_processes.length &gt; 0) {
+            const processCountClass = data.accid_processes.length &gt; 1 ? &#39;warning&#39; : &#39;&#39;;
+            
+            html += `
+                &lt;div class=&quot;section&quot;&gt;
+                    &lt;div class=&quot;section-title&quot;&gt;
+                        🔧 ACCID Processes
+                        &lt;span class=&quot;metric-value ${processCountClass}&quot; style=&quot;float: right;&quot;&gt;
+                            ${data.accid_processes.length} process${data.accid_processes.length !== 1 ? &#39;es&#39; : &#39;&#39;}
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                    ${data.accid_processes.length &gt; 1 ?
+                        &#39;&lt;div style=&quot;color: #ffaa00; margin-bottom: 10px; font-size: 12px;&quot;&gt;⚠️ Multiple ACCID processes detected!&lt;/div&gt;&#39;
+                        : &#39;&#39;}
+                    &lt;table class=&quot;process-table&quot;&gt;
+                        &lt;thead&gt;
+                            &lt;tr&gt;
+                                &lt;th&gt;PID&lt;/th&gt;
+                                &lt;th&gt;CPU%&lt;/th&gt;
+                                &lt;th&gt;MEM%&lt;/th&gt;
+                                &lt;th&gt;VSZ&lt;/th&gt;
+                                &lt;th&gt;RSS&lt;/th&gt;
+                                &lt;th&gt;Command&lt;/th&gt;
+                            &lt;/tr&gt;
+                        &lt;/thead&gt;
+                        &lt;tbody&gt;
+                            ${data.accid_processes.map(proc =&gt; `
+                                &lt;tr&gt;
+                                    &lt;td&gt;${proc.pid}&lt;/td&gt;
+                                    &lt;td&gt;${proc.cpu_percent}&lt;/td&gt;
+                                    &lt;td&gt;${proc.mem_percent}&lt;/td&gt;
+                                    &lt;td&gt;${proc.vsz}&lt;/td&gt;
+                                    &lt;td&gt;${proc.rss}&lt;/td&gt;
+                                    &lt;td style=&quot;color: #00ff41;&quot;&gt;${proc.command}&lt;/td&gt;
+                                &lt;/tr&gt;
+                            `).join(&#39;&#39;)}
+                        &lt;/tbody&gt;
+                    &lt;/table&gt;
+                &lt;/div&gt;`;
+        }
+
+        html += `&lt;div class=&quot;timestamp&quot;&gt;Last updated: ${data.timestamp}&lt;/div&gt;`;
+        
+        document.getElementById(&#39;content&#39;).innerHTML = html;
+    }
+
+    // Initial load
+    loadMetrics();
+
+    // Auto-refresh every 5 seconds
+    refreshInterval = setInterval(loadMetrics, 5000);
+
+    // Clean up on page unload
+    window.addEventListener(&#39;beforeunload&#39;, () =&gt; {
+        clearInterval(refreshInterval);
+    });
+&lt;/script&gt;
+</code></pre>
+<p><strong>Key points:</strong></p>
+<ul>
+<li>✅ <code>loadMetrics()</code> is async (does fetch)</li>
+<li>✅ <code>renderMetrics()</code> is NOT async (just builds HTML)</li>
+<li>✅ Only ONE <code>renderMetrics</code> function</li>
+<li>✅ All checks for data existence before using</li>
+
+</ul>
+</body>
+</html>

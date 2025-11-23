@@ -1,0 +1,664 @@
+
+<h2 id='accid-build-process---final'>ACCID Build Process - FINAL</h2>
+<h3 id='prerequisites'><strong>Prerequisites</strong></h3>
+<p><strong>On Windows:</strong></p>
+<ul>
+<li>Python 3.12 installed at: <code>C:\Users\r-ai-\AppData\Local\Programs\Python\Python312\python.exe</code></li>
+<li>PyInstaller (<code>pip install pyinstaller</code>)</li>
+
+</ul>
+<p><strong>On Mac (for syncing):</strong></p>
+<ul>
+<li>Windows PC mounted at: <code>/Volumes/Users/Public/Documents/ACCID</code></li>
+<li>Sync script: <code>~/sync_to_windows.sh</code></li>
+
+</ul>
+<hr />
+<h2 id='file-structure'><strong>File Structure</strong></h2>
+<pre><code class=ACCID_SOURCE/
+├── app.py                              # Main application
+├── ACCID.spec                          # PyInstaller spec (cross-platform)
+├── build_for_windows.bat               # Windows build script
+├── templates/                          # HTML templates (bundled)
+├── static/                             # CSS/JS/images (bundled)
+├── accid_html_project_source/          # HTML project template (bundled)
+├── accid_react_project_source/         # React project template (bundled)
+├── accid_gallery_multi_project_source/ # Gallery template (bundled)
+├── accid_tutorial_project_source/      # Tutorial template (bundled)
+└── requirements.txt                    # Python dependencies
+</code></pre>
+<hr />
+<h2 id='accidspec-configuration'><strong>ACCID.spec Configuration</strong></h2>
+<p><strong>This file is cross-platform (Mac, Windows, Linux):</strong></p>
+<pre><code class='language-python' lang='python'># -*- mode: python ; coding: utf-8 -*-
+import sys
+from pathlib import Path
+
+# Platform-specific icon
+icon_file = None
+if sys.platform == &#39;darwin&#39;:
+    icon_file = &#39;AppIcon.icns&#39; if Path(&#39;AppIcon.icns&#39;).exists() else None
+elif sys.platform == &#39;win32&#39;:
+    icon_file = &#39;AppIcon.ico&#39; if Path(&#39;AppIcon.ico&#39;).exists() else None
+
+a = Analysis(
+    [&#39;app.py&#39;],
+    pathex=[],
+    binaries=[],
+    datas=[
+        (&#39;templates&#39;, &#39;templates&#39;),
+        (&#39;static&#39;, &#39;static&#39;),
+        (&#39;accid_gallery_multi_project_source&#39;, &#39;accid_gallery_multi_project_source&#39;),
+        (&#39;accid_html_project_source&#39;, &#39;accid_html_project_source&#39;),
+        (&#39;accid_react_project_source&#39;, &#39;accid_react_project_source&#39;),
+        (&#39;accid_tutorial_project_source&#39;, &#39;accid_tutorial_project_source&#39;),
+    ],
+    hiddenimports=[],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    noarchive=False,
+    optimize=0,
+)
+
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    a.binaries,
+    a.datas,
+    [],
+    name=&#39;ACCID&#39;,
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    runtime_tmpdir=None,
+    console=True,  # Show console for debugging
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+    icon=icon_file,
+)
+</code></pre>
+<p><strong>Key points:</strong></p>
+<ul>
+<li><code>console=True</code> - Shows console window (set to <code>False</code> for production)</li>
+<li><code>datas=</code> - Bundles templates, static, and project source folders into exe</li>
+<li>Platform-specific icon handling</li>
+
+</ul>
+<hr />
+<h2 id='apppy-structure'><strong>app.py Structure</strong></h2>
+<p><strong>CRITICAL: Only startup code inside <code>if __name__ == &quot;__main__&quot;:</code></strong></p>
+<pre><code class='language-python' lang='python'>#!/usr/bin/env python3
+
+# ============================================================================
+# IMPORTS ONLY AT TOP
+# ============================================================================
+import sys
+import os
+import io
+# ... all other imports ...
+
+# NO PRINTS HERE
+# NO PORT KILLING HERE
+# NO STARTUP CODE HERE
+
+# ============================================================================
+# CONFIGURATION
+# ============================================================================
+PORT = int(os.getenv(&quot;PORT&quot;, &quot;9847&quot;))
+CODE_ROOT = get_code_root()
+DATA_ROOT = get_data_root()
+
+# UTF-8 fix for Windows HTML processing (module level)
+if sys.platform == &#39;win32&#39; and not getattr(sys, &#39;frozen&#39;, False):
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding=&#39;utf-8&#39;, errors=&#39;replace&#39;)
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding=&#39;utf-8&#39;, errors=&#39;replace&#39;)
+
+# ============================================================================
+# FASTAPI APP
+# ============================================================================
+app = FastAPI()
+templates = Jinja2Templates(directory=str(CODE_ROOT / &quot;templates&quot;))
+app.mount(&quot;/static&quot;, StaticFiles(directory=str(CODE_ROOT / &quot;static&quot;)), name=&quot;static&quot;)
+
+# ============================================================================
+# ROUTES
+# ============================================================================
+@app.get(&quot;/&quot;)
+async def home():
+    # ...
+
+# ============================================================================
+# STARTUP - ONLY RUNS WHEN EXECUTED DIRECTLY
+# ============================================================================
+if __name__ == &quot;__main__&quot;:
+    import uvicorn
+    import subprocess
+    import threading
+    import time
+    import urllib.request
+
+    # NO KILL FUNCTION - it kills itself on Windows
+
+    def wait_for_server(port, timeout=10):
+        start = time.time()
+        while time.time() - start &lt; timeout:
+            try:
+                urllib.request.urlopen(f&#39;http://localhost:{port}/dashboard&#39;, timeout=1)
+                return True
+            except:
+                time.sleep(0.2)
+        return False
+
+    def run_server():
+        try:
+            uvicorn.run(app, host=&quot;0.0.0.0&quot;, port=PORT, log_level=&quot;warning&quot;)
+        except Exception as e:
+            print(f&quot;Server error: {e}&quot;)
+
+    def run_validations():
+        time.sleep(3)
+        # ... validation code ...
+
+    print()
+    print(&quot;=&quot;*60)
+    print(&quot;  ACCID - Automated Code Creation, Integration &amp; Deployment&quot;)
+    print(&quot;=&quot;*60)
+    print()
+
+    # NO EMOJI IN PRINTS (Windows console can&#39;t handle them)
+
+    print(&quot;Loading projects...&quot;)
+    load_existing_projects()
+
+    print(f&quot;Starting ACCID on http://localhost:{PORT}&quot;)
+
+    server_thread = threading.Thread(target=run_server, daemon=True)
+    server_thread.start()
+
+    if wait_for_server(PORT):
+        print(&quot;Server is ready!&quot;)
+
+    webbrowser.open(f&#39;http://localhost:{PORT}/&#39;)
+
+    threading.Thread(target=run_validations, daemon=True).start()
+
+    try:
+        while True:
+            time.sleep(1)
+    except KeyboardInterrupt:
+        print(&quot;Shutting down...&quot;)
+        sys.exit(0)
+</code></pre>
+<p><strong>Critical rules:</strong></p>
+<ul>
+<li>❌ NO module-level prints (they run on import)</li>
+<li>❌ NO emoji in backend code (Windows encoding issues)</li>
+<li>❌ NO kill_existing_accid() on Windows (kills itself)</li>
+<li>✅ ALL startup code inside <code>if __name__ == &quot;__main__&quot;:</code></li>
+<li>✅ UTF-8 wrapper at module level for HTML processing</li>
+
+</ul>
+<hr />
+<h2 id='build-process'><strong>Build Process</strong></h2>
+<h3 id='step-1-sync-from-mac-to-windows'><strong>Step 1: Sync from Mac to Windows</strong></h3>
+<p><strong>On Mac:</strong></p>
+<pre><code class='language-shell' lang='shell'>~/sync_to_windows.sh
+</code></pre>
+<p><strong>Sync script contents:</strong></p>
+<pre><code class='language-shell' lang='shell'>#!/bin/bash
+rsync -avz --delete --size-only \
+  --exclude &#39;.venv&#39; \
+  --exclude &#39;__pycache__&#39; \
+  --exclude &#39;*.pyc&#39; \
+  --exclude &#39;.DS_Store&#39; \
+  /Volumes/SpiffyMagic/ACCID_MANAGEMENT/ACCID_SOURCE/ \
+  /Volumes/Users/Public/Documents/ACCID/
+echo &quot;Synced to Windows PC&quot;
+</code></pre>
+<hr />
+<h3 id='step-2-build-on-windows'><strong>Step 2: Build on Windows</strong></h3>
+<p><strong>On Windows:</strong></p>
+<pre><code class='language-batch' lang='batch'>cd C:\Users\Public\Documents\ACCID
+build_for_windows.bat
+</code></pre>
+<p><strong>What happens:</strong></p>
+<ol>
+<li>Removes old .venv</li>
+<li>Creates fresh Python 3.12 venv</li>
+<li>Installs dependencies from requirements.txt</li>
+<li>Runs <code>pyinstaller ACCID.spec --clean --noconfirm</code></li>
+<li>Creates <code>dist\ACCID.exe</code></li>
+
+</ol>
+<hr />
+<h3 id='step-3-test'><strong>Step 3: Test</strong></h3>
+<p><strong>DON&#39;T test from dist/ folder!</strong></p>
+<p><strong>Copy to desktop and test:</strong></p>
+<pre><code class='language-batch' lang='batch'>copy dist\ACCID.exe C:\Users\r-ai-\Desktop\ACCID.exe
+</code></pre>
+<p><strong>Then double-click <code>ACCID.exe</code> from desktop.</strong></p>
+<p><strong>What should happen:</strong></p>
+<ol>
+<li>✅ Console window opens</li>
+<li>✅ Prints &quot;ACCID - Automated...&quot; header</li>
+<li>✅ Loads projects</li>
+<li>✅ Starts server on port 9847</li>
+<li>✅ Opens browser to localhost:9847</li>
+<li>✅ Site loads and works</li>
+<li>✅ Can create new projects</li>
+
+</ol>
+<hr />
+<h2 id='how-pyinstaller-works'><strong>How PyInstaller Works</strong></h2>
+<h3 id='bundle-creation'><strong>Bundle Creation</strong></h3>
+<pre><code class="language-javascript">pyinstaller ACCID.spec
+  ↓
+Creates dist\ACCID.exe containing:
+  - Compiled Python code
+  - All dependencies
+  - templates/
+  - static/
+  - accid_*_project_source/ folders
+</code></pre>
+<h3 id='runtime-extraction'><strong>Runtime Extraction</strong></h3>
+<pre><code class="language-javascript">User double-clicks ACCID.exe
+  ↓
+Windows extracts to: C:\Users\USERNAME\AppData\Local\Temp\_MEIxxxxxx\
+  ↓
+Extracted contents:
+  _MEIxxxxxx/
+  ├── ACCID.exe (actual binary)
+  ├── templates/
+  ├── static/
+  ├── accid_html_project_source/
+  ├── accid_react_project_source/
+  └── ... (all bundled files)
+  ↓
+CODE_ROOT = sys._MEIPASS (points to _MEIxxxxxx/)
+  ↓
+Templates loaded from: _MEIxxxxxx/templates/
+Static files from: _MEIxxxxxx/static/
+Project templates from: _MEIxxxxxx/accid_*_project_source/
+</code></pre>
+<h3 id='user-data-storage'><strong>User Data Storage</strong></h3>
+<p><strong>Separate from bundled files:</strong></p>
+<pre><code class="language-javascript">DATA_ROOT = C:\Users\USERNAME\AppData\Local\ACCID\
+  ↓
+Contains:
+  ├── data/
+  │   └── projects/
+  ├── change_tracking/
+  └── keys/
+</code></pre>
+<p><strong>User projects, settings, and data go here - NOT in the exe.</strong></p>
+<hr />
+<h2 id='common-issues--solutions'><strong>Common Issues &amp; Solutions</strong></h2>
+<h3 id='issue-emoji-crash'><strong>Issue: Emoji crash</strong></h3>
+<pre><code class="language-javascript">UnicodeEncodeError: &#39;charmap&#39; codec can&#39;t encode character
+</code></pre>
+<p><strong>Solution:</strong> Remove all emoji from print statements in app.py</p>
+<hr />
+<h3 id='issue-templates-not-found'><strong>Issue: Templates not found</strong></h3>
+<pre><code class="language-javascript">Template not found: C:\...\Temp\_MEIxxxxxx\templates
+</code></pre>
+<p><strong>Solution:</strong> Add to ACCID.spec datas:</p>
+<pre><code class='language-python' lang='python'>datas=[
+    (&#39;templates&#39;, &#39;templates&#39;),
+    # ...
+],
+</code></pre>
+<hr />
+<h3 id='issue-project-creation-fails---template-not-found'><strong>Issue: Project creation fails - &quot;Template not found&quot;</strong></h3>
+<pre><code class="language-javascript">Template not found: accid_html_project_source
+</code></pre>
+<p><strong>Solution:</strong> Add project templates to ACCID.spec datas:</p>
+<pre><code class='language-python' lang='python'>datas=[
+    # ...
+    (&#39;accid_html_project_source&#39;, &#39;accid_html_project_source&#39;),
+],
+</code></pre>
+<hr />
+<h3 id='issue-exe-kills-itself-on-startup'><strong>Issue: Exe kills itself on startup</strong></h3>
+<pre><code class="language-javascript">SUCCESS: The process &quot;ACCID.exe&quot; with PID xxxx has been terminated.
+</code></pre>
+<p><strong>Solution:</strong> Comment out <code>kill_existing_accid()</code> function and its call on Windows</p>
+<hr />
+<h3 id='issue-testing-from-dist-folder-gives-different-results'><strong>Issue: Testing from dist/ folder gives different results</strong></h3>
+<p><strong>Solution:</strong> Always copy to desktop and test from there - mimics real user behavior</p>
+<hr />
+<h3 id='issue-rsync-copies-everything-every-time'><strong>Issue: rsync copies everything every time</strong></h3>
+<p><strong>Solution:</strong> Use <code>--size-only</code> flag:</p>
+<pre><code class='language-shell' lang='shell'>rsync -avz --delete --size-only ...
+</code></pre>
+<hr />
+<h2 id='distribution'><strong>Distribution</strong></h2>
+<h3 id='what-users-get'><strong>What Users Get</strong></h3>
+<pre><code class="language-javascript">ACCID_Windows_v1.0.zip
+└── ACCID.exe
+└── README.txt (optional)
+</code></pre>
+<h3 id='what-users-do'><strong>What Users Do</strong></h3>
+<ol>
+<li>Extract ZIP</li>
+<li>Double-click ACCID.exe</li>
+<li>Browser opens to localhost:9847</li>
+<li>Create projects</li>
+
+</ol>
+<p><strong>No Python installation required. No dependencies. Just works.</strong></p>
+<hr />
+<h2 id='troubleshooting'><strong>Troubleshooting</strong></h2>
+<h3 id='check-if-server-is-running'><strong>Check if server is running:</strong></h3>
+<pre><code class='language-batch' lang='batch'>netstat -ano | findstr :9847
+</code></pre>
+<h3 id='kill-stuck-process'><strong>Kill stuck process:</strong></h3>
+<pre><code class='language-batch' lang='batch'>taskkill /F /PID &lt;PID&gt;
+</code></pre>
+<h3 id='view-extracted-files'><strong>View extracted files:</strong></h3>
+<pre><code class='language-batch' lang='batch'>cd %TEMP%
+dir _MEI*
+</code></pre>
+<h3 id='check-python-version'><strong>Check Python version:</strong></h3>
+<pre><code class='language-batch' lang='batch'>C:\Users\r-ai-\AppData\Local\Programs\Python\Python312\python.exe --version
+</code></pre>
+<hr />
+<h2 id='critical-donts'><strong>Critical Don&#39;ts</strong></h2>
+<p>❌ Don&#39;t bundle user data folders (data/, keys/, change_tracking/)</p>
+<p>❌ Don&#39;t use emoji in backend code</p>
+<p>❌ Don&#39;t put startup code at module level</p>
+<p>❌ Don&#39;t kill by process name on Windows (kills itself)</p>
+<p>❌ Don&#39;t test from dist/ folder (paths differ)</p>
+<p>❌ Don&#39;t sync .venv folders across platforms</p>
+<hr />
+<h2 id='success-checklist'><strong>Success Checklist</strong></h2>
+<p>Before distribution, verify:</p>
+<ul>
+<li>[ ] Exe builds without errors</li>
+<li>[ ] Console shows startup messages</li>
+<li>[ ] Browser opens automatically</li>
+<li>[ ] Home page loads</li>
+<li>[ ] Can view existing projects</li>
+<li>[ ] Can create new HTML project</li>
+<li>[ ] Can create new React project</li>
+<li>[ ] Can create new Gallery project</li>
+<li>[ ] Static files load (CSS/images)</li>
+<li>[ ] Port 9847 is accessible</li>
+<li>[ ] Exe has correct icon</li>
+
+</ul>
+<hr />
+<p><strong>This process is identical for Mac and Linux - just use their respective build scripts with the same ACCID.spec.</strong></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2 id='buildfordmg'>Build_for_dmg</h2>
+<pre><code class="language-javascript">#!/bin/bash
+# ACCID Mac Build for DMG Distribution (one-file -&gt; .app -&gt; notarized DMG)
+set -euo pipefail
+
+APP_NAME=&quot;ACCID.app&quot;
+APP_BUNDLE_ID=&quot;accid.cloud&quot;
+APP_IDENTITY=&#39;Developer ID Application: Shawn Palmer (2SN54V9RU9)&#39;
+
+# set these in your env, or leave defaults here
+: &quot;${APPLE_ID:=apple@shawneee.com}&quot;
+: &quot;${TEAM_ID:=2SN54V9RU9}&quot;
+: &quot;${NOTARY_PWD:=oyvc-rpho-smkj-ekpb}&quot;   # app-specific password (or use a notarytool keychain profile instead)
+
+echo &quot;🍎 ACCID mac build&quot;
+
+# fresh env
+rm -rf .venv dist build &quot;${APP_NAME}&quot;
+find . -name &quot;.DS_Store&quot; -delete
+find . -name &quot;._*&quot; -delete
+
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+echo &quot;🔨 PyInstaller (using ACCID.spec, one-file)&quot;
+pyinstaller ACCID.spec --clean --noconfirm
+
+# sanity: did we get the one-file binary?
+[ -f dist/ACCID ] || { echo &quot;❌ no dist/ACCID&quot;; exit 1; }
+
+echo &quot;📦 making ${APP_NAME} bundle&quot;
+mkdir -p &quot;$APP_NAME/Contents/MacOS&quot; &quot;$APP_NAME/Contents/Resources&quot;
+
+# put the one-file binary inside bundle as the real runtime (avoid copying xattrs)
+cp -X dist/ACCID &quot;$APP_NAME/Contents/MacOS/ACCID_bin&quot;
+
+# simple launcher that hands off to the runtime
+cat &gt; &quot;$APP_NAME/Contents/MacOS/ACCID&quot; &lt;&lt;&#39;EOF&#39;
+#!/bin/zsh
+LOG=&quot;/tmp/accid_launcher.log&quot;
+exec 2&gt;&quot;$LOG&quot;
+set -euo pipefail
+DIR=&quot;$(cd -- &quot;$(dirname -- &quot;$0&quot;)&quot; &amp;&amp; pwd)&quot;
+exec &quot;$DIR/ACCID_bin&quot; &quot;$@&quot;
+EOF
+chmod +x &quot;$APP_NAME/Contents/MacOS/ACCID&quot;
+
+# Info.plist — IMPORTANT: set floor to 11.0 (your wheels are macosx_11_0_arm64)
+cat &gt; &quot;$APP_NAME/Contents/Info.plist&quot; &lt;&lt;EOF
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
+&lt;plist version=&quot;1.0&quot;&gt;&lt;dict&gt;
+  &lt;key&gt;CFBundleExecutable&lt;/key&gt;&lt;string&gt;ACCID&lt;/string&gt;
+  &lt;key&gt;CFBundleName&lt;/key&gt;&lt;string&gt;ACCID&lt;/string&gt;
+  &lt;key&gt;CFBundleDisplayName&lt;/key&gt;&lt;string&gt;ACCID&lt;/string&gt;
+  &lt;key&gt;CFBundleIdentifier&lt;/key&gt;&lt;string&gt;${APP_BUNDLE_ID}&lt;/string&gt;
+  &lt;key&gt;CFBundleVersion&lt;/key&gt;&lt;string&gt;1.0.0&lt;/string&gt;
+  &lt;key&gt;CFBundleShortVersionString&lt;/key&gt;&lt;string&gt;1.0.0&lt;/string&gt;
+  &lt;key&gt;CFBundlePackageType&lt;/key&gt;&lt;string&gt;APPL&lt;/string&gt;
+  &lt;key&gt;LSMinimumSystemVersion&lt;/key&gt;&lt;string&gt;11.0&lt;/string&gt;
+  &lt;key&gt;NSHighResolutionCapable&lt;/key&gt;&lt;true/&gt;
+  &lt;key&gt;CFBundleIconFile&lt;/key&gt;&lt;string&gt;AppIcon.icns&lt;/string&gt;
+&lt;/dict&gt;&lt;/plist&gt;
+EOF
+
+# icon if present (avoid copying xattrs)
+[ -f AppIcon.icns ] &amp;&amp; cp -X AppIcon.icns &quot;$APP_NAME/Contents/Resources/AppIcon.icns&quot;
+
+# --- scrub Finder junk/xattrs BEFORE codesigning (codesign fails if present) ---
+find &quot;$APP_NAME&quot; -name &quot;.DS_Store&quot; -delete
+xattr -rc &quot;$APP_NAME&quot;
+
+# ---- critical entitlement so the one-file loader can load extracted Python ----
+cat &gt; entitlements.plist &lt;&lt;&#39;PLIST&#39;
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
+&lt;plist version=&quot;1.0&quot;&gt;&lt;dict&gt;
+  &lt;key&gt;com.apple.security.cs.disable-library-validation&lt;/key&gt;&lt;true/&gt;
+&lt;/dict&gt;&lt;/plist&gt;
+PLIST
+
+echo &quot;🔏 signing loader (ACCID_bin) with hardened runtime + entitlement&quot;
+codesign --force --options runtime --timestamp \
+  --entitlements entitlements.plist \
+  --sign &quot;$APP_IDENTITY&quot; \
+  &quot;$APP_NAME/Contents/MacOS/ACCID_bin&quot;
+
+echo &quot;🔏 signing bundle (deep, same entitlements)&quot;
+codesign --force --deep --options runtime --timestamp \
+  --entitlements entitlements.plist \
+  --sign &quot;$APP_IDENTITY&quot; \
+  &quot;$APP_NAME&quot;
+
+echo &quot;🧪 verify local signatures&quot;
+codesign --verify --deep --strict --verbose=2 &quot;$APP_NAME&quot;
+spctl --assess --type execute -vv &quot;$APP_NAME&quot; || true
+
+# ---- notarize + staple the APP (so it stays trusted even outside the DMG) ----
+echo &quot;📝 notarizing the .app&quot;
+ditto -c -k --keepParent &quot;$APP_NAME&quot; ACCID.zip
+xcrun notarytool submit ACCID.zip \
+  --apple-id &quot;$APPLE_ID&quot; \
+  --team-id &quot;$TEAM_ID&quot; \
+  --password &quot;$NOTARY_PWD&quot; \
+  --wait
+xcrun stapler staple &quot;$APP_NAME&quot;
+xcrun stapler validate &quot;$APP_NAME&quot;
+
+# ---- create DMG, sign, notarize, staple ----
+echo &quot;💿 creating DMG&quot;
+hdiutil create -volname &quot;ACCID&quot; -srcfolder &quot;$APP_NAME&quot; -ov -format UDZO ACCID.dmg
+
+echo &quot;🔏 signing DMG&quot;
+codesign --force --timestamp --sign &quot;$APP_IDENTITY&quot; ACCID.dmg
+
+echo &quot;📝 notarizing DMG&quot;
+xcrun notarytool submit ACCID.dmg \
+  --apple-id &quot;$APPLE_ID&quot; \
+  --team-id &quot;$TEAM_ID&quot; \
+  --password &quot;$NOTARY_PWD&quot; \
+  --wait
+xcrun stapler staple ACCID.dmg
+xcrun stapler validate ACCID.dmg
+
+echo &quot;✅ done. ship ACCID.dmg. users drag ACCID.app to /Applications and run.&quot;
+echo &quot;   (do NOT run xattr -cr after signing; not needed and can invalidate signatures)&quot;
+</code></pre>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2 id='buildforwindows'>Build_for_windows</h2>
+<h4 id='r-ai-zr-cuserspublicdocumentsaccid'>r-ai-zr c:/Users/Public/Documents/ACCID</h4>
+<p>&nbsp;</p>
+<pre><code class="language-javascript">@echo off
+REM ACCID Windows Build for Distribution
+REM Location: ACCID_SOURCE/build_for_windows.bat
+REM
+REM This uses ACCID.spec which bundles templates/static INTO the executable
+REM Creates a self-contained .exe
+
+echo Building ACCID for Windows Distribution
+echo ==========================================
+
+REM Clean old builds
+echo Cleaning old builds...
+if exist &quot;dist\&quot; rmdir /s /q dist
+if exist &quot;build\&quot; rmdir /s /q build
+
+REM Remove old venv if exists
+if exist &quot;.venv\&quot; (
+    rmdir /s /q .venv
+    echo Removing old venv
+)
+
+REM remove .DS_store mac junk
+del /s /q /a .DS_Store 2&gt;nul
+del /s /q /a ._* 2&gt;nul
+
+REM Create new venv
+&quot;C:\Users\r-ai-\AppData\Local\Programs\Python\Python312\python.exe&quot; -m venv .venv
+call .venv\Scripts\activate.bat
+
+REM Install dependencies
+pip install -r requirements.txt
+
+REM Build with PyInstaller using ACCID.spec
+echo Running PyInstaller with ACCID.spec...
+echo    (This bundles templates/ and static/ into the executable)
+pyinstaller ACCID.spec --clean --noconfirm
+
+REM Verify build
+if not exist &quot;dist\ACCID.exe&quot; (
+    echo Build failed - executable not found!
+    pause
+    exit /b 1
+)
+
+echo.
+echo ========================================
+echo BUILD COMPLETE!
+echo ========================================
+echo.
+echo Self-contained executable: dist\ACCID.exe
+echo.
+echo TO TEST:
+echo    dist\ACCID.exe
+echo.
+echo TO DISTRIBUTE:
+echo    1. Test locally first
+echo    2. Create ZIP: Compress dist\ACCID.exe
+echo    3. Optional: Use Inno Setup or similar for installer
+echo.
+pause
+
+</code></pre>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h2 id='buildforlinuxsh'>build_for_linux.sh</h2>
+<pre><code class="language-javascript">#!/bin/bash
+# ACCID Linux Build for Distribution
+# Location: ACCID_SOURCE/build_for_linux.sh
+#
+# This uses ACCID.spec which bundles templates/static INTO the executable
+# Creates a self-contained binary
+
+set -e
+
+echo &quot;🐧 Building ACCID for Linux Distribution&quot;
+echo &quot;==========================================&quot;
+
+# If old venv - remove
+if [ -d &quot;.venv&quot; ]; then
+    rm -rf .venv
+    echo &quot;📦 Removing Venv&quot;
+fi
+
+# Clean old builds
+echo &quot;🧹 Cleaning old builds...&quot;
+rm -rf dist/ build/
+find . -name &quot;.DS_Store&quot; -delete
+find . -name &quot;._*&quot; -delete
+
+# Create new venv
+python3.12 -m venv .venv
+source .venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Build with PyInstaller using ACCID.spec
+echo &quot;🔨 Running PyInstaller with ACCID.spec...&quot;
+echo &quot;   (This bundles templates/ and static/ into the executable)&quot;
+pyinstaller ACCID.spec --clean --noconfirm
+
+# Verify build
+if [ ! -f &quot;dist/ACCID&quot; ]; then
+    echo &quot;❌ Build failed - executable not found!&quot;
+    exit 1
+fi
+
+# Make executable
+chmod +x dist/ACCID
+
+echo &quot;&quot;
+echo &quot;✅ BUILD COMPLETE!&quot;
+echo &quot;====================&quot;
+echo &quot;&quot;
+echo &quot;📦 Self-contained executable: dist/ACCID&quot;
+echo &quot;&quot;
+echo &quot;🧪 TO TEST:&quot;
+echo &quot;   ./dist/ACCID&quot;
+echo &quot;&quot;
+echo &quot;📦 TO DISTRIBUTE:&quot;
+echo &quot;   1. Test locally first&quot;
+echo &quot;   2. Create archive: tar -czf ACCID_Linux.tar.gz -C dist ACCID&quot;
+echo &quot;   3. Optional: Create .deb or .rpm package&quot;
+echo &quot;&quot;
+
+</code></pre>
+<p>&nbsp;</p>
+</body>
+</html>

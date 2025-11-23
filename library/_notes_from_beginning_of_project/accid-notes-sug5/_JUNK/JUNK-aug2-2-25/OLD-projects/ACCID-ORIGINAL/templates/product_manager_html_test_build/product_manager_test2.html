@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D. Development Portal</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="../../style.css">
+     <link rel="stylesheet" href="../../dashboard.css">
+<script>
+
+// ============================================================================
+// MICRO DOT FILE SYSTEM - Multi-Page Current Project Management
+// ============================================================================
+
+// Global current project state
+window.DEV_PROJECT = null;
+window.ACCID_DIR = null;
+window.PROJECT_DIR = null;
+window.PROJECT_CONFIG_DIR = null;
+window.PROJECT_BLOTTER = null;
+window.CREATED_DATE = null;
+window.LAUNCH_TIME = null;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  // Initialize ACCID form
+  console.log('🚀 Initializing ACCID form…');
+
+  //1. Load ACCID_DIR from .accid_launcher_info.json
+  await loadLauncherInfo();
+ // set variables from launcher
+  window.ACCID_DIR = info.ACCID_DIR;  // ✅ From the loaded info
+window.LAUNCH_TIME = info.LAUNCH_TIME;
+  console.log('📁 ACCID_DIR:', window.ACCID_DIR);
+  console.log('📁 LAUNCH_TIME:', window.LAUNCH_TIME);
+
+ // 2. Set created date
+  window.CREATED_DATE = new Date().toISOString();
+  console.log('📁 CREATED_DATE:', window.CREATED_DATE);
+
+  // Set hidden form fields ONLY FOR INTAKE -
+  /*
+        function setHiddenFormFields() {
+        const accidDirField = document.getElementById('ACCID_DIR');
+        const createdDateField = document.getElementById('CREATED_DATE');
+
+        if (accidDirField) accidDirField.value = window.ACCID_DIR || '';
+        if (createdDateField) createdDateField.value = window.CREATED_DATE;
+        }
+*/
+  //document.getElementById('ACCID_DIR').value = window.ACCID_DIR || '';
+  //document.getElementById('CREATED_DATE').value = window.CREATED_DATE;
+
+
+  // 3. Check demo mode, then load current project
+ // checkDemoModeAndLoad();
+});
+
+
+
+
+// === LAUNCHER INFO ===
+async function loadLauncherInfo() {
+  try {
+    const response = await fetch('/dashboard/private/.accid_launcher_info.json');
+    const info = await response.json();
+    window.ACCID_DIR = info.ACCID_DIR;
+    window.LAUNCH_TIME = info.LAUNCH_TIME;
+    console.log('📁 Loaded launcher info:', info);
+  } catch (error) {
+    console.log('⚠️ No launcher info found');
+  }
+}
+
+
+
+// ============================================================================
+// PART 1
+// ============================================================================
+
+
+class SimpleProjectManager {
+    constructor() {
+        this.projects = [];
+        this.currentProject = null;
+        this.accordionExpanded = false;
+
+        this.init();
+    }
+
+    async init() {
+        console.log('🚀 Loading Project Manager...');
+        await this.loadProjects();
+        await this.pickCurrentProject();
+        this.render();
+    }
+
+    async loadProjects() {
+        try {
+            const response = await fetch('dashboard/private/accid_storage.json');
+            if (response.ok) {
+                const data = await response.json();
+                this.projects = data.projects || [];
+                this.showStatus(`✅ Loaded ${this.projects.length} projects`, 'success');
+            } else {
+                this.showStatus('No projects found. Create your first project!', 'info');
+            }
+        } catch (error) {
+            this.showStatus('Could not load projects', 'error');
+        }
+    }
+
+    async pickCurrentProject() {
+        try {
+
+            const res = await fetch('/.micro_dot');
+                if (!res.ok) throw new Error('Micro dot fetch failed');
+
+                const microDotValue = await res.text();
+                window.DEV_PROJECT = microDotValue.trim();
+
+                console.log('🔄 Restored DEV_PROJECT from micro_dot:', window.DEV_PROJECT);
+
+            const response = await fetch(`/projects/${window.DEV_PROJECT}_trip/sugarcube/.accid_blotter.json`);
+            if (response.ok) {
+                const config = await response.json();
+                const currentName = config.DEV_PROJECT;
+                this.currentProject = this.projects.find(p => p.name === currentName);
+            }
+        } catch (error) {
+            console.log('No current project detected');
+        }
+    }
+
+    render() {
+        this.renderDropdown();
+        this.renderProjectList();
+    }
+
+    renderDropdown() {
+        const dropdown = document.getElementById('projectDropdown');
+        if (!dropdown) return;
+
+        dropdown.innerHTML = '<option value="">-- Select Project to Load --</option>';
+
+        const sorted = [...this.projects].sort((a, b) =>
+            new Date(b.lastModified) - new Date(a.lastModified)
+        );
+
+        sorted.forEach(project => {
+            const option = document.createElement('option');
+            option.value = project.name;
+            option.textContent = `${project.type === 'react' ? '⚛️' : '🌐'} ${project.name} (${this.formatDate(project.lastModified)})`;
+            dropdown.appendChild(option);
+        });
+
+        // Set current project as selected
+        if (this.currentProject) {
+            dropdown.value = this.currentProject.name;
+        }
+    }
+
+    renderProjectList() {
+        const titleDiv = document.getElementById('accordionTitle');
+        const contentDiv = document.getElementById('projectListContent');
+
+        if (titleDiv) {
+            titleDiv.textContent = `📂 All Projects (${this.projects.length})`;
+        }
+
+        if (!contentDiv) return;
+
+        if (this.projects.length === 0) {
+            contentDiv.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">No projects found.</div>';
+            return;
+        }
+
+        const sorted = [...this.projects].sort((a, b) =>
+            new Date(b.lastModified) - new Date(a.lastModified)
+        );
+
+        contentDiv.innerHTML = sorted.map(project => {
+            const isCurrent = this.currentProject && project.name === this.currentProject.name;
+
+            return `
+                <div class="project-item ${isCurrent ? 'current' : ''}">
+                    <div class="project-header">
+                           <div class="project-meta">
+                        <div>📅 ${this.formatDate(project.lastModified)}</div>
+                        <div>${project.type === 'react' ? '⚛️ React Project' : '🌐 HTML Project'}</div>
+                        <div>📝 ${project.description || 'No description'}</div>
+                    </div>
+
+                        <div class="project-name ${isCurrent ? 'current' : ''}">
+                            ${isCurrent ? '🚀' : '🟢'} ${project.name} ${project.type === 'react' ? '⚛️' : '🌐'} ${isCurrent ? '(CURRENT)' : ''}
+                        </div>
+
+                        </div>
+                         <div class="project-actions">
+                            <button class="btn btn-export btn-small" onclick="exportProject('${project.name}')">📦 Export</button>
+                            <button class="btn btn-remove btn-small" onclick="removeProject('${project.name}')">🗑️ Remove</button>
+                        </div>
+
+
+                </div>
+            `;
+        }).join('');
+    }
+
+    formatDate(dateString) {
+        if (!dateString) return 'Unknown';
+        try {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffDays = Math.ceil((now - date) / (1000 * 60 * 60 * 24));
+
+            if (diffDays === 1) return 'Today';
+            if (diffDays === 2) return 'Yesterday';
+            if (diffDays <= 7) return `${diffDays - 1} days ago`;
+
+            return date.toLocaleDateString();
+        } catch {
+            return dateString;
+        }
+    }
+
+    showStatus(message, type = 'info') {
+        const status = document.getElementById('projectStatus');
+        if (!status) return;
+
+        status.style.display = 'block';
+        status.textContent = message;
+        status.className = `status-display status-${type}`;
+
+        if (type !== 'error') {
+            setTimeout(() => status.style.display = 'none', 4000);
+        }
+    }
+}
+
+
+// ============================================================================
+// INITIALIZATION
+// ============================================================================
+
+// Call this from your main DOMContentLoaded
+function initializeProjectManager() {
+    initProjectManager();
+}
+
+
+//START PART 2
+
+
+
+// ============================================================================
+// GLOBAL FUNCTIONS
+// ============================================================================
+
+let projectManager;
+
+
+    // Initialize project manager
+    projectManager = new SimpleProjectManager();
+
+    // Your existing initialization code...
+    loadExistingConfig();
+    attachFormHandler();
+    // ... etc
+
+
+// Handle dropdown change - THE MAGIC!
+async function handleProjectChange() {
+    const dropdown = document.getElementById('projectDropdown');
+    const DEV_PROJECT = dropdown.value;
+
+    if (!DEV_PROJECT) return;
+
+    try {
+        projectManager.showStatus(`Loading ${DEV_PROJECT}...`, 'info');
+
+        // Load project config directly from archived blotter
+        const response = await fetch(`projects/${DEV_PROJECT}_trip/sugarcube/.accid_blotter.json`);
+        if (!response.ok) throw new Error('Config not found');
+
+        const config = await response.json();
+
+        // Use your existing form population function
+        populateFormFromLoadedConfig(config);
+
+        projectManager.showStatus(`✅ Loaded ${DEV_PROJECT} into form!`, 'success');
+
+        // Update highlighting
+        projectManager.currentProject = projectManager.projects.find(p => p.name === DEV_PROJECT);
+        projectManager.renderProjectList();
+
+    } catch (error) {
+        projectManager.showStatus(`❌ Failed to load ${DEV_PROJECT}`, 'error');
+        dropdown.value = '';
+    }
+}
+
+
+
+// Create new project - clears form
+function createNewProject() {
+    const dropdown = document.getElementById('projectDropdown');
+    dropdown.value = '';
+
+    // Use your existing clear form function
+    if (typeof clearForm === 'function') {
+        clearForm();
+    }
+
+    projectManager.currentProject = null;
+    projectManager.renderProjectList();
+    projectManager.showStatus('🆕 Form cleared for new project', 'info');
+}
+
+// Refresh projects
+async function refreshProjects() {
+    await projectManager.loadProjects();
+    await projectManager.detectCurrentProject();
+    projectManager.render();
+}
+
+// Toggle project list
+function toggleProjectList() {
+    const header = document.querySelector('.accordion-header');
+    const content = document.getElementById('accordionContent');
+    const icon = document.getElementById('accordionIcon');
+    const btn = document.querySelector('.btn-show');
+
+    projectManager.accordionExpanded = !projectManager.accordionExpanded;
+
+    if (projectManager.accordionExpanded) {
+        header.classList.add('expanded');
+        content.classList.add('expanded');
+        icon.classList.add('expanded');
+        btn.textContent = '📊 Hide All';
+    } else {
+        header.classList.remove('expanded');
+        content.classList.remove('expanded');
+        icon.classList.remove('expanded');
+        btn.textContent = '📊 Show All';
+    }
+}
+
+// Export project (placeholder - implement with your server API)
+async function exportProject(projectName) {
+    projectManager.showStatus(`📦 Export ${projectName} - implement with your API`, 'info');
+    // TODO: Implement with your /api/export-project endpoint
+}
+
+// Remove project (placeholder - implement with your server API)
+async function removeProject(projectName) {
+    if (confirm(`Remove "${projectName}"?`)) {
+        projectManager.showStatus(`🗑️ Remove ${projectName} - implement with your API`, 'info');
+        // TODO: Implement with your /api/remove-project endpoint
+    }
+}
+
+
+
+
+
+
+
+</script>
+
+
+
+</head>
+
+<body>
+
+<!--**************
+ PROJECT MANAGEMENT SECTION
+ ***************************-->
+
+
+<!-- ADD THIS RIGHT AFTER YOUR HEADER AND BEFORE THE FORM -->
+<!-- PROJECT MANAGER COMPONENT -->
+  <div id="accid-project-manager-console" class="accid-project-manager"> <h3 style="color: #1976D2; margin-bottom: 15px;">📁 Project Manager</h3>
+  <!-- Simple Dropdown + Buttons -->
+  <div class="project-selector">
+    <select id="projectDropdown" class="project-dropdown" onchange="handleProjectChange()">
+      <option value="">-- Select Project to Load --</option>
+    </select>
+    <button class="btn btn-new" onclick="createNewProject()">🆕 Create New</button>
+    <button class="btn btn-refresh" onclick="refreshProjects()">🔄 Refresh</button>
+    <button class="btn btn-show" onclick="toggleProjectList()">📊 Show All</button>
+  </div>
+  <!-- Collapsible Project List -->
+  <div class="project-accordion">
+    <div class="accordion-header" onclick="toggleProjectList()">
+      <div id="accordionTitle" style="font-weight: bold;">📂 All Projects (0)</div>
+      <div id="accordionIcon" class="accordion-icon">▼</div>
+    </div>
+    <div id="accordionContent" class="accordion-content">
+      <div
+        id="projectListContent"><!-- Projects populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+  <!-- Status Display -->
+  <div id="projectStatus" class="status-display" style="display: none;"></div>
+</div>
+
+
+
+<form class="config-form" id="configForm">
+                <input type="hidden" id="ACCID_DIR" name="ACCID_DIR" value="">
+<input type="hidden" id="CREATED_DATE" name="CREATED_DATE" value="2025-07-30T01:57:27.996Z">
+<input type="hidden" id="LAUNCHER_VERSION" name="LAUNCHER_VERSION" value="1.0">
+
+                <h2>📋 Project Configuration</h2>
+                <p style="margin-bottom: 20px; color: #666;">Configure your development environment. All  <span class="required">required</span> fields are marked with a <span class="required">*</span> and are needed for proper setup.</p>
+
+
+
+
+                <!-- NEW: Project Type Selection -->
+
+                <!-- hidden radios -->
+<input type="radio" name="proj" id="proj-standard" class="buttonhiderradio">
+<input type="radio" name="proj" id="proj-react" class="buttonhiderradio">
+
+                    <h3>🎯 Choose Your Project Type <span class="required">*</span></h3>
+                    <p style="margin-bottom: 15px; color: #666;">Select the type of project you're building:</p>
+
+                    <div class="project-types">
+                        <label for="proj-standard" class="project-type-label">
+                        <div class="project-type standard-proj" data-type="standard" onclick="selectPROJECT_TYPE('standard')">
+                            <div class="project-type-icon">🌐</div>
+                            <h4>Standard Web Project</h4>
+                            <div class="project-type-description">HTML, CSS, JavaScript websites</div>
+                            <ul class="project-type-features">
+                                <li>Simple file validation</li>
+                                <li>Manual deployment stages</li>
+                                <li>Works with any static files</li>
+                            </ul>
+                        </div>
+</label>
+<label for="proj-react" class="project-type-label">
+                        <div class="project-type react-proj selected" data-type="react" onclick="selectPROJECT_TYPE('react')">
+                            <div class="project-type-icon">⚛️</div>
+                            <h4>React Application</h4>
+                            <div class="project-type-description">Modern React apps with build processes</div>
+                            <ul class="project-type-features">
+                                <li>Node.js dependency management</li>
+                                <li>Automated testing with Jest</li>
+                                <li>Production build optimization</li>
+                                <li>Code coverage reports</li>
+                            </ul>
+                        </div>
+                        </label>
+                    </div>
+
+                    <!-- Hidden field to store project type -->
+                    <input type="hidden" id="PROJECT_TYPE" name="PROJECT_TYPE" value="react">
+
+
+
+
+                     <!-- Standard Project Sales STtuff -->
+                      <div id="standardFields" class="react-fields">
+                   <div class="project-type-blurb">
+    <h3>🌐 HTML Projects in the A.C.C.I.D. are:</h3>
+                            <strong>Perfect for developers who want zero complexity.</strong><p> Just write HTML, CSS, and JavaScript - ACCID handles the rest. No build tools, no dependencies, just pure web development with instant previews and one-click deployment.</p>
+
+
+                     <div class="form-grid">
+
+                        <div class="form-group">
+                               <h4>🤸 It's STUPID SIMPLE!</h4>
+             <ul class="project-type-features">
+                <li>Pure web development. </li>
+                <li> Zero complexity.</li>
+                <li>Instant deployment.</li>
+              </ul>
+              <h4>➕ All the usual stuff!</h4>
+               <ul class="project-type-features">
+                <li>Auto-Preview on Code Changes</li>
+                <li>Live Syntax Checking</li>
+                <li>Code Coverage Reports</li>
+                <li>Automated Testing</li>
+              </ul>
+               </div>
+                        <div class="form-group">
+                            <h4>🚀 Live URL:</h4>
+                            <ul class="project-type-features">
+                <li>Pre-Configured to work with Localhost.run</li>
+                <li>Allows uses to have a live url to view their project from anywhere</li>
+              </ul>
+              <h4>🗂️ Project Management:</h4>
+              <ul class="project-type-features">
+                <li>A.C.C.I.D allow you to spin up a dev environment quickly anywhere. </li>
+                 <li>Export your project to a zip file and import it into A.C.C.I.D. on any machine </li>
+              </ul>
+
+               </div>
+                    </div>
+                </div>
+                  </div>
+
+                     <!-- NEW: React-specific fields (hidden by default) -->
+                      <div id="reactFields" class="react-fields is-active">
+
+                     <div class="project-type-blurb">
+                      <h3>⚛️ React Projects In A.C.C.I.D.</h3>
+                      <strong>"Enterprise-Ready React, Zero Setup"</strong>
+<p>Get a production-grade React environment in seconds. Built-in testing, automated builds, code coverage, and deployment pipelines. Skip weeks of configuration - start coding immediately with industry best practices baked in.</p>
+                     <div class="form-grid">
+                        <div class="form-group">
+                            <div class="accid_confg_setup">
+                            <h4>⚡ A.C.C.I.D.'s React Starter configuration:</h4>
+              <ul class="project-type-features">
+                <li>Node 18.14 Compatible</li>
+                <li>React 18</li>
+                <li>Vite 5 (fast and stable)</li>
+              </ul>
+              </div>
+              <h4>🍭 All of Vite &amp; A.C.C.I.D.'s built-in-preview system.</h4>
+              <ul class="project-type-features">
+                <li>Auto-Preview on Code Changes</li>
+                <li>Live Syntax Checking</li>
+                <li>Code Coverage Reports</li>
+                <li>Automated Testing</li>
+              </ul>
+               </div>
+                        <div class="form-group">
+
+               <h4>🗂️ All Necessary SSH Keys:</h4>
+                 <ul class="project-type-features">
+                    <li>Configured Locally</li>
+                <li>In a dashboard with links to put them away in Gitlab</li>
+                 <li>A.C.C.I.D even connect your live and staging areas.</li>
+              </ul>
+              <h4>🗂️ Project Management:</h4>
+                 <ul class="project-type-features">
+                    <li>We DO NOT "molest' your code. Remove a project from A.C.C.I.D and it's just a normal React project.</li>
+                 <li>Export your project to a zip file - and use it as a standalone project - OR - and import it into A.C.C.I.D. on any machine and keep coding.</li>
+              </ul>
+
+               </div>
+                    </div>
+                </div>
+                </div>
+                <!--<div id="reactFields" class="react-fields">
+                    <h4>⚛️ React Configuration</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="NODE_VERSION">Node.js Version</label>
+                            <select id="NODE_VERSION" name="NODE_VERSION">
+                                <option value="18">Node.js 18 (Recommended)</option>
+                                <option value="20">Node.js 20 (Latest LTS)</option>
+                                <option value="16">Node.js 16 (Legacy)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="PACKAGE_MANAGER">Package Manager</label>
+                            <select id="PACKAGE_MANAGER" name="PACKAGE_MANAGER">
+                                <option value="npm">npm (Default)</option>
+                                <option value="yarn">Yarn</option>
+                                <option value="pnpm">pnpm</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- NEW FORM --->
+
+
+
+    <h2>🚀 ACCID Project Configuration</h2>
+
+    <!-- BASIC PROJECT INFO -->
+    <fieldset>
+        <h3>🎯 Project Basics</h3>
+<legend></legend>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="DEV_PROJECT"><span class="required">Project Name *</span></label>
+                <input type="text" id="DEV_PROJECT" name="DEV_PROJECT" required="" placeholder="my-awesome-project">
+                <div class="form-help">Your overall project name</div>
+            </div>
+
+            <div class="form-group">
+            <label for="PROJECT_NOTES">Project Notes</label>
+            <textarea id="PROJECT_NOTES" name="PROJECT_NOTES" class="project_notes_field" rows="1" placeholder="Describe your project..."></textarea>
+            <div class="form-help">Optional notes about your project</div>
+        </div>
+            <!--div class="form-group">
+                <label for="PROJECT_TYPE">Project Type</label>
+                <select id="PROJECT_TYPE" name="PROJECT_TYPE">
+                    <option value="standard" selected>🌐 HTML/CSS/JS</option>
+                    <option value="react">⚛️ React App</option>
+                </select>
+                <div class="form-help">Choose your project type</div>
+            </div-->
+        </div>
+
+    </fieldset>
+
+
+
+
+    <!-- GITLAB CONFIG -->
+    <fieldset class="git-remote-wrap">
+      <h3>🦊 GitLab Configuration</h3>  <legend></legend>
+   <h4>GitLab Remote URL + Repository Type <span class="recommended">(HIGHLY RECOMMENDED)</span></h4><h4>
+<div class="form-group" style="text-align:center; margin: 0 0 20px 0; background: var(--dk-light-grey); padding: 20px; border-radius: 8px;">
+
+
+              <div style="margin-top: 0px;">
+                    <label>🤔 Is this a group or personal repository?</label>
+
+
+                          <select id="" name="REPO_TYPE" value="personal" selected="selected">
+                        <option value="personal"> 👤 Personal repo (default)</option>
+                        <option value="group">👤👤 Group Repo</option>
+                    </select>
+                </div>
+
+
+
+       <label style="margin-top: 10px;" for="GIT_REMOTE">Git Remote</label>
+                    <textarea class="gitrepo-textarea" id="GIT_REMOTE" name="GIT_REMOTE" placeholder="git@gitlab.com:username/project.git"></textarea>
+                     <div class="form-help">Paste from GitLab → Clone → SSH. Will auto-fill fields below based on repo type above.</div>
+
+
+
+<!--
+                        <label style="display: inline-block; margin-right: 20px; font-weight: normal;">
+                            <input type="radio" name="repoType" value="personal" checked="" style="margin-right: 5px;">
+                            | git@host:username/project.git<br>
+                           <strong> (most common - use if unsure)</strong>
+                        </label>
+                        <label style="display: inline-block; margin-left: 20px;font-weight: normal;">
+                            <input type="radio" name="repoType" value="group" style="margin-right: 5px;">
+                            👥 Group repo | git@host:groupname/project.git
+                            <br>&nbsp;
+                        </label>
+                    -->
+
+
+
+
+         <!-- GitLab Remote URL Parsing (SECOND) -->
+
+
+
+
+
+ <div style="margin-top: 12px;">
+ <label class="gitlab-host-label" for="GITLAB_HOST">GitLab Host</label>
+<div class="form-grid">
+            <div class="form-group">
+                    <select id="GITLAB_HOST" name="GITLAB_HOST">
+                        <option value="gitlab.com">gitlab.com (Default)</option>
+                        <option value="other">Custom GitLab Instance</option>
+                    </select>
+                </div>
+                 <div class="form-group">
+                    <input type="text" id="customGITLAB_HOST" name="customGITLAB_HOST" placeholder="e.g., gitlab.company.com" style="display: block; margin-top: 0px;" required="">
+
+                </div>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="GITLAB_USER"><span class="required">GitLab Username *</span></label>
+                <input type="text" id="GITLAB_USER" name="GITLAB_USER" required="" placeholder="your-username">
+                <div class="form-help">Your GitLab username</div>
+            </div>
+
+            <div class="form-group">
+                <label for="GITLAB_GROUP">GitLab Group (Optional)</label>
+                <input type="text" id="GITLAB_GROUP" name="GITLAB_GROUP" placeholder="company-name">
+                <div class="form-help">Leave empty for personal repos</div>
+            </div>
+        </div>
+
+
+                    <div id="gitVerification" style="display: none; margin-top: 10px; padding: 10px; border-radius: 5px; background: #f8fff8; border: 1px solid #4CAF50;">
+                        <div id="parsedInfo"></div>
+
+    </div></div></h4></fieldset>
+
+    <!-- ENVIRONMENTS -->
+    <fieldset>
+       <h3>🌐 Environments</h3>
+
+        <legend></legend>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="STAGING_PROJECT">Staging Project</label>
+                <input type="text" id="STAGING_PROJECT" name="STAGING_PROJECT" placeholder="my-project-stage">
+                <div class="form-help">Optional staging environment</div>
+            </div>
+
+            <div class="form-group">
+                <label for="STAGING_URL">Staging URL</label>
+                <input type="url" id="STAGING_URL" name="STAGING_URL" placeholder="https://staging.myproject.com">
+                <div class="form-help">URL for staging environment</div>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="PROD_PROJECT">Production Project</label>
+                <input type="text" id="PROD_PROJECT" name="PROD_PROJECT" placeholder="my-project-prod">
+                <div class="form-help">Optional production environment</div>
+            </div>
+
+            <div class="form-group">
+                <label for="PROD_URL">Production URL</label>
+                <input type="url" id="PROD_URL" name="PROD_URL" placeholder="https://myproject.com">
+                <div class="form-help">URL for production environment</div>
+            </div>
+        </div>
+    </fieldset>
+
+    <!-- TUNNELING -->
+    <fieldset>
+        <h3>🌍 Localhost.run Tunneling</h3>
+<div class="form-grid">
+            <div class="form-group">
+                <label for="LHRUN_CUSTOM_DOMAIN">Custom Domain</label>
+                <input type="text" id="LHRUN_CUSTOM_DOMAIN" name="LHRUN_CUSTOM_DOMAIN" placeholder="mydomain.com">
+                <div class="form-help">Your registered domain in localhost.run</div>
+            </div>
+
+            <div class="form-group">
+                <label for="LHRUN_SUB_DOMAIN">Subdomain</label>
+                <input type="text" id="LHRUN_SUB_DOMAIN" name="LHRUN_SUB_DOMAIN" placeholder="myproject">
+                <div class="form-help">Creates: myproject.mydomain.com</div>
+            </div>
+        </div>
+    </fieldset>
+
+    <!-- REACT SETTINGS (hidden by default) -->
+    <fieldset id="react-settings" style="display: none;">
+        <legend>⚛️ React Settings</legend>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="NODE_VERSION">Node.js Version</label>
+                <select id="NODE_VERSION" name="NODE_VERSION">
+                    <option value="16">Node 16</option>
+                    <option value="18" selected="">Node 18 (Recommended)</option>
+                    <option value="20">Node 20</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="PACKAGE_MANAGER">Package Manager</label>
+                <select id="PACKAGE_MANAGER" name="PACKAGE_MANAGER">
+                    <option value="npm" selected="">npm</option>
+                    <option value="yarn">Yarn</option>
+                    <option value="pnpm">pnpm</option>
+                </select>
+            </div>
+        </div>
+    </fieldset>
+
+    <!-- BACKUP -->
+    <fieldset>
+       <h3>💾 Backup</h3>
+ <legend></legend>
+ <div class="form-grid">
+                <div class="form-group">
+
+            <label for="OFFSITE_BACKUP_URL">Backup Location (Optional)</label>
+            <input type="url" id="OFFSITE_BACKUP_URL" name="OFFSITE_BACKUP_URL" placeholder="https://dropbox.com/my-backups">
+            <div class="form-help">Where you store project backups</div>
+        </div>
+         <div class="form-group">
+            CURRENT BACKUP LOCATION:
+<p>A.C.C.I.D will automatically backup your project to a zip file every time you run the setup script. You can optionally downlaod that backup and save it elsewhere. The field is so that you have a record ow where you store your backups.</p>
+         </div>
+    </div>
+    </fieldset>
+
+    <!-- CUSTOM FIELDS SECTION -->
+    <fieldset>
+        <h3>⚙️ Custom Fields</h3>
+        <div class="accid_taker_custom_fields">
+        <legend></legend>
+        <p style="color: #666; font-size: 0.9em;">Add your own fields to store any project data you need.</p>
+
+        <div id="custom-fields-container">
+            <!-- Custom fields will be added here -->
+        </div>
+
+        <button type="button" onclick="addCustomField()" class="btn btn-secondary">
+            ➕ Add Custom Field
+        </button>
+    </div>
+  </fieldset>
+
+
+
+
+
+
+
+
+<!--
+                <div class="form-group" style="margin-top: 20px; background: #f0f8ff; padding: 15px; border-radius: 8px;">
+                    <h3>Python Server Port for local development <em>(change only if needed)</em></h3>
+                    <label for="pythonServerPort"></label>
+                    <input type="number" id="pythonServerPort" name="pythonServerPort" placeholder="8000" value="8000">
+                    <div class="form-help">Port for the Python development server (default: 8000)</div>
+                </div>
+            -->
+ <div class="form-group pre-submit-next-steps">
+      <h3>🚀 Next Steps:</h3>
+      <ol>p
+        <li>Hit the button below to generaate your accid_config.json file</li>
+        <li>Place that file in your ACCID/dashboard/private/ directory</li>
+        <li>Open Terminal - navigate to your ACCID root directory and run the code below:</li>
+        </ol>
+         <div class="command-line">chmod +x dashboard/private/setup_accid_script.sh &amp;&amp; bash dashboard/private/setup_accid_script.sh</div>
+
+     </div>
+
+
+
+
+<button onclick="runACCIDSetup()" class="start-up-acid">🚀 Generate ACCID Configuration</button>
+
+
+
+
+            </form>
+
+
+
+</body>
+</html>

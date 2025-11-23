@@ -1,0 +1,216 @@
+    <!-- Enhanced Header with Animated Flask Background -->
+<header class="header">
+    <div class="header-content">
+        <!-- LEFT SIDE: Flask + Text -->
+        <div class="header-left">
+            <div class="header-logo">
+                <div class="logoWrapper">
+                    <a href="dashboard">
+                        <img src="/static/img/blooby_blue_10s_pingpong.webp" class="logo accidlogo" alt="ACCID logo" />
+                    </a>
+                </div>
+            </div>
+            <div class="header-text-tagline">
+                <div class="accidtext">A.C.C.I.D.</div>
+                <div class="accidtagline">Automated Code Creation, Integration & Deployment</div>
+            </div>
+        </div>
+
+<nav class="nav-gradient accid-nav" id="main-nav">
+    <a href="/dashboard" class="accid-link dashboard-nav" data-index="0"><span
+            class="nav-btn">Dashboard</span></a>
+    <a href="/static/vision.html" class="accid-link vision-nav" data-index="1"><span
+            class="nav-btn">Vision</span></a>
+    <a href="/time-machine" class="accid-link time-machine-nav" data-index="2"><span class="nav-btn">Time
+            Machine</span></a>
+    <a href="/" class="accid-link create-nav" data-index="3"><span class="nav-btn">Create Project</span></a>
+</nav>
+
+
+<div id="devHelperBanner"></div>
+
+        <!-- RIGHT SIDE: Navigation
+        <nav class="header-nav nav-gradient" id="main-nav">
+            <a href="/dashboard" class="btn btn-secondary dashboard-nav" data-index="0"><span class="nav-btn nav-btn-dashboard">Dashboard</span></a>
+            <a href="/static/vision.html" class="btn btn-secondary vision-nav" data-index="1"><span class="nav-btn nav-btn-vision">Vision</span></a>
+            <a href="/time-machine" class="btn btn-secondary time-machine-nav" data-index="2"><span class="nav-btn nav-btn-time-machine">Time Machine</span></a>
+            <a href="/" class="btn btn-secondary create-nav" data-index="3"><span class="nav-btn nav-btn-create">Create Project</span></a>
+        </nav>-->
+        <style>
+ :root { --grad-base: 2400%; }
+
+
+  .master-gradient { background:radial-gradient(circle at center, var(--comp-1),  var(--tri-1),   var(--split-1),  var(--analog-1), var(--tetra-1), var(--comp-2), var(--tri-2),  var(--split-2), var(--analog-2), var(--tetra-2),
+    var(--comp-3), var(--tri-3),  var(--split-3), var(--analog-3), var(--tetra-3),
+    var(--comp-4), var(--tri-4),  var(--split-4), var(--analog-4), var(--tetra-4),
+    var(--comp-5), var(--tri-5),  var(--split-5), var(--analog-5), var(--tetra-5),
+    var(--comp-6), var(--tri-6),  var(--split-6), var(--analog-6), var(--tetra-6)
+  );}
+
+/*
+ .master-gradinet { background:linear-gradient(135deg,
+    var(--comp-1) 0%,  var(--tri-1) 4%,   var(--split-1) 8%,  var(--analog-1) 12%, var(--tetra-1) 16%,
+    var(--comp-2) 20%, var(--tri-2) 24%,  var(--split-2) 28%, var(--analog-2) 32%, var(--tetra-2) 36%,
+    var(--comp-3) 40%, var(--tri-3) 44%,  var(--split-3) 48%, var(--analog-3) 52%, var(--tetra-3) 56%,
+    var(--comp-4) 60%, var(--tri-4) 64%,  var(--split-4) 68%, var(--analog-4) 72%, var(--tetra-4) 76%,
+    var(--comp-5) 80%, var(--tri-5) 84%,  var(--split-5) 88%, var(--analog-5) 92%, var(--tetra-5) 96%,
+    var(--comp-6) 98%, var(--tri-6) 99%,  var(--split-6) 99.5%, var(--analog-6) 99.8%, var(--tetra-6) 100%
+  );}
+*/
+
+
+ .nav-gradient .nav-btn, .create-nav .nav-btn {background:radial-gradient(circle at center, var(--comp-1),  var(--tri-1),   var(--split-1),  var(--analog-1), var(--tetra-1), var(--comp-2), var(--tri-2),  var(--split-2), var(--analog-2), var(--tetra-2),
+    var(--comp-3), var(--tri-3),  var(--split-3), var(--analog-3), var(--tetra-3),
+    var(--comp-4), var(--tri-4),  var(--split-4), var(--analog-4), var(--tetra-4),
+    var(--comp-5), var(--tri-5),  var(--split-5), var(--analog-5), var(--tetra-5),
+    var(--comp-6), var(--tri-6),  var(--split-6), var(--analog-6), var(--tetra-6)
+  );
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  background-size:contain;
+  background-position: calc(var(--bgX, 0px) - var(--offset, 0px)) 50%;
+  transition: background-position .3s ease, filter .2s ease;
+}
+
+
+.dashboard-nav .nav-btn
+ {
+    background-size: 6000%;
+   background-position: 22% 10%;
+    transition: background-position 7.5s ease;
+    filter: drop-shadow(-1px -2px 2px #ffffffb5),
+    drop-shadow(1px 2px 1px #333333a5);
+}
+ /*.dashboard-nav:hover .nav-btn {background-size: 5000%; background-position: 60% -90%;}*/
+.dashboard-nav .nav-btn:after { content: "Dashboard"; color:#ff66007d; filter: blur(10px); display: block; z-index:1; position:absolute; top:1px; left: 2px; text-shadow: 0px 1px 1px rgba(255, 0, 102, 0.9);}
+
+ .vision-nav .nav-btn {  background-size: 3000%; background-position: 30% 0%; transition: background-position 7.5s ease;}
+ /*.vision-nav:hover .nav-btn {background-size: 7000%; background-position: -60% 0%; }*/
+
+ .time-machine-nav .nav-btn {  background-size: 5200%; background-position: -90% 0%;   transition: background-position 7.5s ease;}
+/* .time-machine-nav:hover .nav-btn {background-size: 8000%; background-position: 10% 40%;}*/
+
+
+ .create-nav .nav-btn {  background-size: 4000%; background-position: -20% 0%;   transition: background-position 7.5s ease;}
+ /*.create-nav:hover .nav-btn {background-size: 10000%; background-position: 0% 50%; }*/
+
+
+/*
+ .master-gradinet { background:linear-gradient(135deg,
+    var(--comp-1) 0%,  var(--tri-1) 4%,   var(--split-1) 8%,  var(--analog-1) 12%, var(--tetra-1) 16%,
+    var(--comp-2) 20%, var(--tri-2) 24%,  var(--split-2) 28%, var(--analog-2) 32%, var(--tetra-2) 36%,
+    var(--comp-3) 40%, var(--tri-3) 44%,  var(--split-3) 48%, var(--analog-3) 52%, var(--tetra-3) 56%,
+    var(--comp-4) 60%, var(--tri-4) 64%,  var(--split-4) 68%, var(--analog-4) 72%, var(--tetra-4) 76%,
+    var(--comp-5) 80%, var(--tri-5) 84%,  var(--split-5) 88%, var(--analog-5) 92%, var(--tetra-5) 96%,
+    var(--comp-6) 98%, var(--tri-6) 99%,  var(--split-6) 99.5%, var(--analog-6) 99.8%, var(--tetra-6) 100%
+  );}
+*/
+
+
+
+/*
+.nav-gradient .nav-btn{
+  background: repeating-linear-gradient(135deg,
+    var(--comp-1) 0%,  var(--tri-1) 4%,   var(--split-1) 8%,  var(--analog-1) 12%, var(--tetra-1) 16%,
+    var(--comp-2) 20%, var(--tri-2) 24%,  var(--split-2) 28%, var(--analog-2) 32%, var(--tetra-2) 36%,
+    var(--comp-3) 40%, var(--tri-3) 44%,  var(--split-3) 48%, var(--analog-3) 52%, var(--tetra-3) 56%,
+    var(--comp-4) 60%, var(--tri-4) 64%,  var(--split-4) 68%, var(--analog-4) 72%, var(--tetra-4) 76%,
+    var(--comp-5) 80%, var(--tri-5) 84%,  var(--split-5) 88%, var(--analog-5) 92%, var(--tetra-5) 96%,
+    var(--comp-6) 98%, var(--tri-6) 99%,  var(--split-6) 99.5%, var(--analog-6) 99.8%, var(--tetra-6) 100%
+  );
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  background-size: calc(var(--grad-base) * var(--scale, 1)) 100%;
+  background-position: calc(var(--bgX, 0px) - var(--offset, 0px)) 50%;
+  transition: background-position .3s ease, filter .2s ease;
+}
+  */
+
+
+
+
+
+
+/* per-link zoom controls
+.scale-050{ --scale:.5 } .scale-075{ --scale:.75 } .scale-100{ --scale:1 } .scale-150{ --scale:1.5 }
+.scale-200{ --scale:2 } .scale-250{ --scale:2.5 } .scale-300{ --scale:3 } .scale-500{ --scale:5 }
+*/
+
+        </style>
+
+  <script>
+    /*
+    (function () {
+        const nav = document.getElementById('main-nav'); if (!nav) return;
+        const links = Array.from(nav.querySelectorAll('a[data-index]')); if (!links.length) return;
+
+        function setOffsets() {
+            const navRect = nav.getBoundingClientRect();
+            links.forEach(link => {
+                const span = link.querySelector('.nav-btn');
+                const r = link.getBoundingClientRect();
+                const cx = (r.left - navRect.left) + (r.width / 2);
+                if (span) span.style.setProperty('--offset', cx + 'px');
+            });
+        }
+        let active = links.find(a => {
+            try {
+                const u = new URL(a.getAttribute('href', 2), location.origin);
+                return location.pathname.startsWith(u.pathname) && u.pathname !== '/';
+            } catch (e) { return false; }
+        }) || links[0];
+
+        function setBGXFrom(el) {
+            const nr = nav.getBoundingClientRect();
+            const r = el.getBoundingClientRect();
+            nav.style.setProperty('--bgX', ((r.left - nr.left) + (r.width / 2)) + 'px');
+        }
+
+        setOffsets(); setBGXFrom(active);
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => setBGXFrom(link));
+            link.addEventListener('focus', () => setBGXFrom(link));
+        });
+        nav.addEventListener('mouseleave', () => setBGXFrom(active));
+        const ariaCurrent = nav.querySelector('a[aria-current="page"]');
+        if (ariaCurrent) { active = ariaCurrent; setBGXFrom(active); }
+        addEventListener('resize', () => { setOffsets(); setBGXFrom(active); });
+    })();
+    */
+</script>
+
+
+
+<div class="header-sub-nav">
+    <button onclick="quitACCID()" class="quitACCIDbtn" title="Quit ACCID Server">
+        Quit A.C.C.I.D.
+    </button>
+
+<a href="/imgbb-gallery" class="btn btn-secondary imgbb-nav"><span class="nav-btn nav-btn-imgbb">📤 ImgBB</span></a>
+<a href="/validation" class="btn btn-secondary validation-nav"><span
+        class="nav-btn nav-btn-validation">Validation</span></a>
+<a href="/performance" class="btn btn-secondary performance-nav"><span
+        class="nav-btn nav-btn-performance">Performance</span></a>
+<a href="/galleries" class="btn btn-secondary galleries-nav"><span
+        class="nav-btn nav-btn-galleries">Galleries</span></a>
+        <a href="/static/colorpicker.html" class="btn btn-secondary theme-nav"><span
+                class="nav-btn nav-btn-theme">Theme</span></a>
+        </div><!-- end header-sub-nav -->
+
+    </div>
+</header>
+
+<!-- 🧪 DEV HELPER BANNER - Auto-inject on all pages -->
+<script>
+(function() {
+    // Only load once
+    if (document.getElementById('devHelperBanner')) return;
+
+    fetch('/static/components/dev-helper-banner.html')
+        .then(r => r.text())
+        .then(html => {
+            const div = document.createElement('div');
+            div.innerHTML = html;
+            document.body.appendChild(div);
+        })
+        .catch(e => console.log('Dev helper banner not available'));
+})();
+</script>

@@ -1,0 +1,7 @@
+# A.C.C.I.D. GitLab Configuration for dev-demo
+Host gitlab.com
+    HostName gitlab.com
+    User git
+    IdentityFile /Volumes/SpiffyMagic/ACCID//dev-demo/sugarcubes/ssh-keys//dev-demo_personal
+    IdentitiesOnly yes
+

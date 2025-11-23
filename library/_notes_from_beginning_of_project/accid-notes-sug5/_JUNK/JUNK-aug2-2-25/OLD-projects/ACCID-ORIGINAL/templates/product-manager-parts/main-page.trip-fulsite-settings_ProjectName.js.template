@@ -1,0 +1,336 @@
+// ============================================================================
+// MICRO DOT FILE SYSTEM - Multi-Page Current Project Management
+// ============================================================================
+
+// Global current project state
+window.CURRENT_PROJECT = null;
+window.ACCID_DIR = null;
+window.PROJECT_DIR = null;
+window.CREATED_DATE = null;
+window.LAUNCH_TIME = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Initialize ACCID form
+  console.log('🚀 Initializing ACCID form…');
+
+  // Load ACCID_DIR from .accid_launcher_info.json
+  loadLauncherInfo();
+
+  console.log('📁 ACCID_DIR:', window.ACCID_DIR);
+  console.log('📁 LAUNCH_TIME:', window.LAUNCH_TIME);
+
+  widow.CREATED_DATE = new Date().toISOString();
+  console.log('📁 CREATED_DATE:', window.CREATED_DATE);
+
+  // Set hidden form fields
+  document.getElementById('ACCID_DIR').value = window.ACCID_DIR || '';
+  document.getElementById('CREATED_DATE').value = window.CREATED_DATE;
+
+
+// load info from launcher
+function loadLauncherInfo() {
+    try {
+        const response = await fetch('/dashboard/private/.accid_launcher_info.json');
+        const info = await response.json();
+
+        window.ACCID_DIR = info.ACCID_DIR;
+        window.LAUNCH_TIME = info.LAUNCH_TIME;
+
+        console.log('📁 Loaded launcher info:', info);
+    } catch (error) {
+        console.log('⚠️ No launcher info found');
+    }
+}
+
+
+
+
+
+  // Check for demo-mode flag first
+  fetch('/.demo_mode', { method: 'HEAD' })
+    .then(response => {
+      if (response.ok) {
+        loadDemoConfig();
+      } else {
+        loadCurrentProjectConfig();
+      }
+    })
+    .catch(err => {
+      console.error('Demo-mode check failed:', err);
+      loadCurrentProjectConfig();
+    });
+
+
+// === CURRENT PROJECT CONFIG LOADER ===
+function loadCurrentProjectConfig() {
+  // Check for current project marker
+  fetch('/.micro-dot')
+    .then(response => {
+      if (response.ok) {
+        return response.text();
+      }
+      throw new Error('No current project set');
+    })
+    .then(projectName => {
+      const currentProject = projectName.trim().toLowerCase();
+      console.log('🎯 Current project from .micro-dot:', currentProject);
+
+      // Handle special states
+      if (currentProject === 'new' || currentProject === 'none' || currentProject === '') {
+        console.log('🆕 New project mode - clearing form');
+        setGlobalProjectVariables('NEW');
+        showNewProjectMode();
+        return;
+      }
+
+      // Set global variables for real project
+      setGlobalProjectVariables(currentProject);
+
+      // Load config from existing project folder
+      return fetch(`projects/${currentProject}/config/.accid_blotter.json`);
+    })
+    .then(response => {
+      if (!response) return; // New project mode, already handled
+
+      if (response.ok) {
+        return response.json();
+      }
+      throw new Error('Project config not found');
+    })
+    .then(config => {
+      if (!config) return; // New project mode
+
+      console.log('📖 Loading current project config:', config);
+      populateFormFromConfig(config);
+
+      // Update page title/header with current project
+      updatePageWithCurrentProject(config.DEV_PROJECT);
+
+      // Update all dashboard elements with current project
+      updateDashboardElements();
+    })
+    .catch(error => {
+      console.log('⚠️ No current project found, using defaults:', error.message);
+      setGlobalProjectVariables(null);
+      showNoCurrentProjectMessage();
+    });
+}
+
+// === DEMO CONFIG LOADER ===
+function loadDemoConfig() {
+  fetch('dashboard/private/.accid_demo_blotter.json')
+    .then(r => r.json())
+    .then(config => {
+      console.log('🎬 Loading demo config:', config);
+
+      // Set demo project variables
+      setGlobalProjectVariables('DEMO', config.DEV_PROJECT);
+
+      populateFormFromConfig(config);
+      updatePageWithDemoMode();
+      updateDashboardElements();
+    })
+    .catch(() => {
+      console.log('⚠️ No demo config found, using defaults');
+      setGlobalProjectVariables('DEMO');
+    });
+}
+
+
+
+
+
+
+
+// === PROJECT MANAGER FUNCTIONS ===
+function setCurrentProject(projectName) {
+  // Write project name to .micro-dot file
+  fetch('/.micro-dot', {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: projectName
+  })
+  .then(response => {
+    if (response.ok) {
+      console.log(`✅ Set current project to: ${projectName}`);
+
+      // Reload page to show new current project
+      window.location.reload();
+    } else {
+      console.error('❌ Failed to set current project');
+    }
+  })
+  .catch(error => {
+    console.error('❌ Error setting current project:', error);
+  });
+}
+
+function setNewProjectMode() {
+  // Set .micro-dot to 'NEW' for new project creation
+  setCurrentProject('NEW');
+}
+
+function clearCurrentProject() {
+  // Set to NONE instead of deleting file
+  setCurrentProject('NONE');
+}
+
+// === UI UPDATE FUNCTIONS ===
+function updatePageWithCurrentProject(projectName) {
+  // Update page elements to show current project
+  const indicators = document.querySelectorAll('.current-project-indicator');
+  indicators.forEach(indicator => {
+    indicator.textContent = projectName;
+    indicator.style.display = 'inline';
+  });
+
+  // Update page title
+  document.title = `ACCID - ${projectName}`;
+
+  // Show project-specific UI elements
+  document.body.classList.add('has-current-project');
+  document.body.classList.remove('no-current-project', 'new-project-mode');
+}
+
+// === GLOBAL PROJECT VARIABLES ===
+function setGlobalProjectVariables(projectState, projectName = null) {
+  if (projectState === 'NEW') {
+    window.CURRENT_PROJECT = 'NEW';
+    window.PROJECT_DIR = `${window.ACCID_DIR}/projects/NEW`;
+  } else if (projectState === 'DEMO') {
+    window.CURRENT_PROJECT = projectName || 'DEMO';
+    window.PROJECT_DIR = `${window.ACCID_DIR}/projects/${window.CURRENT_PROJECT}`;
+  } else if (projectState && projectState !== 'none') {
+    window.CURRENT_PROJECT = projectState;
+    window.PROJECT_DIR = `${window.ACCID_DIR}/projects/${projectState}`;
+  } else {
+    window.CURRENT_PROJECT = null;
+    window.PROJECT_DIR = null;
+  }
+
+  console.log(`🌐 Global variables set: CURRENT_PROJECT=${window.CURRENT_PROJECT}, PROJECT_DIR=${window.PROJECT_DIR}`);
+}
+
+// === DASHBOARD ELEMENT UPDATER ===
+function updateDashboardElements() {
+  // Update all elements with data-project-template attribute
+  const projectElements = document.querySelectorAll('[data-project-template]');
+
+  projectElements.forEach(element => {
+    const template = element.dataset.projectTemplate;
+    let content = template;
+
+    // Replace template variables
+    content = content.replace(/\$\{CURRENT_PROJECT\}/g, window.CURRENT_PROJECT || 'none');
+    content = content.replace(/\$\{PROJECT_DIR\}/g, window.PROJECT_DIR || 'none');
+    content = content.replace(/\$\{ACCID_DIR\}/g, window.ACCID_DIR);
+    content = content.replace(/\$\{DEV_PROJECT\}/g, window.CURRENT_PROJECT || 'none');
+
+    // Update element content
+    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+      element.value = content;
+    } else {
+      element.innerHTML = content;
+    }
+  });
+
+  // Update elements with data-project-attribute
+  const attributeElements = document.querySelectorAll('[data-project-attr]');
+
+  attributeElements.forEach(element => {
+    const attrName = element.dataset.projectAttr;
+    const template = element.getAttribute('data-template') || element.getAttribute(attrName);
+
+    if (template) {
+      let content = template.replace(/\$\{CURRENT_PROJECT\}/g, window.CURRENT_PROJECT || 'none');
+      content = content.replace(/\$\{PROJECT_DIR\}/g, window.PROJECT_DIR || 'none');
+      content = content.replace(/\$\{ACCID_DIR\}/g, window.ACCID_DIR);
+
+      element.setAttribute(attrName, content);
+    }
+  });
+
+  console.log('🔄 Dashboard elements updated with current project variables');
+}
+  // Clear form for new project
+  if (typeof clearForm === 'function') {
+    clearForm();
+  }
+
+  // Update UI for new project mode
+  const indicators = document.querySelectorAll('.current-project-indicator');
+  indicators.forEach(indicator => {
+    indicator.textContent = 'NEW PROJECT';
+    indicator.style.display = 'inline';
+  });
+
+  document.title = 'ACCID - New Project';
+  document.body.classList.add('new-project-mode');
+  document.body.classList.remove('has-current-project', 'no-current-project');
+
+  console.log('🆕 New project mode activated');
+}
+
+
+
+
+
+
+
+
+function updatePageWithDemoMode() {
+  // Show demo indicators
+  const demoIndicators = document.querySelectorAll('.demo-mode-indicator');
+  demoIndicators.forEach(indicator => {
+    indicator.style.display = 'inline';
+  });
+
+  document.title = 'ACCID - Demo Mode';
+  document.body.classList.add('demo-mode');
+}
+
+function showNoCurrentProjectMessage() {
+  // Show "no project selected" state
+  document.body.classList.add('no-current-project');
+  document.body.classList.remove('has-current-project', 'new-project-mode');
+
+  const noProjectMessage = document.getElementById('noCurrentProjectMessage');
+  if (noProjectMessage) {
+    noProjectMessage.style.display = 'block';
+  }
+}
+
+// === UTILITY FUNCTIONS ===
+async function getCurrentProjectName() {
+  try {
+    const response = await fetch('/.micro-dot');
+    if (response.ok) {
+      return (await response.text()).trim();
+    }
+  } catch (error) {
+    console.log('No current project set');
+  }
+  return null;
+}
+
+async function getCurrentProjectConfig() {
+  const projectName = await getCurrentProjectName();
+  if (!projectName) return null;
+
+  try {
+    const response = await fetch(`projects/${projectName}/.accid_blotter.json`);
+    if (response.ok) {
+      return await response.json();
+    }
+  } catch (error) {
+    console.error('Error loading current project config:', error);
+  }
+  return null;
+}
+
+// === GLOBAL EXPORTS ===
+window.setCurrentProject = setCurrentProject;
+window.setNewProjectMode = setNewProjectMode;
+window.clearCurrentProject = clearCurrentProject;
+window.getCurrentProjectName = getCurrentProjectName;
+window.getCurrentProjectConfig = getCurrentProjectConfig;

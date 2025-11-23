@@ -1,0 +1,317 @@
+<!-- ============================================================================
+     USER-CONTROLLED SPATIAL SPREAD
+     Add this to your gallery creator/editor interface
+     ============================================================================ -->
+
+<!-- HTML: Add this to your gallery settings panel -->
+<div class="spatial-spread-control" style="padding: 1rem; background: #f9fafb; border-radius: 8px; margin: 1rem 0;">
+  <h3 style="margin-bottom: 0.5rem; font-size: 1.1rem; color: #374151;">
+    📐 Gallery Layout Style
+  </h3>
+  <p style="font-size: 0.9rem; color: #6b7280; margin-bottom: 1rem;">
+    Control how spread out photos appear in spatial view
+  </p>
+
+  <!-- OPTION 1: Preset Buttons (Simplest for users) -->
+  <div class="spread-presets" style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+    <button class="preset-btn" data-spread="tight" 
+            style="flex: 1; padding: 0.75rem; border: 2px solid #e5e7eb; background: white; border-radius: 6px; cursor: pointer; transition: all 0.2s;">
+      <div style="font-weight: 600; margin-bottom: 0.25rem;">🤝 Tight</div>
+      <div style="font-size: 0.75rem; color: #6b7280;">Show relationships</div>
+    </button>
+    
+    <button class="preset-btn active" data-spread="balanced"
+            style="flex: 1; padding: 0.75rem; border: 2px solid #6366f1; background: #eef2ff; border-radius: 6px; cursor: pointer; transition: all 0.2s;">
+      <div style="font-weight: 600; margin-bottom: 0.25rem;">⚖️ Balanced</div>
+      <div style="font-size: 0.75rem; color: #6b7280;">Default</div>
+    </button>
+    
+    <button class="preset-btn" data-spread="spread"
+            style="flex: 1; padding: 0.75rem; border: 2px solid #e5e7eb; background: white; border-radius: 6px; cursor: pointer; transition: all 0.2s;">
+      <div style="font-weight: 600; margin-bottom: 0.25rem;">🌟 Spread Out</div>
+      <div style="font-size: 0.75rem; color: #6b7280;">Showcase each</div>
+    </button>
+    
+    <button class="preset-btn" data-spread="maximum"
+            style="flex: 1; padding: 0.75rem; border: 2px solid #e5e7eb; background: white; border-radius: 6px; cursor: pointer; transition: all 0.2s;">
+      <div style="font-weight: 600; margin-bottom: 0.25rem;">🎨 Maximum</div>
+      <div style="font-size: 0.75rem; color: #6b7280;">Full canvas</div>
+    </button>
+  </div>
+
+  <!-- OPTION 2: Slider (More granular control) -->
+  <div class="spread-slider" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+    <label style="display: block; font-size: 0.9rem; color: #374151; margin-bottom: 0.5rem;">
+      Custom Spread: <span id="spreadValue">0.6</span>
+    </label>
+    <input type="range" id="spreadSlider" min="0.3" max="1.0" step="0.05" value="0.6"
+           style="width: 100%; height: 6px; border-radius: 3px; background: #e5e7eb; outline: none; cursor: pointer;">
+    <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+      <span>More Spread</span>
+      <span>Semantic Clustering</span>
+    </div>
+  </div>
+
+  <!-- Preview indicator -->
+  <div style="margin-top: 1rem; padding: 0.75rem; background: white; border-radius: 6px; border: 1px solid #e5e7eb;">
+    <div style="font-size: 0.85rem; color: #6b7280;">
+      <strong>Current Style:</strong> <span id="currentStyle">Balanced</span>
+    </div>
+    <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+      <span id="styleDescription">Good balance between relationships and visual clarity</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .preset-btn:hover {
+    border-color: #6366f1 !important;
+    background: #f5f7ff !important;
+  }
+
+  .preset-btn.active {
+    border-color: #6366f1 !important;
+    background: #eef2ff !important;
+  }
+
+  #spreadSlider::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #6366f1;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  #spreadSlider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #6366f1;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+</style>
+
+<script>
+// ============================================================================
+// JAVASCRIPT: Spread Control Logic
+// ============================================================================
+
+// Preset configurations
+const SPREAD_PRESETS = {
+  tight: {
+    spreadPower: 0.85,
+    maxRadius: 400,
+    angleVariation: 0.2,
+    name: 'Tight',
+    description: 'Emphasizes semantic relationships - similar items cluster closely'
+  },
+  balanced: {
+    spreadPower: 0.6,
+    maxRadius: 600,
+    angleVariation: 0.3,
+    name: 'Balanced',
+    description: 'Good balance between relationships and visual clarity'
+  },
+  spread: {
+    spreadPower: 0.45,
+    maxRadius: 700,
+    angleVariation: 0.4,
+    name: 'Spread Out',
+    description: 'More visual separation - easier to see individual photos'
+  },
+  maximum: {
+    spreadPower: 0.3,
+    maxRadius: 850,
+    angleVariation: 0.5,
+    name: 'Maximum',
+    description: 'Maximum spread - uses full canvas for dramatic showcase'
+  }
+};
+
+// Current spread settings (starts with balanced)
+let currentSpreadSettings = SPREAD_PRESETS.balanced;
+
+// Initialize preset buttons
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    // Remove active class from all
+    document.querySelectorAll('.preset-btn').forEach(b => {
+      b.classList.remove('active');
+      b.style.borderColor = '#e5e7eb';
+      b.style.background = 'white';
+    });
+    
+    // Add active to clicked
+    this.classList.add('active');
+    this.style.borderColor = '#6366f1';
+    this.style.background = '#eef2ff';
+    
+    // Update settings
+    const presetName = this.dataset.spread;
+    currentSpreadSettings = SPREAD_PRESETS[presetName];
+    
+    // Update UI
+    document.getElementById('currentStyle').textContent = currentSpreadSettings.name;
+    document.getElementById('styleDescription').textContent = currentSpreadSettings.description;
+    
+    // Update slider to match
+    document.getElementById('spreadSlider').value = currentSpreadSettings.spreadPower;
+    document.getElementById('spreadValue').textContent = currentSpreadSettings.spreadPower.toFixed(2);
+    
+    // Save to gallery data
+    saveSpreadSettings();
+    
+    // Re-render gallery with new settings
+    if (typeof renderGallery === 'function') {
+      renderGallery();
+    }
+  });
+});
+
+// Initialize slider
+const slider = document.getElementById('spreadSlider');
+const sliderValue = document.getElementById('spreadValue');
+
+slider.addEventListener('input', function() {
+  const value = parseFloat(this.value);
+  sliderValue.textContent = value.toFixed(2);
+  
+  // Update settings with custom values
+  currentSpreadSettings = {
+    spreadPower: value,
+    maxRadius: 400 + (1 - value) * 450, // Inverse: lower power = wider radius
+    angleVariation: 0.2 + (1 - value) * 0.3,
+    name: 'Custom',
+    description: 'Custom spread setting'
+  };
+  
+  // Remove active from presets
+  document.querySelectorAll('.preset-btn').forEach(b => {
+    b.classList.remove('active');
+    b.style.borderColor = '#e5e7eb';
+    b.style.background = 'white';
+  });
+  
+  document.getElementById('currentStyle').textContent = 'Custom';
+  document.getElementById('styleDescription').textContent = `Custom spread (${value.toFixed(2)}) - adjust to your preference`;
+  
+  saveSpreadSettings();
+  
+  // Re-render gallery
+  if (typeof renderGallery === 'function') {
+    renderGallery();
+  }
+});
+
+// Save settings to gallery JSON
+function saveSpreadSettings() {
+  // This should integrate with your gallery save function
+  // For now, just store in a variable
+  if (typeof galleryData !== 'undefined') {
+    galleryData.spatialSettings = {
+      spreadPower: currentSpreadSettings.spreadPower,
+      maxRadius: currentSpreadSettings.maxRadius,
+      angleVariation: currentSpreadSettings.angleVariation,
+      preset: currentSpreadSettings.name
+    };
+    
+    // Trigger save to backend/file
+    if (typeof saveGalleryData === 'function') {
+      saveGalleryData();
+    }
+  }
+}
+
+// Load settings from gallery JSON on page load
+function loadSpreadSettings() {
+  if (typeof galleryData !== 'undefined' && galleryData.spatialSettings) {
+    currentSpreadSettings = galleryData.spatialSettings;
+    
+    // Update UI to reflect loaded settings
+    const presetName = currentSpreadSettings.preset;
+    if (presetName && SPREAD_PRESETS[presetName.toLowerCase()]) {
+      const btn = document.querySelector(`[data-spread="${presetName.toLowerCase()}"]`);
+      if (btn) btn.click();
+    }
+  }
+}
+
+// Call on page load
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', loadSpreadSettings);
+} else {
+  loadSpreadSettings();
+}
+
+// ============================================================================
+// MODIFIED calculatePositions() - Uses currentSpreadSettings
+// ============================================================================
+
+function calculatePositions(centerX, centerY) {
+  const positions = {};
+  positions[centerPhotoIndex] = { x: centerX, y: centerY };
+
+  const others = allPhotos
+    .map((p, idx) => ({ idx, commonality: commonalityMatrix[centerPhotoIndex][idx] }))
+    .filter(p => p.idx !== centerPhotoIndex)
+    .sort((a, b) => b.commonality - a.commonality);
+
+  // 🎨 NEW: Use user-defined spread settings instead of auto-detection
+  const { spreadPower, maxRadius, angleVariation } = currentSpreadSettings;
+  
+  console.log(`🎨 Using ${currentSpreadSettings.name} layout (power=${spreadPower}, radius=${maxRadius})`);
+
+  others.forEach((item, i) => {
+    const commonality = item.commonality;
+    const distance = 1 - commonality;
+
+    // Apply user's chosen spread power
+    const amplifiedDistance = Math.pow(distance, spreadPower);
+    
+    // Use user's chosen max radius
+    const radialDistance = 200 + amplifiedDistance * maxRadius;
+
+    const totalOthers = others.length;
+    const usableAngleRange = Math.PI * (300 / 180);
+    const startAngle = Math.PI * (30 / 180);
+    const angleStep = usableAngleRange / totalOthers;
+    const baseAngle = startAngle + (i * angleStep);
+
+    // Use user's chosen angle variation
+    const angleOffset = (Math.random() - 0.5) * angleVariation;
+    const finalAngle = baseAngle + angleOffset;
+
+    const horizontalScale = 1.3;
+    const verticalScale = 0.85;
+
+    const x = centerX + Math.cos(finalAngle) * radialDistance * horizontalScale;
+    const y = centerY + Math.sin(finalAngle) * radialDistance * verticalScale;
+
+    positions[item.idx] = { x, y };
+  });
+
+  return positions;
+}
+
+</script>
+
+<!-- ============================================================================
+     JSON SCHEMA: Add to gallery_data.json
+     ============================================================================ -->
+
+<!--
+{
+  "title": "Italy Adventure 2024",
+  "photos": [...],
+  "spatialSettings": {
+    "spreadPower": 0.6,
+    "maxRadius": 600,
+    "angleVariation": 0.3,
+    "preset": "Balanced"
+  }
+}
+-->

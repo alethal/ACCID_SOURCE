@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>create-Deploy-User</title>
+</head>
+<body><p>You can still give your users the friendly GUI steps, <strong>but adding a one-line Terminal command or a small “double-click” script will make it much easier</strong> for anyone comfortable in Terminal—and for power users you save them a bunch of clicks.</p>
+<h2 id='1-gui-instructions-for-mac-novices'><strong>1. GUI Instructions (for mac-novices)</strong></h2>
+<ol>
+<li><blockquote><p>Open <strong>System Preferences</strong> → <strong>Users &amp; Groups</strong></p>
+</blockquote>
+</li>
+<li><blockquote><p>Click the <strong>lock</strong> 🔒 and authenticate</p>
+</blockquote>
+</li>
+<li><blockquote><p>Hit the <strong>+</strong> below the user list</p>
+</blockquote>
+</li>
+<li><blockquote><p>Choose <strong>Administrator</strong>,</p>
+</blockquote>
+<p>&nbsp;</p>
+<ul>
+<li><blockquote><p><strong>Username:</strong> deploy</p>
+</blockquote>
+</li>
+<li><blockquote><p><strong>Password:</strong> (whatever you like)</p>
+</blockquote>
+</li>
+
+</ul>
+<p>&nbsp;</p>
+</li>
+<li><blockquote><p>Click <strong>Create User</strong></p>
+</blockquote>
+</li>
+
+</ol>
+<h2 id='2-one-line-terminal-shortcut'><strong>2. One-Line Terminal Shortcut</strong></h2>
+<p>Paste this into Terminal (it will prompt you for your password and for the new user’s password twice):</p>
+<pre><code>sudo sysadminctl -addUser deploy -fullName &quot;Deploy User&quot; -password &quot;&quot; -admin &amp;&amp; \
+sudo dscl . -passwd /Users/deploy &amp;&amp; \
+sudo createhomedir -c -u deploy
+</code></pre>
+<ul>
+<li>The first command makes an admin account named deploy</li>
+<li>The second asks you to set its password</li>
+<li>The third creates its home folder</li>
+
+</ul>
+<p>You can wrap that in a .command file so people can just double-click it:</p>
+<pre><code>#!/usr/bin/env bash
+echo &quot;🔐 Creating deploy user…&quot;
+sudo sysadminctl -addUser deploy -fullName &quot;Deploy User&quot; -password &quot;&quot; -admin &amp;&amp; \
+sudo dscl . -passwd /Users/deploy &amp;&amp; \
+sudo createhomedir -c -u deploy
+echo &quot;✅ deploy user created.&quot;
+read -p &quot;Press Enter to close this window…&quot;
+</code></pre>
+<p>Save it as create_deploy_user.command, chmod +x it, and shipping that alongside your tool means zero typing—just double-click and follow the password prompts.</p>
+<h2 id='3-automator-app-gui--script'><strong>3. Automator App (GUI + Script)</strong></h2>
+<p>If you prefer a clickable “app”:</p>
+<ol>
+<li>Open <strong>Automator</strong> → <strong>New Document</strong> → <strong>Application</strong></li>
+<li>Add a <strong>“Run Shell Script”</strong> action containing exactly the same three lines above.</li>
+<li>Save as <strong>“Create Deploy User.app”</strong> and ship that.</li>
+
+</ol>
+<p>End users just launch the app and enter their passwords in the dialogs Automator will pop up.</p>
+<h3 id='which-to-pick'><strong>Which to Pick?</strong></h3>
+<ul>
+<li><strong>GUI steps</strong> are simplest to document.</li>
+<li><strong>Terminal one-liner</strong> is fastest for people who can copy/paste.</li>
+<li><strong>.command file</strong> or <strong>Automator app</strong> is the most friction-free: double-click, set passwords, done.</li>
+
+</ul>
+<p>By providing both GUI and one of these automated options, you cover beginners and power users—<strong>no more “please click around in System Preferences” confusion.</strong></p>
+<p>&nbsp;</p>
+</body>
+</html>

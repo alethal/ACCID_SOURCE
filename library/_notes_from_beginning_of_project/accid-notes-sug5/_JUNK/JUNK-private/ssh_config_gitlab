@@ -1,0 +1,7 @@
+# A.C.C.I.D. GitLab Configuration for flap-dev
+Host spiffydesign.com
+    HostName spiffydesign.com
+    User git
+    IdentityFile 
+    IdentitiesOnly yes
+

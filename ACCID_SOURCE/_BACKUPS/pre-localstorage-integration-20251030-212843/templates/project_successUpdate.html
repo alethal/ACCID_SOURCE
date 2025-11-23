@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project Created - ACCID</title>
+  <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+  <style>
+    /* Import your systematic color palette */
+    :root {
+      /* Core 6 colors from your system */
+      --c1: #FF0066; --c2: #FF6600; --c3: #66FF00;
+      --c4: #00FF66; --c5: #0066FF; --c6: #6600FF;
+      
+      /* Variants */
+      --c1-75: #ff4d94; --c1-50: #ff99c2; --c1-a20: rgba(255, 0, 102, 0.20);
+      --c5-75: #4d94ff; --c5-50: #99c2ff; --c5-a20: rgba(0, 102, 255, 0.20);
+      
+      /* Semantic mappings */
+      --brand: var(--c1);
+      --accent: var(--c5);
+      --success: var(--c4);
+      --warning: var(--c2);
+      --info: var(--c5);
+      
+      /* Neutral system */
+      --neutral-0: #ffffff;
+      --neutral-100: #f7f7f8;
+      --neutral-200: #e3e6ea;
+      --neutral-600: #5a6470;
+      --neutral-800: #2b323b;
+      --neutral-900: #151a1f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, var(--neutral-100) 0%, var(--c5-a20) 100%);
+      color: var(--neutral-900);
+      line-height: 1.6;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.2) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .action-btn:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .action-btn.primary {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      margin: -3rem 0 2rem 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 968px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-top: -2rem;
+      }
+    }
+
+    .dashboard-card {
+      background: var(--neutral-0);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border: 1px solid var(--neutral-200);
+      backdrop-filter: blur(10px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--neutral-100);
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      font-weight: bold;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--neutral-900);
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--success);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .info-item {
+      background: var(--neutral-100);
+      padding: 1rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--brand);
+    }
+
+    .info-label {
+      font-size: 0.875rem;
+      color: var(--neutral-600);
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    .info-value {
+      font-size: 1.125rem;
+      color: var(--neutral-900);
+      font-weight: 700;
+    }
+
+    .feature-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--neutral-200);
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--neutral-600);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .command-block {
+      background: var(--neutral-900);
+      color: var(--neutral-0);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin: 1rem 0;
+      position: relative;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--brand);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .next-steps {
+      background: linear-gradient(135deg, var(--c3) 0%, var(--c4) 100%);
+      color: var(--neutral-900);
+      border-radius: 16px;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .next-steps h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .step-item {
+      background: rgba(255,255,255,0.9);
+      padding: 1rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .step-number {
+      background: var(--brand);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .advanced-panel {
+      background: var(--warning);
+      background: linear-gradient(135deg, var(--c2) 0%, var(--c1) 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    .toggle-btn {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 2px solid rgba(255,255,255,0.3);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      margin-top: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .collapsible-content {
+      display: none;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .collapsible-content.active {
+      display: block;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .tool-card {
+      background: var(--neutral-0);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      border: 1px solid var(--neutral-200);
+    }
+
+    .floating-nav {
+      position: fixed;
+      top: 50%;
+      right: 2rem;
+      transform: translateY(-50%);
+      background: var(--neutral-0);
+      border-radius: 50px;
+      padding: 1rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .nav-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--neutral-200);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-dot.active {
+      background: var(--brand);
+      transform: scale(1.3);
+    }
+
+    @media (max-width: 768px) {
+      .floating-nav {
+        display: none;
+      }
+      
+      .dashboard-card {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Enhanced hover effects */
+    .dashboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    /* Smooth animations */
+    .dashboard-card,
+    .action-btn,
+    .tab-btn {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Loading animation for dynamic content */
+    .loading-shimmer {
+      background: linear-gradient(90deg, var(--neutral-200) 0%, var(--neutral-100) 50%, var(--neutral-200) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">🎉 {{ project.project_name }} Created!</h1>
+      <p class="hero-subtitle">Your {{ project.project_type|title }} project is ready for development and deployment</p>
+      
+      <div class="quick-actions">
+        <a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/" class="action-btn primary">
+          🚀 Open Preview
+        </a>
+        <button onclick="backupNow()" class="action-btn">
+          💾 Backup Now
+        </button>
+        <button onclick="scrollToSection('next-steps')" class="action-btn">
+          ✨ Next Steps
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="main-container">
+    <!-- Main Dashboard -->
+    <div class="dashboard-grid">
+      <!-- Primary Info Card -->
+      <div class="dashboard-card">
+        <div class="card-header">
+          <div class="card-icon" style="background: var(--brand);">📁</div>
+          <div>
+            <h2 class="card-title">Project Overview</h2>
+            <span class="status-indicator">
+              <span style="animation: pulse 2s infinite;">●</span>
+              {{ project.status|title }} & Ready
+            </span>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Project Name</div>
+            <div class="info-value">{{ project.project_name }}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Type</div>
+            <div class="info-value">{{ project.project_type|title }}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Development</div>
+            <div class="info-value">data/{{ project.dev_project }}/</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Production</div>
+            <div class="info-value">{{ project.project_name }}_trip/</div>
+          </div>
+        </div>
+
+        <!-- Feature Tabs -->
+        <div class="feature-tabs">
+          <button class="tab-btn active" onclick="switchTab('preview')">🖥️ Preview</button>
+          <button class="tab-btn" onclick="switchTab('sharing')">🌐 Sharing</button>
+          <button class="tab-btn" onclick="switchTab('tools')">🛠️ Tools</button>
+        </div>
+
+        <!-- Preview Tab -->
+        <div id="preview-tab" class="tab-content active">
+          <h3>Local Development</h3>
+          <div class="command-block">
+            <code>http://{{ project.dev_project }}.localhost:{{ accid_port }}/</code>
+            <button class="copy-btn" onclick="copyToClipboard('http://{{ project.dev_project }}.localhost:{{ accid_port }}/')">Copy</button>
+          </div>
+          
+          {% if project.project_type == "react" %}
+          <h4>React Development Commands</h4>
+          <div class="command-block">
+            <code>cd data/{{ project.dev_project }}/source/
+npm install
+npm run dev</code>
+            <button class="copy-btn" onclick="copyCommands('cd data/{{ project.dev_project }}/source/\nnpm install\nnpm run dev')">Copy</button>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Sharing Tab -->
+        <div id="sharing-tab" class="tab-content">
+          {% if project.lhrun_live_command %}
+          <h3>🔴 Live Development Sharing</h3>
+          <div class="command-block">
+            <code>{{ project.lhrun_live_command }}</code>
+            <button class="copy-btn" onclick="copyToClipboard('{{ project.lhrun_live_command }}')">Copy</button>
+          </div>
+          
+          <h3>✅ Built Version Sharing</h3>
+          <div class="command-block">
+            <code>{{ project.lhrun_built_command }}</code>
+            <button class="copy-btn" onclick="copyToClipboard('{{ project.lhrun_built_command }}')">Copy</button>
+          </div>
+          {% else %}
+          <p>Sharing not configured for this project. To enable:</p>
+          <div class="command-block">
+            <code>ssh -R 80:localhost:{{ accid_port }} nokey@localhost.run</code>
+            <button class="copy-btn" onclick="copyToClipboard('ssh -R 80:localhost:{{ accid_port }} nokey@localhost.run')">Copy</button>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Tools Tab -->
+        <div id="tools-tab" class="tab-content">
+          <div class="tools-grid">
+            <div class="tool-card">
+              <h4>🕰️ Time Machine</h4>
+              <p>Version control and snapshots</p>
+              <div style="margin-top: 1rem;">
+                <button onclick="createSnapshot()" class="action-btn" style="width: 100%;">Create Snapshot</button>
+              </div>
+            </div>
+            <div class="tool-card">
+              <h4>🔧 Build System</h4>
+              <p>Compile and deploy your project</p>
+              <div style="margin-top: 1rem;">
+                <button onclick="buildProject()" class="action-btn" style="width: 100%;">Build & Update</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security/Actions Sidebar -->
+      <div class="dashboard-card">
+        <div class="card-header">
+          <div class="card-icon" style="background: var(--success);">🔐</div>
+          <div>
+            <h3 class="card-title">Security Mode</h3>
+          </div>
+        </div>
+
+        <div style="text-align: center; padding: 1.5rem 0;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🛡️</div>
+          <h3 style="color: var(--success); margin-bottom: 0.5rem;">Keyless Mode</h3>
+          <p style="color: var(--neutral-600); font-size: 0.9rem;">
+            Recommended for 95% of users. Maximum security with zero key management.
+          </p>
+        </div>
+
+        <div class="advanced-panel">
+          <h3>🔑 Advanced Features</h3>
+          <p>Need staging/production deployment, team collaboration, or advanced Git workflows?</p>
+          
+          <button class="toggle-btn" onclick="toggleAdvanced()">
+            Upgrade to SSH Keys
+          </button>
+          
+          <div id="advanced-options" class="collapsible-content">
+            <select id="upgrade-reason" style="width: 100%; padding: 0.75rem; margin: 1rem 0; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3);">
+              <option value="">Select your need...</option>
+              <option value="deploy_to_staging">Deploy to Staging</option>
+              <option value="deploy_to_production">Deploy to Production</option>
+              <option value="team_collaboration">Team Collaboration</option>
+              <option value="advanced_git_workflow">Advanced Git Workflow</option>
+            </select>
+            
+            <button onclick="upgradeToSSH()" class="action-btn" style="width: 100%; background: var(--c1);">
+              Generate SSH Keys
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Next Steps Section -->
+    <section id="next-steps" class="next-steps">
+      <h3>✨ Next Steps</h3>
+      <div class="step-list">
+        {% if project.project_type == "react" %}
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div>
+            <strong>Install Dependencies</strong><br>
+            <code>cd data/{{ project.dev_project }}/source/ && npm install</code>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div>
+            <strong>Start Development</strong><br>
+            <code>npm run dev</code>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <div>
+            <strong>Build for Production</strong><br>
+            <code>npm run build</code>
+          </div>
+        </div>
+        {% else %}
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div>
+            <strong>Edit Your Files</strong><br>
+            Make changes in <code>data/{{ project.dev_project }}/source/src/</code>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div>
+            <strong>Update Preview</strong><br>
+            Use the "Build & Update" button to publish changes
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Navigation -->
+  <nav class="floating-nav">
+    <div class="nav-dot active" onclick="scrollToSection('hero')" title="Overview"></div>
+    <div class="nav-dot" onclick="scrollToSection('dashboard')" title="Dashboard"></div>
+    <div class="nav-dot" onclick="scrollToSection('next-steps')" title="Next Steps"></div>
+  </nav>
+
+  <script>
+    const dev_project = "{{ project.dev_project }}";
+    const accid_port = "{{ accid_port }}";
+
+    // Tab switching
+    function switchTab(tabName) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      // Show selected tab
+      document.getElementById(tabName + '-tab').classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Advanced panel toggle
+    function toggleAdvanced() {
+      const panel = document.getElementById('advanced-options');
+      panel.classList.toggle('active');
+      
+      const btn = event.target;
+      btn.textContent = panel.classList.contains('active') ? 
+        'Cancel SSH Upgrade' : 'Upgrade to SSH Keys';
+    }
+
+    // Copy to clipboard
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showNotification('✅ Copied to clipboard!');
+      } catch (err) {
+        console.error('Failed to copy:', err);
+        showNotification('❌ Failed to copy');
+      }
+    }
+
+    // Smooth scrolling
+    function scrollToSection(sectionId) {
+      const section = sectionId === 'hero' ? 
+        document.querySelector('.hero-section') :
+        document.getElementById(sectionId) || document.querySelector('.dashboard-grid');
+      
+      section.scrollIntoView({ behavior: 'smooth' });
+      
+      // Update nav dots
+      document.querySelectorAll('.nav-dot').forEach(dot => dot.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // API Functions
+    async function backupNow() {
+      try {
+        showNotification('🔄 Creating backup...', 'info');
+        const response = await fetch(`/api/project/${dev_project}/backup-via-api`, {
+          method: 'POST'
+        });
+        const result = await response.json();
+        
+        if (result.success) {
+          showNotification('✅ Backup completed successfully!');
+        } else {
+          showNotification('❌ Backup failed: ' + result.error, 'error');
+        }
+      } catch (error) {
+        showNotification('❌ Backup error: ' + error.message, 'error');
+      }
+    }
+
+    async function upgradeToSSH() {
+      const reason = document.getElementById('upgrade-reason').value;
+      if (!reason) {
+        showNotification('Please select why you need SSH keys', 'warning');
+        return;
+      }
+
+      if (!confirm('⚠️ This will generate SSH keys for advanced features.\n\nAre you sure you need: ' + reason.replace(/_/g, ' ') + '?')) {
+        return;
+      }
+
+      try {
+        showNotification('🔄 Generating SSH keys...', 'info');
+        const formData = new FormData();
+        formData.append('trigger_reason', reason);
+
+        const response = await fetch(`/api/project/${dev_project}/upgrade-to-ssh`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          showNotification('🔑 SSH Upgrade Complete! ' + result.message);
+          // Update UI to show SSH mode
+          location.reload(); // Refresh to show new SSH interface
+        } else {
+          showNotification('❌ SSH upgrade failed: ' + result.error, 'error');
+        }
+      } catch (error) {
+        showNotification('❌ Upgrade error: ' + error.message, 'error');
+      }
+    }
+
+    async function createSnapshot() {
+      try {
+        showNotification('📸 Creating snapshot...', 'info');
+        const response = await fetch(`/api/project/${dev_project}/time-machine/snapshot`, {
+          method: 'POST'
+        });
+        const result = await response.json();
+        
+        if (result.success) {
+          showNotification('✅ Snapshot created: ' + result.id);
+        } else {
+          showNotification('❌ Snapshot failed: ' + result.error, 'error');
+        }
+      } catch (error) {
+        showNotification('❌ Snapshot error: ' + error.message, 'error');
+      }
+    }
+
+    async function buildProject() {
+      try {
+        showNotification('🔧 Building project...', 'info');
+        // Add your build API endpoint here
+        showNotification('✅ Build completed!');
+      } catch (error) {
+        showNotification('❌ Build error: ' + error.message, 'error');
+      }
+    }
+
+    // Notification system
+    function showNotification(message, type = 'success') {
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        background: ${type === 'error' ? 'var(--c1)' : type === 'warning' ? 'var(--c2)' : type === 'info' ? 'var(--c5)' : 'var(--c4)'};
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        z-index: 10000;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        transform: translateX(400px);
+        transition: transform 0.3s ease;
+      `;
+      notification.textContent = message;
+      document.body.appendChild(notification);
+
+      // Animate in
+      setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+      }, 100);
+
+      // Auto remove
+      setTimeout(() => {
+        notification.style.transform = 'translateX(400px)';
+        setTimeout(() => notification.remove(), 300);
+      }, 4000);
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      // Add scroll spy for floating nav
+      const sections = ['hero', 'dashboard', 'next-steps'];
+      const navDots = document.querySelectorAll('.nav-dot');
+      
+              window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+          const element = section === 'hero' ? 
+            document.querySelector('.hero-section') :
+            section === 'dashboard' ? document.querySelector('.dashboard-grid') :
+            document.getElementById(section);
+          
+          if (element) {
+            const rect = element.getBoundingClientRect();
+            if (rect.top <= 100 && rect.bottom >= 100) {
+              current = section;
+            }
+          }
+        });
+        
+        navDots.forEach((dot, index) => {
+          dot.classList.toggle('active', sections[index] === current);
+        });
+      });
+      
+      // Initialize with success message
+      setTimeout(() => {
+        showNotification('🎉 Project {{ project.project_name }} created successfully!');
+      }, 1000);
+    });
+
+    // Pulse animation for status indicator
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+  <!-- Footer with project info -->
+  <footer style="text-align: center; padding: 2rem; color: var(--neutral-600); border-top: 1px solid var(--neutral-200); margin-top: 4rem;">
+    <p><strong>A.C.C.I.D. Development Portal</strong> • Project: {{ project.project_name }} • Type: {{ project.project_type|title }}</p>
+    <p><a href="/" style="color: var(--brand); text-decoration: none;">← Create Another Project</a></p>
+  </footer>

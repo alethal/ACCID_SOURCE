@@ -1,0 +1,27 @@
+# ============================================================================
+# ACCID SSH Configuration - Generated Mon Jul 28 14:19:29 PDT 2025
+# Project: flap-dev-storage-accid-file
+# ============================================================================
+
+# A.C.C.I.D. GitLab Configuration for smptest1
+Host spiffydesign.com
+    HostName spiffydesign.com
+    User git
+    IdentityFile /Volumes/SpiffyMagic/ACCID/ssh_keys/smptest1_personal
+    IdentitiesOnly yes
+
+
+# A.C.C.I.D. Staging Server for smptest2
+Host 192.168.1.44
+    HostName 192.168.1.44
+    User deploy
+    IdentityFile /Volumes/SpiffyMagic/ACCID/ssh_keys/smptest2_server
+    IdentitiesOnly yes
+
+# A.C.C.I.D. Production Server for smptest3
+Host 45.132.241.65
+    HostName 45.132.241.65
+    User deploy
+    IdentityFile /Volumes/SpiffyMagic/ACCID/ssh_keys/smptest3_server
+    IdentitiesOnly yes
+

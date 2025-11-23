@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+    <!-- Matomo -->
+    <script>
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function () {
+            var u = "https://tracker.ferociousbutterfly.com/";
+            _paq.push(['setTrackerUrl', u + 'matomo.php']);
+            _paq.push(['setSiteId', '2']);
+            var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+            g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
+        })();
+    </script>
+    <!-- End Matomo Code -->
+
+
+
+
+    <title>Welcome to A.C.C.I.D. - Color Theme Generator</title>
+    <!-- 1️⃣ SVG first so modern browsers prefer it -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- 2️⃣ PNG fallback for SVG-incompatible modern browsers -->
+    <link rel="icon" type="image/png" href="favicon.png" sizes="32x32">
+    <!-- 3️⃣ .ico for legacy support (e.g. old Safari, Windows) -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <!-- Announcement System CSS -->
+    <!--link rel="stylesheet" href="style.css"-->
+
+  <style>
+    :root {
+      --red: #FF0066;
+      --orange: #FF6600;
+      --yellow: #FFF600;
+      --green: #66FF00;
+      --blue: #0066FF;
+      --indigo: #6600FF;
+      --violet: #F600FF;
+    }
+
+    body {
+      font-family: sans-serif;
+      background: #f0f0f0;
+      color: #333;
+      padding: 2rem;
+    }
+
+    .swatches, .palette {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      border: 2px solid #ccc;
+      cursor: pointer;
+    }
+
+    .palette-label {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    .theme-preview {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .theme-box {
+      flex: 1;
+      height: 60px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Web-Safe Theme Generator</h1>
+  <p>Pick a base color to generate a new theme from web-safe harmonies.</p>
+
+  <label>Pick a base color:
+    <input type="color" id="baseColor" value="#FF6600" />
+  </label>
+
+  <div class="palette-label">Current Theme:</div>
+  <div class="theme-preview" id="currentTheme"></div>
+
+  <div class="palette-label">Harmony Suggestions:</div>
+  <div id="harmonyPalettes"></div>
+
+  <script>
+    const originalTheme = ['#FF0066', '#FF6600', '#FFF600', '#66FF00', '#0066FF', '#6600FF', '#F600FF'];
+    const safeSteps = [0x00, 0x33, 0x66, 0x99, 0xCC, 0xFF];
+
+    function toSafe(val) {
+      return safeSteps.reduce((prev, curr) => Math.abs(curr - val) < Math.abs(prev - val) ? curr : prev);
+    }
+
+    function quantize(hex) {
+      const [r, g, b] = hex.match(/\w\w/g).map(x => parseInt(x, 16));
+      return `#${[r, g, b].map(toSafe).map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+    }
+
+    function getComplementary(hex) {
+      const [r, g, b] = hex.match(/\w\w/g).map(x => parseInt(x, 16));
+      return rgbToHex(255 - r, 255 - g, 255 - b);
+    }
+
+    function getAnalogous(hex, direction = 1) {
+      const hsl = hexToHSL(hex);
+      hsl.h = (hsl.h + (direction * 30)) % 360;
+      return HSLToHex(hsl);
+    }
+
+    function getTriadic(hex, offset = 120) {
+      const hsl = hexToHSL(hex);
+      hsl.h = (hsl.h + offset) % 360;
+      return HSLToHex(hsl);
+    }
+
+    function hexToHSL(hex) {
+      let [r, g, b] = hex.match(/\w\w/g).map(x => parseInt(x, 16) / 255);
+      let max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h, s, l = (max + min) / 2;
+
+      if (max === min) {
+        h = s = 0;
+      } else {
+        let d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h *= 60;
+      }
+
+      return { h, s, l };
+    }
+
+    function HSLToHex({ h, s, l }) {
+      let c = (1 - Math.abs(2 * l - 1)) * s;
+      let x = c * (1 - Math.abs((h / 60) % 2 - 1));
+      let m = l - c/2;
+      let [r, g, b] = [0, 0, 0];
+      if (h < 60) [r, g, b] = [c, x, 0];
+      else if (h < 120) [r, g, b] = [x, c, 0];
+      else if (h < 180) [r, g, b] = [0, c, x];
+      else if (h < 240) [r, g, b] = [0, x, c];
+      else if (h < 300) [r, g, b] = [x, 0, c];
+      else [r, g, b] = [c, 0, x];
+      return rgbToHex(...[r, g, b].map(v => Math.round((v + m) * 255)));
+    }
+
+    function rgbToHex(r, g, b) {
+      return "#" + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function showPalette(colors, container, onClick) {
+      const row = document.createElement('div');
+      row.className = 'palette';
+      colors.forEach(color => {
+        const div = document.createElement('div');
+        div.className = 'swatch';
+        div.style.background = color;
+        div.title = color;
+        div.onclick = () => onClick(colors);
+        row.appendChild(div);
+      });
+      container.appendChild(row);
+    }
+
+    function updateCurrentTheme(colors) {
+      const theme = document.getElementById('currentTheme');
+      theme.innerHTML = '';
+      colors.forEach(color => {
+        const box = document.createElement('div');
+        box.className = 'theme-box';
+        box.style.background = color;
+        theme.appendChild(box);
+      });
+
+      const root = document.documentElement.style;
+      ['--red', '--orange', '--yellow', '--green', '--blue', '--indigo', '--violet'].forEach((name, i) => {
+        root.setProperty(name, colors[i]);
+      });
+    }
+
+    function generatePalettes(base) {
+      const quant = quantize(base);
+      const palettes = [
+        ['Base', quant, getAnalogous(quant, 1), getAnalogous(quant, -1), getTriadic(quant), getComplementary(quant), getTriadic(quant, 240), getAnalogous(quant, 2)].map(quantize),
+        ['Complementary', getComplementary(quant), quant, quantize(getTriadic(quant)), quantize(getTriadic(quant, 240)), quantize(getAnalogous(quant, 1)), quantize(getAnalogous(quant, -1)), quantize(getAnalogous(quant, 2))],
+        ['Triadic 1', quant, quantize(getTriadic(quant)), quantize(getTriadic(quant, 240)), getComplementary(quant), quantize(getAnalogous(quant, 1)), quantize(getAnalogous(quant, -1)), quantize(getAnalogous(quant, 2))]
+      ];
+
+      const container = document.getElementById('harmonyPalettes');
+      container.innerHTML = '';
+      palettes.forEach((set, idx) => showPalette(set.slice(1), container, updateCurrentTheme));
+    }
+
+    document.getElementById('baseColor').addEventListener('input', e => {
+      generatePalettes(e.target.value);
+    });
+
+    // Initial render
+    updateCurrentTheme(originalTheme);
+    generatePalettes('#FF6600');
+  </script>
+</body>
+</html>

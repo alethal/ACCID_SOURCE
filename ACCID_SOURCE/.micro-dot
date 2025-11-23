@@ -1,0 +1,327 @@
+{
+  "current_project": "htmnltest2",
+  "trashed_projects": [
+    {
+      "pid": "htmlproj",
+      "name": "htmlproj",
+      "trashed_at": "2025-08-17T04:59:19.663024",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/htmlproj"
+    },
+    {
+      "pid": "reacty1",
+      "name": "",
+      "trashed_at": "2025-08-17T04:59:25.012871",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/reacty1"
+    },
+    {
+      "pid": "tossreact",
+      "name": "tossreact",
+      "trashed_at": "2025-08-17T07:13:34.663859",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/tossreact"
+    },
+    {
+      "pid": "smpaug18react",
+      "name": "smpaug18react",
+      "trashed_at": "2025-08-18T15:05:06.147545",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/smpaug18react"
+    },
+    {
+      "pid": "htmltrash",
+      "name": "htmltrash",
+      "trashed_at": "2025-08-18T15:13:28.906358",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/htmltrash"
+    },
+    {
+      "pid": "accid-automation-2",
+      "name": "accid-automation-2",
+      "trashed_at": "2025-08-20T14:15:46.830459",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/accid-automation-2"
+    },
+    {
+      "pid": "accid-automation",
+      "name": "accid-automation",
+      "trashed_at": "2025-08-20T14:44:58.110998",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/accid-automation"
+    },
+    {
+      "pid": "fun-gal-gallery",
+      "name": "fun-gal-gallery",
+      "trashed_at": "2025-08-20T23:42:00.450401",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/fun-gal-gallery"
+    },
+    {
+      "pid": "sectest2",
+      "name": "sectest2",
+      "trashed_at": "2025-08-20T23:42:03.800308",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/sectest2"
+    },
+    {
+      "pid": "html1",
+      "name": "html1",
+      "trashed_at": "2025-08-20T23:42:08.023550",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/html1"
+    },
+    {
+      "pid": "secuitytest1-2",
+      "name": "secuitytest1-2",
+      "trashed_at": "2025-08-20T23:42:11.411703",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/secuitytest1-2"
+    },
+    {
+      "pid": "secuitytest1",
+      "name": "secuitytest1",
+      "trashed_at": "2025-08-20T23:42:14.136757",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/secuitytest1"
+    },
+    {
+      "pid": "gallery1-2",
+      "name": "gallery1-2",
+      "trashed_at": "2025-08-20T23:42:16.722485",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/gallery1-2"
+    },
+    {
+      "pid": "htmly",
+      "name": "htmly",
+      "trashed_at": "2025-08-20T23:42:22.193268",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/htmly"
+    },
+    {
+      "pid": "react1",
+      "name": "react1",
+      "trashed_at": "2025-08-20T23:42:24.843958",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/react1"
+    },
+    {
+      "pid": "proj",
+      "name": "proj",
+      "trashed_at": "2025-08-20T23:43:20.185884",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/proj"
+    },
+    {
+      "pid": "r",
+      "name": "r",
+      "trashed_at": "2025-08-28T01:17:21.173376",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/r"
+    },
+    {
+      "pid": "h",
+      "name": "h",
+      "trashed_at": "2025-08-28T01:21:37.585813",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/h_1756369297"
+    },
+    {
+      "pid": "a",
+      "name": "a",
+      "trashed_at": "2025-08-28T01:21:41.198398",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/a"
+    },
+    {
+      "dev_project": "reachtwatch1",
+      "name": "reachtwatch1",
+      "trashed_at": "2025-08-28T13:44:12.362240",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/reachtwatch1"
+    },
+    {
+      "dev_project": "htmlwatched",
+      "name": "htmlwatched",
+      "trashed_at": "2025-08-28T13:44:16.921024",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/htmlwatched"
+    },
+    {
+      "dev_project": "rrrrrrr",
+      "name": "rrrrrrr",
+      "trashed_at": "2025-08-28T13:44:20.965520",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/rrrrrrr"
+    },
+    {
+      "dev_project": "iiiiiiii",
+      "name": "iiiiiiii",
+      "trashed_at": "2025-08-28T13:44:23.853797",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/iiiiiiii"
+    },
+    {
+      "dev_project": "latesthtmlremovereg1",
+      "name": "latesthtmlremovereg1",
+      "trashed_at": "2025-08-31T10:50:59.420228",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/latesthtmlremovereg1"
+    },
+    {
+      "dev_project": "rebuildnopid",
+      "name": "rebuildnopid",
+      "trashed_at": "2025-08-31T10:51:03.347763",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/rebuildnopid"
+    },
+    {
+      "dev_project": "html-applatestremoveregistrystep1",
+      "name": "html-applatestremoveregistrystep1",
+      "trashed_at": "2025-08-31T10:51:08.743751",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/html-applatestremoveregistrystep1"
+    },
+    {
+      "dev_project": "applatesthtml",
+      "name": "applatesthtml",
+      "trashed_at": "2025-08-31T10:51:12.421479",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/applatesthtml"
+    },
+    {
+      "dev_project": "htmlversion",
+      "name": "htmlversion",
+      "trashed_at": "2025-08-31T10:51:21.379732",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/.accid_trash/htmlversion"
+    },
+    {
+      "pid": "htmlnowgoforit",
+      "name": "htmlnowgoforit",
+      "trashed_at": "2025-08-31T12:38:15.261196",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/htmlnowgoforit"
+    },
+    {
+      "pid": "gallery1",
+      "name": "gallery1",
+      "trashed_at": "2025-08-31T12:38:25.658657",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/gallery1"
+    },
+    {
+      "pid": "asdfasd223",
+      "name": "asdfasd223",
+      "trashed_at": "2025-08-31T12:38:27.924273",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/asdfasd223"
+    },
+    {
+      "pid": "htmltesty6",
+      "name": "htmltesty6",
+      "trashed_at": "2025-08-31T12:38:29.907268",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/htmltesty6"
+    },
+    {
+      "pid": "htmlnewtreashtest2",
+      "name": "htmlnewtreashtest2",
+      "trashed_at": "2025-08-31T12:38:32.478774",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/htmlnewtreashtest2"
+    },
+    {
+      "pid": "galllery5",
+      "name": "galllery5",
+      "trashed_at": "2025-08-31T12:38:35.673123",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/galllery5"
+    },
+    {
+      "pid": "gallerytesty11",
+      "name": "gallerytesty11",
+      "trashed_at": "2025-08-31T12:38:37.350332",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/gallerytesty11"
+    },
+    {
+      "pid": "reactfulltesty6",
+      "name": "reactfulltesty6",
+      "trashed_at": "2025-08-31T12:38:40.234584",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/reactfulltesty6"
+    },
+    {
+      "pid": "reacttestrebuild2",
+      "name": "reacttestrebuild2",
+      "trashed_at": "2025-08-31T12:38:43.164466",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/reacttestrebuild2"
+    },
+    {
+      "pid": "htmlreduiltcleanup2",
+      "name": "htmlreduiltcleanup2",
+      "trashed_at": "2025-08-31T12:38:45.799522",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/htmlreduiltcleanup2"
+    },
+    {
+      "pid": "htmllatest5",
+      "name": "htmllatest5",
+      "trashed_at": "2025-08-31T12:38:48.655062",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/htmllatest5"
+    },
+    {
+      "pid": "gallehrytesy3",
+      "name": "gallehrytesy3",
+      "trashed_at": "2025-08-31T12:38:50.599033",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/gallehrytesy3"
+    },
+    {
+      "pid": "gallery2",
+      "name": "gallery2",
+      "trashed_at": "2025-08-31T12:38:52.452151",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/gallery2"
+    },
+    {
+      "pid": "reactfulltesty6-2",
+      "name": "reactfulltesty6-2",
+      "trashed_at": "2025-08-31T12:38:57.727078",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/reactfulltesty6-2"
+    },
+    {
+      "pid": "htmllatewst2",
+      "name": "htmllatewst2",
+      "trashed_at": "2025-08-31T12:39:00.630680",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/htmllatewst2"
+    },
+    {
+      "pid": "reactsdlkjslkj2",
+      "name": "reactsdlkjslkj2",
+      "trashed_at": "2025-08-31T12:39:19.890030",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/reactsdlkjslkj2"
+    },
+    {
+      "dev_project": "3-html-full-with-keys",
+      "name": "3-html-full-with-keys",
+      "trashed_at": "2025-09-10T22:36:53.652587",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/3-html-full-with-keys"
+    },
+    {
+      "dev_project": "adr-react",
+      "name": "adr-react",
+      "trashed_at": "2025-10-04T23:59:26.889319",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/adr-react"
+    },
+    {
+      "dev_project": "tutorial5",
+      "name": "tutorial5",
+      "trashed_at": "2025-10-16T11:51:11.587454",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/tutorial5"
+    },
+    {
+      "dev_project": "tutorial6",
+      "name": "tutorial6",
+      "trashed_at": "2025-10-16T11:51:14.192591",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID_SINGLE/data/tutorial6"
+    },
+    {
+      "dev_project": "betas-welcome",
+      "name": "betas-welcome",
+      "trashed_at": "2025-11-02T01:22:23.219735",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID/ACCID_SINGLE/data/betas-welcome"
+    },
+    {
+      "dev_project": "ls-dkdswl-jas-df",
+      "name": "ls-dkdswl-jas-df",
+      "trashed_at": "2025-11-03T01:36:07.727149",
+      "trash_path": "/Volumes/SpiffyMagic/ACCID/ACCID_SINGLE/data/ls-dkdswl-jas-df"
+    }
+  ],
+  "user_preferences": {
+    "default_project_type": "react",
+    "auto_preview": true,
+    "show_debug_logs": false
+  },
+  "recent_projects": [
+    "htmnltest2",
+    "dfghfdghfgdhdf",
+    "beta-welcome",
+    "test1",
+    "wayypointy",
+    "mrgallery",
+    "htmlwithkeystest",
+    "htmltest1",
+    "delelteeme",
+    "zzzz"
+  ],
+  "project_favorites": [],
+  "last_cleanup": null,
+  "accid_version": "1.0.0",
+  "tester_mode": true,
+  "tester_opt_in_timestamp": "2025-11-10T20:54:24.405Z"
+}

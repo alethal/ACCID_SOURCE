@@ -1,0 +1,79 @@
+# Replace the template building section in setup_accid_script.sh
+# with direct file writing (around line 750)
+
+# ✅ 8. CREATE STATUS FILES DIRECTLY (NO TEMPLATES)
+echo "📊 Creating status files with actual key content..."
+
+# Create status directory
+mkdir -p "$ACCID_DIR/status"
+
+# Write keys directly to status files (guaranteed to work)
+echo "🔑 Writing SSH keys to status files..."
+
+# Personal key (for GitLab profile)
+cat "$DEV_PERSONAL_KEY_PATH.pub" > "$ACCID_DIR/status/personal_key.txt"
+echo "✅ Personal key: $ACCID_DIR/status/personal_key.txt"
+
+# Dev personal key
+cat "$DEV_PERSONAL_KEY_PATH.pub" > "$ACCID_DIR/status/dev_personal_key.txt"
+echo "✅ Dev personal key: $ACCID_DIR/status/dev_personal_key.txt"
+
+# Dev deploy key
+cat "$DEV_DEPLOY_KEY_PATH.pub" > "$ACCID_DIR/status/dev_deploy_key.txt"
+echo "✅ Dev deploy key: $ACCID_DIR/status/dev_deploy_key.txt"
+
+# Staging keys (if staging chosen)
+if [[ "$STAGING_CHOSEN" == "true" ]]; then
+    cat "$STAGING_PERSONAL_KEY_PATH.pub" > "$ACCID_DIR/status/staging_personal_key.txt"
+    cat "$STAGING_DEPLOY_KEY_PATH.pub" > "$ACCID_DIR/status/staging_deploy_key.txt"
+    cat "$STAGING_SERVER_KEY_PATH.pub" > "$ACCID_DIR/status/staging_server_key.txt"
+    echo "✅ Staging keys written"
+else
+    echo "N/A - Staging not chosen" > "$ACCID_DIR/status/staging_personal_key.txt"
+    echo "N/A - Staging not chosen" > "$ACCID_DIR/status/staging_deploy_key.txt"
+    echo "N/A - Staging not chosen" > "$ACCID_DIR/status/staging_server_key.txt"
+fi
+
+# Production keys (if production chosen)
+if [[ "$PROD_CHOSEN" == "true" ]]; then
+    cat "$PROD_PERSONAL_KEY_PATH.pub" > "$ACCID_DIR/status/prod_personal_key.txt"
+    cat "$PROD_DEPLOY_KEY_PATH.pub" > "$ACCID_DIR/status/prod_deploy_key.txt"
+    cat "$PROD_SERVER_KEY_PATH.pub" > "$ACCID_DIR/status/prod_server_key.txt"
+    echo "✅ Production keys written"
+else
+    echo "N/A - Production not chosen" > "$ACCID_DIR/status/prod_personal_key.txt"
+    echo "N/A - Production not chosen" > "$ACCID_DIR/status/prod_deploy_key.txt"
+    echo "N/A - Production not chosen" > "$ACCID_DIR/status/prod_server_key.txt"
+fi
+
+# Create setup status file
+cat > "$ACCID_DIR/status/setup_status.json" << EOF
+{
+  "timestamp": "$(date '+%Y-%m-%d %H:%M:%S')",
+  "project": "$DEV_PROJECT",
+  "type": "$PROJECT_TYPE",
+  "gitlab_user": "$GITLAB_USER",
+  "gitlab_host": "$GITLAB_HOST",
+  "keys_generated": "8",
+  "staging_chosen": "$STAGING_CHOSEN",
+  "prod_chosen": "$PROD_CHOSEN",
+  "status": "complete"
+}
+EOF
+
+echo "✅ Status files created with actual key content"
+
+# Test that keys were written correctly
+echo "🔍 Verifying key files..."
+for keyfile in personal_key.txt dev_personal_key.txt dev_deploy_key.txt; do
+    if [[ -f "$ACCID_DIR/status/$keyfile" ]] && [[ -s "$ACCID_DIR/status/$keyfile" ]]; then
+        echo "✅ $keyfile contains key data"
+    else
+        echo "❌ $keyfile is missing or empty"
+    fi
+done
+
+# ✅ 9. THEN BUILD TEMPLATES (templates will read from status files)
+echo "🎨 Building remaining files from templates..."
+cd "$ACCID_DIR"
+./template_builder.sh

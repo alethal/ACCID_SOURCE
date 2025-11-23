@@ -1,0 +1,32 @@
+<h2 id='macos-builder'>MACOS Builder</h2>
+<h3 id='✅-creates-proper-app-bun'>✅ <strong>Creates proper .app bun</strong></h3>
+<p><strong>dle</strong></p>
+<p>Instead of <code>.app.sh</code>, now creates:</p>
+<pre><code class="language-javascript">_Mac_User_START_HERE.app/
+├── Contents/
+    ├── Info.plist           ← Makes macOS recognize it as an app
+    └── MacOS/
+        └── launch           ← The executable script
+</code></pre>
+<h3>✅ <strong>Proper Info.plist</strong></h3>
+<p>Includes all required keys:</p>
+<ul>
+<li><code>CFBundleExecutable</code> - Points to the launch script</li>
+<li><code>CFBundlePackageType</code> - Set to <code>APPL</code> (application)</li>
+<li><code>CFBundleIdentifier</code> - Unique identifier</li>
+<li><code>LSMinimumSystemVersion</code> - macOS 10.13+</li>
+
+</ul>
+<hr />
+<h2 id='how-to-use'>How to Use:</h2>
+<p>bash</p>
+<pre><code class='language-shell' lang='shell'>cd ~/ACCID_SINGLE/build
+./build_mac.sh
+</code></pre>
+<p>Then test by <strong>double-clicking</strong> <code>_Mac_User_START_HERE.app</code> in Finder, or:</p>
+<p>bash</p>
+<pre><code class='language-shell' lang='shell'>open _Mac_User_START_HERE.app
+</code></pre>
+<p>This will be a <strong>proper macOS application</strong> that users can double-click without security warnings.</p>
+<p><strong>Replace your old build_mac.sh with this one and rebuild!</strong></p>
+<p>&nbsp;</p>

@@ -1,0 +1,1530 @@
+{
+  "metadata": {
+    "title": "iPhone 13 Screen Replacement",
+    "author": "Kyle Smith",
+    "difficulty": "Moderate",
+    "time_required": "60h",
+    "source": "https://www.ifixit.com/Guide/145897",
+    "type": "replacement",
+    "category": "iPhone 13"
+  },
+  "trip": {
+    "title": "iPhone 13 Screen Replacement",
+    "subtitle": "Moderate - 60h",
+    "duration": "60h",
+    "tools": [
+      "Clampy - Anti-Clamp",
+      "Hair Dryer",
+      "Heat Gun",
+      "P2 Pentalobe Screwdriver iPhone",
+      "iOpener",
+      "Suction Handle",
+      "iFixit Opening Picks (Set of 6)",
+      "Phillips #00 Screwdriver",
+      "Tri-point Y000 Screwdriver",
+      "Tweezers",
+      "Spudger",
+      "Safety Glasses",
+      "Packing Tape",
+      "Precut Double-Sided Adhesive Card"
+    ]
+  },
+  "photos": [
+    {
+      "filename": "step-1.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Remove the pentalobe screws",
+      "notes": "***Caution:*** Before you begin, discharge your iPhone battery below 25%. A charged lithium-ion battery can catch fire and/or explode if accidentally punctured. Power off your iPhone before beginning disassembly. Remove the two 6.8 mm-long pentalobe P2 screws at the bottom edge of the iPhone. Opening the iPhone's display will compromise its waterproof seals. Have replacement seals ready before you proceed past this step, or take care to avoid liquid exposure if you reassemble your iPhone without replacing the seals.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔋",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/vBlTkvjcdirJLLYJ.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/vBlTkvjcdirJLLYJ.standard",
+      "localPath": "./images/step-1.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.784Z",
+      "caption": "Remove the pentalobe screws",
+      "order": 0,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497784-0",
+          "type": "zoom",
+          "title": "🔍 Screw",
+          "emoji": "🔍",
+          "description": "Click to zoom: screw detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/vBlTkvjcdirJLLYJ.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "screw",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-2.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Mark your opening picks",
+      "notes": "If inserted too far, an opening pick can damage your device. Follow this step to mark your pick and prevent damage. Measure 3 mm from the tip and mark the opening pick with a permanent marker. You can also mark the other corners of the pick with different measurements. Alternatively, [link|https://guide-images.cdn.ifixit.com/igi/pQGATIGUbViSB4gB.full|tape a coin to a pick|new_window=true] 3 mm from the tip.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/6UPwoloGBO4tmVoS.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/6UPwoloGBO4tmVoS.standard",
+      "localPath": "./images/step-2.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Mark your opening picks",
+      "order": 1,
+      "waypoints": []
+    },
+    {
+      "filename": "step-3.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Tape over any cracks",
+      "notes": "If your iPhone has a cracked screen, keep further breakage contained and prevent bodily harm during your repair by taping over the glass. Lay overlapping strips of clear packing tape over the iPhone's screen until the whole face is covered. Wear safety glasses to protect your eyes from any glass shaken free during the repair. If you can't get the suction cup to stick in the next few steps, fold a strong piece of tape (such as duct tape) into a handle and lift the screen with that instead. If all else fails, you can superglue the suction cup to the screen.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/rFKQQ1F5MrVAmG2f.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/rFKQQ1F5MrVAmG2f.standard",
+      "localPath": "./images/step-3.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Tape over any cracks",
+      "order": 2,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Pin",
+          "emoji": "🔍",
+          "description": "Click to zoom: pin detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/nnYIjfipvnLG2IsP.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "pin",
+            "small-part"
+          ]
+        },
+        {
+          "id": "tool-1761497497785-11",
+          "type": "info",
+          "title": "🔧 Safety Glasses",
+          "emoji": "🔧",
+          "description": "Tool needed: Safety Glasses",
+          "x": 180,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "safety-glasses",
+            "repair",
+            "equipment"
+          ]
+        },
+        {
+          "id": "tool-1761497497785-12",
+          "type": "info",
+          "title": "🔧 Packing Tape",
+          "emoji": "🔧",
+          "description": "Tool needed: Packing Tape",
+          "x": 195,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "packing-tape",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-4.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Anti-Clamp instructions",
+      "notes": "The next three steps demonstrate [product|IF145-513|the Anti-Clamp], a tool we designed to make the opening procedure easier. ***If you aren't using the Anti-Clamp, skip down three steps for an alternate method.*** For complete instructions on how to use the Anti-Clamp, [guide|152309|check out this guide|new_window=true]. Pull the blue handle backwards to unlock the Anti-Clamp's arms. Slide the arms over either the left or right edge of your iPhone. Position the suction cups near the bottom edge of the iPhone—one on the front, and one on the back. Squeeze the cups together to apply suction to the desired area. If you find that the surface of your iPhone is too slippery for the Anti-Clamp to hold onto, you can [guide|159595|use tape|new_window=true] to create a grippier surface.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/ZIZOInZZksXTadAx.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/ZIZOInZZksXTadAx.standard",
+      "localPath": "./images/step-4.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Anti-Clamp instructions",
+      "order": 3,
+      "waypoints": []
+    },
+    {
+      "filename": "step-5.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Step 5",
+      "notes": "Pull the blue handle forwards to lock the arms. Turn the handle clockwise 360 degrees or until the cups start to stretch. Make sure the suction cups remain aligned with each other. If they begin to slip out of alignment, loosen the suction cups slightly and realign the arms.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/D3DOF1htXF4vZp31.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/D3DOF1htXF4vZp31.standard",
+      "localPath": "./images/step-5.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Step 5",
+      "order": 4,
+      "waypoints": []
+    },
+    {
+      "filename": "step-6.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Step 6",
+      "notes": "Support your iPhone on something sturdy such as a hardcover book so it rests hands-free and parallel to the ground; this makes it easier to work with in the following steps. Use a hair dryer to heat along the bottom edge of the iPhone. The screen should feel slightly too hot to touch. For complete instructions on how to use a hair dryer, [link|https://www.ifixit.com/Guide/How+to+Use+a+Hair+Dryer+to+Soften+Adhesive/157348|new_window=true|check out this guide]. Wait one minute to give the adhesive a chance to release and present an opening gap. Insert an opening pick under the screen's plastic bezel when the Anti-Clamp creates a large enough gap. If the Anti-Clamp doesn't create a sufficient gap, apply more heat to the area and rotate the handle a quarter turn. Don't crank more than a quarter turn at a time, and wait one minute between turns. Let the Anti-Clamp and time do the work for you. ***Skip the next three steps.***",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/uMMJv1uYYJXgqrpv.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/uMMJv1uYYJXgqrpv.standard",
+      "localPath": "./images/step-6.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Step 6",
+      "order": 5,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Port",
+          "emoji": "🔍",
+          "description": "Click to zoom: port detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/UkUkbCZQfbqrnUhg.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "port",
+            "small-part"
+          ]
+        },
+        {
+          "id": "tool-1761497497785-1",
+          "type": "info",
+          "title": "🔧 Hair Dryer",
+          "emoji": "🔧",
+          "description": "Tool needed: Hair Dryer",
+          "x": 30,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "hair-dryer",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-7.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Heat the bottom edge",
+      "notes": "Use a [link|https://www.ifixit.com/Guide/How+to+Use+a+Hair+Dryer+to+Soften+Adhesive/157348|new_window=true|hair dryer] or a [link|https://www.ifixit.com/Guide/How+to+Use+a+Heat+Gun+to+Soften+Adhesive/151116|new_window=true|heat gun] to heat the bottom edge of the iPhone for 90 seconds or until the screen is slightly too hot to touch. Never leave your hair dryer in one spot for an extended period of time.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/MFTcjdesufWgEi2x.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/MFTcjdesufWgEi2x.standard",
+      "localPath": "./images/step-7.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Heat the bottom edge",
+      "order": 6,
+      "waypoints": [
+        {
+          "id": "tool-1761497497785-1",
+          "type": "info",
+          "title": "🔧 Hair Dryer",
+          "emoji": "🔧",
+          "description": "Tool needed: Hair Dryer",
+          "x": 30,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "hair-dryer",
+            "repair",
+            "equipment"
+          ]
+        },
+        {
+          "id": "tool-1761497497785-2",
+          "type": "info",
+          "title": "🔧 Heat Gun",
+          "emoji": "🔧",
+          "description": "Tool needed: Heat Gun",
+          "x": 45,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "heat-gun",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-8.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Apply a suction cup",
+      "notes": "If you're using a single suction handle, apply it to the bottom edge of the phone, while avoiding the very edge of the glass.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/FTdFV5ngNScuLQ2X.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/FTdFV5ngNScuLQ2X.standard",
+      "localPath": "./images/step-8.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Apply a suction cup",
+      "order": 7,
+      "waypoints": [
+        {
+          "id": "tool-1761497497785-5",
+          "type": "info",
+          "title": "🔧 Suction Handle",
+          "emoji": "🔧",
+          "description": "Tool needed: Suction Handle",
+          "x": 90,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "suction-handle",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-9.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Lift the screen slightly",
+      "notes": "Pull up on the suction cup with firm, constant pressure to create a slight gap between the screen and the frame. Insert an opening pick into the gap [https://guide-images.cdn.ifixit.com/igi/JRLPxnWrFi2XoeGy.full|under the screen's plastic bezel|new_window=true]. The watertight adhesive holding the screen in place is very strong; creating this initial gap takes a significant amount of force. If you're having a hard time opening a gap, apply more heat, and gently rock the screen up and down to weaken the adhesive until you create enough of a gap to insert your tool.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/VpDbxpHRUB2uRKIZ.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/VpDbxpHRUB2uRKIZ.standard",
+      "localPath": "./images/step-9.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Lift the screen slightly",
+      "order": 8,
+      "waypoints": []
+    },
+    {
+      "filename": "step-10.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Heat the right edge",
+      "notes": "Use a hair dryer to heat the right edge of the iPhone (the edge with the power button) for 90 seconds or until the screen is slightly too hot to touch.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/BiVZ2PTTeKUnfNNi.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/BiVZ2PTTeKUnfNNi.standard",
+      "localPath": "./images/step-10.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Heat the right edge",
+      "order": 9,
+      "waypoints": [
+        {
+          "id": "tool-1761497497785-1",
+          "type": "info",
+          "title": "🔧 Hair Dryer",
+          "emoji": "🔧",
+          "description": "Tool needed: Hair Dryer",
+          "x": 30,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "hair-dryer",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-11.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Separate the right adhesive",
+      "notes": "Slide the opening pick around the bottom right corner of the iPhone to separate its adhesive. Continue sliding up the right edge of the iPhone until you reach the top right corner. Don't insert your pick more than 3 mm, as you may damage internal components. Leave the pick in the top right corner before continuing.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/1rXfWqQY4caQAybt.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/1rXfWqQY4caQAybt.standard",
+      "localPath": "./images/step-11.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Separate the right adhesive",
+      "order": 10,
+      "waypoints": []
+    },
+    {
+      "filename": "step-12.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Step 12",
+      "notes": "Use a hair dryer to heat the top edge of the iPhone for 90 seconds or until the screen is slightly too hot to touch.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/YK5cJEWEe3KpysGs.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/YK5cJEWEe3KpysGs.standard",
+      "localPath": "./images/step-12.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Step 12",
+      "order": 11,
+      "waypoints": [
+        {
+          "id": "tool-1761497497785-1",
+          "type": "info",
+          "title": "🔧 Hair Dryer",
+          "emoji": "🔧",
+          "description": "Tool needed: Hair Dryer",
+          "x": 30,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "hair-dryer",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-13.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Step 13",
+      "notes": "Slide the opening pick around the top right corner of the iPhone to separate the top adhesive. Don't insert your pick more than 3 mm, as you may damage the top sensors. Leave the pick in the top left corner before continuing.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/i3AUFaEtu45Cex5J.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/i3AUFaEtu45Cex5J.standard",
+      "localPath": "./images/step-13.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Step 13",
+      "order": 12,
+      "waypoints": []
+    },
+    {
+      "filename": "step-14.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Heat the left edge",
+      "notes": "Use a hair dryer to heat the left edge of the iPhone for 90 seconds or until the screen is slightly too hot to touch.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/1C1tq11s5P2JIWxT.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/1C1tq11s5P2JIWxT.standard",
+      "localPath": "./images/step-14.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Heat the left edge",
+      "order": 13,
+      "waypoints": [
+        {
+          "id": "tool-1761497497785-1",
+          "type": "info",
+          "title": "🔧 Hair Dryer",
+          "emoji": "🔧",
+          "description": "Tool needed: Hair Dryer",
+          "x": 30,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "hair-dryer",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-15.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Screen information",
+      "notes": "There are delicate cables along the left edge of your iPhone. ***Don't insert your pick here***, as you may damage the cables.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/NDONSWYDZeXa2LiV.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/NDONSWYDZeXa2LiV.standard",
+      "localPath": "./images/step-15.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Screen information",
+      "order": 14,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Cable",
+          "emoji": "🔍",
+          "description": "Click to zoom: cable detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/NDONSWYDZeXa2LiV.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "cable",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-16.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Separate the left adhesive",
+      "notes": "Insert a second opening pick in the bottom left corner of the iPhone. Twist both picks simultaneously until the left edge clips release. Apply the twisting force gradually. If you're having trouble separating the adhesive, reheat the left edge.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/DWNVjUdZBDEhidfG.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/DWNVjUdZBDEhidfG.standard",
+      "localPath": "./images/step-16.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Separate the left adhesive",
+      "order": 15,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Clip",
+          "emoji": "🔍",
+          "description": "Click to zoom: clip detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/r6MWhS6xEJbLPFt6.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "clip",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-17.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Open the iPhone",
+      "notes": "If you haven't removed your suction handle, remove it now. Rotate your iPhone so the right edge faces you. Open the iPhone by swinging the display up from the right side, like the front cover of a book. Don't try to fully separate the display yet, as several fragile ribbon cables still connect it to the iPhone's logic board. Lean the display against something to keep it propped up while you're working on the phone. During reassembly, lay the display in position, align the clips along the top edge, and carefully press the top edge into place before snapping the rest of the display down. If it doesn't click easily into place, check the condition of the clips around the perimeter of the display and make sure they aren't bent.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/ZPkEHtgYrjNWs5vo.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/ZPkEHtgYrjNWs5vo.standard",
+      "localPath": "./images/step-17.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Open the iPhone",
+      "order": 16,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Cable",
+          "emoji": "🔍",
+          "description": "Click to zoom: cable detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/PqkfVKo32k45EHmq.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "cable",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497497785-1",
+          "type": "zoom",
+          "title": "🔍 Ribbon",
+          "emoji": "🔍",
+          "description": "Click to zoom: ribbon detail",
+          "x": 50,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/UOFpTtZ2AWcDCwLY.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "ribbon",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497497785-2",
+          "type": "zoom",
+          "title": "🔍 Clip",
+          "emoji": "🔍",
+          "description": "Click to zoom: clip detail",
+          "x": 70,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/ZPkEHtgYrjNWs5vo.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "clip",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497497785-3",
+          "type": "zoom",
+          "title": "🔍 Pin",
+          "emoji": "🔍",
+          "description": "Click to zoom: pin detail",
+          "x": 90,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/ZPkEHtgYrjNWs5vo.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "pin",
+            "small-part"
+          ]
+        },
+        {
+          "id": "tool-1761497497785-5",
+          "type": "info",
+          "title": "🔧 Suction Handle",
+          "emoji": "🔧",
+          "description": "Tool needed: Suction Handle",
+          "x": 90,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "suction-handle",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-18.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Unscrew the battery and display connector cover",
+      "notes": "Use a Phillips screwdriver to remove the three 1.3 mm screws securing the battery and display connector cover. Throughout this repair, [https://www.ifixit.com/Store/Tools/Magnetic-Project-Mat/IF145-167-4|keep track of each screw|new_window=true] and make sure it goes back exactly where it came from to avoid damaging your iPhone. During reassembly, this is a good point to power on your iPhone and test all functions before you seal the display in place. Be sure to power your iPhone back down completely before you continue working.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔋",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/LQBlKRnAllhgguyV.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/LQBlKRnAllhgguyV.standard",
+      "localPath": "./images/step-18.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Unscrew the battery and display connector cover",
+      "order": 17,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Connector",
+          "emoji": "🔍",
+          "description": "Click to zoom: connector detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/LQBlKRnAllhgguyV.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "connector",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497497785-1",
+          "type": "zoom",
+          "title": "🔍 Screw",
+          "emoji": "🔍",
+          "description": "Click to zoom: screw detail",
+          "x": 50,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/LQBlKRnAllhgguyV.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "screw",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-19.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Remove the battery and display connector cover",
+      "notes": "Remove the cover.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/CNEvOcww33yfJFQK.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/CNEvOcww33yfJFQK.standard",
+      "localPath": "./images/step-19.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Remove the battery and display connector cover",
+      "order": 18,
+      "waypoints": []
+    },
+    {
+      "filename": "step-20.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Disconnect the battery",
+      "notes": "Use a spudger or a clean fingernail to pry the battery connector up from its socket on the logic board. Try not to damage the black silicone seal surrounding this and other board connections. These seals provide extra protection against water and dust intrusion. Bend the connector slightly away from the logic board to prevent it from accidentally making contact with the socket and providing power to the phone during your repair.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔋",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/LxlBZKHLNudrtKj4.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/LxlBZKHLNudrtKj4.standard",
+      "localPath": "./images/step-20.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Disconnect the battery",
+      "order": 19,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Connector",
+          "emoji": "🔍",
+          "description": "Click to zoom: connector detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/ioPOhHxUnUv1hfFS.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "connector",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497497785-1",
+          "type": "zoom",
+          "title": "🔍 Socket",
+          "emoji": "🔍",
+          "description": "Click to zoom: socket detail",
+          "x": 50,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/LxlBZKHLNudrtKj4.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "socket",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497497785-2",
+          "type": "zoom",
+          "title": "🔍 Contact",
+          "emoji": "🔍",
+          "description": "Click to zoom: contact detail",
+          "x": 70,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/LxlBZKHLNudrtKj4.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "contact",
+            "small-part"
+          ]
+        },
+        {
+          "id": "tool-1761497497785-10",
+          "type": "info",
+          "title": "🔧 Spudger",
+          "emoji": "🔧",
+          "description": "Tool needed: Spudger",
+          "x": 165,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "spudger",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-21.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Disconnect the display cable",
+      "notes": "Use a spudger or a fingernail to disconnect the display cable connector. To re-attach [https://www.ifixit.com/Guide/Recognizing+&+Disconnecting+Cable+Connectors/25629#s70308|press connectors|new_window=true] like this one, carefully align and press down on one side until it clicks into place, then repeat on the other side. Do not press down on the middle. If the connector is misaligned, the pins can bend, causing permanent damage.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔌",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/SQEwTEC1JcWIpQhH.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/SQEwTEC1JcWIpQhH.standard",
+      "localPath": "./images/step-21.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Disconnect the display cable",
+      "order": 20,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Connector",
+          "emoji": "🔍",
+          "description": "Click to zoom: connector detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/AHPn2fJrXgPEnBvI.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "connector",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497497785-1",
+          "type": "zoom",
+          "title": "🔍 Cable",
+          "emoji": "🔍",
+          "description": "Click to zoom: cable detail",
+          "x": 50,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/SQEwTEC1JcWIpQhH.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "cable",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497497785-2",
+          "type": "zoom",
+          "title": "🔍 Pin",
+          "emoji": "🔍",
+          "description": "Click to zoom: pin detail",
+          "x": 70,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/SQEwTEC1JcWIpQhH.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "pin",
+            "small-part"
+          ]
+        },
+        {
+          "id": "tool-1761497497785-10",
+          "type": "info",
+          "title": "🔧 Spudger",
+          "emoji": "🔧",
+          "description": "Tool needed: Spudger",
+          "x": 165,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "spudger",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-22.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Unscrew the front sensor connector cover",
+      "notes": "Remove three screws securing the front sensor connector cover: One 1.7 mm Phillips screw One 1.3 mm Phillips screw One 1.8 mm Y000 screw",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔩",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/okUvVnj6JlarAhYO.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/okUvVnj6JlarAhYO.standard",
+      "localPath": "./images/step-22.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Unscrew the front sensor connector cover",
+      "order": 21,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Connector",
+          "emoji": "🔍",
+          "description": "Click to zoom: connector detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/okUvVnj6JlarAhYO.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "connector",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497497785-1",
+          "type": "zoom",
+          "title": "🔍 Screw",
+          "emoji": "🔍",
+          "description": "Click to zoom: screw detail",
+          "x": 50,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/okUvVnj6JlarAhYO.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "screw",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-23.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Remove the front sensor connector cover",
+      "notes": "Swing the cover up from the center of the phone until the small clip by the edge of the phone unhooks.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/vYrsasXJHVKaYsXg.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/vYrsasXJHVKaYsXg.standard",
+      "localPath": "./images/step-23.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Remove the front sensor connector cover",
+      "order": 22,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Clip",
+          "emoji": "🔍",
+          "description": "Click to zoom: clip detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/BYiBIUhT3CNAkFOm.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "clip",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-24.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Step 24",
+      "notes": "Remove the cover. During reassembly, insert the [link|https://guide-images.cdn.ifixit.com/igi/RvHNkJyhAYi1VsAV.full|clip on the left edge|new_window=true] into its slot first, then hinge the rest of the cover into place.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/W6NXkyrc2iAh1EAO.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/W6NXkyrc2iAh1EAO.standard",
+      "localPath": "./images/step-24.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Step 24",
+      "order": 23,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Clip",
+          "emoji": "🔍",
+          "description": "Click to zoom: clip detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/itHRWeR6eankKSOj.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "clip",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-25.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Disconnect the front sensors",
+      "notes": "Use a spudger or a fingernail to disconnect the front sensor assembly cable connector.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔌",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/it2VTWTEfPGK2M6r.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/it2VTWTEfPGK2M6r.standard",
+      "localPath": "./images/step-25.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Disconnect the front sensors",
+      "order": 24,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Connector",
+          "emoji": "🔍",
+          "description": "Click to zoom: connector detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/QiMD5SCUfKgyYUfF.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "connector",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761497497785-1",
+          "type": "zoom",
+          "title": "🔍 Cable",
+          "emoji": "🔍",
+          "description": "Click to zoom: cable detail",
+          "x": 50,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/it2VTWTEfPGK2M6r.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "cable",
+            "small-part"
+          ]
+        },
+        {
+          "id": "tool-1761497497785-10",
+          "type": "info",
+          "title": "🔧 Spudger",
+          "emoji": "🔧",
+          "description": "Tool needed: Spudger",
+          "x": 165,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "spudger",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-26.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Remove the screen",
+      "notes": "Remove the screen. During reassembly, pause here if you wish to [https://www.ifixit.com/Guide/iPhone+Display+Adhesive+Replacement/93983|replace the waterproof adhesive around the edges of the display|new_window=true].",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/CnowF2Durx3nKOc4.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/CnowF2Durx3nKOc4.standard",
+      "localPath": "./images/step-26.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Remove the screen",
+      "order": 25,
+      "waypoints": []
+    },
+    {
+      "filename": "step-27.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Unfasten the front sensor bracket",
+      "notes": "The remaining steps demonstrate how to transfer the [link|https://guide-images.cdn.ifixit.com/igi/CoLmCJO3b3QFBnDC.full|new_window=true|front sensor assembly] to a new screen. If your replacement screen comes with the assembly pre-installed, skip these steps. Use a Y000 screwdriver to remove the three 1.4 mm-long screws securing the sensor assembly bracket.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/4hNnkPkoFXIpSB2D.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/4hNnkPkoFXIpSB2D.standard",
+      "localPath": "./images/step-27.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Unfasten the front sensor bracket",
+      "order": 26,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Screw",
+          "emoji": "🔍",
+          "description": "Click to zoom: screw detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/4hNnkPkoFXIpSB2D.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "screw",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-28.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Remove the front sensor bracket",
+      "notes": "Use [product|IF145-020|tweezers], or your fingers, to remove the front sensor assembly bracket.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/ZvmZUvfDUG6XAM4M.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/ZvmZUvfDUG6XAM4M.standard",
+      "localPath": "./images/step-28.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Remove the front sensor bracket",
+      "order": 27,
+      "waypoints": [
+        {
+          "id": "tool-1761497497785-9",
+          "type": "info",
+          "title": "🔧 Tweezers",
+          "emoji": "🔧",
+          "description": "Tool needed: Tweezers",
+          "x": 150,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "tweezers",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-29.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Heat the front sensor assembly",
+      "notes": "[https://www.ifixit.com/Guide/iOpener+Heating/25705|Heat an iOpener|new_window=true] and apply it to the top edge of the screen for two minutes. A hair dryer, [link|https://www.ifixit.com/Guide/How+to+Use+a+Heat+Gun+to+Soften+Adhesive/151116|new_window=true|heat gun], or hot plate may also be used, but be careful not to overheat the phone—the display is susceptible to heat damage.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/ySS4NQ3xGGiTZBjD.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/ySS4NQ3xGGiTZBjD.standard",
+      "localPath": "./images/step-29.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Heat the front sensor assembly",
+      "order": 28,
+      "waypoints": [
+        {
+          "id": "tool-1761497497785-1",
+          "type": "info",
+          "title": "🔧 Hair Dryer",
+          "emoji": "🔧",
+          "description": "Tool needed: Hair Dryer",
+          "x": 30,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "hair-dryer",
+            "repair",
+            "equipment"
+          ]
+        },
+        {
+          "id": "tool-1761497497785-2",
+          "type": "info",
+          "title": "🔧 Heat Gun",
+          "emoji": "🔧",
+          "description": "Tool needed: Heat Gun",
+          "x": 45,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "heat-gun",
+            "repair",
+            "equipment"
+          ]
+        },
+        {
+          "id": "tool-1761497497785-4",
+          "type": "info",
+          "title": "🔧 iOpener",
+          "emoji": "🔧",
+          "description": "Tool needed: iOpener",
+          "x": 75,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "iopener",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-30.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Disconnect the ambient light sensor",
+      "notes": "Insert an opening pick between the ambient light sensor and its recess in the screen. Pry up with the pick to separate the ambient light sensor from the screen.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/VHR5o4O6fbIICNvB.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/VHR5o4O6fbIICNvB.standard",
+      "localPath": "./images/step-30.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Disconnect the ambient light sensor",
+      "order": 29,
+      "waypoints": []
+    },
+    {
+      "filename": "step-31.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Disconnect the proximity sensor",
+      "notes": "Insert an opening pick between the proximity sensor and its recess in the screen. Pry up with the pick to separate the proximity sensor from the screen.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/L4y36eZkFKxPc2wE.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/L4y36eZkFKxPc2wE.standard",
+      "localPath": "./images/step-31.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Disconnect the proximity sensor",
+      "order": 30,
+      "waypoints": []
+    },
+    {
+      "filename": "step-32.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Reposition the proximity sensor",
+      "notes": "Use tweezers, or your fingers, to move the proximity sensor cable away from the screen.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/Yg3CaVk2BAWEdZXX.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/Yg3CaVk2BAWEdZXX.standard",
+      "localPath": "./images/step-32.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Reposition the proximity sensor",
+      "order": 31,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Cable",
+          "emoji": "🔍",
+          "description": "Click to zoom: cable detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/ijledSH5FJZq5SZu.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "cable",
+            "small-part"
+          ]
+        },
+        {
+          "id": "tool-1761497497785-9",
+          "type": "info",
+          "title": "🔧 Tweezers",
+          "emoji": "🔧",
+          "description": "Tool needed: Tweezers",
+          "x": 150,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "tweezers",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-33.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Disconnect the microphone",
+      "notes": "Insert an opening pick under the microphone cable, close to the microphone (the metal rectangle). Slide the opening pick around the perimeter of the microphone to separate its adhesive.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/G3ItaPfNuksUrmXt.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/G3ItaPfNuksUrmXt.standard",
+      "localPath": "./images/step-33.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Disconnect the microphone",
+      "order": 32,
+      "waypoints": [
+        {
+          "id": "zoom-1761497497785-0",
+          "type": "zoom",
+          "title": "🔍 Cable",
+          "emoji": "🔍",
+          "description": "Click to zoom: cable detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/lImZAhAdRBBbSgmQ.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "cable",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-34.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Remove the front sensor assembly",
+      "notes": "At this point, the adhesive may have cooled down. If so, apply a heated iOpener to the assembly for one minute before continuing. Insert an opening pick under the left side of the front sensor assembly. Slide the pick under the assembly to separate it from the frame.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/3qEBeOvyPHiKJXi6.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/3qEBeOvyPHiKJXi6.standard",
+      "localPath": "./images/step-34.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Remove the front sensor assembly",
+      "order": 33,
+      "waypoints": [
+        {
+          "id": "tool-1761497497785-4",
+          "type": "info",
+          "title": "🔧 iOpener",
+          "emoji": "🔧",
+          "description": "Tool needed: iOpener",
+          "x": 75,
+          "y": 65,
+          "infoTerms": [
+            "tool",
+            "iopener",
+            "repair",
+            "equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-35.jpg",
+      "location": "iPhone 13",
+      "day": 1,
+      "title": "Step 35",
+      "notes": "Remove the front sensor assembly. When transferring the assembly to a new screen, follow these instructions: Connect the sensors to their slots in the frame to help align the main section of the assembly. Use [link|https://www.ifixit.com/products/tesa-61395-tape|new_window=true|Tesa tape] to re-adhere any sections of the assembly that are no longer sticky.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "📱",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/4sSlc4n44yLqiOqB.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/4sSlc4n44yLqiOqB.standard",
+      "localPath": "./images/step-35.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:51:37.785Z",
+      "caption": "Step 35",
+      "order": 34,
+      "waypoints": []
+    }
+  ],
+  "last_modified": "2025-10-26T16:51:37.784Z"
+}

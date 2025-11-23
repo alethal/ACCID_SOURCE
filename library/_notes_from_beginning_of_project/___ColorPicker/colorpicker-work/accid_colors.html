@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Matomo -->
+    <script>
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function () {
+            var u = "https://tracker.ferociousbutterfly.com/";
+            _paq.push(['setTrackerUrl', u + 'matomo.php']);
+            _paq.push(['setSiteId', '2']);
+            var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+            g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
+        })();
+    </script>
+    <!-- End Matomo Code -->
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to A.C.C.I.D. - Dynamic CSS Variable Palette</title>
+    <!-- 1️⃣ SVG first so modern browsers prefer it -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- 2️⃣ PNG fallback for SVG-incompatible modern browsers -->
+    <link rel="icon" type="image/png" href="favicon.png" sizes="32x32">
+    <!-- 3️⃣ .ico for legacy support (e.g. old Safari, Windows) -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <!-- Announcement System CSS -->
+    <!--link rel="stylesheet" href="style.css"-->
+  <style>
+    :root {
+      --red: rgba(255, 0, 102, 1);
+      --orange: rgba(255, 102, 0, 1);
+      --yellow: rgba(255, 246, 0, 1);
+      --green: rgba(102, 255, 0, 1);
+      --blue: rgba(0, 102, 255, 1);
+      --indigo: rgba(102, 0, 255, 1);
+      --violet: rgba(246, 0, 255, 1);
+    }
+
+    body {
+      font-family: sans-serif;
+      padding: 1rem;
+      background: #111;
+      color: white;
+    }
+#palette {
+display: flex;
+flex-wrap: wrap;
+}
+    .swatch {
+      width: 100px;
+      height: 100px;
+      margin: 5px;
+      display: inline-block;
+      border-radius: 8px;
+      color: white;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 5px;
+    }
+
+    .swatch-label {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dynamic CSS Variable Palette</h1>
+  <div id="palette"></div>
+
+  <label>Tint/Shade %:
+    <input type="range" min="-50" max="50" value="0" id="tintRange" />
+    <span id="tintValue">0%</span>
+  </label>
+
+  <script>
+    const baseColors = {
+      red: "#FF0066",
+      orange: "#FF6600",
+      yellow: "#FFF600",
+      green: "#66FF00",
+      blue: "#0066FF",
+      indigo: "#6600FF",
+      violet: "#F600FF",
+    };
+
+    const palette = document.getElementById("palette");
+    const tintRange = document.getElementById("tintRange");
+    const tintValue = document.getElementById("tintValue");
+
+    function hexToRgb(hex) {
+      const bigint = parseInt(hex.slice(1), 16);
+      return [
+        (bigint >> 16) & 255,
+        (bigint >> 8) & 255,
+        bigint & 255,
+      ];
+    }
+
+    function rgbToRgba(rgb, alpha = 1) {
+      return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
+    }
+
+    function adjustColor(rgb, percent) {
+      return rgb.map(c => {
+        const change = (percent / 100) * 255;
+        return Math.max(0, Math.min(255, Math.round(c + change)));
+      });
+    }
+
+    function renderSwatches(percent = 0) {
+      palette.innerHTML = "";
+      Object.entries(baseColors).forEach(([name, hex]) => {
+        const rgb = hexToRgb(hex);
+        const adjusted = adjustColor(rgb, percent);
+        const rgba = rgbToRgba(adjusted);
+
+        // Update root variable dynamically
+        document.documentElement.style.setProperty(`--${name}`, rgba);
+
+        const swatch = document.createElement("div");
+        swatch.className = "swatch";
+        swatch.style.background = rgba;
+        swatch.innerHTML = `<div class='swatch-label'>--${name}<br>${rgba}</div>`;
+        palette.appendChild(swatch);
+      });
+    }
+
+    tintRange.addEventListener("input", (e) => {
+      const val = parseInt(e.target.value);
+      tintValue.textContent = `${val > 0 ? "+" : ""}${val}%`;
+      renderSwatches(val);
+    });
+
+    // Initial render
+    renderSwatches(0);
+  </script>
+</body>
+</html>

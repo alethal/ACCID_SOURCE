@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1001" style="width: 100%; height: 100%;">
+  <path d="M1154.9 530.4l-0.6 0.1 0-0.3-2-6.1-0.01-0.06-0.09-1.04-1.4-2.9 3.5 0.5 1.7-3.7 3.1 0.4 0.3 2.5 1.2 1.5 0 2.1-1.4 1.3-2.3 3.4-2 2.3z"
+        fill="rgba(100, 150, 255, 0.3)"
+        stroke="rgba(255, 255, 255, 0.8)"
+        stroke-width="2"
+        style="filter: drop-shadow(0 0 10px rgba(100, 150, 255, 0.4));" />
+</svg>

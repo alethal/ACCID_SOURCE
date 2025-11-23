@@ -1,0 +1,272 @@
+                                                                          <!-- ACCID Project Manager Component with Colorization -->
+<style>
+/* Import ACCID color palette */
+
+/* ACCID Project Manager Styles */
+.accid-project-manager {
+  background: linear-gradient(135deg, var(--c1-a08) 0%, var(--c5-a08) 100%);
+  padding: 25px; border-radius: 12px; margin: 20px 0; border: 2px solid var(--c5-50);
+  box-shadow: 0 8px 32px var(--c5-a20); backdrop-filter: blur(10px); position: relative;
+}
+
+.accid-project-manager::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5), var(--c6));
+  border-radius: 12px 12px 0 0;
+}
+
+.project-manager-title {
+  color: var(--c5); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.project-manager-title::before { content: '📁'; font-size: 1.2em; }
+
+/* Current Project Indicator */
+.current-project-display {
+  background: linear-gradient(135deg, var(--c3-a12), var(--c4-a08));
+  border: 2px solid var(--c3-50); border-radius: 10px; padding: 16px 20px;
+  margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;
+  box-shadow: 0 4px 16px var(--c3-a20); gap: 20px;
+}
+
+.current-project-label {
+  font-size: 14px; font-weight: 600; color: var(--c3); text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.current-project-name {
+  font-size: 18px; font-weight: bold; color: var(--neutral-800);
+  display: flex; align-items: center; gap: 8px; flex: 1;
+}
+
+.current-project-actions {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+
+.no-current-project {
+  background: linear-gradient(135deg, var(--neutral-100), var(--neutral-50));
+  border: 2px dashed var(--neutral-300); border-radius: 10px; padding: 16px 20px;
+  margin-bottom: 20px; text-align: center; color: var(--neutral-600);
+}
+
+.no-current-label {
+  font-weight: 600; font-size: 16px; margin-bottom: 4px;
+}
+
+.no-current-message {
+  font-size: 14px; opacity: 0.8;
+}
+
+/* Project Selector */
+.project-selector {
+  display: flex; gap: 12px; align-items: center; margin-bottom: 20px; flex-wrap: wrap;
+}
+
+.project-dropdown {
+  flex: 1; min-width: 280px; padding: 14px 16px; border: 2px solid var(--c5-50);
+  border-radius: 8px; font-size: 16px; background: var(--neutral-0);
+  box-shadow: 0 4px 12px var(--c5-a12); transition: all 0.3s ease;
+}
+
+.project-dropdown:focus {
+  outline: none; border-color: var(--c5); box-shadow: 0 0 0 4px var(--c5-a20);
+  transform: translateY(-1px);
+}
+
+/* Button Styles */
+.accid-project-manager .btn {
+  padding: 12px 18px; border: none; border-radius: 8px; cursor: pointer;
+  font-weight: 600; font-size: 14px; transition: all 0.3s ease; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px; position: relative; overflow: hidden;
+}
+
+.accid-project-manager .btn::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.accid-project-manager .btn:hover::before { left: 100%; }
+.accid-project-manager .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+.btn-refresh { background: linear-gradient(135deg, var(--c6), var(--c6-75)); color: var(--on-c6); }
+.btn-show { background: linear-gradient(135deg, var(--c2), var(--c2-75)); color: var(--on-c2); }
+.btn-new { background: linear-gradient(135deg, var(--c3), var(--c3-75)); color: var(--on-c3); }
+
+/* Action Buttons */
+.actions {
+  display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap;
+}
+
+.actions .btn { flex: 1; min-width: 120px; justify-content: center; }
+
+.btn-primary { background: linear-gradient(135deg, var(--c5), var(--c5-75)); color: var(--on-c5); }
+.btn-warning { background: linear-gradient(135deg, var(--warning), #ffcc33); color: var(--on-warning); }
+.btn-danger { background: linear-gradient(135deg, var(--danger), #ff6b70); color: var(--on-danger); }
+.btn-success { background: linear-gradient(135deg, var(--success), var(--c4)); color: var(--on-success); }
+
+/* Small Button Variants */
+.btn-small { padding: 8px 12px; font-size: 12px; border-radius: 6px; min-width: auto; }
+.btn-switch { background: linear-gradient(135deg, var(--c5), var(--c5-75)); color: var(--on-c5); }
+.btn-export { background: linear-gradient(135deg, var(--c2), var(--c2-75)); color: var(--on-c2); }
+.btn-build { background: linear-gradient(135deg, var(--c3), var(--c3-75)); color: var(--on-c3); }
+.btn-remove { background: linear-gradient(135deg, var(--danger), #ff6b70); color: var(--on-danger); }
+.btn-preview { background: linear-gradient(135deg, var(--c4), var(--c4-75)); color: var(--on-c4); }
+
+/* Accordion */
+.project-accordion {
+  background: var(--neutral-0); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 4px 20px var(--c1-a12); border: 1px solid var(--c1-50);
+}
+
+.accordion-header {
+  background: linear-gradient(135deg, var(--c1-a08), var(--c5-a08)); padding: 16px 20px;
+  cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--neutral-200); transition: all 0.3s ease;
+  color: var(--neutral-800); font-weight: 600;
+}
+
+.accordion-header:hover { background: linear-gradient(135deg, var(--c1-a12), var(--c5-a12)); }
+.accordion-header.expanded { background: linear-gradient(135deg, var(--c1-a20), var(--c5-a20)); color: var(--c5); }
+
+.accordion-content { 
+  height: 0; 
+  max-height: 0;
+  overflow: hidden; 
+  transition: height 0.4s ease-in-out, max-height 0.4s ease-in-out;
+}
+.accordion-content.expanded { 
+  /* Height and max-height set dynamically by JavaScript */
+}
+
+.accordion-icon { transition: transform 0.3s ease; font-size: 18px; color: var(--c5); }
+.accordion-icon.expanded { transform: rotate(180deg); }
+
+/* Project Items */
+.project-item {
+  background: linear-gradient(135deg, var(--neutral-50), var(--neutral-0));
+  margin: 16px 20px; padding: 16px 20px; border-radius: 10px; border-left: 4px solid var(--neutral-300);
+  transition: all 0.3s ease; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;
+}
+
+.project-item:hover {
+  background: linear-gradient(135deg, var(--c5-a08), var(--neutral-0));
+  transform: translateX(4px); box-shadow: 0 4px 16px var(--c5-a12);
+}
+
+.project-item.current {
+  background: linear-gradient(135deg, var(--c3-a20), var(--c4-a12)); border-left: 4px solid var(--c3);
+  box-shadow: 0 4px 20px var(--c3-a20);
+}
+
+.project-item.current:hover {
+  background: linear-gradient(135deg, var(--c3-a20), var(--c4-a20)); transform: translateX(2px);
+}
+
+.project-header { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+
+.project-name {
+  font-weight: bold; font-size: 1.1em; color: var(--neutral-800);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.project-name.current { color: var(--c3); }
+
+.project-meta {
+  display: flex; gap: 16px; font-size: 12px; color: var(--neutral-600); flex-wrap: wrap;
+}
+
+.project-meta > div {
+  background: var(--neutral-100); padding: 4px 8px; border-radius: 12px;
+  display: flex; align-items: center; gap: 4px;
+}
+
+.project-actions { display: flex; gap: 8px; flex-direction: column; min-width: 180px; }
+
+/* Status Display */
+.status-display {
+  margin-top: 16px; padding: 12px 16px; border-radius: 8px; font-weight: 600;
+  border-left: 4px solid; background: var(--neutral-50);
+}
+
+.status-success { border-color: var(--success); background: linear-gradient(135deg, rgba(24, 169, 87, 0.1), rgba(0, 255, 102, 0.05)); color: var(--success); }
+.status-error { border-color: var(--danger); background: linear-gradient(135deg, rgba(229, 72, 77, 0.1), rgba(255, 0, 102, 0.05)); color: var(--danger); }
+.status-info { border-color: var(--info); background: linear-gradient(135deg, rgba(47, 126, 234, 0.1), rgba(0, 102, 255, 0.05)); color: var(--info); }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .project-selector { flex-direction: column; align-items: stretch; }
+  .project-dropdown { min-width: auto; }
+  .project-item { flex-direction: column; gap: 12px; }
+  .project-actions { flex-direction: row; width: 100%; min-width: auto; }
+  .btn-small { flex: 1; }
+  .actions { justify-content: center; }
+  .actions .btn { min-width: 100px; font-size: 12px; padding: 10px 12px; }
+  .current-project-display { flex-direction: column; gap: 12px; text-align: center; }
+  .current-project-actions { justify-content: center; }
+}
+
+/* Animation for smooth transitions */
+@keyframes projectSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.project-item { animation: projectSlideIn 0.3s ease-out; }
+</style>
+
+<!-- PROJECT MANAGER COMPONENT HTML -->
+<div id="accid-project-manager-console" class="accid-project-manager">
+  <h3 class="project-manager-title">Project Manager</h3>
+  
+  <!-- Current Project Indicator -->
+  <div id="currentProjectIndicator" style="display: none;">
+    <!-- Current project info populated by JavaScript -->
+  </div>
+  
+  <!-- Project Selector -->
+  <div class="project-selector">
+    <select id="projectDropdown" class="project-dropdown" onchange="handleProjectChange()">
+      <option value="">-- Select Project to Switch To --</option>
+    </select>
+    
+    <button type="button" class="btn btn-refresh" onclick="refreshProjects()">
+      🔄 Refresh
+    </button>
+    <button type="button" class="btn btn-show" onclick="toggleProjectList()">
+      📊 Show All
+    </button>
+  </div>
+<div class="subh3 smlspace">Individual Project Controls</div>
+  <!-- Action Buttons -->
+  <div class="actions">
+    <!--a href="/" class="btn btn-primary">➕ Create New Project</a-->
+    <button onclick="switchToSection && switchToSection('export')" class="btn btn-warning">📦 Export</button>
+    <button onclick="switchToSection && switchToSection('switch')" class="btn btn-primary">🔄 Switch</button>
+    <button onclick="switchToSection && switchToSection('remove')" class="btn btn-danger">🗑️ Remove</button>
+    <button onclick="switchToSection && switchToSection('deploy')" class="btn btn-success">🏗️ Build & Preview</button>
+      <a href="/time-machine" class="btn btn-primary">⏰ Time Machine</a>
+      <!--<a href="/validation" class="btn btn-warning">🔍 System Validation</a>
+    <a href="/static/colorpicker.html" target="_blank" class="btn btn-primary">🎨 Theme</a>-->
+  </div>
+
+  <!-- Collapsible Project List -->
+  <div class="project-accordion">
+    <div class="accordion-header" onclick="toggleProjectList()">
+      <div id="accordionTitle" style="font-weight: bold;">📂 All Projects (0)</div>
+      <div id="accordionIcon" class="accordion-icon">▼</div>
+    </div>
+    <div id="accordionContent" class="accordion-content">
+      <div id="projectListContent">
+        <!-- Projects populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Display -->
+  <div id="projectStatus" class="status-display" style="display: none;"></div>
+</div>
+
+<!-- Include the JavaScript -->
+<script src="/static/components/project-manager.js"></script>

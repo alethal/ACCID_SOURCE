@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCID Radio Control - Project Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .page-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page-header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header h1 {
+            color: #495057;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .page-header p {
+            color: #6c757d;
+            font-size: 1.2em;
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .component-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .component-header {
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .component-header h2 {
+            color: #495057;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .component-header p {
+            color: #6c757d;
+            margin-top: 8px;
+        }
+
+        .radio-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            z-index: 1000;
+            min-width: 250px;
+        }
+
+        .radio-status h4 {
+            margin-bottom: 10px;
+            color: #00ff41;
+        }
+
+        .radio-connections {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .connection-item {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .connection-status {
+            color: #28a745;
+        }
+
+        .connection-status.loading {
+            color: #ffc107;
+        }
+
+        .connection-status.error {
+            color: #dc3545;
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                padding: 10px;
+            }
+
+            .radio-status {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Component spacing */
+        .component-section:not(:last-child) {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>📻 ACCID Radio Control Center</h1>
+            <p>Manage your projects through the Magic Radio system</p>
+        </div>
+
+        <!-- Radio Status Monitor -->
+        <div class="radio-status" id="radio-status">
+            <h4>📻 Radio Status</h4>
+            <div class="radio-connections" id="radio-connections">
+                <div class="connection-item">
+                    <span>Magic Radio:</span>
+                    <span class="connection-status loading" id="radio-status-magic">Connecting...</span>
+                </div>
+                <div class="connection-item">
+                    <span>Path Station:</span>
+                    <span class="connection-status loading" id="radio-status-paths">Connecting...</span>
+                </div>
+                <div class="connection-item">
+                    <span>Active Stations:</span>
+                    <span id="active-stations-count">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="components-grid">
+            <!-- Navigation Component -->
+            <div class="component-section">
+                <div class="component-header">
+                    <h2>🧭 Navigation Component</h2>
+                    <p>Auto-updating navigation that syncs with Magic Radio</p>
+                </div>
+
+                <!-- INCLUDE NAVIGATION -->
+                <div class="topnav">
+                    <div class="nav-project-title">
+                        <span id="nav-project-name">Loading...</span>:
+                    </div>
+
+                    <div class="accid-project-elements">
+                        <a href="/config.html" class="accid-project">CONFIGURATION</a>
+                        <a href="/switcher.html" class="accid-project">SWITCHER</a>
+                        <a href="/radio-control.html" class="accid-project active">RADIO CONTROL</a>
+                        <a href="#" id="live-project-link" class="accid-project">🌐 View Live</a>
+                    </div>
+
+                    <div class="accid-nav-elements">
+                        <a href="/about" class="accid-nav">ABOUT A.C.C.I.D.</a>
+                        <a href="/more-accid" class="accid-nav">Next Steps</a>
+                    </div>
+                </div>
+
+                <!-- Navigation styles -->
+                <style>
+                .topnav {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    padding: 12px 20px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                    border-radius: 10px;
+                    margin-bottom: 20px;
+                }
+
+                .nav-project-title {
+                    font-size: 1.3em;
+                    font-weight: bold;
+                    color: #fff;
+                    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+                    min-width: 200px;
+                }
+
+                .accid-project-elements {
+                    display: flex;
+                    gap: 15px;
+                    flex-grow: 1;
+                    justify-content: center;
+                }
+
+                .accid-nav-elements {
+                    display: flex;
+                    gap: 15px;
+                }
+
+                .accid-project,
+                .accid-nav {
+                    color: white;
+                    text-decoration: none;
+                    padding: 8px 15px;
+                    border-radius: 20px;
+                    font-weight: 500;
+                    transition: all 0.3s ease;
+                    white-space: nowrap;
+                    font-size: 0.9em;
+                }
+
+                .accid-project {
+                    background: rgba(255, 255, 255, 0.1);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                }
+
+                .accid-project:hover,
+                .accid-project.active {
+                    background: rgba(255, 255, 255, 0.2);
+                    transform: translateY(-1px);
+                    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+                }
+
+                .accid-nav {
+                    background: rgba(0, 0, 0, 0.1);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                }
+
+                .accid-nav:hover {
+                    background: rgba(255, 255, 255, 0.1);
+                    transform: translateY(-1px);
+                }
+                </style>
+            </div>
+
+            <!-- Magic Radio Control Panel -->
+            <div class="component-section">
+                <div class="component-header">
+                    <h2>📻 Magic Radio Control Panel</h2>
+                    <p>Turn radio stations on/off and see live data</p>
+                </div>
+
+                <!-- Radio Control Panel Content Here -->
+                <div id="radio-control-content">
+                    <!-- This will be populated by the Magic Radio component -->
+                    <div class="loading-radio">
+                        <p>🔄 Initializing Magic Radio Control Panel...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Path Station Control -->
+            <div class="component-section">
+                <div class="component-header">
+                    <h2>🗺️ Path Station Control</h2>
+                    <p>Calculate and manage all project paths</p>
+                </div>
+
+                <!-- Path Station Content Here -->
+                <div id="path-station-content">
+                    <div class="loading-paths">
+                        <p>🔄 Initializing Path Station...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Switcher -->
+            <div class="component-section">
+                <div class="component-header">
+                    <h2>🎯 Project Switcher</h2>
+                    <p>Switch between projects using Magic Radio data</p>
+                </div>
+
+                <!-- Project Switcher Content Here -->
+                <div id="switcher-content">
+                    <div class="loading-switcher">
+                        <p>🔄 Initializing Project Switcher...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Component Communication Test -->
+            <div class="component-section">
+                <div class="component-header">
+                    <h2>💕 Component Love Test</h2>
+                    <p>Test how components communicate via Magic Radio</p>
+                </div>
+
+                <div class="love-test-section">
+                    <h4>🧪 Communication Tests:</h4>
+
+                    <div class="test-buttons">
+                        <button onclick="loveTest.testRadioConnection()">📻 Test Radio Connection</button>
+                        <button onclick="loveTest.testPathCalculation()">🗺️ Test Path Calculation</button>
+                        <button onclick="loveTest.testComponentSync()">🔄 Test Component Sync</button>
+                        <button onclick="loveTest.testProjectSwitch()">🎯 Test Project Switch</button>
+                    </div>
+
+                    <div id="love-test-results" class="test-results">
+                        <h5>❤️ Test Results:</h5>
+                        <div id="test-output">No tests run yet. Click a button above!</div>
+                    </div>
+                </div>
+
+                <style>
+                .love-test-section {
+                    background: #fff3cd;
+                    padding: 20px;
+                    border-radius: 8px;
+                    border: 1px solid #ffeaa7;
+                }
+
+                .test-buttons {
+                    display: flex;
+                    gap: 10px;
+                    margin-bottom: 20px;
+                    flex-wrap: wrap;
+                }
+
+                .test-buttons button {
+                    background: #28a745;
+                    color: white;
+                    border: none;
+                    padding: 10px 15px;
+                    border-radius: 5px;
+                    cursor: pointer;
+                    font-weight: bold;
+                }
+
+                .test-buttons button:hover {
+                    background: #218838;
+                }
+
+                .test-results {
+                    background: white;
+                    padding: 15px;
+                    border-radius: 5px;
+                    border: 1px solid #dee2e6;
+                }
+
+                #test-output {
+                    font-family: 'Courier New', monospace;
+                    font-size: 0.9em;
+                    white-space: pre-wrap;
+                    max-height: 200px;
+                    overflow-y: auto;
+                    background: #f8f9fa;
+                    padding: 10px;
+                    border-radius: 3px;
+                    margin-top: 10px;
+                }
+                </style>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================================
+    MAGIC RADIO SYSTEM - Load all the radio components
+    ============================================================================ -->
+
+    <script>
+    // ====================================================================
+    // MINIMAL MAGIC RADIO FOR TESTING (simplified version)
+    // ====================================================================
+
+    class TestMagicRadio {
+        constructor() {
+            this.stations = new Map();
+            this.data = new Map();
+            this.listeners = new Map();
+
+            this.setupTestStations();
+            console.log('📻 Test Magic Radio initialized');
+        }
+
+        setupTestStations() {
+            // Mock data for testing
+            this.stations.set('blotter', {
+                endpoint: '/mock/blotter.json',
+                data: {
+                    PROJECT_NAME: 'test-project',
+                    PROJECT_TYPE: 'react',
+                    TRIP_NAME: 'work',
+                    DASHBOARD_PORT: '8000'
+                }
+            });
+
+            this.stations.set('projects', {
+                endpoint: '/mock/projects.json',
+                data: {
+                    projects: [
+                        { name: 'test-project', type: 'react', trip: 'work' },
+                        { name: 'game-prototype', type: 'html', trip: 'play' }
+                    ]
+                }
+            });
+        }
+
+        async HITME(stationName) {
+            const station = this.stations.get(stationName);
+            if (station) {
+                console.log(`📻 HITME('${stationName}') - returning mock data`);
+                return station.data;
+            }
+            throw new Error(`Station ${stationName} not found`);
+        }
+
+        LETSRIDE(eventType, data) {
+            console.log(`📻 LETSRIDE('${eventType}')`, data);
+
+            // Trigger custom event
+            document.dispatchEvent(new CustomEvent(`accid:${eventType}`, {
+                detail: data
+            }));
+        }
+
+        TUNE_IN(stationName, callback) {
+            console.log(`📻 TUNE_IN('${stationName}')`);
+
+            // Store listener
+            if (!this.listeners.has(stationName)) {
+                this.listeners.set(stationName, []);
+            }
+            this.listeners.get(stationName).push(callback);
+
+            // Call immediately with mock data
+            const station = this.stations.get(stationName);
+            if (station) {
+                setTimeout(() => callback(station.data), 100);
+            }
+
+            // Return tune-out function
+            return () => {
+                console.log(`📻 TUNE_OUT from '${stationName}'`);
+            };
+        }
+    }
+
+    // ====================================================================
+    // TEST PATH STATION
+    // ====================================================================
+
+    class TestPathStation {
+        calculateAllPaths(tripName, projectName) {
+            console.log(`🗺️ Calculating paths for: ${tripName}/${projectName}`);
+
+            const basePath = '/mock/accid/';
+
+            return {
+                TRIP_NAME: tripName,
+                PROJECT_NAME: projectName,
+                TRIP_DIR: `${tripName}_trip`,
+                PROJECT_PATH: `${basePath}${tripName}_trip/${projectName}/`,
+                PROJECT_LOCAL_PATH: `${tripName}_trip/${projectName}/`,
+                PROJECT_WEB_PATH: `/${tripName}_trip/${projectName}/`,
+                SUGARCUBE_PATH: `${basePath}${tripName}_trip/${projectName}/sugarcube/`,
+                ADMIN_URL: `/${tripName}_trip/${projectName}/accid/`,
+                DEV_GITLAB_NAME: projectName
+            };
+        }
+    }
+
+    // ====================================================================
+    // COMPONENT COMMUNICATION TEST
+    // ====================================================================
+
+    class ComponentLoveTest {
+        constructor() {
+            this.testResults = [];
+        }
+
+        log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            this.testResults.push(`[${timestamp}] ${message}`);
+            document.getElementById('test-output').textContent = this.testResults.join('\n');
+        }
+
+        async testRadioConnection() {
+            this.log('🧪 Testing Radio Connection...');
+
+            try {
+                if (window.MagicRadio) {
+                    const data = await window.MagicRadio.HITME('blotter');
+                    this.log('✅ Radio connection successful!');
+                    this.log(`📋 Got data: ${JSON.stringify(data, null, 2)}`);
+                } else {
+                    this.log('❌ Magic Radio not found');
+                }
+            } catch (error) {
+                this.log(`❌ Radio connection failed: ${error.message}`);
+            }
+        }
+
+        testPathCalculation() {
+            this.log('🧪 Testing Path Calculation...');
+
+            try {
+                if (window.CALCULATE_PATHS) {
+                    const paths = window.CALCULATE_PATHS('work', 'test-project');
+                    this.log('✅ Path calculation successful!');
+                    this.log(`🗺️ Sample paths:`);
+                    this.log(`   PROJECT_PATH: ${paths.PROJECT_PATH}`);
+                    this.log(`   ADMIN_URL: ${paths.ADMIN_URL}`);
+                } else {
+                    this.log('❌ Path calculation not available');
+                }
+            } catch (error) {
+                this.log(`❌ Path calculation failed: ${error.message}`);
+            }
+        }
+
+        testComponentSync() {
+            this.log('🧪 Testing Component Synchronization...');
+
+            // Test if navigation updates when radio data changes
+            const testData = {
+                PROJECT_NAME: 'sync-test-project',
+                PROJECT_TYPE: 'react'
+            };
+
+            if (window.MagicRadio) {
+                window.MagicRadio.LETSRIDE('project-updated', testData);
+                this.log('✅ Sent project update event');
+                this.log('💕 Check if navigation updated above!');
+            } else {
+                this.log('❌ Cannot test sync - Radio not available');
+            }
+        }
+
+        testProjectSwitch() {
+            this.log('🧪 Testing Project Switch Communication...');
+
+            const switchData = {
+                trip: 'play',
+                project: 'game-prototype'
+            };
+
+            if (window.MagicRadio) {
+                window.MagicRadio.LETSRIDE('project-switched', switchData);
+                this.log('✅ Sent project switch event');
+                this.log('🎯 All components should update!');
+
+                // Test path recalculation
+                if (window.CALCULATE_PATHS) {
+                    const newPaths = window.CALCULATE_PATHS('play', 'game-prototype');
+                    this.log(`🗺️ New paths calculated for: ${switchData.trip}/${switchData.project}`);
+                }
+            } else {
+                this.log('❌ Cannot test switch - Radio not available');
+            }
+        }
+    }
+
+    // ====================================================================
+    // INITIALIZE EVERYTHING
+    // ====================================================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🚀 Radio Control Page loading...');
+
+        // Initialize test systems
+        window.MagicRadio = new TestMagicRadio();
+        window.PathStation = new TestPathStation();
+        window.loveTest = new ComponentLoveTest();
+
+        // Make global functions available
+        window.HITME = (station) => window.MagicRadio.HITME(station);
+        window.LETSRIDE = (event, data) => window.MagicRadio.LETSRIDE(event, data);
+        window.TUNE_IN = (station, callback) => window.MagicRadio.TUNE_IN(station, callback);
+        window.CALCULATE_PATHS = (trip, project) => window.PathStation.calculateAllPaths(trip, project);
+
+        // Update radio status
+        document.getElementById('radio-status-magic').textContent = '✅ Online';
+        document.getElementById('radio-status-magic').className = 'connection-status';
+
+        document.getElementById('radio-status-paths').textContent = '✅ Online';
+        document.getElementById('radio-status-paths').className = 'connection-status';
+
+        document.getElementById('active-stations-count').textContent = '2';
+
+        // Test navigation updates
+        setTimeout(() => {
+            // Simulate radio data coming in
+            document.dispatchEvent(new CustomEvent('radio-variable-updated', {
+                detail: { name: 'PROJECT_NAME', value: 'radio-test-project' }
+            }));
+        }, 1000);
+
+        console.log('✅ Radio Control Page ready!');
+
+        loveTest.log('💕 Component Love Test initialized');
+        loveTest.log('🎯 Ready to test component communication!');
+    });
+
+    // ====================================================================
+    // NAVIGATION COMPONENT INTEGRATION
+    // ====================================================================
+
+    // Listen for radio updates to update navigation
+    document.addEventListener('radio-variable-updated', function(event) {
+        const { name, value } = event.detail;
+
+        if (name === 'PROJECT_NAME') {
+            const navElement = document.getElementById('nav-project-name');
+            if (navElement) {
+                navElement.textContent = value;
+                console.log(`🧭 Navigation updated: ${value}`);
+            }
+        }
+    });
+
+    // Handle live project link
+    document.addEventListener('DOMContentLoaded', function() {
+        const liveLink = document.getElementById('live-project-link');
+        if (liveLink) {
+            liveLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('🌐 Would open live project at: http://localhost:8000/');
+            });
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "DEV_PROJECT": "test-new-system1",
+  "PROJECT_TYPE": "standard",
+  "PROJECT_NOTES": "desciblje",
+  "GITLAB_USER": "spiffy",
+  "GITLAB_GROUP": "spiffy_set",
+  "STAGING_PROJECT": "test-new-system-stg",
+  "STAGING_URL": "https://flap.shawns-machine.com",
+  "PROD_PROJECT": "test-new-system-prod",
+  "PROD_URL": "https://flap-flap.ferociousbutterfly.com",
+  "LHRUN_CUSTOM_DOMAIN": "shawneee-mini.com",
+  "LHRUN_SUB_DOMAIN": "test-new-system1",
+  "NODE_VERSION": "18",
+  "PACKAGE_MANAGER": "npm",
+  "OFFSITE_BACKUP_URL": "",
+  "TESTCUSOMERFIELD": "lalalal",
+  "CUSTOM_FIELD_2": "",
+  "LAST_UPDATE_DATE": "2025-07-28T10:59:04.909Z"
+}

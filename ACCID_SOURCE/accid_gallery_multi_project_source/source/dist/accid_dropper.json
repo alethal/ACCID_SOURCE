@@ -1,0 +1,99 @@
+{
+  "project_name": "gallery12",
+  "project_type": "gallery",
+  "accid_version": "2.0",
+  "created_at": "",
+  "last_modified": "",
+  "node_version": "20",
+  "package_manager": "npm",
+  "flashback": {
+    "enabled": true,
+    "interval": 1000,
+    "visualFeedback": true,
+    "showStatus": true,
+    "debug": false
+  },
+  "modules": {
+    "testModule": true,
+    "helloWorld": true
+  },
+  "admin_modules": {
+    "accid-health": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "ACCID System Health",
+      "description": "Complete validation dashboard for ACCID system status"
+    },
+    "accid-health-helper": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "ACCID Self-Service Helper",
+      "description": "Fix common problems yourself with guided diagnostics"
+    },
+    "accid-next-steps": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "ACCID Next Steps",
+      "description": "Guided next steps for your project"
+    },
+    "attachment-module": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "Attachment Module",
+      "description": "Manage project attachments and files"
+    },
+    "dropbox-connector": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "Dropbox Connector",
+      "description": "Import photos and files from Dropbox into your project"
+    },
+    "drunk-compass": {
+      "enabled": true,
+      "version": "1.0.0",
+      "name": "Drunk Compass",
+      "description": "Personal navigator with orbiting project links"
+    },
+    "export-dialog": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "Export Dialog",
+      "description": "Export your project as standalone site"
+    },
+    "folder-size": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "Folder Size Analyzer",
+      "description": "Track project storage usage and identify large folders"
+    },
+    "hello-world": {
+      "enabled": true,
+      "version": "1.0.0",
+      "name": "Hello World Admin",
+      "description": "Basic test module for admin panels"
+    },
+    "module-manager": {
+      "enabled": true,
+      "version": "1.0.0",
+      "name": "Module Manager",
+      "description": "Add and remove site modules"
+    },
+    "seo-analyzer": {
+      "enabled": false,
+      "version": "1.0.0",
+      "name": "SEO Analyzer",
+      "description": "Edit page meta tags, social media tags, and responsive breakpoints"
+    }
+  },
+  "compass": {
+    "enabled": true
+  },
+  "user": {
+    "state": "guest"
+  },
+  "gallery_config": {
+    "auto_save": true,
+    "live_preview": true,
+    "photo_editing": true
+  }
+}

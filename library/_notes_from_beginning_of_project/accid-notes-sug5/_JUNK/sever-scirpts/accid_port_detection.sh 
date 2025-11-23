@@ -1,0 +1,222 @@
+#!/bin/bash
+# ============================================================================
+# SIMPLIFIED ACCID PORT DETECTION
+# Finds ONE available port for the dashboard - maximum stability!
+# ============================================================================
+
+# Dashboard port preferences (preferred → fallbacks)
+DASHBOARD_PORTS=(8000 8010 8020 8030 8040 8050 8060 8070)
+
+# Color codes
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+# ============================================================================
+# PORT DETECTION FUNCTIONS
+# ============================================================================
+
+is_port_available() {
+    local port=$1
+    if command -v lsof >/dev/null 2>&1; then
+        # Use lsof if available (macOS/Linux)
+        ! lsof -Pi :$port -sTCP:LISTEN -t >/dev/null 2>&1
+    elif command -v netstat >/dev/null 2>&1; then
+        # Use netstat as fallback
+        ! netstat -ln 2>/dev/null | grep -q ":$port "
+    else
+        # Last resort: try to bind to port
+        if command -v python3 >/dev/null 2>&1; then
+            python3 -c "
+import socket
+try:
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.bind(('localhost', $port))
+    s.close()
+    exit(0)
+except:
+    exit(1)
+" 2>/dev/null
+        else
+            # If nothing works, assume available
+            true
+        fi
+    fi
+}
+
+find_dashboard_port() {
+    echo -e "${BLUE}🔍 Finding available port for ACCID Dashboard...${NC}"
+
+    for port in "${DASHBOARD_PORTS[@]}"; do
+        if is_port_available $port; then
+            echo -e "${GREEN}✅ Dashboard: Port ${port} available${NC}"
+            echo $port
+            return 0
+        else
+            echo -e "${YELLOW}⚠️  Dashboard: Port ${port} in use${NC}"
+        fi
+    done
+
+    # If all preferred ports are taken, find a random one
+    echo -e "${RED}❌ All preferred dashboard ports busy!${NC}"
+    echo -e "${YELLOW}🎲 Finding random available port...${NC}"
+
+    # Try random ports in safe range (8100-8199)
+    for ((port=8100; port<=8199; port++)); do
+        if is_port_available $port; then
+            echo -e "${GREEN}✅ Dashboard: Using random port ${port}${NC}"
+            echo $port
+            return 0
+        fi
+    done
+
+    # Last resort - use a high port
+    local random_port=$((9000 + RANDOM % 1000))
+    echo -e "${YELLOW}⚠️  Dashboard: Using high port ${random_port} (last resort)${NC}"
+    echo $random_port
+}
+
+# ============================================================================
+# MAIN PORT DETECTION
+# ============================================================================
+
+detect_dashboard_port() {
+    echo ""
+    echo -e "${BLUE}🚀 ACCID Simple Port Detection${NC}"
+    echo "========================================"
+
+    # Detect dashboard port
+    export ACCID_DASHBOARD_PORT=$(find_dashboard_port)
+
+    echo ""
+    echo -e "${GREEN}🎯 Port Detection Complete!${NC}"
+    echo "========================================"
+    echo -e "${BLUE}📊 ACCID Dashboard:${NC}    http://localhost:${ACCID_DASHBOARD_PORT}/"
+    echo -e "${BLUE}⚛️  React Dev (User):${NC}    http://localhost:5173/ (default Vite)"
+    echo -e "${BLUE}🎬 Demo:${NC}               http://localhost:${ACCID_DASHBOARD_PORT}/demo/"
+    echo ""
+
+    # Save port to a simple file
+    cat > "$ACCID_DIR/dashboard/private/accid_ports.env" << EOF
+# ACCID Port Configuration - Simplified
+# Generated: $(date)
+ACCID_DASHBOARD_PORT=${ACCID_DASHBOARD_PORT}
+EOF
+
+    echo -e "${GREEN}💾 Port configuration saved to: dashboard/private/accid_ports.env${NC}"
+
+    # Show what's currently using ports (informational)
+    show_port_landscape
+}
+
+# ============================================================================
+# PORT LANDSCAPE (Informational)
+# ============================================================================
+
+show_port_landscape() {
+    echo ""
+    echo -e "${BLUE}🔍 Development Port Landscape${NC}"
+    echo "========================================"
+
+    # Check common development ports
+    local common_checks=(
+        "3000:React/Next default"
+        "3001:React alternative"
+        "4173:Vite preview"
+        "5173:Vite dev"
+        "5000:Flask default"
+        "8000:Django/Python"
+        "8080:Common dev server"
+    )
+
+    local busy_ports=()
+
+    for check in "${common_checks[@]}"; do
+        local port=${check%%:*}
+        local name=${check##*:}
+
+        if ! is_port_available $port; then
+            busy_ports+=("${port} (${name})")
+        fi
+    done
+
+    if [ ${#busy_ports[@]} -eq 0 ]; then
+        echo -e "${GREEN}✅ No common development ports are busy${NC}"
+    else
+        echo -e "${YELLOW}📊 Busy development ports:${NC}"
+        for busy in "${busy_ports[@]}"; do
+            echo -e "${YELLOW}   • Port ${busy}${NC}"
+        done
+    fi
+
+    echo -e "${BLUE}💡 ACCID dashboard on port ${ACCID_DASHBOARD_PORT} avoids all conflicts${NC}"
+}
+
+# ============================================================================
+# UTILITY FUNCTIONS
+# ============================================================================
+
+show_dashboard_status() {
+    if [ -f "$ACCID_DIR/dashboard/private/accid_ports.env" ]; then
+        source "$ACCID_DIR/dashboard/private/accid_ports.env"
+
+        echo ""
+        echo -e "${BLUE}📊 ACCID Dashboard Status${NC}"
+        echo "========================================"
+        echo -e "${BLUE}Port:${NC} ${ACCID_DASHBOARD_PORT}"
+        echo -e "${BLUE}URL:${NC}  http://localhost:${ACCID_DASHBOARD_PORT}/"
+
+        if is_port_available $ACCID_DASHBOARD_PORT; then
+            echo -e "${BLUE}Status:${NC} ${GREEN}Available${NC}"
+        else
+            echo -e "${BLUE}Status:${NC} ${YELLOW}In Use${NC} (probably running)"
+        fi
+    else
+        echo -e "${YELLOW}⚠️  No dashboard port configuration found${NC}"
+        echo -e "${BLUE}💡 Run: source accid_port_detection.sh${NC}"
+    fi
+}
+
+load_dashboard_port() {
+    if [ -f "$ACCID_DIR/dashboard/private/accid_ports.env" ]; then
+        source "$ACCID_DIR/dashboard/private/accid_ports.env"
+        echo -e "${GREEN}✅ Loaded dashboard port: ${ACCID_DASHBOARD_PORT}${NC}"
+    else
+        echo -e "${YELLOW}⚠️  No saved port config, detecting...${NC}"
+        detect_dashboard_port
+    fi
+}
+
+# ============================================================================
+# COMMAND LINE INTERFACE
+# ============================================================================
+
+case "${1:-detect}" in
+    "detect")
+        detect_dashboard_port
+        ;;
+    "status")
+        show_dashboard_status
+        ;;
+    "load")
+        load_dashboard_port
+        ;;
+    "help")
+        echo "ACCID Simplified Port Detection"
+        echo ""
+        echo "Usage: $0 [command]"
+        echo ""
+        echo "Commands:"
+        echo "  detect    - Find and assign dashboard port (default)"
+        echo "  status    - Show dashboard port status"
+        echo "  load      - Load saved port configuration"
+        echo "  help      - Show this help message"
+        ;;
+    *)
+        echo "Unknown command: $1"
+        echo "Use '$0 help' for usage information"
+        exit 1
+        ;;
+esac

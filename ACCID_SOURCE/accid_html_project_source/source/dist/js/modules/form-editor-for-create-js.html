@@ -1,0 +1,198 @@
+// Add this to creator.js - Inline editing for FORM modules
+
+// 1. Add 'form' case to makeModuleEditableInline() switch statement:
+case 'form':
+    makeFormEditableInline(moduleEl, module, event);
+    break;
+
+// 2. Add this new function anywhere in creator.js:
+
+function makeFormEditableInline(moduleEl, module, event) {
+    console.log('📝 Opening form editor');
+
+    // Close the main editor panel if it's open
+    closeEditor();
+
+    const formContainer = moduleEl.querySelector('.module-form');
+    if (!formContainer) return;
+
+    moduleEl.classList.add('inline-editing');
+
+    const originalHTML = formContainer.innerHTML;
+
+    // Create inline edit form
+    const editForm = document.createElement('div');
+    editForm.className = 'inline-edit-form';
+    editForm.style.cssText = `
+        padding: 20px;
+        background: white;
+        border: 2px solid #007bff;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        max-width: 600px;
+        margin: 10px auto;
+    `;
+
+    // Build fields editor HTML
+    const fieldsEditorHTML = module.fields.map((field, index) => `
+        <div class="form-field-editor" style="background: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <strong>Field ${index + 1}</strong>
+                <button class="remove-field-btn" data-index="${index}"
+                        style="background: #dc3545; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">
+                    🗑️ Remove
+                </button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px;">
+                <div>
+                    <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 3px;">Type</label>
+                    <select class="field-type" data-index="${index}"
+                            style="width: 100%; padding: 6px; border: 1px solid #ddd; border-radius: 4px;">
+                        <option value="text" ${field.type === 'text' ? 'selected' : ''}>Text</option>
+                        <option value="email" ${field.type === 'email' ? 'selected' : ''}>Email</option>
+                        <option value="tel" ${field.type === 'tel' ? 'selected' : ''}>Phone</option>
+                        <option value="number" ${field.type === 'number' ? 'selected' : ''}>Number</option>
+                        <option value="url" ${field.type === 'url' ? 'selected' : ''}>URL</option>
+                        <option value="textarea" ${field.type === 'textarea' ? 'selected' : ''}>Textarea</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 3px;">Name (for data)</label>
+                    <input type="text" class="field-name" data-index="${index}" value="${field.name}"
+                           style="width: 100%; padding: 6px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+            </div>
+            <div style="margin-bottom: 8px;">
+                <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 3px;">Label</label>
+                <input type="text" class="field-label" data-index="${index}" value="${field.label || ''}"
+                       placeholder="e.g., Your Name"
+                       style="width: 100%; padding: 6px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div style="margin-bottom: 8px;">
+                <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 3px;">Placeholder</label>
+                <input type="text" class="field-placeholder" data-index="${index}" value="${field.placeholder || ''}"
+                       placeholder="e.g., Enter your name"
+                       style="width: 100%; padding: 6px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div>
+                <label style="font-size: 12px; font-weight: 600;">
+                    <input type="checkbox" class="field-required" data-index="${index}" ${field.required ? 'checked' : ''}>
+                    Required field
+                </label>
+            </div>
+        </div>
+    `).join('');
+
+    editForm.innerHTML = `
+        <h3 style="margin-top: 0;">📝 Form Settings</h3>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 5px;">
+                Form Action URL
+                <span style="font-weight: 400; color: #666; font-size: 12px;">
+                    (where to send data)
+                </span>
+            </label>
+            <input type="text" id="inline-form-action" value="${module.action || ''}"
+                   placeholder="https://pipedream.com/..."
+                   style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 5px;">
+            <div style="background: #e7f3ff; padding: 10px; border-radius: 4px; font-size: 12px;">
+                💡 <strong>Testing:</strong> Create a free endpoint at
+                <a href="https://pipedream.com/requestbin" target="_blank" style="color: #007bff;">Pipedream RequestBin</a>
+                to see form submissions in real-time!
+            </div>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 5px;">Submit Button Text</label>
+            <input type="text" id="inline-form-submit-text" value="${module.submitText}"
+                   style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <strong>Form Fields</strong>
+                <button id="add-field-btn"
+                        style="background: #28a745; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 600;">
+                    + Add Field
+                </button>
+            </div>
+            <div id="fields-editor-container">
+                ${fieldsEditorHTML}
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <button id="inline-form-save"
+                    style="flex: 1; padding: 10px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 600;">
+                ✓ Save
+            </button>
+            <button id="inline-form-cancel"
+                    style="flex: 1; padding: 10px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 600;">
+                ✕ Cancel
+            </button>
+        </div>
+    `;
+
+    formContainer.innerHTML = '';
+    formContainer.appendChild(editForm);
+
+    // Prevent clicks inside form from bubbling
+    editForm.addEventListener('click', (e) => e.stopPropagation());
+
+    // Add field button
+    document.getElementById('add-field-btn').addEventListener('click', () => {
+        module.fields.push({
+            type: 'text',
+            name: `field_${module.fields.length + 1}`,
+            label: 'New Field',
+            placeholder: '',
+            required: false
+        });
+        // Re-open editor to show new field
+        makeFormEditableInline(moduleEl, module, event);
+    });
+
+    // Remove field buttons
+    document.querySelectorAll('.remove-field-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const index = parseInt(btn.dataset.index);
+            module.fields.splice(index, 1);
+            // Re-open editor
+            makeFormEditableInline(moduleEl, module, event);
+        });
+    });
+
+    // Save handler
+    document.getElementById('inline-form-save').onclick = (e) => {
+        e.stopPropagation();
+
+        // Update action URL and submit text
+        module.action = document.getElementById('inline-form-action').value;
+        module.submitText = document.getElementById('inline-form-submit-text').value;
+
+        // Update fields from editor
+        module.fields.forEach((field, index) => {
+            field.type = document.querySelector(`.field-type[data-index="${index}"]`).value;
+            field.name = document.querySelector(`.field-name[data-index="${index}"]`).value;
+            field.label = document.querySelector(`.field-label[data-index="${index}"]`).value;
+            field.placeholder = document.querySelector(`.field-placeholder[data-index="${index}"]`).value;
+            field.required = document.querySelector(`.field-required[data-index="${index}"]`).checked;
+        });
+
+        HTMLModuleBlobber.updateModule(module.id, module);
+
+        // Re-render
+        const builderData = HTMLModuleBlobber.getData();
+        renderModulesForEditing(builderData);
+
+        console.log('✅ Form saved:', module.id);
+    };
+
+    // Cancel handler
+    document.getElementById('inline-form-cancel').onclick = (e) => {
+        e.stopPropagation();
+        formContainer.innerHTML = originalHTML;
+        moduleEl.classList.remove('inline-editing');
+    };
+}

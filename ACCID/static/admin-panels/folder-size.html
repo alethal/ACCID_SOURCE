@@ -1,0 +1,89 @@
+<!-- ACCID Admin Panel: Folder Size Analyzer -->
+<div id="folder-size-panel" style="margin: 2rem 0; position: relative;"></div>
+<script id="folder-size-script">
+(function(){
+    const panel = document.getElementById('folder-size-panel');
+    const self = document.getElementById('folder-size-script');
+    if (!panel) return;
+
+    const projectName = window.location.hostname.split('.')[0];
+
+    // Keep track of listeners for cleanup
+    const disposers = [];
+    const on = (el, type, handler, opts) => {
+        el.addEventListener(type, handler, opts);
+        disposers.push(() => el.removeEventListener(type, handler, opts));
+    };
+
+    const destroy = () => {
+        disposers.forEach(fn => fn());
+        if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
+        if (self && self.parentNode) self.parentNode.removeChild(self);
+    };
+
+    async function loadPanel() {
+        try {
+            const response = await fetch(`/api/project/${projectName}/folder-sizes?top=10`);
+            const data = await response.json();
+
+            if (!data.success) {
+                panel.innerHTML = '<div style="padding: 2rem; background: #f8d7da; border-radius: 8px;">Error loading folder sizes</div>';
+                return;
+            }
+
+            let html = `
+                <button type="button" data-accid-dismiss
+                    style="border: 1px inset #FFF; color: #FFFFFF; padding: 4px 8px; border-radius: 8px; position: absolute; background: #ff0066cc; right: -10px; top: -10px; cursor: pointer; z-index: 10;">
+                    Remove this panel ✕
+                </button>
+                <div style="background: #f8f9fa; border-radius: 12px; padding: 2rem; border: 2px solid #dee2e6;">
+                    <h2 style="margin: 0 0 1rem 0;">📊 Folder Size Analyzer</h2>
+                    <div style="background: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem;">
+                        <div style="font-size: 1.5rem; font-weight: 600; color: #0066ff; margin-bottom: 0.5rem;">${data.total_size_human}</div>
+                        <div style="color: #6c757d;">Total Project Size (${data.total_folders} folders)</div>
+                    </div>
+                    <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden;">
+                        <thead>
+                            <tr style="background: #e9ecef;">
+                                <th style="padding: 0.75rem; text-align: left;">Rank</th>
+                                <th style="padding: 0.75rem; text-align: left;">Folder</th>
+                                <th style="padding: 0.75rem; text-align: right;">Size</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            data.top_folders.slice(0, 10).forEach((folder, i) => {
+                html += `
+                    <tr style="border-top: 1px solid #dee2e6;">
+                        <td style="padding: 0.75rem;">${i + 1}</td>
+                        <td style="padding: 0.75rem;"><code style="font-size: 0.9em;">${folder.path}</code></td>
+                        <td style="padding: 0.75rem; text-align: right; font-weight: 600;">${folder.size_human}</td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            panel.innerHTML = html;
+
+            // Bind dismiss button
+            const btn = panel.querySelector('[data-accid-dismiss]');
+            if (btn) on(btn, 'click', (e) => { e.stopPropagation(); destroy(); });
+
+        } catch (e) {
+            panel.innerHTML = '<div style="padding: 2rem; background: #f8d7da; border-radius: 8px;">Error loading folder size data</div>';
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadPanel);
+    } else {
+        loadPanel();
+    }
+})();
+</script>
+<!-- END ACCID Admin Panel: Folder Size Analyzer -->

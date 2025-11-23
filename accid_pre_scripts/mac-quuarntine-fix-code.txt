@@ -1,0 +1,18 @@
+Put this AT THE VERY TOP before anything else:
+bash#!/bin/zsh
+set -euo pipefail
+
+# ============================================
+# QUARANTINE CLEARING - MUST BE FIRST
+# Prevents Mac translocation issues
+# ============================================
+APP_BUNDLE="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+CONTAINER_DIR="$(cd -- "$APP_BUNDLE/.." && pwd)"
+
+if /usr/bin/xattr -p com.apple.quarantine "$APP_BUNDLE" >/dev/null 2>&1; then
+  /usr/bin/xattr -dr com.apple.quarantine "$APP_BUNDLE" "$CONTAINER_DIR" || true
+  /usr/bin/osascript -e 'display dialog "Security flags cleared.\nPlease reopen the app." buttons {"OK"} default button 1 with title "ACCID Starter"'
+  exit 0
+fi
+
+# ... rest of your launcher code below ...

@@ -1,0 +1,193 @@
+// START * intaker.form-handler.js.template
+
+// ===== MAIN INITIALIZATION =====
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Initializing ACCID form...');
+
+  // Check for demo-mode flag
+  fetch('/.demo_mode', { method: 'HEAD' })
+    .then(response => {
+      if (response.ok) {
+        loadDemoConfig();
+      } else {
+        loadExistingConfig();
+      }
+    })
+    .catch(err => {
+      console.error('Demo-mode check failed:', err);
+      loadExistingConfig();
+    });
+
+
+// === EXISTING CONFIG LOADER ===
+function loadExistingConfig() {
+  fetch('dashboard/private/.accid_blotter.json')
+    .then(r => r.json())
+    .then(populateFormFromConfig)
+    .catch(() => {
+      console.log('⚠️ No existing config found, using defaults');
+      // form stays empty (defaults)
+    });
+}
+
+// === DEMO CONFIG LOADER ===
+function loadDemoConfig() {
+  fetch('dashboard/private/.accid_demo_blotter.json')
+    .then(r => r.json())
+    .then(populateFormFromConfig)
+    .catch(() => {
+      console.log('⚠️ No demo config found, using defaults');
+      // form stays empty (defaults)
+    });
+}
+
+
+
+    // Attach form handler
+    attachFormHandler();
+});
+
+
+
+
+// ===== FORM HANDLER =====
+function attachFormHandler() {
+    const configForm = document.getElementById('configForm');
+    if (configForm) {
+        console.log('✅ Form found, attaching submit handler');
+
+        configForm.addEventListener('submit', function(e) {
+            console.log('🛑 Form submission intercepted!');
+            e.preventDefault();
+            e.stopPropagation();
+
+            const formData = new FormData(this);
+            const config = {};
+
+            // Build config object from form data
+            console.log('📊 Processing form data...');
+            for (let [key, value] of formData.entries()) {
+                config[key] = value;
+            }
+
+            // Handle custom GitLab host
+            if (config.GITLAB_HOST === 'other') {
+                config.GITLAB_HOST = config.customGITLAB_HOST;
+            }
+            delete config.customGITLAB_HOST;
+
+            // Set defaults for empty fields
+            //config.devTunnel = config.devTunnel || (config.DEV_PROJECT ? config.DEV_PROJECT.toLowerCase().replace(/[^a-z0-9]/g, '') + '-dev' : '');
+            config.STAGING_URL = config.STAGING_URL || '';
+            config.PROD_URL = config.PROD_URL || '';
+            config.GITLAB_GROUP = config.GITLAB_GROUP || '';
+            config.PROJECT_TYPE = config.PROJECT_TYPE || 'standard';
+            config.LHRUN_CUSTOM_DOMAIN = config.LHRUN_CUSTOM_DOMAIN || '';
+            config.LHRUN_SUB_DOMAIN = config.LHRUN_SUB_DOMAIN || '';
+
+            // Auto-generate staging/prod project names
+            /*if (!config.STAGING_PROJECT && config.DEV_PROJECT) {
+                config.STAGING_PROJECT = config.DEV_PROJECT.includes('-dev') ?
+                    config.DEV_PROJECT.replace('-dev', '-stage') : config.DEV_PROJECT + '-stage';
+            }
+            if (!config.PROD_PROJECT && config.DEV_PROJECT) {
+                config.PROD_PROJECT = config.DEV_PROJECT.includes('-dev') ?
+                    config.DEV_PROJECT.replace('-dev', '-prod') : config.DEV_PROJECT + '-prod';
+            }
+                    */
+
+            // Add localFolder field that your backend expects
+            config.localFolder = config.DEV_PROJECT;
+
+            console.log('📄 Final generated config:', config);
+
+            // Show preview
+            const preview = document.getElementById('configPreview');
+            const content = document.getElementById('configContent');
+            if (content) {
+                content.textContent = JSON.stringify(config, null, 2);
+                console.log('📺 Preview updated');
+            }
+            if (preview) {
+                preview.style.display = 'block';
+                console.log('📺 Preview shown');
+            }
+
+            // Create and download JSON file
+            try {
+                const configJson = JSON.stringify(config, null, 2);
+                const blob = new Blob([configJson], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'accid_config.json';
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                console.log('💾 Config file downloaded successfully!');
+            } catch (error) {
+                console.error('❌ Download failed:', error);
+                alert('Download failed. Check console for details.');
+            }
+
+            // Show setup instructions
+            showSetupInstructions(config);
+
+            return false;
+        });
+
+        console.log('🎯 Submit handler attached successfully');
+    } else {
+        console.error('❌ Form not found!');
+    }
+}
+
+
+
+
+
+// ===== PROJECT TYPE SELECTION =====
+
+
+function selectPROJECT_TYPE(type) {
+  // map types to panel IDs
+  const panels = {
+    standard: document.getElementById('standardFields'),
+    react:    document.getElementById('reactFields'),
+  };
+
+    document.querySelector(`[data-type="${type}"]`).classList.add('selected');
+
+    setFieldValue('PROJECT_TYPE', type);
+
+  // activate the one you want, deactivate the other
+  for (const [key, el] of Object.entries(panels)) {
+    if (!el) continue;
+    el.classList.toggle('is-active', key === type);
+  }
+
+  // optional: also toggle your `.selected` style on the buttons
+  document
+    .querySelectorAll('.project-type')
+    .forEach(btn => {
+      btn.classList.toggle(
+        'selected',
+        btn.getAttribute('data-type') === type
+      );
+    });
+}
+
+
+
+
+    // ===== FORM VALIDATION =====
+    const requiredFields = document.querySelectorAll('input[required]');
+    requiredFields.forEach(field => {
+        field.addEventListener('blur', function() {
+            this.style.borderColor = this.value ? '#4CAF50' : '#f44336';
+        });
+    });
+
+// END * intaker.form-handler.js.template

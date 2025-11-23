@@ -1,0 +1,101 @@
+
+    // ===== GITLAB HOST SELECTION =====
+    const GITLAB_HOSTSelect = document.getElementById('GITLAB_HOST');
+    if (GITLAB_HOSTSelect) {
+        GITLAB_HOSTSelect.addEventListener('change', function() {
+            const customInput = document.getElementById('customGITLAB_HOST');
+            if (customInput) {
+                if (this.value === 'other') {
+                    customInput.style.display = 'block';
+                    customInput.required = true;
+                } else {
+                    customInput.style.display = 'none';
+                    customInput.required = false;
+                    customInput.value = '';
+                }
+            }
+        });
+    }
+
+
+    // ===== GITLAB REMOTE PARSING =====
+    const GIT_REMOTE = document.getElementById('GIT_REMOTE');
+    if (GIT_REMOTE) {
+        GIT_REMOTE.addEventListener('input', function() {
+            const GIT_REMOTE = this.value.trim();
+            const verificationDiv = document.getElementById('gitVerification');
+            const parsedInfoDiv = document.getElementById('parsedInfo');
+
+            if (!GIT_REMOTE) {
+                if (verificationDiv) verificationDiv.style.display = 'none';
+                return;
+            }
+
+            let match = GIT_REMOTE.match(/git@([^:]+):([^\/]+)\/([^\/]+)\.git/) ||
+                       GIT_REMOTE.match(/https:\/\/([^\/]+)\/([^\/]+)\/([^\/]+)\.git/);
+
+            if (match) {
+                const [, host, group, project] = match;
+
+                setSelectValue('GITLAB_HOST', host === 'gitlab.com' ? 'gitlab.com' : 'other');
+
+                if (host !== 'gitlab.com') {
+                    const customInput = document.getElementById('customGITLAB_HOST');
+                    if (customInput) {
+                        customInput.style.display = 'block';
+                        customInput.value = host;
+                    }
+                }
+
+
+                // grab the <select> instead of checked radio
+const GIT_REPO = document.getElementById('GIT_REPO');
+
+// run your logic whenever it changes
+GIT_REPO.addEventListener('change', (e) => {
+  const GIT_REPO = e.target.value;           // now "user" or "group"
+  if (GIT_REPO === 'group') {
+    setFieldValue('GITLAB_GROUP', group);
+    setFieldValue('GITLAB_USER', '');
+  } else {
+    setFieldValue('GITLAB_USER', group);
+    setFieldValue('GITLAB_GROUP', '');
+  }
+});
+
+
+                /*
+                const repoType = document.querySelector('input[name="repoType"]:checked')?.value;
+                if (repoType === 'group') {
+                    setFieldValue('GITLAB_GROUP', group);
+                    setFieldValue('GITLAB_USER', '');
+                } else {
+                    setFieldValue('GITLAB_USER', group);
+                    setFieldValue('GITLAB_GROUP', '');
+                }
+
+                setFieldValue('DEV_PROJECT', project);
+                */
+                //setFieldValue('devTunnel', project.toLowerCase().replace(/[^a-z0-9]/g, '') + '-dev');
+
+                if (parsedInfoDiv) {
+                    parsedInfoDiv.innerHTML = `
+                        <strong>✅ Successfully parsed:</strong><br>
+                        <strong>🌐 GitLab Host:</strong> ${host}<br>
+                        <strong>🏢 Group/User:</strong> ${group}<br>
+                        <strong>📁 Project:</strong> ${project}
+                    `;
+                }
+                if (verificationDiv) verificationDiv.style.display = 'block';
+            } else {
+                if (parsedInfoDiv) {
+                    parsedInfoDiv.innerHTML = `
+                        <span style="color: #f44336;">❌ Could not parse git remote</span><br>
+                        <small>Expected format: git@hostname:group/project.git</small>
+                    `;
+                }
+                if (verificationDiv) verificationDiv.style.display = 'block';
+            }
+        });
+    }
+

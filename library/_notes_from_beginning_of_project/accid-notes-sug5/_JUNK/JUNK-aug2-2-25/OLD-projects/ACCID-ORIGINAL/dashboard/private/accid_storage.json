@@ -1,0 +1,57 @@
+{
+  "created": "2025-07-25T21:47:53Z",
+  "version": "1.0",
+  "lastUpdated": "2025-07-28T21:47:53Z",
+  "projects": [
+    {
+      "name": "new-test",
+      "type": "react",
+      "status": "active",
+      "description": "in new structury ",
+      "storageUrl": "",
+      "lastModified": "2025-07-28T10:31:37.147042",
+      "created": "2025-07-25T21:47:53Z",
+      "lastExported": "",
+      "gitlabUrl": "https://spiffydesign.com/spiffy_set/new-test",
+      "NODE_VERSION": "18",
+      "PACKAGE_MANAGER": "npm"
+    },
+    {
+      "name": "flap-dev-storage-json",
+      "type": "react",
+      "status": "active",
+      "description": "this is a desditpion ",
+      "storageUrl": "",
+      "lastModified": "2025-07-26T10:31:37.147042",
+      "created": "2025-07-25T21:47:53Z",
+      "lastExported": "",
+      "gitlabUrl": "https://spiffydesign.com/spiffy_set/flap-dev",
+      "NODE_VERSION": "18",
+      "PACKAGE_MANAGER": "npm"
+    },
+    {
+      "name": "flap-dev-storage-accid-file",
+      "type": "react",
+      "status": "active",
+      "description": "",
+      "storageUrl": "",
+      "lastModified": "2025-07-29T13:42:35.855697",
+      "created": "2025-07-28T14:19:29.179074"
+    },
+    {
+      "name": "dev-demo",
+      "type": "react",
+      "status": "active",
+      "description": "",
+      "storageUrl": "",
+      "lastModified": "2025-07-30T14:11:39.247399",
+      "created": "2025-07-29T19:38:16.828212"
+    }
+  ],
+  "settings": {
+    "autoBackup": true,
+    "defaultPROJECT_TYPE": "react",
+    "defaultNODE_VERSION": "18",
+    "defaultPACKAGE_MANAGER": "npm"
+  }
+}

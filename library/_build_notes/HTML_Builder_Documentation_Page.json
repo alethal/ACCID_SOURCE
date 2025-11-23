@@ -1,0 +1,309 @@
+{
+  "page_id": "documentation",
+  "page_name": "HTML Builder Documentation",
+  "page_slug": "documentation.html",
+  "page_title": "HTML Builder - Complete System Documentation",
+  "page_description": "Interactive guide to the HTML Builder architecture, patterns, and workflows",
+  "modules": [
+    {
+      "id": "text-header-main",
+      "type": "text",
+      "order": 0,
+      "layoutClass": "",
+      "content": "<h1 style='text-align: center; color: #2c3e50; margin-bottom: 10px;'>📚 HTML Builder System Documentation</h1><p style='text-align: center; font-size: 18px; color: #7f8c8d;'><strong>Created:</strong> 2025-10-21 | <strong>Status:</strong> 🔍 AUDIT & DOCUMENTATION PHASE</p><hr style='border: 2px solid #3498db; margin: 30px 0;'/>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-overview-title",
+      "type": "text",
+      "order": 1,
+      "layoutClass": "",
+      "content": "<h2 style='color: #3498db; border-bottom: 3px solid #3498db; padding-bottom: 10px;'>🎯 System Overview</h2>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-overview-left",
+      "type": "text",
+      "order": 2,
+      "layoutClass": "r2c c1",
+      "content": "<h3>What is HTML Builder?</h3><p>A visual, no-code HTML page builder that allows users to:</p><ul><li>✅ Drag & drop modules (text, images, buttons, etc.)</li><li>✅ Arrange content with column layouts</li><li>✅ Save their work to the server</li><li>✅ Export static HTML files</li><li>✅ Deploy via FTP/SFTP</li></ul>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-overview-right",
+      "type": "text",
+      "order": 3,
+      "layoutClass": "r2c c2",
+      "content": "<h3>Core Architecture: BLOBBER</h3><div style='background: #ecf0f1; padding: 15px; border-left: 4px solid #3498db; border-radius: 4px;'><p><strong>The Pattern:</strong></p><p style='font-family: monospace; background: white; padding: 10px; margin: 10px 0;'>Server JSON → localStorage Blob → Work on Blob → Save Blob → Server JSON</p><p><strong>Why 'Blobber'?</strong></p><ul style='margin: 5px 0;'><li><strong>Blob</strong> = Binary Large OBject</li><li>We 'blob' server data to localStorage at startup</li><li>All edits happen on the blob</li><li>On save, blob goes back to server</li></ul></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-blobber-title",
+      "type": "text",
+      "order": 4,
+      "layoutClass": "",
+      "content": "<h2 style='color: #3498db; border-bottom: 3px solid #3498db; padding-bottom: 10px; margin-top: 40px;'>🔄 The Blobber Lifecycle</h2>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-blobber-phase1",
+      "type": "text",
+      "order": 5,
+      "layoutClass": "r4c c1",
+      "content": "<div style='background: #e8f5e9; padding: 20px; border-radius: 8px; height: 100%;'><h3 style='color: #27ae60;'>📥 INIT</h3><h4>Create the Blob</h4><ol style='font-size: 14px;'><li>Page loads</li><li>HTMLModuleBlobber.blob() runs</li><li>Fetches accid_dropper.json</li><li>Extracts modules</li><li>Stores in localStorage</li></ol><p style='font-size: 12px; color: #7f8c8d; margin-top: 10px;'><strong>File:</strong> html-module-blobber.js</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-blobber-phase2",
+      "type": "text",
+      "order": 6,
+      "layoutClass": "r4c c2",
+      "content": "<div style='background: #fff3e0; padding: 20px; border-radius: 8px; height: 100%;'><h3 style='color: #f39c12;'>✏️ WORK</h3><h4>Edit the Blob</h4><ul style='font-size: 14px;'><li>addModule() → blob</li><li>updateModule() → blob</li><li>deleteModule() → blob</li><li>insertPattern() → blob</li></ul><p style='background: #ffeaa7; padding: 8px; border-radius: 4px; font-size: 13px; margin-top: 10px;'><strong>⚡ NO server calls during editing!</strong></p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-blobber-phase3",
+      "type": "text",
+      "order": 7,
+      "layoutClass": "r4c c3",
+      "content": "<div style='background: #e3f2fd; padding: 20px; border-radius: 8px; height: 100%;'><h3 style='color: #3498db;'>💾 SAVE</h3><h4>Persist the Blob</h4><ol style='font-size: 14px;'><li>User clicks 'Save All'</li><li>Read from blob</li><li>POST to server</li><li>Update dropper</li><li>Sync to blotter</li></ol><p style='font-size: 12px; color: #7f8c8d; margin-top: 10px;'><strong>Endpoints:</strong> /api/html-builder/save</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-blobber-phase4",
+      "type": "text",
+      "order": 8,
+      "layoutClass": "r4c c4",
+      "content": "<div style='background: #fce4ec; padding: 20px; border-radius: 8px; height: 100%;'><h3 style='color: #e91e63;'>🔁 RELOAD</h3><h4>Restore the Blob</h4><ol style='font-size: 14px;'><li>Page refreshes</li><li>Process repeats</li><li>Data from dropper</li><li>Blob recreated</li><li>Render modules</li></ol><p style='font-size: 12px; color: #7f8c8d; margin-top: 10px;'><strong>Source:</strong> dropper.html_builder.pages</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-modules-title",
+      "type": "text",
+      "order": 9,
+      "layoutClass": "",
+      "content": "<h2 style='color: #3498db; border-bottom: 3px solid #3498db; padding-bottom: 10px; margin-top: 40px;'>🧩 Module System</h2>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-modules-desc",
+      "type": "text",
+      "order": 10,
+      "layoutClass": "",
+      "content": "<p style='font-size: 18px; margin-bottom: 20px;'>Modules are the building blocks of your pages. Each module type is defined in <code>/dist/js/modules/</code></p>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-module-text",
+      "type": "text",
+      "order": 11,
+      "layoutClass": "r3c c1",
+      "content": "<div style='border: 2px solid #3498db; padding: 15px; border-radius: 8px;'><h4>📝 Text Module</h4><p><strong>File:</strong> text-module.js</p><p><strong>Status:</strong> ✅ Active</p><p><strong>Purpose:</strong> Rich text content with formatting</p><p style='background: #ecf0f1; padding: 8px; border-radius: 4px; font-size: 13px; margin-top: 10px;'><strong>Fields:</strong> content, fontSize, textAlign</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-module-image",
+      "type": "text",
+      "order": 12,
+      "layoutClass": "r3c c2",
+      "content": "<div style='border: 2px solid #3498db; padding: 15px; border-radius: 8px;'><h4>🖼️ Image Module</h4><p><strong>File:</strong> image-module.js</p><p><strong>Status:</strong> ✅ Active</p><p><strong>Purpose:</strong> Images with captions and sizing</p><p style='background: #ecf0f1; padding: 8px; border-radius: 4px; font-size: 13px; margin-top: 10px;'><strong>Fields:</strong> src, caption, sizingMode</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-module-button",
+      "type": "text",
+      "order": 13,
+      "layoutClass": "r3c c3",
+      "content": "<div style='border: 2px solid #3498db; padding: 15px; border-radius: 8px;'><h4>🔘 Button Module</h4><p><strong>File:</strong> button-module.js</p><p><strong>Status:</strong> ✅ Active</p><p><strong>Purpose:</strong> Call-to-action buttons</p><p style='background: #ecf0f1; padding: 8px; border-radius: 4px; font-size: 13px; margin-top: 10px;'><strong>Fields:</strong> text, url, style, size</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-module-nav",
+      "type": "text",
+      "order": 14,
+      "layoutClass": "r3c c1",
+      "content": "<div style='border: 2px solid #3498db; padding: 15px; border-radius: 8px;'><h4>🧭 Navigation Module</h4><p><strong>File:</strong> navigation-module.js</p><p><strong>Status:</strong> ✅ Active</p><p><strong>Purpose:</strong> Site navigation menus</p><p style='background: #ecf0f1; padding: 8px; border-radius: 4px; font-size: 13px; margin-top: 10px;'><strong>Fields:</strong> items[], position, style</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-module-form",
+      "type": "text",
+      "order": 15,
+      "layoutClass": "r3c c2",
+      "content": "<div style='border: 2px solid #3498db; padding: 15px; border-radius: 8px;'><h4>📋 Form Module</h4><p><strong>File:</strong> form-module.js</p><p><strong>Status:</strong> ✅ Active</p><p><strong>Purpose:</strong> Contact/signup forms</p><p style='background: #ecf0f1; padding: 8px; border-radius: 4px; font-size: 13px; margin-top: 10px;'><strong>Fields:</strong> fields[], action, submitText</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-module-row",
+      "type": "text",
+      "order": 16,
+      "layoutClass": "r3c c3",
+      "content": "<div style='border: 2px solid #e74c3c; padding: 15px; border-radius: 8px;'><h4>➖ Row Module</h4><p><strong>File:</strong> row-module.js</p><p><strong>Status:</strong> ⚠️ REVIEW</p><p><strong>Purpose:</strong> Container for columns</p><p style='background: #fadbd8; padding: 8px; border-radius: 4px; font-size: 13px; margin-top: 10px;'><strong>Note:</strong> May be obsolete - layoutClass system replaces it</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-layout-title",
+      "type": "text",
+      "order": 17,
+      "layoutClass": "",
+      "content": "<h2 style='color: #3498db; border-bottom: 3px solid #3498db; padding-bottom: 10px; margin-top: 40px;'>📐 Layout System (Column Classes)</h2>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-layout-desc",
+      "type": "text",
+      "order": 18,
+      "layoutClass": "",
+      "content": "<p style='font-size: 18px; background: #e8f5e9; padding: 20px; border-left: 5px solid #27ae60; border-radius: 4px; margin-bottom: 20px;'><strong>💡 Modern Approach:</strong> Instead of row containers, each module can specify its own width using <code>layoutClass</code>. This is simpler, more flexible, and mobile-responsive!</p>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-layout-2col",
+      "type": "text",
+      "order": 19,
+      "layoutClass": "r2c c1",
+      "content": "<div style='background: #fff; border: 2px solid #9b59b6; padding: 15px; border-radius: 8px;'><h3 style='color: #9b59b6;'>2 Columns</h3><table style='width: 100%; font-size: 14px;'><tr><th>Class</th><th>Width</th></tr><tr><td><code>r2c c1</code></td><td>50% (left)</td></tr><tr><td><code>r2c c2</code></td><td>50% (right)</td></tr></table><p style='margin-top: 10px; font-size: 13px; color: #7f8c8d;'>Perfect for image + text layouts</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-layout-3col",
+      "type": "text",
+      "order": 20,
+      "layoutClass": "r2c c2",
+      "content": "<div style='background: #fff; border: 2px solid #e67e22; padding: 15px; border-radius: 8px;'><h3 style='color: #e67e22;'>3 Columns</h3><table style='width: 100%; font-size: 14px;'><tr><th>Class</th><th>Width</th></tr><tr><td><code>r3c c1</code></td><td>33% (left)</td></tr><tr><td><code>r3c c2</code></td><td>33% (center)</td></tr><tr><td><code>r3c c3</code></td><td>33% (right)</td></tr></table><p style='margin-top: 10px; font-size: 13px; color: #7f8c8d;'>Great for feature showcases</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-issues-title",
+      "type": "text",
+      "order": 21,
+      "layoutClass": "",
+      "content": "<h2 style='color: #e74c3c; border-bottom: 3px solid #e74c3c; padding-bottom: 10px; margin-top: 40px;'>🔴 Known Issues</h2>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-issue-1",
+      "type": "text",
+      "order": 22,
+      "layoutClass": "r2c c1",
+      "content": "<div style='background: #fadbd8; border-left: 5px solid #e74c3c; padding: 20px; border-radius: 4px;'><h3>🔴 CRITICAL: Save Reads DOM</h3><p><strong>File:</strong> creator.js lines 2050-2115</p><p><strong>Problem:</strong></p><ul><li>Save button reads from DOM instead of blob</li><li><code>readModuleFromDOM()</code> only knows 5 module types</li><li>Pattern modules return incomplete data</li><li>Data lost on save!</li></ul><p style='background: white; padding: 10px; border-radius: 4px; margin-top: 10px;'><strong>Fix:</strong> Should read from <code>HTMLModuleBlobber.getData()</code> instead</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-issue-2",
+      "type": "text",
+      "order": 23,
+      "layoutClass": "r2c c2",
+      "content": "<div style='background: #fadbd8; border-left: 5px solid #e74c3c; padding: 20px; border-radius: 4px;'><h3>🔴 CRITICAL: Missing Method</h3><p><strong>File:</strong> html-module-blobber.js</p><p><strong>Problem:</strong></p><ul><li><code>HTMLModuleBlobber.saveData()</code> is called but doesn't exist!</li><li>Pattern insertion fails silently</li></ul><p style='background: white; padding: 10px; border-radius: 4px; margin-top: 10px; font-family: monospace; font-size: 12px;'><strong>Fix:</strong><br/>static saveData(data) {<br/>&nbsp;&nbsp;localStorage.setItem(<br/>&nbsp;&nbsp;&nbsp;&nbsp;'htmlBuilderData',<br/>&nbsp;&nbsp;&nbsp;&nbsp;JSON.stringify(data)<br/>&nbsp;&nbsp;);<br/>}</p></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-checklist-title",
+      "type": "text",
+      "order": 24,
+      "layoutClass": "",
+      "content": "<h2 style='color: #27ae60; border-bottom: 3px solid #27ae60; padding-bottom: 10px; margin-top: 40px;'>✅ Cleanup Checklist</h2><p style='background: #fff3cd; padding: 15px; border-left: 5px solid #f39c12; border-radius: 4px; margin: 20px 0;'><strong>⚠️ DO NOT IMPLEMENT YET</strong> - Documentation only. Review first, then implement carefully.</p>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-checklist-phase1",
+      "type": "text",
+      "order": 25,
+      "layoutClass": "r4c c1",
+      "content": "<div style='background: #e8f5e9; padding: 15px; border-radius: 8px;'><h3>Phase 1: Critical</h3><ul style='list-style: none; padding: 0;'><li>☐ Add saveData() method</li><li>☐ Fix save to use blob</li><li>☐ Make readModuleFromDOM blob-first</li></ul></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-checklist-phase2",
+      "type": "text",
+      "order": 26,
+      "layoutClass": "r4c c2",
+      "content": "<div style='background: #fff3e0; padding: 15px; border-radius: 8px;'><h3>Phase 2: Patterns</h3><ul style='list-style: none; padding: 0;'><li>☐ Decide on row module</li><li>☐ Update patterns to layoutClass</li><li>☐ Test all patterns</li></ul></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-checklist-phase3",
+      "type": "text",
+      "order": 27,
+      "layoutClass": "r4c c3",
+      "content": "<div style='background: #e3f2fd; padding: 15px; border-radius: 8px;'><h3>Phase 3: Cleanup</h3><ul style='list-style: none; padding: 0;'><li>☐ Remove unused modules</li><li>☐ Consolidate duplicates</li><li>☐ Add JSDoc comments</li></ul></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-checklist-phase4",
+      "type": "text",
+      "order": 28,
+      "layoutClass": "r4c c4",
+      "content": "<div style='background: #fce4ec; padding: 15px; border-radius: 8px;'><h3>Phase 4: Testing</h3><ul style='list-style: none; padding: 0;'><li>☐ Test all patterns</li><li>☐ Test save/load</li><li>☐ Test export HTML</li></ul></div>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    },
+    {
+      "id": "text-footer",
+      "type": "text",
+      "order": 29,
+      "layoutClass": "",
+      "content": "<hr style='border: 2px solid #3498db; margin: 40px 0;'/><p style='text-align: center; color: #7f8c8d; font-size: 14px;'><strong>📝 Living Documentation</strong> - Created with HTML Builder | Last Updated: 2025-10-21 | Version 1.0</p><p style='text-align: center; margin-top: 20px;'><strong>Next Step:</strong> Review this documentation, then add the new HTML code snippet module while documenting the process.</p>",
+      "fontSize": "16px",
+      "textAlign": "left",
+      "disabledFields": []
+    }
+  ]
+}

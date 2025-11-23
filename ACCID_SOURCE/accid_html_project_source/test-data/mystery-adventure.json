@@ -1,0 +1,100 @@
+{
+  "modules": [
+    {
+      "type": "text",
+      "content": "<h2>🏚️ The Abandoned Mansion</h2><p>You stand before a crumbling Victorian mansion. Thunder rumbles. Rain begins to fall. What do you do?</p>",
+      "infoTerms": ["story", "intro", "mansion", "choice"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🚪 Enter the Front Door</h3><p>The door creaks open. Dust hangs in the air. A grand staircase rises before you, and a hallway extends to your left.</p>",
+      "infoTerms": ["story", "mansion", "entrance", "indoor", "choice"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🌳 Circle Around Back</h3><p>You navigate overgrown gardens. A broken window at ground level catches your eye. You also spot a shed.</p>",
+      "infoTerms": ["story", "mansion", "outside", "garden", "choice"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>⬆️ Climb the Staircase</h3><p>The wooden stairs groan under your weight. Portraits line the walls, their eyes seeming to follow you. Three doors await at the top.</p>",
+      "infoTerms": ["story", "indoor", "upstairs", "mansion", "choice"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>👈 Explore the Hallway</h3><p>You move down a narrow corridor. Old photographs hang crookedly. You hear a sound from behind a door marked 'LIBRARY'.</p>",
+      "infoTerms": ["story", "indoor", "hallway", "mansion", "choice"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🪟 Climb Through the Window</h3><p>You squeeze through broken glass carefully. You're in what looks like an old study. Papers scatter the desk.</p>",
+      "infoTerms": ["story", "indoor", "study", "clue", "investigation"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🛖 Check the Shed</h3><p>The shed door hangs loose. Inside you find gardening tools and... something metallic glinting in the corner.</p>",
+      "infoTerms": ["story", "outside", "shed", "tool", "discovery"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>📚 Enter the Library</h3><p>Floor-to-ceiling bookshelves surround you. One book lies open on a reading table, as if someone just left.</p>",
+      "infoTerms": ["story", "indoor", "library", "clue", "investigation"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🚪 Master Bedroom</h3><p>A four-poster bed dominates the room. An ornate jewelry box sits on the vanity. The mirror is shattered.</p>",
+      "infoTerms": ["story", "indoor", "upstairs", "bedroom", "clue"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🎨 Art Studio</h3><p>Canvases lean against walls. An unfinished painting shows the mansion as it once was - beautiful and alive. Paint is still wet.</p>",
+      "infoTerms": ["story", "indoor", "upstairs", "studio", "clue", "recent"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>📖 The Open Book</h3><p>It's a journal dated 1923. The last entry reads: 'They think I don't know. But I've hidden it where they'll never look.'</p>",
+      "infoTerms": ["story", "clue", "library", "journal", "secret"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>📄 The Scattered Papers</h3><p>Architectural drawings of the mansion. One room is marked with an X and notes: 'False wall - original safe room - 1890'</p>",
+      "infoTerms": ["story", "clue", "study", "blueprint", "secret"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🔨 The Metallic Object</h3><p>It's an old crowbar, surprisingly clean. Someone has been here recently. Fresh scratches on the handle.</p>",
+      "infoTerms": ["story", "tool", "shed", "discovery", "recent"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🎭 Behind the Painting</h3><p>Using the clues, you find the false wall behind a portrait. Inside: a leather case containing old letters and a key marked 'CELLAR'.</p>",
+      "infoTerms": ["story", "discovery", "secret", "resolution", "clue"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>🗝️ The Cellar Door</h3><p>You descend stone steps. At the bottom: a locked door. Your key turns smoothly. Inside, you find...</p>",
+      "infoTerms": ["story", "cellar", "resolution", "mystery", "ending"],
+      "imageUrl": null
+    },
+    {
+      "type": "text",
+      "content": "<h3>💎 The Truth Revealed</h3><p>An art collection worth millions, hidden for a century. The recent wet paint means someone else knows. You hear footsteps above...</p>",
+      "infoTerms": ["story", "resolution", "ending", "twist", "treasure"],
+      "imageUrl": null
+    }
+  ]
+}

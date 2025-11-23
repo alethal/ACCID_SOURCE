@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D. Development Portal</title>
+       <!-- 3️⃣ 🎉 Animated SVG for browsers that support it -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <!-- 2️⃣ Static PNG fallback (modern but non-SVG-supporting browsers) -->
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32">
+    <!-- 1️⃣ .ico for legacy support (Windows, Safari, etc.) -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Server Control Styles */
+        .server-controls {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .control-group {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid #007bff;
+        }
+
+        .server-button {
+            padding: 10px 20px;
+            margin: 5px 10px 5px 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-start { background: #28a745; color: white; }
+        .btn-stop { background: #dc3545; color: white; }
+        .btn-build { background: #17a2b8; color: white; }
+        .btn-start:hover { background: #218838; }
+        .btn-stop:hover { background: #c82333; }
+        .btn-build:hover { background: #138496; }
+
+        .status-indicator {
+            display: inline-block;
+            padding: 5px 15px;
+            margin-left: 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .status-running { background: #d4edda; color: #155724; }
+        .status-stopped { background: #f8d7da; color: #721c24; }
+        .status-building { background: #fff3cd; color: #856404; }
+
+        /* Project Management Styles */
+        .project-manager {
+            background: #f1f3f4;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .project-list {
+            background: white;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .project-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #6c757d;
+        }
+
+        .project-item.active {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+
+        .project-actions {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .file-input {
+            position: absolute;
+            opacity: 0;
+            width: 0.1px;
+            height: 0.1px;
+        }
+
+        .file-input-label {
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .file-input-label:hover {
+            background: #5a6268;
+        }
+
+        .link-input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+      <div class="header">
+                <h1>🚀 <span>Welcome to A.C.C.I.D.</span></h1>
+                <div class="subtitle"><span>A</span>ccessible <span>C</span>ross <span>C</span>loud <span>I</span>nfrastructure & <span>D</span>eployment</div>
+            </div>
+
+        <div class="status-banner">
+            ✅ PYTHON SERVER ENVIRONMENT - PROJECT: ${DEV_PROJECT}
+        </div>
+
+          <div class="readme-banner">
+             ⭐️ PERSONALIZED  <a href="README.html" target="_blank">README: ${DEV_PROJECT}</a> check out your personalized README for your project!
+        </div>
+
+        <div class="startup-section">
+            <h3>🚀 Start Your Server</h3>
+            <div class="startup-commands">
+                <h4>🐍 Enhanced Python Server</h4>
+                <div class="command-line">cd ${ACCID_DIR}</div>
+                <div class="command-line">python3 start_server.py</div>
+                <p style="margin-top: 10px; color: #666;">✅ Auto-opens browser, enhanced server</p>
+            </div>
+        </div>
+
+        <!-- NEW: REACT SERVER CONTROLS -->
+        <div class="server-controls">
+            <h3>⚛️ React Development Controls</h3>
+
+            <div class="control-group">
+                <h4>🔄 Development Server (Port 8080)</h4>
+                <button class="server-button btn-start" onclick="startDevServer()">🚀 Start Dev Server</button>
+                <button class="server-button btn-stop" onclick="stopDevServer()">⏹️ Stop Dev Server</button>
+                <span id="dev-status" class="status-indicator status-stopped">Not Running</span>
+                <p style="margin-top: 10px; color: #666;">
+                    Live development with hot-reload • <a href="http://localhost:8080" target="_blank">http://localhost:8080</a>
+                </p>
+            </div>
+
+            <div class="control-group">
+                <h4>🔨 Preview Server (Port 7777)</h4>
+                <button class="server-button btn-build" onclick="buildAndPreview()">🔨 Build & Start Preview</button>
+                <button class="server-button btn-stop" onclick="stopPreview()">⏹️ Stop Preview</button>
+                <span id="preview-status" class="status-indicator status-stopped">Not Running</span>
+                <p style="margin-top: 10px; color: #666;">
+                    Production build preview • <a href="http://localhost:7777" target="_blank">http://localhost:7777</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- NEW: PROJECT MANAGEMENT -->
+        <div class="project-manager">
+            <h3>📁 Project Management</h3>
+
+            <div class="project-list">
+                <h4>My Projects</h4>
+                <div id="project-list-container">
+                    <!-- Projects will be loaded here -->
+                    <div class="project-item active">
+                        <div>
+                            <strong>${DEV_PROJECT}</strong> (Current)
+                            <br><small>Active project</small>
+                        </div>
+                        <div>
+                            <input type="text" class="link-input" placeholder="Project link/URL (optional)"
+                                   value="" onchange="saveProjectLink('${DEV_PROJECT}', this.value)">
+                        </div>
+                    </div>
+                </div>
+                <button class="server-button btn-start" onclick="refreshProjectList()">🔄 Refresh Projects</button>
+            </div>
+
+            <div class="project-actions">
+                <h4>Project Actions</h4>
+
+                <div style="margin: 15px 0;">
+                    <button class="server-button btn-build" onclick="exportCurrentProject()">📦 Export Current Project</button>
+                    <small style="display: block; color: #666; margin-top: 5px;">
+                        Creates a clean zip file (excludes node_modules)
+                    </small>
+                </div>
+
+                <div style="margin: 15px 0;">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="import-project" class="file-input" accept=".zip" onchange="importProject()">
+                        <label for="import-project" class="file-input-label">📥 Import Project</label>
+                    </div>
+                    <small style="display: block; color: #666; margin-top: 5px;">
+                        Upload a project zip file to import
+                    </small>
+                </div>
+
+                <div style="margin: 15px 0;">
+                    <button class="server-button btn-start" onclick="createNewProject()">✨ Create New Project</button>
+                    <small style="display: block; color: #666; margin-top: 5px;">
+                        Start a fresh React project
+                    </small>
+                </div>
+            </div>
+        </div>
+
+ <div class="server-info">
+            <!-- LOCALHOST SECTION -->
+            <div class="section-header">
+                🏠 LOCALHOST ACCESS
+            </div>
+
+            <div class="localhost-grid">
+                <div class="service-card">
+                    <h5>🎛️ ACCID Dashboard</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/" target="_blank" class="access-link">
+                        http://localhost:${ACCID_DASHBOARD_PORT}/
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        Main control panel
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h5>📊 Status Files</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/status/" target="_blank" class="access-link">
+                        http://localhost:${ACCID_DASHBOARD_PORT}/status/
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        System status & logs
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h5>🚀 Demo Preview</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/${PROJECT_BUILT_IN_PREVIEW_PATH}" target="_blank" class="access-link">
+                        Starter Demo
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        Built project preview
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h5>📁 Project Source</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/flap-dev/" target="_blank" class="access-link">
+                        Raw Project Files
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        Development workspace
+                    </p>
+                </div>
+            </div>
+
+            <!-- REACT DEVELOPMENT SECTION -->
+            <div class="react-section">
+                <h4>⚛️ React Development Workflow</h4>
+
+                <div class="workflow-steps">
+                    <strong>🔨 Build & Preview (Without Deploying):</strong>
+                    <ol>
+                        <li>Run: <code style="background: #f5f5f5; padding: 2px 5px; border-radius: 3px;">npm run built-in-preview</code></li>
+                        <li>Or: <code style="background: #f5f5f5; padding: 2px 5px; border-radius: 3px;">npm run build && npm run copy-to-preview</code></li>
+                        <li>View at: <a href="http://localhost:${ACCID_DASHBOARD_PORT}/${PROJECT_BUILT_IN_PREVIEW_PATH}/" target="_blank" class="access-link">Built Preview</a></li>
+                    </ol>
+                </div>
+
+                <div class="workflow-steps">
+                    <strong>🔄 Live Development:</strong>
+                    <ol>
+                        <li>Run: <code style="background: #f5f5f5; padding: 2px 5px; border-radius: 3px;">npm install && npm run dev</code></li>
+                        <li>Auto-reloading dev server on port 5173</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- REMOTE ACCESS SECTION -->
+            <div class="section-header">
+                🌐 REMOTE ACCESS (Localhost.run Tunneling)
+            </div>
+
+            <div class="remote-option">
+                <h5>💎 Custom Domain (Recommended)</h5>
+                <p style="color: #666; margin-bottom: 15px;">Professional URLs using your registered domain</p>
+
+                <div style="margin: 15px 0;">
+                    <strong>ACCID Dashboard:</strong>
+                    <div class="command-line">ssh -R ${LHRUN_CUSTOM_DOMAIN}:80:localhost:${ACCID_DASHBOARD_PORT} ssh.localhost.run</div>
+                    <p>Access at: <a href="https://${LHRUN_CUSTOM_DOMAIN}" target="_blank" class="access-link">https://${LHRUN_CUSTOM_DOMAIN}</a></p>
+                </div>
+
+                <div style="margin: 15px 0;">
+                    <strong>Your React Project (with live reload):</strong>
+                    <div class="command-line">ssh -R ${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}:80:localhost:8080 ssh.localhost.run</div>
+                    <p>Access at: <a href="https://${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}" target="_blank" class="access-link">https://${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}</a></p>
+                </div>
+
+                <div style="margin: 15px 0;">
+                    <strong>Preview Server:</strong>
+                    <div class="command-line">ssh -R preview.${LHRUN_CUSTOM_DOMAIN}:80:localhost:7777 ssh.localhost.run</div>
+                    <p>Access at: <a href="https://preview.${LHRUN_CUSTOM_DOMAIN}" target="_blank" class="access-link">https://preview.${LHRUN_CUSTOM_DOMAIN}</a></p>
+                </div>
+
+                <div class="pro-con">
+                    <div class="pros">
+                        <strong>✅ Pros:</strong>
+                        <ul style="margin: 5px 0; padding-left: 15px;">
+                            <li>Professional URLs</li>
+                            <li>Consistent subdomain</li>
+                            <li>Easy to remember</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <strong>⚠️ Requirements:</strong>
+                        <ul style="margin: 5px 0; padding-left: 15px;">
+                            <li>Pre-registered domain</li>
+                            <li>Localhost.run account</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="remote-option">
+                <h5>🆓 Free Tier (Random Subdomains)</h5>
+                <p style="color: #666; margin-bottom: 15px;">Quick sharing with auto-generated URLs</p>
+
+                <div style="margin: 15px 0;">
+                    <strong>ACCID Dashboard:</strong>
+                    <div class="command-line">ssh -R 80:localhost:${ACCID_DASHBOARD_PORT} localhost.run</div>
+                    <p style="font-size: 0.9em; color: #666;">
+                        Creates: <code>https://randomized-subdomain.lhr.life/</code>
+                    </p>
+                </div>
+
+                <div style="margin: 15px 0;">
+                    <strong>React Development Server (Port 8080):</strong>
+                    <div class="command-line">ssh -R 80:localhost:8080 localhost.run</div>
+                    <p style="font-size: 0.9em; color: #666;">
+                        For live development with auto-reload
+                    </p>
+                </div>
+
+                <div style="margin: 15px 0;">
+                    <strong>Preview Server (Port 7777):</strong>
+                    <div class="command-line">ssh -R 80:localhost:7777 localhost.run</div>
+                    <p style="font-size: 0.9em; color: #666;">
+                        For production build preview
+                    </p>
+                </div>
+
+                <div class="pro-con">
+                    <div class="pros">
+                        <strong>✅ Pros:</strong>
+                        <ul style="margin: 5px 0; padding-left: 15px;">
+                            <li>Completely free</li>
+                            <li>No setup required</li>
+                            <li>Instant sharing</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <strong>⚠️ Limitations:</strong>
+                        <ul style="margin: 5px 0; padding-left: 15px;">
+                            <li>Random URLs</li>
+                            <li>Changes each session</li>
+                            <li>Less professional</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK REFERENCE -->
+            <div class="subsection" style="background: #e8f5e8; margin-top: 30px;">
+                <h4>🎯 Quick Reference</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                    <div>
+                        <strong>Port ${ACCID_DASHBOARD_PORT}:</strong> ACCID Dashboard<br>
+                        <strong>Port 8080:</strong> React Dev Server<br>
+                        <strong>Port 7777:</strong> Preview Server
+                    </div>
+                    <div>
+                        <strong>Development:</strong> npm run dev<br>
+                        <strong>Build Preview:</strong> npm run built-in-preview<br>
+                        <strong>One-Click:</strong> Use buttons above! 🚀
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <h2>🎯 ${DEV_PROJECT} - Test Site</h2>
+            <p><strong>GitLab:</strong> <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" target="_blank">${GITLAB_PATH}/${DEV_PROJECT}</a></p>
+            <p><strong>ACCID Path:</strong> ${ACCID_DIR}</p>
+            <p><strong>Project Path:</strong> ${PROJECT_DIR}</p>
+
+            <div class="project-links">
+                <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" class="btn btn-success">🚀 Open Project</a>
+                <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" target="_blank" class="btn">🦊 GitLab Repo</a>
+                <a href="status/" class="btn btn-danger">📊 Status Files</a>
+            </div>
+        </div>
+
+        <div class="gitlab-setup">
+            <h3>🔑 GitLab SSH Keys Setup</h3>
+            <p>Copy these keys to GitLab for automatic deployment across all environments:</p>
+
+            <!-- Personal Key (shared across all environments) -->
+            <div class="key-section">
+                <h4>👤 Personal Key (Your GitLab Profile)</h4>
+                <div class="key-links">
+                    <a href="status/personal_key.txt" target="_blank" class="btn">
+                        🔑 GET PERSONAL KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/-/user_settings/ssh_keys" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO GITLAB PROFILE
+                    </a>
+                </div>
+            </div>
+
+            <!-- Development Environment -->
+            <div class="key-section">
+                <h4>🚀 Development Environment</h4>
+                <div class="key-links">
+                    <a href="status/dev_deploy_key.txt" target="_blank" class="btn">
+                        🔑 GET DEV DEPLOY KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO DEV REPOSITORY
+                    </a>
+                </div>
+            </div>
+
+            <!-- Staging Environment  -->
+
+            <div class="key-section">
+                <h4>🎭 Staging Environment</h4>
+                <div class="key-links">
+                    <a href="status/staging_personal_key.txt" target="_blank" class="btn">
+                        🔑 GET STAGING PERSONAL KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/-/user_settings/ssh_keys" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO GITLAB PROFILE
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/staging_deploy_key.txt" target="_blank" class="btn">
+                        🔑 GET STAGING DEPLOY KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${STAGING_PROJECT}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO STAGING REPOSITORY
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/staging_server_key.txt" target="_blank" class="btn">
+                        🔑 GET STAGING SERVER KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${STAGING_PROJECT}/-/settings/ci_cd#js-cicd-variables-settings" target="_blank" class="btn btn-warning">
+                        ⚙️ ADD TO STAGING CI/CD VARIABLES
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- Production Environment -->
+
+            <div class="key-section">
+                <h4>🏭 Production Environment</h4>
+                <div class="key-links">
+                    <a href="status/prod_personal_key.txt" target="_blank" class="btn">
+                        🔑 GET PROD PERSONAL KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/-/user_settings/ssh_keys" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO GITLAB PROFILE
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/prod_deploy_key.txt" target="_blank" class="btn">
+                        🔑 GET PROD DEPLOY KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${PROD_PROJECT}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO PROD REPOSITORY
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/prod_server_key.txt" target="_blank" class="btn">
+                        🔑 GET PROD SERVER KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${PROD_PROJECT}/-/settings/ci_cd#js-cicd-variables-settings" target="_blank" class="btn btn-warning">
+                        ⚙️ ADD TO PROD CI/CD VARIABLES
+                    </a>
+                </div>
+            </div>
+        </div>
+         <div class="gitlab-quick-commands">
+        <h3>🕺 Some Quick Git Commands</h3>
+        <pre><div class="command-line">
+# project was created in gitlab so now you need to set up git locally
+❯ git init
+# head up to the gitlab repo - and grab your origin call to set up your remote origin
+❯ git remote add origin git@${GITLAB_HOST}:${GITLAB_PATH}/${DEV_PROJECT}.git
+# be sure to change the branch name to main (if it is master) for modern gitlab
+❯ git branch -m master main
+# auto add all files
+❯ git add .
+# setup commit and commit message
+❯ git commit -m 'initial push project'
+[main (root-commit) 4ac1985] initial push project
+XX files changed, XXXX insertions(+)
+# (this will show you all the files added / changed)
+# check status just to be sure
+❯ git status
+On branch main
+nothing to commit, working tree clean
+# we set up git / told it what origin to use / fixed branch name / added all files / committed changes
+# now we can push to gitlab
+❯ git push -u origin main
+            </div></pre>
+        </div>
+
+        <div class="footer">
+            <p>A.C.C.I.D. Development Portal • Project: ${DEV_PROJECT}</p>
+            <p>Environment: ${OS_TYPE} • User: ${CURRENT_USER} • Python Server Ready</p>
+        </div>
+    </div>
+
+    <script>
+    // Server Control Functions
+    let devServerProcess = null;
+    let previewServerProcess = null;
+
+    async function startDevServer() {
+        const statusEl = document.getElementById('dev-status');
+        statusEl.textContent = 'Starting...';
+        statusEl.className = 'status-indicator status-building';
+
+        try {
+            const response = await fetch('/api/start-dev-server', { method: 'POST' });
+            if (response.ok) {
+                statusEl.textContent = 'Running on Port 8080';
+                statusEl.className = 'status-indicator status-running';
+                // Auto-open in new tab after a brief delay
+                setTimeout(() => {
+                    window.open('http://localhost:8080', '_blank');
+                }, 2000);
+            } else {
+                throw new Error('Failed to start dev server');
+            }
+        } catch (error) {
+            statusEl.textContent = 'Failed to Start';
+            statusEl.className = 'status-indicator status-stopped';
+            alert('Failed to start dev server: ' + error.message);
+        }
+    }
+
+    async function stopDevServer() {
+        const statusEl = document.getElementById('dev-status');
+        statusEl.textContent = 'Stopping...';
+        statusEl.className = 'status-indicator status-building';
+
+        try {
+            const response = await fetch('/api/stop-dev-server', { method: 'POST' });
+            if (response.ok) {
+                statusEl.textContent = 'Not Running';
+                statusEl.className = 'status-indicator status-stopped';
+            } else {
+                throw new Error('Failed to stop dev server');
+            }
+        } catch (error) {
+            alert('Failed to stop dev server: ' + error.message);
+        }
+    }
+
+    async function buildAndPreview() {
+        const statusEl = document.getElementById('preview-status');
+        statusEl.textContent = 'Building...';
+        statusEl.className = 'status-indicator status-building';
+
+        try {
+            const response = await fetch('/api/build-and-preview', { method: 'POST' });
+            if (response.ok) {
+                statusEl.textContent = 'Running on Port 7777';
+                statusEl.className = 'status-indicator status-running';
+                // Auto-open in new tab after build completes
+                setTimeout(() => {
+                    window.open('http://localhost:7777', '_blank');
+                }, 3000);
+            } else {
+                throw new Error('Failed to build and start preview');
+            }
+        } catch (error) {
+            statusEl.textContent = 'Build Failed';
+            statusEl.className = 'status-indicator status-stopped';
+            alert('Failed to build and preview: ' + error.message);
+        }
+    }
+
+    async function stopPreview() {
+        const statusEl = document.getElementById('preview-status');
+        statusEl.textContent = 'Stopping...';
+        statusEl.className = 'status-indicator status-building';
+
+        try {
+            const response = await fetch('/api/stop-preview-server', { method: 'POST' });
+            if (response.ok) {
+                statusEl.textContent = 'Not Running';
+                statusEl.className = 'status-indicator status-stopped';
+            } else {
+                throw new Error('Failed to stop preview server');
+            }
+        } catch (error) {
+            alert('Failed to stop preview server: ' + error.message);
+        }
+    }
+
+    // Project Management Functions
+    async function refreshProjectList() {
+        try {
+            const response = await fetch('/api/list-projects');
+            const projects = await response.json();
+
+            const container = document.getElementById('project-list-container');
+            container.innerHTML = '';
+
+            projects.forEach(project => {
+                const projectEl = document.createElement('div');
+                projectEl.className = `project-item ${project.active ? 'active' : ''}`;
+                projectEl.innerHTML = `
+                    <div>
+                        <strong>${project.name}</strong> ${project.active ? '(Current)' : ''}
+                        <br><small>${project.active ? 'Active project' : 'Available project'}</small>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="text" class="link-input" placeholder="Project link/URL"
+                               value="${project.link || ''}" onchange="saveProjectLink('${project.name}', this.value)"
+                               style="width: 200px;">
+                        ${!project.active ? `<button class="server-button btn-start" onclick="switchToProject('${project.name}')">Switch</button>` : ''}
+                    </div>
+                `;
+            });
+        } catch (error) {
+            alert('Failed to refresh project list: ' + error.message);
+        }
+    }
+
+    async function exportCurrentProject() {
+        try {
+            const response = await fetch('/api/export-project', { method: 'POST' });
+            if (response.ok) {
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                a.download = '${DEV_PROJECT}-export.zip';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                alert('Project exported successfully!');
+            } else {
+                throw new Error('Export failed');
+            }
+        } catch (error) {
+            alert('Failed to export project: ' + error.message);
+        }
+    }
+
+    async function importProject() {
+        const fileInput = document.getElementById('import-project');
+        const file = fileInput.files[0];
+
+        if (!file) {
+            alert('Please select a file first');
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('project', file);
+
+        try {
+            const response = await fetch('/api/import-project', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                alert(`Project imported successfully as: ${result.projectName}`);
+                refreshProjectList();
+            } else {
+                throw new Error('Import failed');
+            }
+        } catch (error) {
+            alert('Failed to import project: ' + error.message);
+        }
+    }
+
+    async function createNewProject() {
+        const projectName = prompt('Enter new project name:');
+        if (!projectName) return;
+
+        try {
+            const response = await fetch('/api/create-project', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: projectName })
+            });
+
+            if (response.ok) {
+                alert(`New project "${projectName}" created successfully!`);
+                refreshProjectList();
+            } else {
+                throw new Error('Project creation failed');
+            }
+        } catch (error) {
+            alert('Failed to create project: ' + error.message);
+        }
+    }
+
+    async function switchToProject(projectName) {
+        try {
+            const response = await fetch('/api/switch-project', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: projectName })
+            });
+
+            if (response.ok) {
+                alert(`Switched to project: ${projectName}`);
+                location.reload(); // Refresh the page to show new project
+            } else {
+                throw new Error('Project switch failed');
+            }
+        } catch (error) {
+            alert('Failed to switch project: ' + error.message);
+        }
+    }
+
+    async function saveProjectLink(projectName, link) {
+        try {
+            await fetch('/api/save-project-link', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: projectName, link: link })
+            });
+        } catch (error) {
+            console.log('Failed to save project link:', error);
+        }
+    }
+
+    // Check server status on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check if servers are already running
+        checkServerStatus();
+        // Load project list
+        refreshProjectList();
+    });
+
+    async function checkServerStatus() {
+        try {
+            // Check dev server
+            const devResponse = await fetch('http://localhost:8080', { mode: 'no-cors' });
+            document.getElementById('dev-status').textContent = 'Running on Port 8080';
+            document.getElementById('dev-status').className = 'status-indicator status-running';
+        } catch (error) {
+            // Dev server not running - status already shows "Not Running"
+        }
+
+        try {
+            // Check preview server
+            const previewResponse = await fetch('http://localhost:7777', { mode: 'no-cors' });
+            document.getElementById('preview-status').textContent = 'Running on Port 7777';
+            document.getElementById('preview-status').className = 'status-indicator status-running';
+        } catch (error) {
+            // Preview server not running - status already shows "Not Running"
+        }
+    }
+    </script>
+</body>
+</html>

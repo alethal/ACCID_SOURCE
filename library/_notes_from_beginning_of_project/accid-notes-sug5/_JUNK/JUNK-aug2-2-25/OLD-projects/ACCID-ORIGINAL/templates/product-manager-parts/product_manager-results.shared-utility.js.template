@@ -1,0 +1,39 @@
+
+
+// ===== SHARED UTILITY FUNCTIONS =====
+function setFieldValue(id, value) {
+    const field = document.getElementById(id);
+    if (field) {
+        field.value = value;
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+        field.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+    }
+    return false;
+}
+
+
+/*
+function setRadioValue(name, value) {
+    const radio = document.querySelector(`input[name="${name}"][value="${value}"]`);
+    if (radio) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+    }
+    return false;
+}
+    */
+
+function setSelectValue(id, value) {
+    const select = document.getElementById(id);
+    if (select) {
+        const option = select.querySelector(`option[value="${value}"]`);
+        if (option) {
+            select.value = value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            return true;
+        }
+    }
+    return false;
+}

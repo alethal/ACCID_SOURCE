@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial - White Room</title>
+  <script src="../tutorial_blobber.js"></script>
+  <style>
+    /* WHITE ROOM AESTHETIC - MOMA Style */
+    :root {
+      --white: #ffffff;
+      --off-white: #fafafa;
+      --light-gray: #f0f0f0;
+      --medium-gray: #e0e0e0;
+      --dark-gray: #333333;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --shadow-hover: rgba(0, 0, 0, 0.2);
+      
+      --font-primary: "Helvetica Neue", Arial, sans-serif;
+      --font-secondary: "Times New Roman", serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-primary);
+      background: var(--white);
+      color: var(--dark-gray);
+      overflow: hidden;
+    }
+
+    .white-room {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(135deg, var(--white) 0%, var(--off-white) 100%);
+      perspective: 1000px;
+    }
+
+    /* FLOATING NODE SYSTEM */
+    .current-node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px;
+      height: 300px;
+      background: var(--white);
+      border-radius: 8px;
+      box-shadow: 0 20px 40px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .current-node:hover {
+      box-shadow: 0 25px 50px var(--shadow-hover);
+      transform: translate(-50%, -50%) translateY(-5px);
+    }
+
+    .node-image {
+      width: 100%;
+      height: 200px;
+      background: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      overflow: hidden;
+    }
+
+    .node-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .node-content {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .node-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--dark-gray);
+    }
+
+    .node-description {
+      font-size: 14px;
+      color: var(--dark-gray);
+      opacity: 0.7;
+      line-height: 1.4;
+    }
+
+    /* CONNECTED NODES - FLOATING THUMBNAILS */
+    .connected-nodes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .connected-node {
+      position: absolute;
+      width: 120px;
+      height: 90px;
+      background: var(--white);
+      border-radius: 6px;
+      box-shadow: 0 10px 20px var(--shadow);
+      cursor: pointer;
+      pointer-events: all;
+      transition: all 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .connected-node:hover {
+      transform: translateY(-10px) rotateX(5deg);
+      box-shadow: 0 15px 30px var(--shadow-hover);
+    }
+
+    .connected-node-image {
+      width: 100%;
+      height: 60px;
+      background: var(--light-gray);
+      border-radius: 6px 6px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      overflow: hidden;
+    }
+
+    .connected-node-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .connected-node-title {
+      padding: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      text-align: center;
+      color: var(--dark-gray);
+      line-height: 1.2;
+    }
+
+    /* BREADCRUMB TRAIL */
+    .breadcrumb {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      display: flex;
+      gap: 10px;
+      z-index: 100;
+    }
+
+    .breadcrumb-item {
+      padding: 8px 12px;
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 5px 15px var(--shadow);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .breadcrumb-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px var(--shadow-hover);
+    }
+
+    .breadcrumb-item.current {
+      background: var(--dark-gray);
+      color: var(--white);
+    }
+
+    /* NAVIGATION HINT */
+    .nav-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: var(--dark-gray);
+      opacity: 0.5;
+      text-align: center;
+    }
+
+    /* LOADING STATE */
+    .loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 14px;
+      color: var(--dark-gray);
+      opacity: 0.7;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .current-node {
+        width: 90vw;
+        height: 250px;
+      }
+      
+      .connected-node {
+        width: 100px;
+        height: 75px;
+      }
+      
+      .breadcrumb {
+        top: 20px;
+        left: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="white-room">
+    <!-- Loading State -->
+    <div class="loading" id="loading">
+      Loading tutorial...
+    </div>
+
+    <!-- Breadcrumb Trail -->
+    <div class="breadcrumb" id="breadcrumb" style="display: none;">
+      <!-- Dynamically populated -->
+    </div>
+
+    <!-- Current Node Display -->
+    <div class="current-node" id="currentNode" style="display: none;">
+      <div class="node-image" id="nodeImage">
+        <!-- Image or emoji -->
+      </div>
+      <div class="node-content">
+        <div class="node-title" id="nodeTitle"></div>
+        <div class="node-description" id="nodeDescription"></div>
+      </div>
+    </div>
+
+    <!-- Connected Nodes (Floating Thumbnails) -->
+    <div class="connected-nodes" id="connectedNodes">
+      <!-- Dynamically populated -->
+    </div>
+
+    <!-- Navigation Hint -->
+    <div class="nav-hint">
+      Click connected nodes to explore • Use breadcrumbs to navigate back
+    </div>
+  </div>
+
+  <script>
+    // Tutorial White Room Controller
+    class TutorialWhiteRoom {
+      constructor() {
+        this.tutorialData = null;
+        this.currentNodeId = null;
+        this.visitedNodes = [];
+        this.blobber = new TutorialBlobber();
+      }
+
+      async init() {
+        try {
+          // Load tutorial data using blobber
+          await this.blobber.loadSourceFiles();
+          this.tutorialData = await this.loadTutorialContent();
+          
+          // Start with first node
+          const startNode = this.tutorialData.nodes[0];
+          if (startNode) {
+            this.navigateToNode(startNode.id);
+          }
+          
+          document.getElementById('loading').style.display = 'none';
+        } catch (error) {
+          console.error('Failed to initialize tutorial:', error);
+          document.getElementById('loading').textContent = 'Failed to load tutorial';
+        }
+      }
+
+      async loadTutorialContent() {
+        // Try to load tutorial-content.json, fallback to gallery-data.json
+        try {
+          const response = await fetch('/tutorial-content.json');
+          return await response.json();
+        } catch {
+          // Fallback to existing gallery-data structure
+          const response = await fetch('/gallery-data.json');
+          const data = await response.json();
+          return {
+            nodes: data.nodes || [],
+            settings: { viewMode: 'location', theme: 'white-room' }
+          };
+        }
+      }
+
+      navigateToNode(nodeId) {
+        const node = this.findNodeById(nodeId);
+        if (!node) return;
+
+        this.currentNodeId = nodeId;
+        
+        // Add to visited trail (avoid duplicates)
+        if (!this.visitedNodes.includes(nodeId)) {
+          this.visitedNodes.push(nodeId);
+        }
+
+        this.renderCurrentNode(node);
+        this.renderConnectedNodes(node);
+        this.renderBreadcrumb();
+      }
+
+      findNodeById(nodeId) {
+        // Recursive search through node tree
+        const search = (nodes) => {
+          for (const node of nodes) {
+            if (node.id === nodeId) return node;
+            if (node.children) {
+              const found = search(node.children);
+              if (found) return found;
+            }
+          }
+          return null;
+        };
+        return search(this.tutorialData.nodes);
+      }
+
+      renderCurrentNode(node) {
+        const nodeElement = document.getElementById('currentNode');
+        const imageElement = document.getElementById('nodeImage');
+        const titleElement = document.getElementById('nodeTitle');
+        const descElement = document.getElementById('nodeDescription');
+
+        // Set content
+        titleElement.textContent = node.title || 'Untitled';
+        descElement.textContent = node.description || '';
+
+        // Set image or emoji
+        if (node.media && node.media.url) {
+          imageElement.innerHTML = `<img src="${node.media.url}" alt="${node.title}">`;
+        } else if (node.emoji) {
+          imageElement.innerHTML = node.emoji;
+        } else {
+          imageElement.innerHTML = '📄';
+        }
+
+        nodeElement.style.display = 'flex';
+      }
+
+      renderConnectedNodes(node) {
+        const container = document.getElementById('connectedNodes');
+        container.innerHTML = '';
+
+        if (!node.connections) return;
+
+        node.connections.forEach((connection, index) => {
+          const connectedNode = this.findNodeById(connection.nodeId);
+          if (!connectedNode) return;
+
+          const nodeElement = this.createConnectedNodeElement(connectedNode, connection);
+          this.positionConnectedNode(nodeElement, index, node.connections.length);
+          container.appendChild(nodeElement);
+        });
+      }
+
+      createConnectedNodeElement(node, connection) {
+        const element = document.createElement('div');
+        element.className = 'connected-node';
+        element.onclick = () => this.navigateToNode(node.id);
+
+        const imageDiv = document.createElement('div');
+        imageDiv.className = 'connected-node-image';
+        
+        if (node.media && node.media.url) {
+          imageDiv.innerHTML = `<img src="${node.media.url}" alt="${node.title}">`;
+        } else if (node.emoji) {
+          imageDiv.innerHTML = node.emoji;
+        } else {
+          imageDiv.innerHTML = '📄';
+        }
+
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'connected-node-title';
+        titleDiv.textContent = node.title || 'Untitled';
+
+        element.appendChild(imageDiv);
+        element.appendChild(titleDiv);
+
+        return element;
+      }
+
+      positionConnectedNode(element, index, total) {
+        // Position nodes in a circle around the center
+        const radius = 300;
+        const angle = (index / total) * 2 * Math.PI;
+        const x = 50 + (Math.cos(angle) * radius / window.innerWidth) * 100;
+        const y = 50 + (Math.sin(angle) * radius / window.innerHeight) * 100;
+
+        element.style.left = `${x}%`;
+        element.style.top = `${y}%`;
+        element.style.transform = 'translate(-50%, -50%)';
+      }
+
+      renderBreadcrumb() {
+        const container = document.getElementById('breadcrumb');
+        container.innerHTML = '';
+
+        this.visitedNodes.forEach((nodeId, index) => {
+          const node = this.findNodeById(nodeId);
+          if (!node) return;
+
+          const item = document.createElement('div');
+          item.className = 'breadcrumb-item';
+          if (nodeId === this.currentNodeId) {
+            item.classList.add('current');
+          }
+          item.textContent = node.title || 'Untitled';
+          item.onclick = () => this.navigateToNode(nodeId);
+
+          container.appendChild(item);
+        });
+
+        container.style.display = this.visitedNodes.length > 1 ? 'flex' : 'none';
+      }
+    }
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      const whiteRoom = new TutorialWhiteRoom();
+      whiteRoom.init();
+    });
+  </script>
+</body>
+
+</html>

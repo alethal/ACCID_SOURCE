@@ -1,0 +1,283 @@
+{
+  "metadata": {
+    "title": "Nokia 6310i Speaker Replacement",
+    "author": "Mustafa",
+    "difficulty": "Moderate",
+    "time_required": "10h",
+    "source": "https://www.ifixit.com/Guide/4000",
+    "type": "replacement",
+    "category": "Nokia 6310i"
+  },
+  "trip": {
+    "title": "Nokia 6310i Speaker Replacement",
+    "subtitle": "Moderate - 10h",
+    "duration": "10h",
+    "tools": [
+      "iFixit Opening Tool",
+      "T6 Torx Screwdriver"
+    ]
+  },
+  "photos": [
+    {
+      "filename": "step-1.jpg",
+      "location": "Nokia 6310i",
+      "day": 1,
+      "title": "Step 1",
+      "notes": "Press and hold the battery release button and slide the battery away from the Nokia logo",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔋",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/MNgCRrABnmpXhGE5.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/MNgCRrABnmpXhGE5.standard",
+      "localPath": "./images/step-1.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:40:15.968Z",
+      "caption": "Step 1",
+      "order": 0,
+      "waypoints": []
+    },
+    {
+      "filename": "step-2.jpg",
+      "location": "Nokia 6310i",
+      "day": 1,
+      "title": "Step 2",
+      "notes": "Slide the SIM card lock away from the SIM card. The SIM card pops out. Remove the SIM card.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/G2KvEGTSEWL5KcR3.standard",
+      "localPath": "./images/step-2.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:40:15.968Z",
+      "caption": "Step 2",
+      "order": 1,
+      "waypoints": []
+    },
+    {
+      "filename": "step-3.jpg",
+      "location": "Nokia 6310i",
+      "day": 1,
+      "title": "Step 3",
+      "notes": "Unscrew and remove the four T6 Torx screws.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔩",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.standard",
+      "localPath": "./images/step-3.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:40:15.968Z",
+      "caption": "Step 3",
+      "order": 2,
+      "waypoints": [
+        {
+          "id": "zoom-1761496815968-0",
+          "type": "zoom",
+          "title": "🔍 Screw",
+          "emoji": "🔍",
+          "description": "Click to zoom: screw detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/ciKpDgoxCuXVXj2c.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "screw",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-4.jpg",
+      "location": "Nokia 6310i",
+      "day": 1,
+      "title": "Step 4",
+      "notes": "Insert a plastic opening tool between the faceplate and the black backplate. Gently pry them apart, working from the lower end to the upper side of the phone.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "↗️",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/N6wmj661NSSV6V4j.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/N6wmj661NSSV6V4j.standard",
+      "localPath": "./images/step-4.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:40:15.968Z",
+      "caption": "Step 4",
+      "order": 3,
+      "waypoints": []
+    },
+    {
+      "filename": "step-5.jpg",
+      "location": "Nokia 6310i",
+      "day": 1,
+      "title": "Step 5",
+      "notes": "Use the plastic opening tool to separate the top part of the backplate. The plastic clips at the top require slightly more force to separate.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/OgCms2Ig2vpOlcp3.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/OgCms2Ig2vpOlcp3.standard",
+      "localPath": "./images/step-5.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:40:15.968Z",
+      "caption": "Step 5",
+      "order": 4,
+      "waypoints": [
+        {
+          "id": "zoom-1761496815968-0",
+          "type": "zoom",
+          "title": "🔍 Clip",
+          "emoji": "🔍",
+          "description": "Click to zoom: clip detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/1NiLkiaMwAEf4yOJ.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "clip",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-6.jpg",
+      "location": "Nokia 6310i",
+      "day": 1,
+      "title": "Step 6",
+      "notes": "Remove the screw holding the antenna to the circuit board. Carefully lift off the antenna from the circuit board.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔩",
+      "favorite": false,
+      "color": "var(--c3)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.standard",
+      "localPath": "./images/step-6.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:40:15.968Z",
+      "caption": "Step 6",
+      "order": 5,
+      "waypoints": [
+        {
+          "id": "zoom-1761496815968-0",
+          "type": "zoom",
+          "title": "🔍 Antenna",
+          "emoji": "🔍",
+          "description": "Click to zoom: antenna detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/mdaJgVMiByeumAoY.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "antenna",
+            "small-part"
+          ]
+        },
+        {
+          "id": "zoom-1761496815968-1",
+          "type": "zoom",
+          "title": "🔍 Screw",
+          "emoji": "🔍",
+          "description": "Click to zoom: screw detail",
+          "x": 50,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/Bl5pvKaHAEaVQ6y6.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "screw",
+            "small-part"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "step-7.jpg",
+      "location": "Nokia 6310i",
+      "day": 1,
+      "title": "Step 7",
+      "notes": "Lift off the motherboard from the faceplate.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "↗️",
+      "favorite": false,
+      "color": "var(--c1)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/A2BVKCnLZ2CgnL4Z.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/A2BVKCnLZ2CgnL4Z.standard",
+      "localPath": "./images/step-7.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:40:15.968Z",
+      "caption": "Step 7",
+      "order": 6,
+      "waypoints": []
+    },
+    {
+      "filename": "step-8.jpg",
+      "location": "Nokia 6310i",
+      "day": 1,
+      "title": "Step 8",
+      "notes": "Gently pop out the golden spring in the middle of the speaker. It should come out with little force.",
+      "faces": [],
+      "back_of_pic": "",
+      "mood": "instructional",
+      "emoji": "🔧",
+      "favorite": false,
+      "color": "var(--c2)",
+      "aspect_ratio": "4:3",
+      "cloudUrl": "https://guide-images.cdn.ifixit.com/igi/O2YIDmxV2cy4ojPO.full",
+      "backupUrl": "https://guide-images.cdn.ifixit.com/igi/O2YIDmxV2cy4ojPO.standard",
+      "localPath": "./images/step-8.jpg",
+      "size": 0,
+      "modified": "2025-10-26T16:40:15.968Z",
+      "caption": "Step 8",
+      "order": 7,
+      "waypoints": [
+        {
+          "id": "zoom-1761496815968-0",
+          "type": "zoom",
+          "title": "🔍 Spring",
+          "emoji": "🔍",
+          "description": "Click to zoom: spring detail",
+          "x": 30,
+          "y": 35,
+          "zoomImage": "https://guide-images.cdn.ifixit.com/igi/LmCVJHXaf456HxdI.large",
+          "infoTerms": [
+            "zoom",
+            "detail",
+            "spring",
+            "small-part"
+          ]
+        }
+      ]
+    }
+  ],
+  "last_modified": "2025-10-26T16:40:15.964Z"
+}

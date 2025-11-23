@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sub-Points API Test</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        h2 { color: #666; margin-top: 0; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        button.success { background: #28a745; }
+        button.danger { background: #dc3545; }
+        input, select {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            border: 1px solid #dee2e6;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .result.success { background: #d4edda; color: #155724; }
+        .result.error { background: #f8d7da; color: #721c24; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .location-item {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Sub-Points API Test Page</h1>
+    
+    <div class="container">
+        <h2>1. Load Gallery Data</h2>
+        <label>Project Name: <input type="text" id="projectName" value="vision" placeholder="Enter project name"></label>
+        <button onclick="loadData()">Load Data</button>
+        <div id="loadResult"></div>
+        <pre id="dataDisplay"></pre>
+    </div>
+
+    <div class="container">
+        <h2>2. Save Overall Point</h2>
+        <label>Overall Point: <input type="text" id="overallPoint" value="germany" placeholder="e.g., germany, italy"></label>
+        <button onclick="saveOverallPoint()">Save Overall Point</button>
+        <div id="overallPointResult"></div>
+    </div>
+
+    <div class="container">
+        <h2>3. Save Sub-Points (Locations)</h2>
+        <div>
+            <label>Location Name: <input type="text" id="locName1" value="Berlin" placeholder="Location name"></label>
+            <label>Grid Position: <input type="text" id="locPos1" value="A2" placeholder="e.g., A2"></label>
+        </div>
+        <div>
+            <label>Location Name: <input type="text" id="locName2" value="Munich" placeholder="Location name"></label>
+            <label>Grid Position: <input type="text" id="locPos2" value="B4" placeholder="e.g., B4"></label>
+        </div>
+        <label>Map Image URL: <input type="text" id="mapImage" value="" placeholder="Optional map image URL" style="width: 400px;"></label>
+        <button onclick="saveLocations()">Save Locations</button>
+        <div id="locationsResult"></div>
+    </div>
+
+    <div class="container">
+        <h2>4. Assign Photo to Sub-Point</h2>
+        <label>Filename: <input type="text" id="photoFilename" value="airport-departure.jpg" placeholder="photo.jpg"></label>
+        <label>Sub-Point Name: <input type="text" id="photoSubName" value="Berlin" placeholder="Berlin"></label>
+        <label>Sub-Point Position: <input type="text" id="photoSubPos" value="A2" placeholder="A2"></label>
+        <button onclick="assignPhoto()">Assign Photo</button>
+        <div id="photoResult"></div>
+    </div>
+
+    <div class="container">
+        <h2>5. Current Data Summary</h2>
+        <button onclick="showSummary()">Refresh Summary</button>
+        <div id="summary"></div>
+    </div>
+
+    <script>
+        let currentData = null;
+
+        function getProject() {
+            return document.getElementById('projectName').value || 'vision';
+        }
+
+        async function loadData() {
+            const project = getProject();
+            const resultDiv = document.getElementById('loadResult');
+            const dataDiv = document.getElementById('dataDisplay');
+            
+            try {
+                const response = await fetch(`/api/gallery/${project}/data`, {
+                    cache: 'no-store'
+                });
+                currentData = await response.json();
+                
+                resultDiv.className = 'result success';
+                resultDiv.textContent = '✓ Data loaded successfully';
+                dataDiv.textContent = JSON.stringify(currentData, null, 2);
+                
+                // Auto-populate fields
+                if (currentData.trip && currentData.trip['overall-point']) {
+                    document.getElementById('overallPoint').value = currentData.trip['overall-point'];
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = '✗ Error: ' + error.message;
+                dataDiv.textContent = '';
+            }
+        }
+
+        async function saveOverallPoint() {
+            const project = getProject();
+            const overallPoint = document.getElementById('overallPoint').value;
+            const resultDiv = document.getElementById('overallPointResult');
+
+            try {
+                const response = await fetch(`/api/gallery/${project}/trip/update`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        trip: {
+                            "overall-point": overallPoint
+                        }
+                    })
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    resultDiv.className = 'result success';
+                    resultDiv.textContent = `✓ Overall point saved: ${overallPoint}`;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = '✗ Error: ' + (result.error || 'Unknown error');
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = '✗ Error: ' + error.message;
+            }
+        }
+
+        async function saveLocations() {
+            const project = getProject();
+            const overallPoint = document.getElementById('overallPoint').value;
+            const mapImage = document.getElementById('mapImage').value;
+            
+            const subPoints = [];
+            const name1 = document.getElementById('locName1').value;
+            const pos1 = document.getElementById('locPos1').value;
+            if (name1 && pos1) {
+                subPoints.push({
+                    "sub-point-name": name1,
+                    "sub-point-position": pos1
+                });
+            }
+            
+            const name2 = document.getElementById('locName2').value;
+            const pos2 = document.getElementById('locPos2').value;
+            if (name2 && pos2) {
+                subPoints.push({
+                    "sub-point-name": name2,
+                    "sub-point-position": pos2
+                });
+            }
+            
+            const resultDiv = document.getElementById('locationsResult');
+            
+            try {
+                const payload = {
+                    trip: {
+                        "overall-point": overallPoint,
+                        "sub-points": subPoints
+                    }
+                };
+                
+                if (mapImage) {
+                    payload.trip.mapImage = mapImage;
+                }
+                
+                const response = await fetch(`/api/gallery/${project}/trip/update`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    resultDiv.className = 'result success';
+                    resultDiv.textContent = `✓ Saved ${subPoints.length} locations`;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = '✗ Error: ' + (result.error || 'Unknown error');
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = '✗ Error: ' + error.message;
+            }
+        }
+
+        async function assignPhoto() {
+            const project = getProject();
+            const filename = document.getElementById('photoFilename').value;
+            const subName = document.getElementById('photoSubName').value;
+            const subPos = document.getElementById('photoSubPos').value;
+            const resultDiv = document.getElementById('photoResult');
+            
+            try {
+                const response = await fetch(`/api/gallery/${project}/photos/update`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        updates: [{
+                            filename: filename,
+                            fields: {
+                                "sub-point-name": subName,
+                                "sub-point-position": subPos
+                            }
+                        }]
+                    })
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    resultDiv.className = 'result success';
+                    resultDiv.textContent = `✓ Photo assigned to ${subName} (${subPos})`;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = '✗ Error: ' + (result.error || 'Unknown error');
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = '✗ Error: ' + error.message;
+            }
+        }
+
+        async function showSummary() {
+            const project = getProject();
+            const summaryDiv = document.getElementById('summary');
+            
+            try {
+                const response = await fetch(`/api/gallery/${project}/data`, {
+                    cache: 'no-store'
+                });
+                const data = await response.json();
+                
+                const overallPoint = data.trip?.['overall-point'] || 'Not set';
+                const subPoints = data['sub-points'] || [];
+                const photos = data.photos || [];
+                const photosWithSubPoints = photos.filter(p => p['sub-point-name']);
+                
+                let html = `
+                    <div style="margin-top: 10px;">
+                        <strong>Overall Point:</strong> ${overallPoint}<br>
+                        <strong>Sub-Points:</strong> ${subPoints.length}<br>
+                        <strong>Total Photos:</strong> ${photos.length}<br>
+                        <strong>Photos with Sub-Points:</strong> ${photosWithSubPoints.length}
+                    </div>
+                `;
+                
+                if (subPoints.length > 0) {
+                    html += '<div class="grid">';
+                    subPoints.forEach(sp => {
+                        const photosHere = photos.filter(p => p['sub-point-name'] === sp['sub-point-name']).length;
+                        html += `
+                            <div class="location-item">
+                                <strong>${sp['sub-point-name']}</strong><br>
+                                Position: ${sp['sub-point-position']}<br>
+                                Photos: ${photosHere}
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                }
+                
+                summaryDiv.innerHTML = html;
+            } catch (error) {
+                summaryDiv.innerHTML = `<div class="result error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Auto-load on page load
+        window.addEventListener('load', () => {
+            loadData();
+        });
+    </script>
+</body>
+</html>
+

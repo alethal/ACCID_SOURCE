@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial Editor - Universal Grid System</title>
+  <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+  <link rel="stylesheet" href="/static/css/accid-ui.css">
+  <style>
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif; 
+      margin: 0; 
+      padding: 20px; 
+      background: #f8f9fa;
+    }
+    
+    .editor-nav { 
+      position: fixed; 
+      top: 20px; 
+      right: 20px; 
+      z-index: 100; 
+    }
+    .editor-nav a { 
+      margin-left: 10px; 
+      padding: 8px 16px; 
+      background: #007bff; 
+      color: #fff; 
+      text-decoration: none; 
+      border-radius: 4px; 
+    }
+    
+    .editor-header {
+      text-align: center;
+      margin: 80px auto 40px;
+      max-width: 800px;
+    }
+    
+    .editor-header h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    
+    .tutorial-setup {
+      max-width: 600px;
+      margin: 0 auto 40px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    
+    .form-group textarea {
+      height: 80px;
+      resize: vertical;
+    }
+    
+    .image-upload {
+      border: 2px dashed #ddd;
+      border-radius: 8px;
+      padding: 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    
+    .image-upload:hover {
+      border-color: #007bff;
+    }
+    
+    .image-upload.dragover {
+      border-color: #28a745;
+      background: #f8fff9;
+    }
+    
+    .uploaded-image {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+    
+    .grid-workspace {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.1);
+      display: none;
+    }
+    
+    .workspace-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .workspace-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .breadcrumb-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: #e3f2fd;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .breadcrumb-item {
+      color: #1976d2;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .breadcrumb-item:hover {
+      background: rgba(25, 118, 210, 0.1);
+    }
+
+    .breadcrumb-item.current {
+      color: #333;
+      font-weight: 600;
+      cursor: default;
+    }
+
+    .breadcrumb-separator {
+      color: #666;
+      margin: 0 4px;
+    }
+
+    .zoom-indicator {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 123, 255, 0.9);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 10;
+    }
+    
+    .workspace-controls {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    
+    .btn-primary { background: #007bff; color: white; }
+    .btn-success { background: #28a745; color: white; }
+    .btn-secondary { background: #6c757d; color: white; }
+    .btn-danger { background: #dc3545; color: white; }
+    
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0,0,0,.2);
+    }
+    
+    .map-container {
+      position: relative;
+      display: inline-block;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    
+    .tutorial-image {
+      max-width: 100%;
+      max-height: 500px;
+      display: block;
+    }
+    
+    .universal-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      pointer-events: none;
+    }
+    
+    .grid-cell {
+      border: 1px solid rgba(255,255,255,0.3);
+      position: relative;
+      cursor: pointer;
+      pointer-events: all;
+      transition: background-color 0.2s;
+    }
+    
+    .grid-cell:hover {
+      background-color: rgba(0, 123, 255, 0.3);
+    }
+    
+    .grid-cell.occupied {
+      background-color: rgba(0, 123, 255, 0.5);
+      cursor: zoom-in;
+    }
+
+    .grid-cell.occupied:hover {
+      background-color: rgba(0, 123, 255, 0.7);
+      transform: scale(1.05);
+    }
+    
+    .grid-label {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.8);
+      font-weight: bold;
+      pointer-events: none;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+    
+    .step-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      background: #007bff;
+      border: 2px solid white;
+      border-radius: 50%;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      pointer-events: none;
+      transition: all 0.2s;
+    }
+
+    .step-dot::after {
+      content: '🔍';
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      font-size: 10px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .grid-cell.occupied:hover .step-dot::after {
+      opacity: 1;
+    }
+
+    .grid-cell.occupied::before {
+      content: 'Click: Edit • Double-click: Zoom';
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .grid-cell.occupied:hover::before {
+      opacity: 1;
+    }
+    
+    .steps-list {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    
+    .steps-list h3 {
+      margin: 0 0 16px 0;
+      color: #333;
+    }
+    
+    .step-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: white;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      border-left: 4px solid #007bff;
+    }
+    
+    .step-content {
+      flex: 1;
+    }
+    
+    .step-position {
+      font-weight: bold;
+      color: #007bff;
+      margin-right: 12px;
+    }
+    
+    .step-text {
+      color: #333;
+    }
+    
+    .step-actions {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Include -->
+  <div id="header-mount" style="margin-bottom: 1rem;"></div>
+  <script>
+  (function(){
+      const ensureOnce = () => {
+          const mount = document.getElementById('header-mount');
+          if (!mount || mount.dataset.loaded) return;
+          fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+              .then(r => r.ok ? r.text() : '')
+              .then(html => {
+                  if (!html) return;
+                  mount.innerHTML = html;
+                  mount.dataset.loaded = '1';
+                  if (!document.getElementById('accid-header-css')) {
+                      const link = document.createElement('link');
+                      link.id = 'accid-header-css';
+                      link.rel = 'stylesheet';
+                      link.href = '/static/components/header_logo_nav.css';
+                      document.head.appendChild(link);
+                  }
+              })
+              .catch(()=>{});
+      };
+      if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', ensureOnce);
+      } else {
+          ensureOnce();
+      }
+  })();
+  </script>
+
+  <div class="editor-nav">
+    <a href="index.html">📚 All Tutorials</a>
+    <a href="/static/vision.html">📖 About ACCID</a>
+  </div>
+  
+  <div class="editor-header">
+    <h1>✏️ Tutorial Editor</h1>
+    <p>Create interactive how-to guides using the Universal Grid System</p>
+  </div>
+  
+  <!-- Tutorial Setup Form -->
+  <div id="tutorialSetup" class="tutorial-setup">
+    <h2>📋 Tutorial Information</h2>
+    
+    <div class="form-group">
+      <label for="tutorialTitle">Tutorial Title</label>
+      <input type="text" id="tutorialTitle" placeholder="e.g., How to Set Up ACCID Projects">
+    </div>
+    
+    <div class="form-group">
+      <label for="tutorialDescription">Description</label>
+      <textarea id="tutorialDescription" placeholder="Brief description of what this tutorial covers..."></textarea>
+    </div>
+    
+    <div class="form-group">
+      <label for="tutorialCategory">Category</label>
+      <input type="text" id="tutorialCategory" placeholder="e.g., ACCID Basics, Gallery, React">
+    </div>
+    
+    <div class="form-group">
+      <label>Upload Tutorial Image</label>
+      <div class="image-upload" id="imageUpload">
+        <div>📁 Click to upload or drag & drop an image</div>
+        <div style="font-size: 12px; color: #666; margin-top: 8px;">
+          Screenshots, diagrams, interface mockups, etc.
+        </div>
+        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+      </div>
+      <img id="uploadedImage" class="uploaded-image" style="display: none;">
+    </div>
+    
+    <button class="btn btn-primary" onclick="startGridEditor()" id="startEditorBtn" disabled>
+      🎯 Start Grid Editor
+    </button>
+  </div>
+
+  <!-- Grid Workspace -->
+  <div id="gridWorkspace" class="grid-workspace">
+    <div class="workspace-header">
+      <div class="workspace-title" id="workspaceTitle">Tutorial Editor</div>
+      <div class="workspace-controls">
+        <button class="btn btn-success" onclick="saveTutorial()">💾 Save Tutorial</button>
+        <button class="btn btn-secondary" onclick="previewTutorial()">👁️ Preview</button>
+        <button class="btn btn-danger" onclick="clearAllSteps()">🗑️ Clear All</button>
+      </div>
+    </div>
+
+    <!-- Breadcrumb Navigation -->
+    <div id="breadcrumbNav" class="breadcrumb-nav" style="display: none;">
+      <span class="breadcrumb-item" onclick="navigateToLevel('')">🏠 Overview</span>
+      <span id="breadcrumbPath"></span>
+    </div>
+    
+    <div class="map-container">
+      <img id="tutorialImage" class="tutorial-image" src="" alt="Tutorial Image">
+      <div class="universal-grid" id="universalGrid"></div>
+      <div id="zoomIndicator" class="zoom-indicator" style="display: none;">
+        Level: <span id="currentLevel">0</span>
+      </div>
+    </div>
+    
+    <div class="steps-list">
+      <h3>📝 Tutorial Steps</h3>
+      <div id="stepsList">
+        <p style="color: #666; font-style: italic;">Click on the grid above to add tutorial steps...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSteps = [];
+    let currentZoomLevel = '';
+    let currentTutorial = {
+      title: '',
+      description: '',
+      category: '',
+      image: null
+    };
+
+    // Get zoom level from URL
+    function getCurrentZoomLevel() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('zoom') || '';
+    }
+
+    // Navigate to a zoom level
+    function navigateToLevel(zoomLevel) {
+      if (zoomLevel === '') {
+        window.location.href = 'editor.html';
+      } else {
+        window.location.href = `editor.html?zoom=${zoomLevel}`;
+      }
+    }
+
+    // Build breadcrumb path
+    function updateBreadcrumb() {
+      const breadcrumbNav = document.getElementById('breadcrumbNav');
+      const breadcrumbPath = document.getElementById('breadcrumbPath');
+
+      if (!currentZoomLevel) {
+        breadcrumbNav.style.display = 'none';
+        return;
+      }
+
+      breadcrumbNav.style.display = 'flex';
+
+      // Split zoom level into parts (e.g., "B3-C4-A1" → ["B3", "C4", "A1"])
+      const parts = currentZoomLevel.split('-');
+      let pathHtml = '';
+      let currentPath = '';
+
+      parts.forEach((part, index) => {
+        currentPath += (index > 0 ? '-' : '') + part;
+        pathHtml += `<span class="breadcrumb-separator">→</span>`;
+        pathHtml += `<span class="breadcrumb-item" onclick="navigateToLevel('${currentPath}')">${currentPath}</span>`;
+      });
+
+      breadcrumbPath.innerHTML = pathHtml;
+    }
+
+    // Fractal navigation state
+    let currentPath = ''; // e.g., '', 'B3', 'B3-C4', 'B3-C4-A1'
+    let currentLevel = 0;
+    let navigationHistory = [];
+
+    // Image upload handling
+    document.getElementById('imageUpload').addEventListener('click', () => {
+      document.getElementById('imageInput').click();
+    });
+
+    document.getElementById('imageInput').addEventListener('change', handleImageUpload);
+
+    // Drag and drop
+    const uploadArea = document.getElementById('imageUpload');
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        handleImageFile(files[0]);
+      }
+    });
+
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (file) {
+        handleImageFile(file);
+      }
+    }
+
+    function handleImageFile(file) {
+      if (!file.type.startsWith('image/')) {
+        alert('Please select an image file');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById('uploadedImage');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        
+        currentTutorial.image = e.target.result;
+        document.getElementById('startEditorBtn').disabled = false;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startGridEditor() {
+      // Get tutorial info
+      currentTutorial.title = document.getElementById('tutorialTitle').value.trim();
+      currentTutorial.description = document.getElementById('tutorialDescription').value.trim();
+      currentTutorial.category = document.getElementById('tutorialCategory').value.trim();
+
+      if (!currentTutorial.title) {
+        alert('Please enter a tutorial title');
+        return;
+      }
+
+      // Get current zoom level
+      currentZoomLevel = getCurrentZoomLevel();
+
+      // Hide setup, show workspace
+      document.getElementById('tutorialSetup').style.display = 'none';
+      document.getElementById('gridWorkspace').style.display = 'block';
+
+      // Set up workspace
+      const titleSuffix = currentZoomLevel ? ` - ${currentZoomLevel}` : '';
+      document.getElementById('workspaceTitle').textContent = currentTutorial.title + titleSuffix;
+      document.getElementById('tutorialImage').src = currentTutorial.image;
+
+      // Update breadcrumb
+      updateBreadcrumb();
+
+      // Update zoom indicator
+      const zoomIndicator = document.getElementById('zoomIndicator');
+      const currentLevel = document.getElementById('currentLevel');
+      if (currentZoomLevel) {
+        const level = currentZoomLevel.split('-').length;
+        currentLevel.textContent = level;
+        zoomIndicator.style.display = 'block';
+      } else {
+        zoomIndicator.style.display = 'none';
+      }
+
+      // Generate grid
+      generateUniversalGrid();
+    }
+
+    function generateUniversalGrid() {
+      const grid = document.getElementById('universalGrid');
+      grid.innerHTML = '';
+
+      // Create 8x6 grid (48 cells)
+      for (let row = 0; row < 6; row++) {
+        for (let col = 0; col < 8; col++) {
+          const cell = document.createElement('div');
+          cell.className = 'grid-cell';
+          cell.dataset.row = row;
+          cell.dataset.col = col;
+
+          const label = document.createElement('div');
+          label.className = 'grid-label';
+
+          // Build grid position based on current zoom level
+          const gridPos = `${String.fromCharCode(65 + col)}${row + 1}`;
+          const fullGridPos = currentZoomLevel ? `${currentZoomLevel}-${gridPos}` : gridPos;
+          label.textContent = gridPos; // Show just the current level position
+          cell.appendChild(label);
+
+          // Check if this cell has user content
+          const userStep = currentSteps.find(step => step.gridPosition === gridPos);
+          const hasDemo = shouldCellHaveContent(fullGridPos);
+
+          if (userStep) {
+            // User-created step
+            cell.classList.add('occupied');
+            const dot = document.createElement('div');
+            dot.className = 'step-dot';
+            dot.textContent = userStep.stepNumber;
+            cell.appendChild(dot);
+          } else if (hasDemo) {
+            // Demo content (for deeper zoom levels)
+            cell.classList.add('occupied');
+            const dot = document.createElement('div');
+            dot.className = 'step-dot';
+            dot.textContent = getStepNumber(fullGridPos);
+            cell.appendChild(dot);
+          }
+
+          // Single click - add/edit step
+          cell.addEventListener('click', () => addStep(cell));
+
+          // Double click - zoom into position (if occupied)
+          cell.addEventListener('dblclick', () => {
+            const gridPos = `${String.fromCharCode(65 + parseInt(cell.dataset.col))}${parseInt(cell.dataset.row) + 1}`;
+            const hasContent = shouldCellHaveContent(currentZoomLevel ? `${currentZoomLevel}-${gridPos}` : gridPos);
+
+            if (hasContent || currentSteps.find(step => step.gridPosition === gridPos)) {
+              const newZoomLevel = currentZoomLevel ? `${currentZoomLevel}-${gridPos}` : gridPos;
+              navigateToLevel(newZoomLevel);
+            }
+          });
+
+          grid.appendChild(cell);
+        }
+      }
+    }
+
+    // Demo function to simulate content at different zoom levels
+    function shouldCellHaveContent(fullGridPos) {
+      // Demo content structure
+      const demoContent = {
+        // Overview level
+        'B3': true, 'D2': true, 'F5': true,
+        // B3 zoom level
+        'B3-A1': true, 'B3-C4': true, 'B3-F6': true,
+        // B3-C4 zoom level
+        'B3-C4-A2': true, 'B3-C4-D5': true,
+        // D2 zoom level
+        'D2-B2': true, 'D2-E3': true,
+        // F5 zoom level
+        'F5-C1': true, 'F5-G4': true
+      };
+
+      return demoContent[fullGridPos] || false;
+    }
+
+    function getStepNumber(fullGridPos) {
+      // Simple step numbering based on position
+      const parts = fullGridPos.split('-');
+      return parts.length; // Use zoom level as step number for demo
+    }
+
+    function addStep(cell) {
+      const gridPos = `${String.fromCharCode(65 + parseInt(cell.dataset.col))}${parseInt(cell.dataset.row) + 1}`;
+
+      // Check if step already exists
+      const existingIndex = currentSteps.findIndex(step => step.gridPosition === gridPos);
+
+      if (existingIndex >= 0) {
+        // If step exists, edit it (single click)
+        editStep(existingIndex);
+        return;
+      }
+
+      // Add new step
+      const stepText = prompt(`Enter instruction for position ${gridPos}:`);
+      if (stepText && stepText.trim()) {
+        const stepNumber = currentSteps.length + 1;
+
+        currentSteps.push({
+          stepNumber: stepNumber,
+          gridPosition: gridPos,
+          instruction: stepText.trim(),
+          row: parseInt(cell.dataset.row),
+          col: parseInt(cell.dataset.col)
+        });
+
+        // Update visual grid
+        generateUniversalGrid();
+        updateStepsList();
+      }
+    }
+
+    function editStep(index) {
+      const step = currentSteps[index];
+      const newText = prompt(`Edit instruction for ${step.gridPosition}:`, step.instruction);
+
+      if (newText !== null && newText.trim()) {
+        step.instruction = newText.trim();
+        updateStepsList();
+      }
+    }
+
+    function deleteStep(index) {
+      if (confirm('Delete this step?')) {
+        const step = currentSteps[index];
+        currentSteps.splice(index, 1);
+
+        // Renumber remaining steps
+        currentSteps.forEach((s, i) => {
+          s.stepNumber = i + 1;
+        });
+
+        // Regenerate grid to update step numbers
+        generateUniversalGrid();
+        updateStepsList();
+      }
+    }
+
+    function updateStepsList() {
+      const list = document.getElementById('stepsList');
+
+      if (currentSteps.length === 0) {
+        list.innerHTML = '<p style="color: #666; font-style: italic;">Click on the grid above to add tutorial steps...</p>';
+        return;
+      }
+
+      list.innerHTML = currentSteps.map((step, index) => `
+        <div class="step-item">
+          <div class="step-content">
+            <span class="step-position">${step.gridPosition}:</span>
+            <span class="step-text">${step.instruction}</span>
+          </div>
+          <div class="step-actions">
+            <button class="btn btn-sm btn-secondary" onclick="editStep(${index})">✏️</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteStep(${index})">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editStep(index) {
+      const step = currentSteps[index];
+      const newText = prompt(`Edit instruction for ${step.gridPosition}:`, step.instruction);
+      
+      if (newText !== null && newText.trim()) {
+        step.instruction = newText.trim();
+        updateStepsList();
+      }
+    }
+
+    function deleteStep(index) {
+      if (confirm('Delete this step?')) {
+        const step = currentSteps[index];
+        currentSteps.splice(index, 1);
+        
+        // Renumber remaining steps
+        currentSteps.forEach((s, i) => {
+          s.stepNumber = i + 1;
+        });
+        
+        // Regenerate grid to update step numbers
+        generateUniversalGrid();
+        updateStepsList();
+      }
+    }
+
+    function updateStepsList() {
+      const list = document.getElementById('stepsList');
+      
+      if (currentSteps.length === 0) {
+        list.innerHTML = '<p style="color: #666; font-style: italic;">Click on the grid above to add tutorial steps...</p>';
+        return;
+      }
+      
+      list.innerHTML = currentSteps.map((step, index) => `
+        <div class="step-item">
+          <div class="step-content">
+            <span class="step-position">${step.gridPosition}:</span>
+            <span class="step-text">${step.instruction}</span>
+          </div>
+          <div class="step-actions">
+            <button class="btn btn-sm btn-secondary" onclick="editStep(${index})">✏️</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteStep(${index})">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function clearAllSteps() {
+      if (confirm('Clear all steps? This cannot be undone.')) {
+        currentSteps = [];
+        generateUniversalGrid();
+        updateStepsList();
+      }
+    }
+
+    function saveTutorial() {
+      if (currentSteps.length === 0) {
+        alert('Please add at least one step before saving');
+        return;
+      }
+
+      const tutorial = {
+        ...currentTutorial,
+        steps: currentSteps,
+        created: new Date().toISOString(),
+        id: generateTutorialId()
+      };
+
+      // For now, just show success message
+      // In real implementation, this would save to backend
+      alert(`✅ Tutorial "${tutorial.title}" saved with ${tutorial.steps.length} steps!`);
+      
+      console.log('Tutorial data:', tutorial);
+    }
+
+    function previewTutorial() {
+      // For now, just show the tutorial data
+      const tutorial = {
+        ...currentTutorial,
+        steps: currentSteps
+      };
+      
+      console.log('Tutorial preview:', tutorial);
+      alert('Preview functionality coming soon! Check console for tutorial data.');
+    }
+
+    function generateTutorialId() {
+      return currentTutorial.title.toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const tutorialId = urlParams.get('tutorial');
+      const zoomLevel = urlParams.get('zoom');
+
+      // If we have a zoom level, skip setup and go straight to grid
+      if (zoomLevel) {
+        // Set default tutorial data for zoom view
+        currentTutorial.title = 'ACCID Tutorial';
+        currentTutorial.description = 'Interactive ACCID guide';
+        currentTutorial.category = 'ACCID Basics';
+        currentTutorial.image = '/static/images/accid-dashboard-screenshot.jpg'; // placeholder
+
+        currentZoomLevel = zoomLevel;
+
+        // Skip setup, show workspace
+        document.getElementById('tutorialSetup').style.display = 'none';
+        document.getElementById('gridWorkspace').style.display = 'block';
+
+        // Set up workspace
+        const titleSuffix = ` - ${zoomLevel}`;
+        document.getElementById('workspaceTitle').textContent = currentTutorial.title + titleSuffix;
+        document.getElementById('tutorialImage').src = currentTutorial.image;
+
+        // Update breadcrumb
+        updateBreadcrumb();
+
+        // Update zoom indicator
+        const zoomIndicator = document.getElementById('zoomIndicator');
+        const currentLevel = document.getElementById('currentLevel');
+        const level = zoomLevel.split('-').length;
+        currentLevel.textContent = level;
+        zoomIndicator.style.display = 'block';
+
+        // Generate grid for this zoom level
+        generateUniversalGrid();
+      } else if (tutorialId) {
+        // Load existing tutorial (placeholder)
+        console.log('Loading tutorial:', tutorialId);
+      }
+    });
+  </script>
+
+  <!-- Footer Include -->
+  <div id="footer-mount" style="margin-top: 2rem;"></div>
+  <script>
+  (function(){
+    const ensureOnce=()=>{
+      const m=document.getElementById('footer-mount');
+      if(!m||m.dataset.loaded) return;
+      fetch('/static/components/footer.html',{cache:'no-cache'})
+        .then(r=>r.ok?r.text():'')
+        .then(html=>{ if(!html) return; m.innerHTML=html; m.dataset.loaded='1'; })
+        .catch(()=>{});
+    };
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ensureOnce); else ensureOnce();
+  })();
+  </script>
+</body>
+</html>

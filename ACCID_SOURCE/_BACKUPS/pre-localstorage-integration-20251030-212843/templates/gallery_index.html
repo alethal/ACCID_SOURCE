@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Index - ACCID</title>
+    <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+     
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+            margin: 50px 0;
+        }
+
+        .galleries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-thumbnail .no-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .gallery-info {
+            padding: 20px;
+        }
+
+        .gallery-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .gallery-subtitle {
+            color: #666;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .gallery-stats {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .dropbox-status {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .dropbox-connected {
+            background: #e8f5e8;
+            color: #2d5a2d;
+        }
+
+        .dropbox-disconnected {
+            background: #fee;
+            color: #a00;
+        }
+
+        .gallery-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .view-btn {
+            background: #667eea;
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: #5a67d8;
+        }
+
+        .edit-btn {
+            background: #48bb78;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #38a169;
+        }
+
+        .export-btn {
+            background: #ed8936;
+            color: white;
+        }
+
+        .export-btn:hover {
+            background: #dd6b20;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .empty-state h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .empty-state a {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            transition: background 0.3s ease;
+        }
+
+        .empty-state a:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .galleries-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links a {
+                display: block;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body id="galleriesPage">
+    <!-- Header Include -->
+    <div id="header-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+    (function(){
+        const ensureOnce = () => {
+            const mount = document.getElementById('header-mount');
+            if (!mount || mount.dataset.loaded) return;
+            fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+                .then(r => r.ok ? r.text() : '')
+                .then(html => {
+                    if (!html) return;
+                    mount.innerHTML = html;
+                    mount.dataset.loaded = '1';
+                    if (!document.getElementById('accid-header-css')) {
+                        const link = document.createElement('link');
+                        link.id = 'accid-header-css';
+                        link.rel = 'stylesheet';
+                        link.href = '/static/components/header_logo_nav.css';
+                        document.head.appendChild(link);
+                    }
+                    /*if (!document.getElementById('accid-pm-js')) {
+                        const s = document.createElement('script');
+                        s.id = 'accid-pm-js';
+                        s.src = '/static/components/project-manager.js';
+                        document.body.appendChild(s);
+                    }*/
+                })
+                .catch(()=>{});
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', ensureOnce);
+        } else {
+            ensureOnce();
+        }
+    })();
+    </script>
+    <h1>📸 <span>Gallery Index</span></h1>
+
+    <div class="container">
+
+
+        <div id="loading" class="loading">
+            Loading galleries...
+        </div>
+
+        <div id="galleries-container" style="display: none;">
+            <div class="galleries-grid" id="galleries-grid">
+                <!-- Galleries will be loaded here -->
+            </div>
+        </div>
+
+        <div id="empty-state" class="empty-state" style="display: none; color: #333;">
+            <div class="subh2">No Galleries Found</div>
+            <p>You haven't created any galleries yet.</p>
+            <a href="/">Create Your First Gallery</a>
+        </div>
+    </div>
+
+    <script>
+        async function loadGalleries() {
+            try {
+                const response = await fetch('/api/gallery-index');
+                const data = await response.json();
+
+                document.getElementById('loading').style.display = 'none';
+
+                if (data.success && data.galleries.length > 0) {
+                    document.getElementById('galleries-container').style.display = 'block';
+                    renderGalleries(data.galleries);
+                } else {
+                    document.getElementById('empty-state').style.display = 'block';
+                }
+            } catch (error) {
+                document.getElementById('loading').innerHTML = 'Error loading galleries: ' + error.message;
+                console.error('Error loading galleries:', error);
+            }
+        }
+
+        function renderGalleries(galleries) {
+            const grid = document.getElementById('galleries-grid');
+            grid.innerHTML = '';
+
+            galleries.forEach(gallery => {
+                const card = createGalleryCard(gallery);
+                grid.appendChild(card);
+            });
+        }
+
+        function createGalleryCard(gallery) {
+            const card = document.createElement('div');
+            card.className = 'gallery-card';
+
+            const thumbnailHtml = gallery.thumbnail_url
+                ? `<img src="${gallery.thumbnail_url}" alt="${gallery.trip_title || gallery.project_name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                   <div class="no-image" style="display: none;">📷 No Preview</div>`
+                : `<div class="no-image">📷 No Photos</div>`;
+
+            const dropboxStatusClass = gallery.dropbox_connected ? 'dropbox-connected' : 'dropbox-disconnected';
+            const dropboxStatusText = gallery.dropbox_connected ? '☁️ Connected' : '⚠️ Not Connected';
+
+            card.innerHTML = `
+                <div class="gallery-thumbnail">
+                    ${thumbnailHtml}
+                </div>
+                <div class="gallery-info">
+                    <div class="gallery-title">${gallery.trip_title || gallery.project_name}</div>
+                    <div class="gallery-subtitle">${gallery.trip_subtitle || ''}</div>
+                    <div class="gallery-stats">
+                        <div class="stat">📸 ${gallery.photos_count} photos</div>
+                        <div class="dropbox-status ${dropboxStatusClass}">${dropboxStatusText}</div>
+                    </div>
+                    <div class="gallery-actions">
+                        <a href="${gallery.preview_urls.timeline}" class="action-btn view-btn" target="_blank">Timeline</a>
+                        <a href="${gallery.preview_urls.mystery}" class="action-btn view-btn" target="_blank">Mystery</a>
+                        <a href="${gallery.preview_urls.grid}" class="action-btn view-btn" target="_blank">Grid</a>
+                        <a href="${gallery.edit_url}" class="action-btn edit-btn" target="_blank">✏️ Edit</a>
+                        <a href="${gallery.export_urls.timeline}" class="action-btn export-btn">💾 Export</a>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Load galleries when page loads
+        document.addEventListener('DOMContentLoaded', loadGalleries);
+    </script>
+
+    <!-- Footer Include -->
+    <div id="footer-mount" style="margin-top: 2rem;"></div>
+    <script>
+    (function(){
+      const ensureOnce=()=>{
+        const m=document.getElementById('footer-mount');
+        if(!m||m.dataset.loaded) return;
+        fetch('/static/components/footer.html',{cache:'no-cache'})
+          .then(r=>r.ok?r.text():'')
+          .then(html=>{ if(!html) return; m.innerHTML=html; m.dataset.loaded='1'; })
+          .catch(()=>{});
+      };
+      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ensureOnce); else ensureOnce();
+    })();
+    </script>
+</body>
+</html>

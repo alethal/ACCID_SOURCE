@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D. Development Portal</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="style.css">
+     <link rel="stylesheet" href="dashboard.css">
+    <!-- Announcement System CSS -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  fetch('/.demo_mode', { method: 'HEAD' })
+    .then(response => {
+      if (response.ok) {
+        document.getElementById('site-demo-banner').style.display = 'block';
+      }
+    })
+    .catch(err => {
+      console.error('Demo‐mode check failed:', err);
+    });
+});
+</script>
+
+<script>
+
+
+// ============================================================================
+// COMPLETE PROJECT MANAGEMENT FUNCTIONS FOR accid_taker.html
+// Add this entire section to your existing <script> section
+// ============================================================================
+
+// ============================================================================
+// PROJECT MANAGER - SIMPLE & CLEAN
+// ============================================================================
+
+class SimpleProjectManager {
+    constructor() {
+        this.projects = [];
+        this.currentProject = null;
+        this.accordionExpanded = false;
+
+        this.init();
+    }
+
+    async init() {
+        console.log('🚀 Loading Project Manager...');
+        await this.loadProjects();
+        await this.detectCurrentProject();
+        this.render();
+    }
+
+    async loadProjects() {
+        try {
+            const response = await fetch('dashboard/private/accid_storage.json');
+            if (response.ok) {
+                const data = await response.json();
+                this.projects = data.projects || [];
+                this.showStatus(`✅ Loaded ${this.projects.length} projects`, 'success');
+            } else {
+                this.showStatus('No projects found. Create your first project!', 'info');
+            }
+        } catch (error) {
+            this.showStatus('Could not load projects', 'error');
+        }
+    }
+
+    async detectCurrentProject() {
+        try {
+            const response = await fetch('dashboard/private/.accid_blotter.json');
+            if (response.ok) {
+                const config = await response.json();
+                const currentName = config.DEV_PROJECT;
+                this.currentProject = this.projects.find(p => p.name === currentName);
+            }
+        } catch (error) {
+            console.log('No current project detected');
+        }
+    }
+
+    render() {
+        this.renderDropdown();
+        this.renderProjectList();
+    }
+
+    renderDropdown() {
+        const dropdown = document.getElementById('projectDropdown');
+        if (!dropdown) return;
+
+        dropdown.innerHTML = '<option value="">-- Select Project to Load --</option>';
+
+        const sorted = [...this.projects].sort((a, b) =>
+            new Date(b.lastModified) - new Date(a.lastModified)
+        );
+
+        sorted.forEach(project => {
+            const option = document.createElement('option');
+            option.value = project.name;
+            option.textContent = `${project.type === 'react' ? '⚛️' : '🌐'} ${project.name} (${this.formatDate(project.lastModified)})`;
+            dropdown.appendChild(option);
+        });
+
+        // Set current project as selected
+        if (this.currentProject) {
+            dropdown.value = this.currentProject.name;
+        }
+    }
+
+    renderProjectList() {
+        const titleDiv = document.getElementById('accordionTitle');
+        const contentDiv = document.getElementById('projectListContent');
+
+        if (titleDiv) {
+            titleDiv.textContent = `📂 All Projects (${this.projects.length})`;
+        }
+
+        if (!contentDiv) return;
+
+        if (this.projects.length === 0) {
+            contentDiv.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">No projects found.</div>';
+            return;
+        }
+
+        const sorted = [...this.projects].sort((a, b) =>
+            new Date(b.lastModified) - new Date(a.lastModified)
+        );
+
+        contentDiv.innerHTML = sorted.map(project => {
+            const isCurrent = this.currentProject && project.name === this.currentProject.name;
+
+            return `
+                <div class="project-item ${isCurrent ? 'current' : ''}">
+                    <div class="project-header">
+                           <div class="project-meta">
+                        <div>📅 ${this.formatDate(project.lastModified)}</div>
+                        <div>${project.type === 'react' ? '⚛️ React Project' : '🌐 HTML Project'}</div>
+                        <div>📝 ${project.description || 'No description'}</div>
+                    </div>
+
+                        <div class="project-name ${isCurrent ? 'current' : ''}">
+                            ${isCurrent ? '🚀' : '🟢'} ${project.name} ${project.type === 'react' ? '⚛️' : '🌐'} ${isCurrent ? '(CURRENT)' : ''}
+                        </div>
+
+                        </div>
+                         <div class="project-actions">
+                            <button class="btn btn-export btn-small" onclick="exportProject('${project.name}')">📦 Export</button>
+                            <button class="btn btn-remove btn-small" onclick="removeProject('${project.name}')">🗑️ Remove</button>
+                        </div>
+
+
+                </div>
+            `;
+        }).join('');
+    }
+
+    formatDate(dateString) {
+        if (!dateString) return 'Unknown';
+        try {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffDays = Math.ceil((now - date) / (1000 * 60 * 60 * 24));
+
+            if (diffDays === 1) return 'Today';
+            if (diffDays === 2) return 'Yesterday';
+            if (diffDays <= 7) return `${diffDays - 1} days ago`;
+
+            return date.toLocaleDateString();
+        } catch {
+            return dateString;
+        }
+    }
+
+    showStatus(message, type = 'info') {
+        const status = document.getElementById('projectStatus');
+        if (!status) return;
+
+        status.style.display = 'block';
+        status.textContent = message;
+        status.className = `status-display status-${type}`;
+
+        if (type !== 'error') {
+            setTimeout(() => status.style.display = 'none', 4000);
+        }
+    }
+}
+
+// ============================================================================
+// GLOBAL FUNCTIONS
+// ============================================================================
+
+let projectManager;
+
+// Initialize when page loads (MODIFY YOUR EXISTING DOMContentLoaded)
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Initializing ACCID with Project Manager...');
+
+    // Initialize project manager
+    projectManager = new SimpleProjectManager();
+
+    // Your existing initialization code...
+    loadExistingConfig();
+    attachFormHandler();
+    // ... etc
+});
+
+// Handle dropdown change - THE MAGIC!
+async function handleProjectChange() {
+    const dropdown = document.getElementById('projectDropdown');
+    const projectName = dropdown.value;
+
+    if (!projectName) return;
+
+    try {
+        projectManager.showStatus(`Loading ${projectName}...`, 'info');
+
+        // Load project config directly from archived blotter
+        const response = await fetch(`dashboard/private/accid_storage/${projectName}_accid_blotter.json`);
+        if (!response.ok) throw new Error('Config not found');
+
+        const config = await response.json();
+
+        // Use your existing form population function
+        populateFormFromLoadedConfig(config);
+
+        projectManager.showStatus(`✅ Loaded ${projectName} into form!`, 'success');
+
+        // Update highlighting
+        projectManager.currentProject = projectManager.projects.find(p => p.name === projectName);
+        projectManager.renderProjectList();
+
+    } catch (error) {
+        projectManager.showStatus(`❌ Failed to load ${projectName}`, 'error');
+        dropdown.value = '';
+    }
+}
+
+
+
+// Create new project - clears form
+function createNewProject() {
+    const dropdown = document.getElementById('projectDropdown');
+    dropdown.value = '';
+
+    // Use your existing clear form function
+    if (typeof clearForm === 'function') {
+        clearForm();
+    }
+
+    projectManager.currentProject = null;
+    projectManager.renderProjectList();
+    projectManager.showStatus('🆕 Form cleared for new project', 'info');
+}
+
+// Refresh projects
+async function refreshProjects() {
+    await projectManager.loadProjects();
+    await projectManager.detectCurrentProject();
+    projectManager.render();
+}
+
+// Toggle project list
+function toggleProjectList() {
+    const header = document.querySelector('.accordion-header');
+    const content = document.getElementById('accordionContent');
+    const icon = document.getElementById('accordionIcon');
+    const btn = document.querySelector('.btn-show');
+
+    projectManager.accordionExpanded = !projectManager.accordionExpanded;
+
+    if (projectManager.accordionExpanded) {
+        header.classList.add('expanded');
+        content.classList.add('expanded');
+        icon.classList.add('expanded');
+        btn.textContent = '📊 Hide All';
+    } else {
+        header.classList.remove('expanded');
+        content.classList.remove('expanded');
+        icon.classList.remove('expanded');
+        btn.textContent = '📊 Show All';
+    }
+}
+
+// Export project (placeholder - implement with your server API)
+async function exportProject(projectName) {
+    projectManager.showStatus(`📦 Export ${projectName} - implement with your API`, 'info');
+    // TODO: Implement with your /api/export-project endpoint
+}
+
+// Remove project (placeholder - implement with your server API)
+async function removeProject(projectName) {
+    if (confirm(`Remove "${projectName}"?`)) {
+        projectManager.showStatus(`🗑️ Remove ${projectName} - implement with your API`, 'info');
+        // TODO: Implement with your /api/remove-project endpoint
+    }
+}
+// ============================================================================
+// FIXED PROJECT APPLICATION - ADD THIS TO YOUR EXISTING SCRIPT
+// ============================================================================
+
+// Enhanced form population function (ADD THIS FUNCTION)
+function populateFormFromLoadedConfig(config) {
+    console.log('📖 Populating form with loaded config:', config);
+
+    try {
+        // Git configuration
+        if (config.GITLAB_HOST && config.GITLAB_PATH && config.DEV_PROJECT) {
+            const gitRemote = `git@${config.GITLAB_HOST}:${config.GITLAB_PATH}/${config.DEV_PROJECT}.git`;
+            setFieldValue('gitRemote', gitRemote);
+        }
+
+        setFieldValue('GITLAB_USER', config.GITLAB_USER || '');
+        setFieldValue('gitlabGroup', config.GITLAB_GROUP || '');
+        setSelectValue('gitlabHost', config.GITLAB_HOST || 'gitlab.com');
+
+        // Set repo type based on whether there's a group
+        setRadioValue('repoType', config.GITLAB_GROUP ? 'group' : 'personal');
+
+        // Project configuration
+        setFieldValue('devProject', config.DEV_PROJECT || '');
+        setFieldValue('stagingProject', config.STAGING_PROJECT || '');
+        setFieldValue('prodProject', config.PROD_PROJECT || '');
+        setFieldValue('stagingUrl', config.STAGING_URL || '');
+        setFieldValue('prodUrl', config.PROD_URL || '');
+
+        // Localhost.run configuration
+        setFieldValue('lhrun_customDomain', config.LHRUN_CUSTOM_DOMAIN || '');
+        setFieldValue('lhrun_subDomain', config.LHRUN_SUB_DOMAIN || '');
+
+        // Project type and build settings
+        const projectType = config.PROJECT_TYPE || 'standard';
+        setFieldValue('projectType', projectType);
+        selectProjectType(projectType);
+        setSelectValue('nodeVersion', config.NODE_VERSION || '18');
+        setSelectValue('packageManager', config.PACKAGE_MANAGER || 'npm');
+
+        // Trigger git remote parsing to update verification display
+        const gitRemoteField = document.getElementById('gitRemote');
+        if (gitRemoteField) {
+            gitRemoteField.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+
+        console.log('✅ Form populated with project configuration');
+
+    } catch (error) {
+        console.error('❌ Error populating form:', error);
+        projectManager.showStatus('⚠️ Loaded project but some fields may not have populated correctly', 'warning');
+    }
+}
+
+// UPDATED handleProjectChange function (REPLACE YOUR EXISTING ONE)
+async function handleProjectChange() {
+    const dropdown = document.getElementById('projectDropdown');
+    const projectName = dropdown.value;
+
+    if (!projectName) {
+        // Clear form when no project selected
+        if (typeof clearForm === 'function') {
+            clearForm();
+        }
+        projectManager.currentProject = null;
+        projectManager.renderProjectList();
+        return;
+    }
+
+    try {
+        projectManager.showStatus(`Loading ${projectName}...`, 'info');
+
+        // Load project config directly from archived blotter
+        const response = await fetch(`dashboard/private/accid_storage/${projectName}_accid_blotter.json`);
+        if (!response.ok) throw new Error('Config not found');
+
+        const config = await response.json();
+        console.log('📄 Loaded config:', config);
+
+        // Populate the form with loaded config
+        populateFormFromLoadedConfig(config);
+
+        projectManager.showStatus(`✅ Loaded ${projectName} into form!`, 'success');
+
+        // Update highlighting
+        projectManager.currentProject = projectManager.projects.find(p => p.name === projectName);
+        projectManager.renderProjectList();
+
+        // Scroll to form so user can see the populated fields
+        const configForm = document.getElementById('configForm');
+        if (configForm) {
+            configForm.scrollIntoView({ behavior: 'smooth' });
+        }
+
+    } catch (error) {
+        console.error('❌ Failed to load project:', error);
+        projectManager.showStatus(`❌ Failed to load ${projectName}: ${error.message}`, 'error');
+        dropdown.value = '';
+        projectManager.currentProject = null;
+        projectManager.renderProjectList();
+    }
+}
+
+// Helper functions that should already exist in your code (ADD IF MISSING)
+function setFieldValue(id, value) {
+    const field = document.getElementById(id);
+    if (field) {
+        field.value = value;
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+        field.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+    }
+    console.warn(`Field not found: ${id}`);
+    return false;
+}
+
+function setRadioValue(name, value) {
+    const radio = document.querySelector(`input[name="${name}"][value="${value}"]`);
+    if (radio) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+    }
+    console.warn(`Radio not found: ${name}=${value}`);
+    return false;
+}
+
+function setSelectValue(id, value) {
+    const select = document.getElementById(id);
+    if (select) {
+        const option = select.querySelector(`option[value="${value}"]`);
+        if (option) {
+            select.value = value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            return true;
+        }
+        console.warn(`Option not found: ${id}=${value}`);
+    }
+    console.warn(`Select not found: ${id}`);
+    return false;
+}
+
+// Enhanced createNewProject function (REPLACE YOUR EXISTING ONE)
+function createNewProject() {
+    const dropdown = document.getElementById('projectDropdown');
+    dropdown.value = '';
+
+    // Use your existing clear form function
+    if (typeof clearForm === 'function') {
+        clearForm();
+    } else {
+        // Fallback form clearing if clearForm doesn't exist
+        const form = document.getElementById('configForm');
+        if (form) {
+            form.reset();
+            // Reset project type to default
+            if (typeof selectProjectType === 'function') {
+                selectProjectType('standard');
+            }
+        }
+    }
+
+    projectManager.currentProject = null;
+    projectManager.renderProjectList();
+    projectManager.showStatus('🆕 Form cleared for new project', 'info');
+}
+
+// Test function to verify everything is working (OPTIONAL - for debugging)
+function testProjectApplication() {
+    console.log('🧪 Testing project application...');
+    console.log('Available functions:');
+    console.log('- populateFormFromLoadedConfig:', typeof populateFormFromLoadedConfig);
+    console.log('- clearForm:', typeof clearForm);
+    console.log('- selectProjectType:', typeof selectProjectType);
+    console.log('- setFieldValue:', typeof setFieldValue);
+    console.log('- projectManager:', projectManager ? 'initialized' : 'not initialized');
+
+    if (projectManager && projectManager.projects.length > 0) {
+        console.log('📋 Available projects:', projectManager.projects.map(p => p.name));
+    }
+}
+// ============================================================================
+// GLOBAL FUNCTION EXPORTS (for HTML onclick handlers)
+// ============================================================================
+
+window.applyProjectConfig = applyProjectConfig;
+window.clearForm = clearForm;
+window.reloadProjectList = reloadProjectList;
+window.showProjectInfo = showProjectInfo;
+window.loadAvailableProjects = loadAvailableProjects;
+
+console.log('✅ Project management functions loaded and ready!');
+
+
+
+
+</script>
+
+
+</head>
+
+<body>
+
+          <!-- Demo Mode Banner -->
+<div id="site-demo-banner" class="announcement-banner demo" style="display:none;">
+🎬 DEMO MODE: This configuration will NOT be saved when you close ACCID!
+    <br><small>💡 Use this to explore features, then run in production mode to save your work.</small>
+</div>
+
+ <div class="container">
+        <div class="header">
+            <h1>🚀 <span>Welcome to A.C.C.I.D.</span></h1>
+            <div class="subtitle"><span>A</span>ccessible <span>C</span>ross <span>C</span>loud <span>I</span>nfrastructure & <span>D</span>eployment</div>
+        </div>
+
+        <div class="status-banner">
+            ✅ PYTHON SERVER ENVIRONMENT - PROJECT: ${DEV_PROJECT}
+        </div>
+        <div class="readme-banner">
+           <a href="README.html" target="_blank">⭐️ README (JUST FOR YOU): Check out the personalized README specific to your ${DEV_PROJECT} project!</a>
+        </div>
+
+
+ <h2 class="dashboard-title">🎯 <span>${DEV_PROJECT} - A.C.C.I.D. Dashboard</span> </h2>
+ <div class="page-nav-dropdown-wrap">
+ <label for="page-nav-dropdown">Jump to Section:</label>
+<select id="page-nav-dropdown" onchange="location.href=this.value">
+  <option value="#start_server">Start ${DEV_PROJECT} Server</option>
+    <option value="#localhost_access">${DEV_PROJECT} Localhost Access</option>
+  <option value="#development_commands">Development Commands</option>
+  <option value="#localhostrun_tunnel">${DEV_PROJECT} Localhost.run Tunneling</option>
+  <option value="#project_management">Project Management</option>
+  <option value="#current_project">Export ${DEV_PROJECT}</option>
+  <option value="#available_projects">Available Projects</option>
+  <option value="#current_project_ssh_keys">${DEV_PROJECT} SSH Keys</option>
+   <option value="#quick_git_commands">Quick GIT Commands</option>
+</select>
+</div>
+
+
+
+
+        <div class="project-card">
+            <h3>🚀 Server Info</h3>
+            <p><strong>GitLab:</strong> <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" target="_blank">${GITLAB_PATH}/${DEV_PROJECT}</a></p>
+            <p><strong>ACCID Path:</strong> ${ACCID_DIR}</p>
+            <p><strong>Project Path:</strong> ${PROJECT_DIR}</p>
+
+            <div class="project-links">
+                <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" class="btn btn-success">🚀 Open Project</a>
+                <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}" target="_blank" class="btn">🦊 GitLab Repo</a>
+                <a href="status/" class="btn btn-danger">📊 Status Files</a>
+            </div>
+        </div>
+
+
+
+<!--
+        <div id="start_server" class="startup-section">
+            <h3>🚀 Start Your Server</h3>
+            <div class="startup-commands">
+                <h4>🐍 Enhanced Python Server</h4>
+                <div class="command-line">cd ${ACCID_DIR}</div>
+                <div class="command-line">python3 start_server.py</div>
+                <p style="margin-top: 10px; color: #666;">✅ Auto-opens browser, enhanced server</p>
+            </div>
+        </div>
+        -->
+
+
+
+
+       <div id="localhost_access" class="server-info">
+            <!-- LOCALHOST SECTION -->
+            <div class="section-header">
+                🏠 LOCALHOST ACCESS
+            </div>
+
+            <div class="localhost-grid">
+                <div class="service-card">
+                    <h5>🎛️ ACCID Dashboard</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/" target="_blank" class="access-link">
+                        http://localhost:${ACCID_DASHBOARD_PORT}/
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        Main control panel
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h5>📊 Status Files</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/status/" target="_blank" class="access-link">
+                        http://localhost:${ACCID_DASHBOARD_PORT}/status/
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        System status & logs
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h5>📁 Project Source</h5>
+                    <a href="http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}/" target="_blank" class="access-link">
+                        Raw Project Files
+                    </a>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        Development workspace
+                    </p>
+                </div>
+
+                  <div class="service-card">
+                    <h5>🎬 ${DEV_PROJECT} Built-in-Preview</h5>
+            <p><a href="http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/" target="_blank" class="access-link">
+            Built in Preview</a></p>
+            <ol>
+            <li><strong>run:</strong> <code>npm run build</code></li>
+            <li><a href="http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/" target="_blank" class="txt-link">http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/</a> updates!</li>
+        </ol>
+                    </p>
+                </div>
+
+
+            </div>
+
+
+
+    <!-- REACT/VITE COMMANDS -->
+    <div class="react-dashboard-section">
+    <h4 id="development_commands">⚛️ React Development (Vite)</h4>
+     <div class="command-group first-time-setup">
+      <h5>🏃‍♂️ First Time Setup</h5>
+            <div class="command-line">cd ${PROJECT_DIR}</div>
+            <div class="command-line">npm install</div>
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Install dependencies first, then run dev commands
+            </p>
+            </div>
+
+    <div class="command-group-grid">
+
+
+        <div class="command-group">
+            <h5>🔄 Development Server</h5>
+            <div class="command-line">npm run dev</div>
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Hot-reload development • <a href="http://localhost:${PROJECT_DEV_SERVER_PORT}" target="_blank">http://localhost:${PROJECT_DEV_SERVER_PORT}</a>
+            </p>
+        </div>
+
+        <div class="command-group">
+            <h5>🔨 Build & Preview</h5>
+            <div class="command-line">npm run build</div>
+
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Production preview • <a href="http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/" target="_blank">http://localhost:${ACCID_DASHBOARD_PORT}/${DEV_PROJECT}-built-in-preview/</a>
+            </p>
+        </div>
+
+      </div><!-- end command-group-grid -->
+
+   </div>
+
+    <!-- HTML COMMANDS -->
+<div class="html-dashboard-section">
+        <h4>🌐 HTML Development</h4>
+
+    <div class="command-group-grid">
+
+
+
+        <div class="command-group">
+            <h5>⚡ Live Server (Auto-refresh)</h5>
+            <div class="command-line">npx live-server --port=8080</div>
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Auto-refresh on file changes • <a href="http://localhost:8080" target="_blank">http://localhost:8080</a>
+            </p>
+        </div>
+
+        <div class="command-group">
+            <h5>📁 Simple HTTP Server</h5>
+            <div class="command-line">python3 -m http.server 8081</div>
+            <p style="margin-top: 10px; color: #666;">
+                ✅ Basic file serving • <a href="http://localhost:8081" target="_blank">http://localhost:8081</a>
+            </p>
+        </div>
+    </div>
+
+
+ </div>
+
+            <!-- REMOTE ACCESS SECTION -->
+            <div id="localhostrun_tunnel" class="section-header">
+                🌐 REMOTE ACCESS (Localhost.run Tunneling)
+            </div>
+
+
+            <div class="remote-option">
+                <h5>💎 Custom Domain (Recommended)</h5>
+                <p style="color: #666; margin-bottom: 15px;">Professional URLs using your registered domain</p>
+
+ <div class="command-group-grid">
+ <div class="command-group">
+                    <strong>ACCID Dashboard:</strong>
+                    <div class="command-line">ssh -R ${LHRUN_CUSTOM_DOMAIN}:80:localhost:${ACCID_DASHBOARD_PORT} ssh.localhost.run</div>
+                    <p>Access at: <a href="https://${LHRUN_CUSTOM_DOMAIN}" target="_blank" class="access-link">https://${LHRUN_CUSTOM_DOMAIN}</a></p>
+                    <p>Check out the /dist build preview at:<a href="https://${LHRUN_CUSTOM_DOMAIN}/${DEV_PROJECT}-built-in-preview/" target="_blank">https://${LHRUN_CUSTOM_DOMAIN}/${DEV_PROJECT}-built-in-preview/</a></p>
+                </div>
+
+
+                <div class="command-group">
+                    <strong>React Dev Server:</strong>
+                    <div class="command-line">ssh -R ${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}:80:localhost:${PROJECT_DEV_SERVER_PORT} ssh.localhost.run</div>
+                    <p>Access at: <a href="https://${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}" target="_blank" class="access-link">https://${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}</a></p>
+                </div>
+            </div>
+            </div>
+
+            <div class="remote-option">
+                <h5>🆓 Free Tier (Random Subdomains)</h5>
+                <p style="color: #666; margin-bottom: 15px;">Quick sharing with auto-generated URLs</p>
+
+ <div class="command-group-grid">
+                <div class="command-group">
+                    <strong>ACCID Dashboard:</strong>
+                    <div class="command-line">ssh -R 80:localhost:${ACCID_DASHBOARD_PORT} localhost.run</div>
+                </div>
+
+              <div class="command-group">
+                    <strong>React Development (Port 5173):</strong>
+                    <div class="command-line">ssh -R 80:localhost:5173 localhost.run</div>
+                </div>
+            </div>
+
+        </div>
+
+
+</div>
+
+
+        <!-- PROJECT MANAGEMENT -->
+        <div id="project_management" class="export-section">
+            <h3>📁 Project Management</h3>
+
+             <div style="background: #e8f5e8; padding: 15px; border-radius: 6px; margin: 15px 0 20px 0;">
+                    <h5>🎯 ULTIMATE SIMPLICITY:</h5>
+                    <div class="command-line">1. Download ACCID anywhere</div>
+                    <div class="command-line">2. Extract ${DEV_PROJECT}-portable.zip into ACCID folder</div>
+                    <div class="command-line">3. Copy: cp ${DEV_PROJECT}/.accid_blotter.json dashboard/private/</div>
+                    <div class="command-line">4. Copy: cp -r ${DEV_PROJECT}/.accid_keys/* ssh_keys/</div>
+                    <div class="command-line">5. Run: ./template_builder.sh</div>
+                    <div class="command-line">6. INSTANT DEV ENVIRONMENT! 💥</div>
+                </div>
+
+                <h4 id="current_project">📋 Current Project: ${DEV_PROJECT}</h4>
+
+ <div class="projectmanagement-group-grid">
+
+            <!-- CURRENT PROJECT INFO -->
+            <div class="project-info">
+
+                <div id="project-details">
+                    <p><strong>Type:</strong> ${PROJECT_TYPE} | <strong>Package Manager:</strong> ${PACKAGE_MANAGER} | <strong>Node:</strong> ${NODE_VERSION}</p>
+                    <p><strong>Location:</strong> ${PROJECT_DIR}</p>
+
+                    <!-- NEW PROJECT MANAGEMENT FIELDS -->
+                    <div style="margin: 15px 0; padding: 15px; background: #f8f9fa; border-radius: 6px;">
+                        <label style="display: block; margin-bottom: 5px;"><strong>📝 Description:</strong></label>
+                        <input type="text" id="project-description" placeholder="Brief project description..."
+                               style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 10px;">
+
+                        <label style="display: block; margin-bottom: 5px;"><strong>🔗 Export Storage URL:</strong></label>
+                        <input type="url" id="storage-url" placeholder="https://drive.google.com/folder/xyz or cloud storage link..."
+                               style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 10px;">
+
+                        <button onclick="saveProjectInfo()" style="background: #28a745; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer;">
+                            💾 Save Project Info
+                        </button>
+                        <div id="save-status" style="margin-top: 10px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPORT SECTION -->
+            <div id-"export_current_project" style="background: #e3f2fd; border: 1px solid #2196f3; border-radius: 6px; padding: 15px; margin: 15px 0;">
+                <h4>📦 Export Complete Portable Project</h4>
+                <div id="export-status"></div>
+
+                <button id="export-btn" class="export-button" onclick="exportProject()">
+                    📦 Export ${DEV_PROJECT}
+                </button>
+
+                <div style="margin-top: 15px;">
+                    <h5>🚀 What Gets Exported:</h5>
+                    <ul style="margin: 10px 0; list-style-type:none;">
+                        <li>✅ Complete project code (excluding node_modules)</li>
+                        <li>✅ Project's .accid_blotter.json config</li>
+                        <li>✅ Project's .accid_keys/ folder (all 8 SSH keys)</li>
+                        <li>✅ Self-contained and ready to run anywhere!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+
+                <h4 id="available_projects">📂 Available Projects</h4>
+
+
+                <div id="project-list">
+ <div class="command-group-grid">
+
+                    <div class="project-item active" style="background: #d4edda; border-left: 4px solid #28a745; padding: 10px; margin: 5px 0; border-radius: 4px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>${DEV_PROJECT}</strong> <span style="background: #61dafb; color: #000; padding: 2px 8px; border-radius: 12px; font-size: 0.8em;">⚛️ ${PROJECT_TYPE}</span>
+                                <br><small>Current active project • Last modified: <span id="last-modified">Loading...</span></small>
+                            </div>
+                            <div>
+                                <button onclick="refreshProjectInfo()" style="background: #17a2b8; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; margin-right: 5px;">
+                                    🔄 Refresh
+                                </button>
+                                <button onclick="exportProject()" style="background: #28a745; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer;">
+                                    📦 Export
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                     </div><!!-- end command-group-grid -->
+
+
+                </div>
+            </div>
+
+
+
+
+
+
+
+        <div id="current_project_ssh_keys" class="gitlab-setup">
+            <h3>🔑 GitLab SSH Keys Setup</h3>
+            <p>Copy these keys to GitLab for automatic deployment across all environments:</p>
+
+            <!-- Personal Key (shared across all environments) -->
+            <div class="key-section">
+                <h4>👤 Personal Key (Your GitLab Profile)</h4>
+                <div class="key-links">
+                    <a href="status/personal_key.txt" target="_blank" class="btn">
+                        🔑 GET PERSONAL KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/-/user_settings/ssh_keys" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO GITLAB PROFILE
+                    </a>
+                </div>
+            </div>
+
+            <!-- Development Environment -->
+            <div class="key-section">
+                <h4>🚀 Development Environment</h4>
+                <div class="key-links">
+                    <a href="status/dev_deploy_key.txt" target="_blank" class="btn">
+                        🔑 GET DEV DEPLOY KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${DEV_PROJECT}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO DEV REPOSITORY
+                    </a>
+                </div>
+            </div>
+
+            <!-- Staging Environment  -->
+            <div class="key-section">
+                <h4>🎭 Staging Environment</h4>
+                <div class="key-links">
+                    <a href="status/staging_personal_key.txt" target="_blank" class="btn">
+                        🔑 GET STAGING PERSONAL KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/-/user_settings/ssh_keys" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO GITLAB PROFILE
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/staging_deploy_key.txt" target="_blank" class="btn">
+                        🔑 GET STAGING DEPLOY KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${STAGING_PROJECT}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO STAGING REPOSITORY
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/staging_server_key.txt" target="_blank" class="btn">
+                        🔑 GET STAGING SERVER KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${STAGING_PROJECT}/-/settings/ci_cd#js-cicd-variables-settings" target="_blank" class="btn btn-warning">
+                        ⚙️ ADD TO STAGING CI/CD VARIABLES
+                    </a>
+                </div>
+            </div>
+
+            <!-- Production Environment -->
+            <div class="key-section">
+                <h4>🏭 Production Environment</h4>
+                <div class="key-links">
+                    <a href="status/prod_personal_key.txt" target="_blank" class="btn">
+                        🔑 GET PROD PERSONAL KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/-/user_settings/ssh_keys" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO GITLAB PROFILE
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/prod_deploy_key.txt" target="_blank" class="btn">
+                        🔑 GET PROD DEPLOY KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${PROD_PROJECT}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                        ⚙️ ADD TO PROD REPOSITORY
+                    </a>
+                </div>
+                <div class="key-links">
+                    <a href="status/prod_server_key.txt" target="_blank" class="btn">
+                        🔑 GET PROD SERVER KEY
+                    </a>
+                    <a href="https://${GITLAB_HOST}/${GITLAB_PATH}/${PROD_PROJECT}/-/settings/ci_cd#js-cicd-variables-settings" target="_blank" class="btn btn-warning">
+                        ⚙️ ADD TO PROD CI/CD VARIABLES
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="quick_git_commands" class="gitlab-quick-commands">
+            <h3>🕺 Some Quick Git Commands</h3>
+            # project was created in gitlab so now you need to set up git locally
+            <div class="command-line"> git init</div>
+            # head up to the gitlab repo - and grab your origin call to set up your remote origin
+            <div class="command-line"> git remote add origin git@${GITLAB_HOST}:${GITLAB_PATH}/${DEV_PROJECT}.git</div>
+            # be sure to change the branch name to main (if it is master) for modern gitlab
+            <div class="command-line"> git branch -m master main</div>
+            # auto add all files
+            <div class="command-line">git add .</div>
+            # setup commit and commit message
+            <div class="command-line"> git commit -m 'initial push project'</div>
+            [main (root-commit) 4ac1985] initial push project
+            XX files changed, XXXX insertions(+)
+            # (this will show you all the files added / changed)
+            # check status just to be sure
+            <div class="command-line">git status</div>
+            On branch main
+            nothing to commit, working tree clean
+            # we set up git / told it what origin to use / fixed branch name / added all files / committed changes
+            # now we can push to gitlab
+            <div class="command-line">git push -u origin main</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>A.C.C.I.D. Development Portal • Project: ${DEV_PROJECT}</p>
+            <p>Environment: ${OS_TYPE} • User: ${CURRENT_USER} • Python Server Ready</p>
+        </div>
+    </div>
+
+    <script>
+        // Project Management Functions
+       // ============================================================================
+// ACCID DASHBOARD - COMPLETE JAVASCRIPT
+// Handles project management via accid_storage.json
+// ============================================================================
+
+// Global variables
+let currentProjects = [];
+let currentActiveProject = '${DEV_PROJECT}';
+
+// ==============================
+// switch and toggle
+// ==============================
+
+// Add to index.html.template JavaScript section
+window.switchToProject = async function(projectName) {
+    if (confirm(`Switch to project "${projectName}"?`)) {
+        // Implementation depends on your backend API
+        window.location.href = `/?project=${projectName}`;
+    }
+};
+
+window.exportProject = async function(projectName) {
+    // Trigger download of project zip
+    window.location.href = `/api/export-project?name=${projectName}`;
+};
+
+window.toggleProjectStatus = async function(projectName) {
+    // Toggle active/inactive status
+    const response = await fetch('/api/toggle-status', {
+        method: 'POST',
+        body: JSON.stringify({project: projectName})
+    });
+    if (response.ok) location.reload();
+};
+
+
+// ============================================================================
+// PROJECT LIST MANAGEMENT
+// ============================================================================
+
+async function loadProjectList() {
+    try {
+        console.log('📂 Loading project list from accid_storage.json...');
+        const response = await fetch('/dashboard/private/accid_storage.json');
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        currentProjects = data.projects || [];
+
+        console.log(`✅ Loaded ${currentProjects.length} projects`);
+        renderProjectList();
+
+    } catch (error) {
+        console.error('❌ Failed to load project list:', error);
+        showProjectListError('Could not load project list. Check if accid_storage.json exists.');
+    }
+}
+
+function renderProjectList() {
+    const container = document.getElementById('project-list');
+    if (!container) {
+        console.warn('⚠️ Project list container not found');
+        return;
+    }
+
+    // Clear existing content
+    container.innerHTML = '';
+
+    if (currentProjects.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: #666;">No projects found. Run template_builder.sh to scan for projects.</p>';
+        return;
+    }
+
+    // Sort projects - active first, then by last modified
+    const sortedProjects = [...currentProjects].sort((a, b) => {
+        if (a.name === currentActiveProject) return -1;
+        if (b.name === currentActiveProject) return 1;
+        if (a.status === 'active' && b.status !== 'active') return -1;
+        if (b.status === 'active' && a.status !== 'active') return 1;
+        return new Date(b.lastModified) - new Date(a.lastModified);
+    });
+
+    sortedProjects.forEach(project => {
+        const isActive = project.name === currentActiveProject;
+        const projectEl = document.createElement('div');
+        projectEl.className = `project-item ${isActive ? 'active' : project.status === 'active' ? 'available' : 'inactive'}`;
+
+        const typeIcon = getProjectTypeIcon(project.type);
+        const statusBadge = getStatusBadge(project.status, isActive);
+        const lastModified = formatDate(project.lastModified);
+
+        projectEl.innerHTML = `
+            <div class="project-info">
+                <div class="project-header">
+                    <strong>${project.name}</strong>
+                    ${typeIcon}
+                    ${statusBadge}
+                    ${isActive ? '<span class="current-badge">CURRENT</span>' : ''}
+                </div>
+                <div class="project-details">
+                    <div class="project-description">
+                        <label>📝 Description:</label>
+                        <input type="text"
+                               id="desc-${project.name}"
+                               value="${project.description || ''}"
+                               placeholder="Enter project description..."
+                               onblur="updateProjectField('${project.name}', 'description', this.value)"
+                               style="width: 100%; margin: 5px 0;">
+                    </div>
+                    <div class="project-storage">
+                        <label>🔗 Storage URL:</label>
+                        <input type="url"
+                               id="storage-${project.name}"
+                               value="${project.storageUrl || ''}"
+                               placeholder="https://drive.google.com/folder/xyz..."
+                               onblur="updateProjectField('${project.name}', 'storageUrl', this.value)"
+                               style="width: 100%; margin: 5px 0;">
+                    </div>
+                    <small style="color: #666;">Last modified: ${lastModified}</small>
+                </div>
+            </div>
+            <div class="project-actions">
+                ${!isActive ? `<button onclick="switchToProject('${project.name}')" class="btn-switch">🔄 Switch</button>` : ''}
+                <button onclick="exportProject('${project.name}')" class="btn-export">📦 Export</button>
+                <button onclick="toggleProjectStatus('${project.name}')" class="btn-toggle">
+                    ${project.status === 'active' ? '⏸️ Deactivate' : '▶️ Activate'}
+                </button>
+            </div>
+        `;
+
+        container.appendChild(projectEl);
+    });
+}
+
+function getProjectTypeIcon(type) {
+    const icons = {
+        'react': '<span class="type-badge badge-react">⚛️ React</span>',
+        'html': '<span class="type-badge badge-html">🌐 HTML</span>',
+        'unknown': '<span class="type-badge badge-unknown">❓ Unknown</span>'
+    };
+    return icons[type] || icons.unknown;
+}
+
+function getStatusBadge(status, isActive) {
+    if (isActive) return '';
+
+    const badges = {
+        'active': '<span class="status-badge status-active">✅ Active</span>',
+        'inactive': '<span class="status-badge status-inactive">⏸️ Inactive</span>'
+    };
+    return badges[status] || '';
+}
+
+function formatDate(dateString) {
+    if (!dateString || dateString === 'unknown') return 'Unknown';
+
+    try {
+        const date = new Date(dateString);
+        return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    } catch (error) {
+        return dateString;
+    }
+}
+
+function showProjectListError(message) {
+    const container = document.getElementById('project-list');
+    if (container) {
+        container.innerHTML = `
+            <div style="text-align: center; padding: 20px; color: #dc3545; background: #f8d7da; border-radius: 6px;">
+                <strong>⚠️ Error</strong><br>
+                ${message}
+            </div>
+        `;
+    }
+}
+
+// ============================================================================
+// PROJECT FIELD UPDATES
+// ============================================================================
+
+async function updateProjectField(projectName, field, value) {
+    try {
+        console.log(`💾 Updating ${projectName}.${field} = "${value}"`);
+
+        const response = await fetch('/api/update-project-field', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                projectName: projectName,
+                field: field,
+                value: value,
+                lastModified: new Date().toISOString()
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`Failed to update ${field}`);
+        }
+
+        // Update local cache
+        const project = currentProjects.find(p => p.name === projectName);
+        if (project) {
+            project[field] = value;
+            project.lastModified = new Date().toISOString();
+        }
+
+        showToast(`✅ Updated ${field} for ${projectName}`, 'success');
+
+    } catch (error) {
+        console.error(`❌ Failed to update ${projectName}.${field}:`, error);
+        showToast(`❌ Failed to update ${field}`, 'error');
+
+        // Revert the input value
+        const input = document.getElementById(`${field === 'description' ? 'desc' : 'storage'}-${projectName}`);
+        if (input) {
+            const project = currentProjects.find(p => p.name === projectName);
+            input.value = project ? (project[field] || '') : '';
+        }
+    }
+}
+
+// ============================================================================
+// PROJECT STATUS MANAGEMENT
+// ============================================================================
+
+async function toggleProjectStatus(projectName) {
+    try {
+        console.log(`🔄 Toggling status for ${projectName}`);
+
+        const response = await fetch('/api/toggle-project-status', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                projectName: projectName
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to toggle status');
+        }
+
+        const result = await response.json();
+
+        // Update local cache
+        const project = currentProjects.find(p => p.name === projectName);
+        if (project) {
+            project.status = result.newStatus;
+            project.lastModified = new Date().toISOString();
+        }
+
+        showToast(`✅ ${projectName} is now ${result.newStatus}`, 'success');
+        renderProjectList(); // Refresh display
+
+    } catch (error) {
+        console.error(`❌ Failed to toggle status for ${projectName}:`, error);
+        showToast(`❌ Failed to toggle project status`, 'error');
+    }
+}
+
+async function switchToProject(projectName) {
+    if (!confirm(`Switch to project "${projectName}"?\n\nThis will reload the dashboard with the new project configuration.`)) {
+        return;
+    }
+
+    try {
+        console.log(`🔄 Switching to project: ${projectName}`);
+
+        const response = await fetch('/api/switch-project', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                projectName: projectName
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to switch project');
+        }
+
+        showToast(`🚀 Switching to ${projectName}...`, 'info');
+
+        // Reload page after brief delay
+        setTimeout(() => {
+            window.location.reload();
+        }, 1500);
+
+    } catch (error) {
+        console.error(`❌ Failed to switch to ${projectName}:`, error);
+        showToast(`❌ Failed to switch project`, 'error');
+    }
+}
+
+// ============================================================================
+// PROJECT EXPORT
+// ============================================================================
+
+async function exportProject(projectName = currentActiveProject) {
+    try {
+        console.log(`📦 Exporting project: ${projectName}`);
+
+        const response = await fetch('/api/export-project', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                projectName: projectName,
+                includeKeys: true,
+                includeConfig: true
+            })
+        });
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(errorText || 'Export failed');
+        }
+
+        // Download the file
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = url;
+        a.download = `${projectName}-portable.zip`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+
+        showToast(`✅ ${projectName} exported successfully!`, 'success');
+
+        // Update last modified time
+        await updateProjectField(projectName, 'lastExported', new Date().toISOString());
+
+    } catch (error) {
+        console.error(`❌ Export failed for ${projectName}:`, error);
+        showToast(`❌ Export failed: ${error.message}`, 'error');
+    }
+}
+
+// ============================================================================
+// CURRENT PROJECT INFO (for the main form)
+// ============================================================================
+
+async function loadCurrentProjectInfo() {
+    try {
+        const project = currentProjects.find(p => p.name === currentActiveProject);
+        if (project) {
+            const descInput = document.getElementById('project-description');
+            const storageInput = document.getElementById('storage-url');
+            const lastModifiedSpan = document.getElementById('last-modified');
+
+            if (descInput) descInput.value = project.description || '';
+            if (storageInput) storageInput.value = project.storageUrl || '';
+            if (lastModifiedSpan) lastModifiedSpan.textContent = formatDate(project.lastModified);
+        }
+    } catch (error) {
+        console.error('❌ Failed to load current project info:', error);
+    }
+}
+
+async function saveCurrentProjectInfo() {
+    const description = document.getElementById('project-description')?.value || '';
+    const storageUrl = document.getElementById('storage-url')?.value || '';
+
+    try {
+        await updateProjectField(currentActiveProject, 'description', description);
+        await updateProjectField(currentActiveProject, 'storageUrl', storageUrl);
+
+        showToast(`✅ Saved info for ${currentActiveProject}`, 'success');
+
+        // Update the project list display
+        loadProjectList();
+
+    } catch (error) {
+        console.error('❌ Failed to save current project info:', error);
+        showToast('❌ Failed to save project info', 'error');
+    }
+}
+
+// ============================================================================
+// UI UTILITIES
+// ============================================================================
+
+function showToast(message, type = 'info') {
+    // Remove existing toasts
+    const existingToasts = document.querySelectorAll('.accid-toast');
+    existingToasts.forEach(toast => toast.remove());
+
+    // Create new toast
+    const toast = document.createElement('div');
+    toast.className = `accid-toast toast-${type}`;
+    toast.textContent = message;
+    toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 12px 20px;
+        border-radius: 6px;
+        color: white;
+        font-weight: bold;
+        z-index: 10000;
+        max-width: 350px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        animation: slideIn 0.3s ease-out;
+    `;
+
+    // Set background color based on type
+    const colors = {
+        success: '#28a745',
+        error: '#dc3545',
+        info: '#17a2b8',
+        warning: '#ffc107'
+    };
+    toast.style.backgroundColor = colors[type] || colors.info;
+
+    // Add CSS animation
+    if (!document.getElementById('toast-styles')) {
+        const style = document.createElement('style');
+        style.id = 'toast-styles';
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    document.body.appendChild(toast);
+
+    // Auto-remove after 4 seconds
+    setTimeout(() => {
+        toast.style.animation = 'slideOut 0.3s ease-in';
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 300);
+    }, 4000);
+}
+
+function refreshAll() {
+    console.log('🔄 Refreshing all project data...');
+    loadProjectList();
+    showToast('🔄 Refreshing project list...', 'info');
+}
+
+// ============================================================================
+// INITIALIZATION
+// ============================================================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 ACCID Dashboard JavaScript loaded!');
+    console.log(`📁 Current project: ${currentActiveProject}`);
+
+    // Load project list
+    loadProjectList();
+
+    // Set up periodic refresh (every 30 seconds)
+    setInterval(loadProjectList, 30000);
+
+    // Add refresh button functionality if it exists
+    const refreshBtn = document.getElementById('refresh-projects');
+    if (refreshBtn) {
+        refreshBtn.addEventListener('click', refreshAll);
+    }
+
+    console.log('✅ Dashboard initialized successfully!');
+});
+
+// ============================================================================
+// GLOBAL FUNCTIONS (for template usage)
+// ============================================================================
+
+// These functions are called from the HTML template
+window.saveProjectInfo = saveCurrentProjectInfo;
+window.loadProjectInfo = loadCurrentProjectInfo;
+window.refreshProjectInfo = refreshAll;
+window.exportProject = exportProject;
+window.switchToProject = switchToProject;
+window.toggleProjectStatus = toggleProjectStatus;
+window.updateProjectField = updateProjectField;
+
+
+    </script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  fetch('/.demo_mode', { method: 'HEAD' })
+    .then(response => {
+      if (response.ok) {
+        // file exists, flip the banner on
+        document.getElementById('site-demo-banner').style.display = 'block';
+      }
+      // else → 404 or other → leave it hidden
+    })
+    .catch(err => {
+      // network errors, etc → ignore or console.log(err)
+      console.error('Demo‐mode check failed:', err);
+    });
+});
+</script>
+</html>

@@ -1,0 +1,6 @@
+# A.C.C.I.D. Staging Server for 
+Host 192.168.1.44
+    HostName 192.168.1.44
+    User deploy
+    IdentityFile /Volumes/SpiffyMagic/ACCID/flap-dev-storage-accid-file/ssh_keys/_server
+    IdentitiesOnly yes

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Code Generator Template</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .excel-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        
+        .excel-table th, .excel-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        .excel-table th {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .excel-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .formula {
+            background-color: #fff3cd;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+        }
+        
+        .code-output {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            white-space: pre;
+            margin: 20px 0;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            background: #ecf0f1;
+        }
+        
+        .download-btn {
+            background: #27ae60;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 10px 5px;
+        }
+        
+        .download-btn:hover {
+            background: #229954;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Excel Variable Registry & Code Generator</h1>
+        <p><strong>For Product Managers, Designers, and Anyone!</strong></p>
+        
+        <div class="section">
+            <h2>📋 Step 1: Excel Template Structure</h2>
+            <p>Create an Excel file with these columns:</p>
+            
+            <table class="excel-table">
+                <thead>
+                    <tr>
+                        <th>A</th>
+                        <th>B</th>
+                        <th>C</th>
+                        <th>D</th>
+                        <th>E</th>
+                        <th>F</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Variable</strong></td>
+                        <td><strong>Type</strong></td>
+                        <td><strong>Required</strong></td>
+                        <td><strong>Description</strong></td>
+                        <td><strong>Example</strong></td>
+                        <td><strong>Collection Code</strong></td>
+                    </tr>
+                    <tr>
+                        <td>PROJECT_NAME</td>
+                        <td>text</td>
+                        <td>YES</td>
+                        <td>Name of the project</td>
+                        <td>my-awesome-app</td>
+                        <td class="formula">=CONCATENATE("currentConfig.",A2," = document.getElementById('",A2,"').value;")</td>
+                    </tr>
+                    <tr>
+                        <td>GITLAB_USER</td>
+                        <td>text</td>
+                        <td>YES</td>
+                        <td>GitLab username</td>
+                        <td>john.doe</td>
+                        <td class="formula">=CONCATENATE("currentConfig.",A3," = document.getElementById('",A3,"').value;")</td>
+                    </tr>
+                    <tr>
+                        <td>PROJECT_TYPE</td>
+                        <td>select</td>
+                        <td>NO</td>
+                        <td>Project complexity</td>
+                        <td>standard</td>
+                        <td class="formula">=CONCATENATE("currentConfig.",A4," = document.getElementById('",A4,"').value;")</td>
+                    </tr>
+                    <tr>
+                        <td>SSH_ENABLED</td>
+                        <td>radio</td>
+                        <td>NO</td>
+                        <td>Enable SSH access</td>
+                        <td>N</td>
+                        <td class="formula">=CONCATENATE("const ",A5,"_radio = document.querySelector('input[name=""",A5,""']:checked'); currentConfig.",A5," = ",A5,"_radio ? ",A5,"_radio.value : 'N';")</td>
+                    </tr>
+                    <tr>
+                        <td>DEV_PROJECT_DIR</td>
+                        <td>text</td>
+                        <td>NO</td>
+                        <td>Development directory</td>
+                        <td>/projects/my-app/dev</td>
+                        <td class="formula">=CONCATENATE("currentConfig.",A6," = document.getElementById('",A6,"').value;")</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>⚙️ Step 2: Excel Formulas</h2>
+            
+            <h3>For Text/Select Fields (Column F):</h3>
+            <div class="code-output">=CONCATENATE("currentConfig.",A2," = document.getElementById('",A2,"').value;")</div>
+            
+            <h3>For Radio Fields (Column F):</h3>
+            <div class="code-output">=CONCATENATE("const ",A2,"_radio = document.querySelector('input[name=""",A2,""']:checked'); currentConfig.",A2," = ",A2,"_radio ? ",A2,"_radio.value : 'N';")</div>
+            
+            <h3>For HTML Form Fields (Column G):</h3>
+            <div class="code-output">=IF(B2="text",CONCATENATE("&lt;input type=""text"" id=""",A2,""" placeholder=""",E2,"""&gt;"),IF(B2="select",CONCATENATE("&lt;select id=""",A2,"""&gt;&lt;option value=""standard""&gt;Standard&lt;/option&gt;&lt;option value=""advanced""&gt;Advanced&lt;/option&gt;&lt;/select&gt;"),IF(B2="radio",CONCATENATE("&lt;input type=""radio"" name=""",A2,""" value=""Y""&gt; Yes &lt;input type=""radio"" name=""",A2,""" value=""N"" checked&gt; No"),"")))</div>
+        </div>
+        
+        <div class="section">
+            <h2>🎯 Step 3: Generated Code Output</h2>
+            <p>Copy Column F and you get this beautiful code:</p>
+            
+            <div class="code-output">function collectCurrentConfig() {
+    const currentConfig = {};
+    
+    // Text fields
+    currentConfig.PROJECT_NAME = document.getElementById('PROJECT_NAME').value;
+    currentConfig.GITLAB_USER = document.getElementById('GITLAB_USER').value;
+    currentConfig.PROJECT_TYPE = document.getElementById('PROJECT_TYPE').value;
+    currentConfig.DEV_PROJECT_DIR = document.getElementById('DEV_PROJECT_DIR').value;
+    
+    // Radio fields
+    const SSH_ENABLED_radio = document.querySelector('input[name="SSH_ENABLED"]:checked');
+    currentConfig.SSH_ENABLED = SSH_ENABLED_radio ? SSH_ENABLED_radio.value : 'N';
+    
+    // Auto-generated fields
+    currentConfig.CREATED_DATE = new Date().toISOString();
+    currentConfig.LAST_MODIFIED = new Date().toISOString();
+    
+    return currentConfig;
+}</div>
+        </div>
+        
+        <div class="section">
+            <h2>🚀 Step 4: The 28 Good Variables</h2>
+            <p>Here's our master list for the Excel sheet:</p>
+            
+            <div class="code-output">PROJECT_NAME, PROJECT_TYPE, PROJECT_NOTE
+GITLAB_HOST, GITLAB_USER, GITLAB_GROUP, GITLAB_REPO_TYPE
+GIT_REMOTE, DEV_PROJECT_DIR, STAGE_PROJECT_DIR, PROD_PROJECT_DIR
+STAGE_URL, PROD_URL, BLOTTER_DIR, ACCID_DIR
+NODE_VERSION, LAUNCHER_VERSION, CREATED_DATE, LAST_MODIFIED
+PACKAGE_MANAGER, OFFSITE_BACKUP_URL, LHRUN_SUB_DOMAIN
+DEV_PROJECT_GITLAB_ID, STAGE_PROJECT_GITLAB_ID, PROD_PROJECT_GITLAB_ID
+PROJECT_GROUP_NAME, PROJECT_GROUP_NOTE, SSH_ENABLED</div>
+        </div>
+        
+        <div class="section">
+            <h2>💡 Benefits</h2>
+            <ul>
+                <li><strong>Product Managers:</strong> See all variables in one place, no code diving!</li>
+                <li><strong>Designers:</strong> Know exactly what form fields to create!</li>
+                <li><strong>Developers:</strong> Copy/paste generated code, no typos!</li>
+                <li><strong>Everyone:</strong> Add/remove variables just by editing Excel!</li>
+                <li><strong>Documentation:</strong> Self-documenting with descriptions and examples!</li>
+            </ul>
+        </div>
+        
+        <button class="download-btn" onclick="downloadTemplate()">📥 Download Excel Template</button>
+        <button class="download-btn" onclick="copyCode()">📋 Copy Generated Code</button>
+        
+        <div class="section">
+            <h2>🎯 Usage</h2>
+            <ol>
+                <li>Download the Excel template</li>
+                <li>Fill in your variables (A column)</li>
+                <li>Set types (B column): text, select, radio, textarea</li>
+                <li>Mark required fields (C column)</li>
+                <li>Add descriptions (D column)</li>
+                <li>Add examples (E column)</li>
+                <li>Copy the generated code from column F</li>
+                <li>Paste into your JavaScript file</li>
+                <li><strong>Done!</strong> Clean, documented, working code!</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function downloadTemplate() {
+            // Create comprehensive CSV with ALL 28 good variables
+            const csvContent = `Variable,Type,Required,Description,Example,Collection Code
+PROJECT_NAME,text,YES,Main project identifier,my-awesome-app,"currentConfig.PROJECT_NAME = document.getElementById('PROJECT_NAME').value;"
+PROJECT_TYPE,select,NO,Project complexity level,standard,"currentConfig.PROJECT_TYPE = document.getElementById('PROJECT_TYPE').value;"
+PROJECT_NOTE,textarea,NO,Project description/notes,This is my awesome project,"currentConfig.PROJECT_NOTE = document.getElementById('PROJECT_NOTE').value;"
+GITLAB_HOST,select,NO,GitLab server location,gitlab.com,"currentConfig.GITLAB_HOST = document.getElementById('GITLAB_HOST').value;"
+GITLAB_USER,text,YES,GitLab username,john.doe,"currentConfig.GITLAB_USER = document.getElementById('GITLAB_USER').value;"
+GITLAB_GROUP,text,NO,GitLab group/organization,my-company,"currentConfig.GITLAB_GROUP = document.getElementById('GITLAB_GROUP').value;"
+GITLAB_REPO_TYPE,select,NO,Repository ownership type,personal,"currentConfig.GITLAB_REPO_TYPE = document.getElementById('GITLAB_REPO_TYPE').value;"
+GIT_REMOTE,text,NO,Git remote URL,git@gitlab.com:user/repo.git,"currentConfig.GIT_REMOTE = document.getElementById('GIT_REMOTE').value;"
+DEV_PROJECT_DIR,text,NO,Development directory path,/projects/my-app/dev,"currentConfig.DEV_PROJECT_DIR = document.getElementById('DEV_PROJECT_DIR').value;"
+STAGE_PROJECT_DIR,text,NO,Staging directory path,/projects/my-app/stage,"currentConfig.STAGE_PROJECT_DIR = document.getElementById('STAGE_PROJECT_DIR').value;"
+PROD_PROJECT_DIR,text,NO,Production directory path,/projects/my-app/prod,"currentConfig.PROD_PROJECT_DIR = document.getElementById('PROD_PROJECT_DIR').value;"
+STAGE_URL,url,NO,Staging environment URL,https://my-app-stage.example.com,"currentConfig.STAGE_URL = document.getElementById('STAGE_URL').value;"
+PROD_URL,url,NO,Production environment URL,https://my-app.example.com,"currentConfig.PROD_URL = document.getElementById('PROD_URL').value;"
+BLOTTER_DIR,text,NO,Blotter directory path,/projects/my-app/blotter,"currentConfig.BLOTTER_DIR = document.getElementById('BLOTTER_DIR').value;"
+ACCID_DIR,text,NO,ACCID system directory,/accid/projects/my-app,"currentConfig.ACCID_DIR = document.getElementById('ACCID_DIR').value;"
+NODE_VERSION,text,NO,Node.js version,18.17.0,"currentConfig.NODE_VERSION = document.getElementById('NODE_VERSION').value;"
+LAUNCHER_VERSION,text,NO,ACCID launcher version,2.1.4,"currentConfig.LAUNCHER_VERSION = document.getElementById('LAUNCHER_VERSION').value;"
+CREATED_DATE,hidden,NO,Project creation timestamp,2025-01-15T10:30:00Z,"currentConfig.CREATED_DATE = document.getElementById('CREATED_DATE').value;"
+LAST_MODIFIED,hidden,NO,Last modification timestamp,2025-01-15T15:45:00Z,"currentConfig.LAST_MODIFIED = document.getElementById('LAST_MODIFIED').value;"
+PACKAGE_MANAGER,select,NO,Package manager type,npm,"currentConfig.PACKAGE_MANAGER = document.getElementById('PACKAGE_MANAGER').value;"
+OFFSITE_BACKUP_URL,url,NO,External backup location,https://backup.example.com/my-app,"currentConfig.OFFSITE_BACKUP_URL = document.getElementById('OFFSITE_BACKUP_URL').value;"
+LHRUN_SUB_DOMAIN,text,NO,Lighthouse subdomain,my-app-lh,"currentConfig.LHRUN_SUB_DOMAIN = document.getElementById('LHRUN_SUB_DOMAIN').value;"
+DEV_PROJECT_GITLAB_ID,text,NO,Dev environment GitLab project ID,12345,"currentConfig.DEV_PROJECT_GITLAB_ID = document.getElementById('DEV_PROJECT_GITLAB_ID').value;"
+STAGE_PROJECT_GITLAB_ID,text,NO,Stage environment GitLab project ID,12346,"currentConfig.STAGE_PROJECT_GITLAB_ID = document.getElementById('STAGE_PROJECT_GITLAB_ID').value;"
+PROD_PROJECT_GITLAB_ID,text,NO,Prod environment GitLab project ID,12347,"currentConfig.PROD_PROJECT_GITLAB_ID = document.getElementById('PROD_PROJECT_GITLAB_ID').value;"
+PROJECT_GROUP_NAME,text,NO,Project group display name,Awesome App Group,"currentConfig.PROJECT_GROUP_NAME = document.getElementById('PROJECT_GROUP_NAME').value;"
+PROJECT_GROUP_NOTE,textarea,NO,Project group description,Collection of related projects,"currentConfig.PROJECT_GROUP_NOTE = document.getElementById('PROJECT_GROUP_NOTE').value;"
+SSH_ENABLED,radio,NO,Enable SSH access,N,"const SSH_ENABLED_radio = document.querySelector('input[name=\"SSH_ENABLED\"]:checked'); currentConfig.SSH_ENABLED = SSH_ENABLED_radio ? SSH_ENABLED_radio.value : 'N';"`;
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'accid-master-variables.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        function copyCode() {
+            const code = `function collectCurrentConfig() {
+    const currentConfig = {};
+    
+    // Generated by Excel - Text fields
+    currentConfig.PROJECT_NAME = document.getElementById('PROJECT_NAME').value;
+    currentConfig.GITLAB_USER = document.getElementById('GITLAB_USER').value;
+    currentConfig.PROJECT_TYPE = document.getElementById('PROJECT_TYPE').value;
+    currentConfig.DEV_PROJECT_DIR = document.getElementById('DEV_PROJECT_DIR').value;
+    currentConfig.GITLAB_GROUP = document.getElementById('GITLAB_GROUP').value;
+    currentConfig.STAGE_PROJECT_DIR = document.getElementById('STAGE_PROJECT_DIR').value;
+    currentConfig.PROD_PROJECT_DIR = document.getElementById('PROD_PROJECT_DIR').value;
+    
+    // Generated by Excel - Radio fields
+    const SSH_ENABLED_radio = document.querySelector('input[name="SSH_ENABLED"]:checked');
+    currentConfig.SSH_ENABLED = SSH_ENABLED_radio ? SSH_ENABLED_radio.value : 'N';
+    
+    // Auto-generated metadata
+    currentConfig.CREATED_DATE = new Date().toISOString();
+    currentConfig.LAST_MODIFIED = new Date().toISOString();
+    
+    return currentConfig;
+}`;
+            
+            navigator.clipboard.writeText(code).then(() => {
+                alert('Code copied to clipboard! 📋');
+            });
+        }
+        
+        console.log('📊 Excel Code Generator Template loaded!');
+        console.log('💡 Perfect for product managers and non-developers!');
+    </script>
+</body>
+</html>

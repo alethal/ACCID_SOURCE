@@ -1,0 +1,1 @@
+=IF(B2="radio",CONCATENATE("trackRadio('",F2,"','",A2,"',element.value,'",G2,"');"),CONCATENATE("trackVariable('",F2,"','",A2,"',element.value,'",G2,"');"))

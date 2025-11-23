@@ -1,0 +1,18 @@
+Variable,Type,Status,Found_In,Why_Zombie,Action
+custom-host-group,unknown,ZOMBIE,form.html,No JavaScript references,DELETE
+configPreview,unknown,ZOMBIE,form.html,No code uses this ID,DELETE
+GITLAB_HOST_CUSTOM,unknown,ZOMBIE,form.html,Replaced by GITLAB_HOST,DELETE
+command-display,unknown,ZOMBIE,form.html,Terminal feature removed,DELETE
+git-remote,unknown,ZOMBIE,form.html,Use GIT_REMOTE instead,DELETE
+parse-result,unknown,ZOMBIE,form.html,Old parsing logic removed,DELETE
+terminal-frame,unknown,ZOMBIE,form.html,Terminal UI removed,DELETE
+terminal-container,unknown,ZOMBIE,form.html,Terminal UI removed,DELETE
+gitlab-host,unknown,ZOMBIE,form.html,Use GITLAB_HOST instead,DELETE
+ssh,radio,ZOMBIE,form.html,Rename to SSH_ENABLED,RENAME
+instructions,unknown,ZOMBIE,form.html,No dynamic instructions,DELETE
+setup-terminal,unknown,ZOMBIE,form.html,Terminal setup removed,DELETE
+ssh-modal,unknown,ZOMBIE,form.html,Modal UI removed,DELETE
+setup-command,unknown,ZOMBIE,form.html,Command generation removed,DELETE
+gitVerification,unknown,ZOMBIE,form.html,Git verification removed,DELETE
+bridge-status,unknown,ZOMBIE,form.html,Bridge UI removed,DELETE
+ssh-config-form,unknown,ZOMBIE,form.html,SSH config in main form,DELETE

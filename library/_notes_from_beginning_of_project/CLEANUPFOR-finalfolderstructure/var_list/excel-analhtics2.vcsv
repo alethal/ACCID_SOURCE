@@ -1,0 +1,3 @@
+=CONCATENATE("document.querySelector('.",G2,"').addEventListener('change',(e)=>{",I2,"});")
+
+

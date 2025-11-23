@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - CHANGE HERE - Location Grid Editor GRID CHANGE IN _TRIP</title>
+  <script src="../standalone-export.js"></script>
+  <link rel="stylesheet" href="../gallery-editor.css">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    body.edit-mode { margin-top: 80px; }
+
+    .edit-mode #export-standalone { display: none !important;}
+
+#countryStatus { text-transform: capitalize;  color: #fff; margin: 0 0 5px 0; }
+
+    /* Vertical Tabs (Right Side) */
+    .preview-tabs {
+      position: fixed;
+      right: -120px; /* Collapsed by default - only tip shows */
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .preview-tabs:hover {
+      right: 0; /* Slide out on hover */
+    }
+
+    .preview-tab {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      padding: 20px 12px;
+      background: #343a40;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border-radius: 8px 0 0 8px;
+      letter-spacing: 2px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .preview-tab:hover {
+      background: #495057;
+      padding-left: 16px;
+    }
+
+    .preview-tab.active {
+      background: #0d6efd;
+      padding-left: 16px;
+    }
+
+    /* Country Selection Styles */
+.trip-settings {
+  top:49px;
+  left:40px;
+    margin:0;
+    padding: 20px 20px;
+    background: rgba(34, 34, 34, .46);
+    position: fixed;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 33vw;
+    border-bottom-right-radius: 16px;
+    border-bottom-left-radius: 17px;
+    z-index: 1200;
+}
+
+    .trip-settings h3 {
+      margin: 0 0 15px 0;
+      color: #FFFFFF;
+      font-size: 18px;
+    }
+
+    .country-selector {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .country-selector select {
+      padding: 8px 12px;
+      border: 1px solid #ced4da;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+
+
+    /* Universal Grid System Styles */
+    .location-editor-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-left: 10px;
+    }
+
+    .location-editor-btn:hover {
+      background: #218838;
+    }
+
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+.grid-editor {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    width: 100%;
+    height: 100%;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: auto;
+    position: relative;
+}
+
+    .grid-editor h2 {
+      margin: 0 0 20px 0;
+      color: #333;
+    }
+
+.map-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 0px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #cccccc 0%, #ffffff 40%);
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+}
+
+    .universal-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .location-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      background: #ff6b00;
+      border: 2px solid white;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+    }
+
+    .grid-controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .grid-controls button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .save-locations {
+      background: #28a745;
+      color: white;
+    }
+
+    .cancel-locations {
+      background: #6c757d;
+      color: white;
+      position: absolute;
+     right:20px;
+     top:20px;
+    }
+
+    .clear-locations {
+      background: #dc3545;
+      color: white;
+    }
+
+    .location-list {
+      margin-top: 15px;
+      max-height: 150px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 10px;
+    }
+
+    .location-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .location-item:last-child {
+      border-bottom: none;
+    }
+
+    .delete-location {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 2px 6px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .preview-link {
+      text-decoration: underline;
+      overflow-wrap: break-word;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 1200px;
+      margin: 20px auto 0;
+    }
+
+    .card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+    }
+
+    .card .info {
+      flex: 1;
+    }
+
+    .info {
+      padding: 12px;
+    }
+
+    .caption {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .location {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .edit-fields {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border: 1px solid #e9ecef;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .edit-fields label {
+      display: block;
+      margin: 12px 0 4px;
+      font-weight: 600;
+      color:#333;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .edit-fields input,
+    .edit-fields textarea,
+    .edit-fields select {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid #ced4da;
+      border-radius: 6px;
+      background: #d1d1d1;
+      transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+
+    .edit-fields input:focus,
+    .edit-fields textarea:focus,
+    .edit-fields select:focus {
+      outline: 0;
+      background: #fff;
+      border-color: #80bdff;
+      box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    .edit-fields textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .edit-fields .half {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .edit-fields .half label {
+      margin-top: 0;
+    }
+
+    .edit-fields input[type="checkbox"] {
+      width: auto;
+      margin-top: 4px;
+    }
+
+    /* Sub-location section styling */
+    .sub-location-section {
+      margin: 12px 0;
+      padding: 0;
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+    }
+
+    .sub-location-instructions {
+      font-size: 11px;
+      color: #6c757d;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .sub-location-step {
+      margin-bottom: 6px;
+    }
+
+    .sub-location-step:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Improved location map button */
+    .location-map-btn {
+      background: #17a2b8;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 500;
+      margin: 4px 0;
+      transition: background-color 0.15s ease-in-out;
+    }
+
+    .location-map-btn:hover {
+      background: #138496;
+    }
+
+    /* Form field grouping */
+    .field-group {
+      margin-bottom: 8px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+
+    /* Trip Settings Overlay Styles */
+    .trip-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 9000;
+    }
+
+    .trip-close-btn {
+      position: absolute;
+      top: 70px;
+      left: 31vw;
+      background: #e44;
+      border: 0;
+      color: #fff;
+      border-radius: 5px;
+      padding: 4px 12px;
+      cursor: pointer;
+      z-index: 9999;
+    }
+
+    .trip-save-btn {
+      min-width: 250px;
+      background: #28a745;
+      color: #fff;
+      border-radius: 7px;
+      border: 0;
+      padding: 7px 26px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Gallery Header Styles */
+    .gallery-header {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .gallery-subtitle {
+      opacity: .85;
+    }
+
+    .gallery-tags {
+      margin-top: 6px;
+      font: 14px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;
+      color: #555;
+    }
+
+    /* Editor Toolbar Button Styles */
+    .editor-btn {
+      padding: 6px 10px;
+      border: 0;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .editor-btn-primary { background: #2ca2d7; }
+    .editor-btn-danger { background: #ff0066; }
+    .editor-btn-purple { background: #6f42c1; }
+    .editor-btn-orange { background: #ff6600; }
+    .editor-btn-gray { background: #cccccc; color: #333; }
+    .editor-btn-success { background: #28a745; }
+    .editor-btn-large { padding: 6px 20px; }
+    .editor-btn-xl { padding: 6px 40px; }
+
+    /* Modal Styles */
+    .modal-content {
+      background: #111;
+      color: #fff;
+      padding: 16px;
+      border-radius: 10px;
+      min-width: 320px;
+      max-width: 90vw;
+      font: 14px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;
+    }
+
+    .modal-input {
+      width: 100%;
+      margin-bottom: 8px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .modal-btn {
+      padding: 6px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: #0a84ff;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Sub-location Editor Styles */
+    .sub-location-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sub-location-select {
+      flex: 1;
+      padding: 6px;
+      font-size: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+
+    .location-map-btn {
+      padding: 6px 10px;
+      font-size: 11px;
+    }
+
+    /* Emoji Picker Styles */
+    .emoji-picker {
+      margin-top: 4px;
+    }
+
+    .emoji-picker-toggle {
+      background: #6c757d;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .emoji-picker-toggle:hover {
+      background: #545b62;
+    }
+
+    .emoji-categories {
+      display: none;
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 8px;
+      margin-top: 4px;
+    }
+
+    .emoji-categories.show {
+      display: block;
+    }
+
+    .emoji-category {
+      margin-bottom: 8px;
+    }
+
+    .emoji-category:last-child {
+      margin-bottom: 0;
+    }
+
+    .emoji-category-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #6c757d;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .emoji-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+
+    .emoji-btn {
+      background: none;
+      border: none;
+      font-size: 16px;
+      padding: 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .emoji-btn:hover {
+      background: #f8f9fa;
+    }
+
+    /* Utility Classes */
+    .no-locations-message {
+      color: #666;
+      font-style: italic;
+    }
+
+    .margin-top-none { margin-top: 0; }
+    .margin-top-20 { margin-top: 20px; }
+    .text-left { text-align: left; }
+  </style>
+</head>
+
+<body><div id="editor-space"></div>
+  <div id="templateNav" class="template-nav">
+    <a href="/galleries" target="_blank">All Galleries EDITOR</a>
+    <a href="../location/" target="_blank">Location Map</a>
+    <a href="../grid/" target="_blank">Main Grid</a>
+    <a href="../timeline/" target="_blank">Timeline</a>
+    <a href="../mystery/" target="_blank">Mystery</a>
+    <a href="?edit=1">✏️ Edit</a>
+  </div>
+
+
+
+  <div id="trip-settings-overlay" class="trip-overlay">
+  <div>
+    <div>
+      <!--strong>🌍 Edit Trip Settings</strong-->
+      <button id="trip-settings-close" class="trip-close-btn">✕</button>
+    </div>
+    <div class="trip-settings">
+      <h3 class="margin-top-none">Main Location</h3>
+      <div class="country-selector">
+        <label for="countrySelect">
+          <div id="countryStatus" class="auto-detected">Please Select A Main Location:</div>
+        </label>
+        <select id="countrySelectPopup">
+          <option value="">Choose A Main Location...</option>
+          <option value="italy">🇮🇹 Italy</option>
+          <option value="usa">🇺🇸 United States</option>
+          <option value="germany">🇩🇪 Germany</option>
+          <option value="canada">🇨🇦 Canada</option>
+          <option value="world">🌍 World (Multiple Countries)</option>
+        </select>
+      </div>
+      <div class="margin-top-20 text-left">
+        <button id="trip-settings-save" class="trip-save-btn">💾 Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="gallery-header">
+    <h1 id="galleryTitle">Location Grid Editor</h1>
+    <h2 id="gallerySubtitle" class="gallery-subtitle"></h2>
+    <div id="galleryTags" class="gallery-tags"></div>
+  </div>
+  <div id="accid-next-steps_gallery"></div>
+  <div id="grid" class="photo-grid"></div>
+
+  <!-- Universal Grid System Location Editor -->
+  <div id="gridOverlay" class="grid-overlay">
+    <div class="grid-editor">
+      <h2>📍 Edit Locations on Map</h2>
+      <div class="map-container" id="mapContainer">
+        <!-- Country map will be rendered here dynamically -->
+        <div class="universal-grid" id="universalGrid"></div>
+      </div>
+      <div class="grid-controls">
+        <button class="save-locations" onclick="saveLocations()">💾 Save Locations</button>
+        <button class="cancel-locations" onclick="closeLocationEditor()">❌ Close Overlay</button>
+        <button class="clear-locations" onclick="clearAllLocations()">🗑️ Clear All</button>
+      </div>
+      <div class="location-list" id="locationList"></div>
+    </div>
+  </div>
+
+
+
+  <script>
+
+    // Country name mapping function - pulls from country-paths.js
+    function getCountryDisplayName(isoCode) {
+      // Try to get country from country-paths.js
+      if (typeof getCountry === 'function') {
+        const country = getCountry(isoCode);
+        if (country && country.name) {
+          return country.name;
+        }
+      }
+
+      // Fallback to uppercase ISO code
+      return isoCode.toUpperCase();
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('../gallery-data.json', { cache: 'no-store' });
+        return await res.json();
+      } catch { return { photos: [] }; }
+    }
+
+    function cardFor(photo) {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.dataset.filename = photo.filename || '';
+      div.innerHTML = `
+        <img src="${photo.cloudUrl || photo.localPath}" alt="${photo.title || photo.filename}">
+        <div class="info">
+          <div class="caption">${photo.title || photo.filename}</div>
+          <div class="location">${photo.location || ''} Day ${photo.day || 0}</div>
+          <div class="edit-fields">
+            <div class="field-group">
+              <label>Title</label>
+              <input class="ef-title" value="${photo.title || ''}">
+            </div>
+
+            <div class="field-group">
+              <label>Sub-Location</label>
+              <div class="sub-location-section">
+                <div class="sub-location-instructions">
+                  Add locations using the map editor, then select from dropdown
+                </div>
+                <div class="sub-location-step">
+                  <button class="location-map-btn" onclick="openLocationEditor(this)">📍 Edit Map Locations</button>
+                </div>
+                <div class="sub-location-step">
+                  <select class="ef-sub-point-name">
+                    <option value="">Select Sub-Location...</option>
+                    ${currentLocations.map(loc => `
+                      <option value="${loc.name}" ${photo["sub-point-name"] === loc.name ? 'selected' : ''}>
+                        ${loc.name}
+                      </option>
+                    `).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>Day / Step</label>
+              <input class="ef-day" type="number" value="${photo.day || 0}">
+            </div>
+
+            <div class="field-group">
+              <label>Notes</label>
+              <textarea class="ef-notes" placeholder="Add notes about this photo...">${photo.notes || ''}</textarea>
+            </div>
+
+            <div class="field-group">
+              <label>Back of Photo</label>
+              <textarea class="ef-back" placeholder="What's written on the back of this photo?">${photo.back_of_pic || ''}</textarea>
+            </div>
+
+            <div class="half">
+              <div>
+                <label>Emoji</label>
+                <input class="ef-emoji" value="${photo.emoji || ''}" placeholder="🏛️">
+                <div class="emoji-picker">
+                  <button type="button" class="emoji-picker-toggle" onclick="toggleEmojiPicker(this)">Choose Emoji</button>
+                  <div class="emoji-categories">
+                    <div class="emoji-category">
+                      <div class="emoji-category-label">Travel By</div>
+                      <div class="emoji-buttons">
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '✈️')">✈️</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🚗')">🚗</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🚌')">🚌</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🚂')">🚂</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '⛵')">⛵</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🚢')">🚢</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🚁')">🚁</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🐗')">🐗</button>
+                      </div>
+                    </div>
+                    <div class="emoji-category">
+                      <div class="emoji-category-label">What We Saw</div>
+                      <div class="emoji-buttons">
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🏛️')">🏛️</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🏰')">🏰</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '⛪')">⛪</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🗿')">🗿</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🌉')">🌉</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🏔️')">🏔️</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🌄')">🌄</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🏖️')">🏖️</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🌊')">🌊</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🌳')">🌳</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🎭')">🎭</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🎨')">🎨</button>
+                      </div>
+                    </div>
+                    <div class="emoji-category">
+                      <div class="emoji-category-label">Activities</div>
+                      <div class="emoji-buttons">
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🚶')">🚶</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🏊')">🏊</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🥾')">🥾</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🧗')">🧗</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🤿')">🤿</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '📸')">📸</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🛍️')">🛍️</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🎪')">🎪</button>
+                      </div>
+                    </div>
+                    <div class="emoji-category">
+                      <div class="emoji-category-label">Food</div>
+                      <div class="emoji-buttons">
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🍕')">🍕</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🍝')">🍝</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🥖')">🥖</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🍷')">🍷</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '☕')">☕</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🍺')">🍺</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🥐')">🥐</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🧀')">🧀</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🍣')">🍣</button>
+                        <button type="button" class="emoji-btn" onclick="selectEmoji(this, '🍜')">🍜</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label>Favorite</label>
+                <input class="ef-fav" type="checkbox" ${photo.favorite ? 'checked' : ''}>
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      return div;
+    }
+
+    function textCardFor(textBlock) {
+      const div = document.createElement('div');
+      div.className = 'card text-card';
+      div.dataset.textId = textBlock.id || '';
+      div.dataset.type = 'text';
+      div.innerHTML = `
+        <div class="text-preview" style="padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; min-height: 150px; display: flex; align-items: center; justify-content: center; text-align: ${textBlock.textAlign || 'left'}; font-size: ${textBlock.fontSize || '16px'};">
+          ${textBlock.content || 'Click to edit text...'}
+        </div>
+        <div class="info">
+          <div class="caption">📝 Text Block</div>
+          <div class="edit-fields">
+            <textarea class="ef-text-content" rows="4">${textBlock.content || ''}</textarea>
+            <select class="ef-text-fontSize">
+              <option value="14px" ${textBlock.fontSize === '14px' ? 'selected' : ''}>Small</option>
+              <option value="16px" ${textBlock.fontSize === '16px' ? 'selected' : ''}>Medium</option>
+              <option value="20px" ${textBlock.fontSize === '20px' ? 'selected' : ''}>Large</option>
+              <option value="24px" ${textBlock.fontSize === '24px' ? 'selected' : ''}>Extra Large</option>
+            </select>
+            <select class="ef-text-textAlign">
+              <option value="left" ${textBlock.textAlign === 'left' ? 'selected' : ''}>Left</option>
+              <option value="center" ${textBlock.textAlign === 'center' ? 'selected' : ''}>Center</option>
+              <option value="right" ${textBlock.textAlign === 'right' ? 'selected' : ''}>Right</option>
+            </select>
+            <button onclick="deleteTextBlock(this)">🗑️ Delete</button>
+          </div>
+        </div>`;
+      return div;
+    }
+
+    async function saveCountrySelection(country) {
+      const dev_project = (location.hostname.split('.')[0] || '').toLowerCase();
+      try {
+        console.log('🌍 Saving overall-point:', country);
+        const resp = await fetch(`/api/gallery/${dev_project}/trip/update`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            trip: { "overall-point": country }
+          })
+        });
+        const result = await resp.json();
+        console.log('✅ Overall-point save result:', result);
+        if (!result.success) throw new Error(result.error || 'Failed to save overall-point');
+        return true;
+      } catch (e) {
+        console.error('Failed to save country:', e);
+        return false;
+      }
+    }
+
+    async function init() {
+      const data = await loadData();
+      bindTripInfo(data);
+
+      // Load saved sub-points (locations) from trip
+      if (data.trip && data.trip["sub-points"] && Array.isArray(data.trip["sub-points"])) {
+        currentLocations = data.trip["sub-points"];
+        console.log('📍 Loaded sub-points from gallery-data.json:', currentLocations);
+      } else {
+        currentLocations = [];
+        console.log('⚠️ No sub-points in gallery-data.json');
+      }
+
+      const grid = document.getElementById('grid');
+
+      // Load photos and text blocks, sorted by order
+      const photos = (data.photos || []).map(p => ({ ...p, type: 'photo' }));
+      const textBlocks = (data.trip && data.trip.textBlocks) || [];
+
+      console.log('🔍 GRID RAW DATA:', {
+        photosFromJSON: data.photos?.length || 0,
+        textBlocksFromJSON: data.trip?.textBlocks?.length || 0,
+        textBlocksRaw: data.trip?.textBlocks
+      });
+
+      // Combine and sort by order (use 999999 for items without order to push them to end)
+      const allContent = [...photos, ...textBlocks].sort((a, b) => {
+        const orderA = (a.order !== undefined && a.order !== null) ? a.order : 999999;
+        const orderB = (b.order !== undefined && b.order !== null) ? b.order : 999999;
+        return orderA - orderB;
+      });
+
+      console.log('📦 GRID Combined content:', {
+        photos: photos.length,
+        textBlocks: textBlocks.length,
+        total: allContent.length,
+        contentByType: allContent.map(i => i.type)
+      });
+
+      // Render all content in order
+      allContent.forEach(item => {
+        if (item.type === 'text') {
+          console.log('✅ GRID Rendering text block:', item.id);
+          grid.appendChild(textCardFor(item));
+        } else {
+          grid.appendChild(cardFor(item));
+        }
+      });
+
+      // Standardize row heights after images load
+      standardizeRowHeights();
+
+      // Show display map with location dots if not in edit mode
+      const params = new URLSearchParams(location.search);
+      if (!params.get('edit')) {
+        showDisplayMap(data);
+        return;
+      }
+
+      const bar = document.createElement('div');
+      bar.style.cssText = 'position:fixed;top:0px;left:10px;z-index:9999;background:rgba(17,17,17,.85);color:#fff;padding:10px 14px;border-bottom-right-radius: 16px;border-bottom-left-radius: 17px;display:flex;gap:12px;align-items:center;font:14px/1.2 -apple-system,BlinkMacSystemFont,sans-serif; width: 100%; max-width: 94vw; box-shadow:0 4px 12px rgba(0,0,0,.25)';
+      bar.innerHTML = '<strong>GALLERY EDITOR</strong> <button id="edit-trip-settings" class="editor-btn editor-btn-primary">🌍 Edit Trip Settings</button> <button id="dropbox-update" class="editor-btn editor-btn-danger">📁 Import Images from Dropbox</button> <button id="edit-trip" class="editor-btn editor-btn-purple">✍️ Edit Title &amp; Subtitle</button><button id="accid-back-to-project-view" class="editor-btn editor-btn-gray editor-btn-large">🎛️ Back to Project Dashboard</button> <button id="accid-save" class="editor-btn editor-btn-success editor-btn-xl">🔒  Save All Edits</button>';
+      document.body.appendChild(bar);
+
+      // Bind title/subtitle/tags from trip
+      function bindTripInfo(data) {
+        try {
+          const t = document.getElementById('galleryTitle');
+          const s = document.getElementById('gallerySubtitle');
+          const g = document.getElementById('galleryTags');
+          const trip = (data && data.trip) || {};
+          if (t) t.textContent = trip.title || 'Location Grid Editor';
+          if (s) s.textContent = trip.subtitle || '';
+          if (g) {
+            const arr = Array.isArray(trip.travelers) ? trip.travelers : [];
+            g.textContent = arr.length ? arr.join(' • ') : '';
+          }
+        } catch (e) { }
+      }
+
+
+
+
+
+
+      const dropboxBtn = document.getElementById('dropbox-update');
+      if (dropboxBtn) {
+        dropboxBtn.addEventListener('click', () => {
+          showDropboxFolderSelector();
+        });
+      }
+
+      // Export button removed (was causing errors)
+
+      // Captions editable
+      document.querySelectorAll('.card .caption').forEach(el => { el.contentEditable = 'true'; el.style.outline = '1px dashed rgba(0,0,0,.3)'; });
+
+      // Show edit fields in edit mode
+      document.querySelectorAll('.card .edit-fields').forEach(el => { el.style.display = 'block'; });
+
+      // Populate all location dropdowns after edit fields are shown
+      setTimeout(() => {
+        updateAllLocationDropdowns();
+      }, 100);
+
+      // Drag and reorder cards - function to attach handlers
+      function attachDragHandlers(card) {
+        card.draggable = true;
+        card.addEventListener('dragstart', e => {
+          const cards = Array.from(grid.querySelectorAll('.card'));
+          e.dataTransfer.setData('text/plain', cards.indexOf(card));
+          card.style.opacity = .5;
+        });
+        card.addEventListener('dragend', e => { card.style.opacity = ''; });
+        card.addEventListener('dragover', e => e.preventDefault());
+        card.addEventListener('drop', e => {
+          e.preventDefault();
+          const cards = Array.from(grid.querySelectorAll('.card'));
+          const from = +e.dataTransfer.getData('text/plain');
+          const to = cards.indexOf(card);
+          if (from === to || from < 0) return;
+          const moving = cards[from];
+          if (from < to) grid.insertBefore(moving, cards[to].nextSibling);
+          else grid.insertBefore(moving, cards[to]);
+        });
+      }
+
+      // Attach drag handlers to all existing cards
+      const cards = Array.from(grid.querySelectorAll('.card'));
+      cards.forEach(card => attachDragHandlers(card));
+
+      // Delete text block function
+      window.deleteTextBlock = function(button) {
+        const card = button.closest('.card');
+        if (confirm('Delete this text block?')) {
+          card.remove();
+          console.log('🗑️ Text block deleted');
+        }
+      };
+
+      // Overlay for Edit Gallery Info
+      function openTripOverlay(data) {
+        const trip = (data && data.trip) || {};
+        const overlay = document.createElement('div');
+        overlay.id = 'trip-overlay';
+        overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:10000;';
+        overlay.innerHTML = `
+          <div class="modal-content">
+            <div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;\">
+              <strong>Edit Gallery Info</strong>
+              <button id=\"trip-close\" style=\"background:#444;color:#fff;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;\">✕</button>
+            </div>
+            <label>Title</label>
+            <input id="trip-title" class="modal-input" value="${trip.title || ''}">
+            <label>Subtitle</label>
+            <input id="trip-subtitle" class="modal-input" value="${trip.subtitle || ''}">
+            <label>Tags (comma-separated)</label>
+            <input id="trip-travelers" class="modal-input" value="${Array.isArray(trip.travelers) ? trip.travelers.join(', ') : ''}">
+            <div class="modal-buttons">
+              <button id="trip-save" class="modal-btn">Save</button>
+            </div>
+          </div>`;
+        document.body.appendChild(overlay);
+        overlay.querySelector('#trip-close').onclick = () => overlay.remove();
+        overlay.querySelector('#trip-save').onclick = async () => {
+          const title = overlay.querySelector('#trip-title').value.trim();
+          const subtitle = overlay.querySelector('#trip-subtitle').value.trim();
+          const travelersStr = overlay.querySelector('#trip-travelers').value.trim();
+          const travelers = travelersStr ? travelersStr.split(',').map(s => s.trim()).filter(Boolean) : [];
+          const dev_project = (location.hostname.split('.')[0] || '').toLowerCase();
+          try {
+            const resp = await fetch(`/api/gallery/${dev_project}/trip/update`, {
+              method: 'PUT', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ trip: { title, subtitle, travelers } })
+            });
+            const ok = await resp.json();
+            if (!ok.success) throw new Error(ok.error || 'Failed');
+            bindTripInfo({ trip: { title, subtitle, travelers } });
+            overlay.remove();
+          } catch (e) { alert('Save failed: ' + e); }
+        };
+      }
+
+      const editTripBtn = document.getElementById('edit-trip');
+      if (editTripBtn) editTripBtn.addEventListener('click', () => openTripOverlay(data));
+
+      function collect() {
+        const order = []; const updates = []; const textBlocks = [];
+        let orderIndex = 0;
+
+        grid.querySelectorAll('.card').forEach(c => {
+          const cardType = c.dataset.type;
+
+          // Handle TEXT BLOCKS
+          if (cardType === 'text') {
+            const textId = c.dataset.textId || '';
+            const content = c.querySelector('.ef-text-content');
+            const fontSize = c.querySelector('.ef-text-fontSize');
+            const textAlign = c.querySelector('.ef-text-textAlign');
+
+            if (textId) {
+              textBlocks.push({
+                id: textId,
+                type: 'text',
+                order: orderIndex++,
+                content: content ? content.value : '',
+                fontSize: fontSize ? fontSize.value : '16px',
+                textAlign: textAlign ? textAlign.value : 'left'
+              });
+            }
+          }
+          // Handle PHOTOS
+          else {
+            let fn = c.dataset.filename || '';
+            if (!fn) {
+              const img = c.querySelector('img');
+              if (img) fn = (img.getAttribute('src') || '').split('/').pop().split('?')[0];
+            }
+            if (fn) order.push(fn);
+            const cap = c.querySelector('.caption');
+            const fields = {};
+            fields.order = orderIndex++;
+            if (cap) fields.caption = cap.textContent.trim();
+            const t = c.querySelector('.ef-title'); if (t) fields.title = t.value;
+
+            // Sub-point assignment - save ALL sub-point data to photo
+            const subPointName = c.querySelector('.ef-sub-point-name');
+            if (subPointName && subPointName.value) {
+              // Find the full sub-point object
+              const subPointObj = currentLocations.find(loc => loc.name === subPointName.value);
+              if (subPointObj) {
+                fields["sub-point-name"] = subPointObj.name;
+                fields["sub-point-position"] = subPointObj.gridPosition || '';
+                fields["sub-point-x"] = subPointObj.xPercent != null ? subPointObj.xPercent : '';
+                fields["sub-point-y"] = subPointObj.yPercent != null ? subPointObj.yPercent : '';
+              } else {
+                // Fallback if object not found
+                fields["sub-point-name"] = subPointName.value;
+                fields["sub-point-position"] = '';
+                fields["sub-point-x"] = '';
+                fields["sub-point-y"] = '';
+              }
+            } else {
+              // No sub-point selected - clear all fields
+              fields["sub-point-name"] = '';
+              fields["sub-point-position"] = '';
+              fields["sub-point-x"] = '';
+              fields["sub-point-y"] = '';
+            }
+
+            const day = c.querySelector('.ef-day'); if (day) fields.day = parseInt(day.value || 0, 10);
+            const notes = c.querySelector('.ef-notes'); if (notes) fields.notes = notes.value;
+            const back = c.querySelector('.ef-back'); if (back) fields.back_of_pic = back.value;
+            const emoji = c.querySelector('.ef-emoji'); if (emoji) fields.emoji = emoji.value;
+            const fav = c.querySelector('.ef-fav'); if (fav) fields.favorite = fav.checked;
+            if (fn) updates.push({ filename: fn, fields });
+          }
+        });
+        return { order, updates, textBlocks };
+      }
+
+      async function saveAll() {
+        const dev_project = (location.hostname.split('.')[0] || '').toLowerCase();
+        const { order, updates, textBlocks } = collect();
+
+        console.log('💾 SAVE ALL - Current state:', {
+          currentCountry,
+          currentLocations,
+          currentMapImage,
+          photoUpdates: updates.length,
+          photoOrder: order.length,
+          textBlocks: textBlocks.length
+        });
+
+        try {
+          // Save photo order and updates
+          if (order.length) await fetch(`/api/gallery/${dev_project}/photos/reorder`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ photo_order: order }) });
+          if (updates.length) await fetch(`/api/gallery/${dev_project}/photos/update`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ updates }) });
+
+          // Save trip-level data (overall-point, sub-points, and text blocks)
+          const tripPayload = {
+            trip: {
+              "overall-point": currentCountry,
+              "sub-points": currentLocations,
+              mapImage: currentMapImage,
+              textBlocks: textBlocks
+            }
+          };
+
+          console.log('💾 Saving trip data:', tripPayload);
+
+          const tripResp = await fetch(`/api/gallery/${dev_project}/trip/update`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(tripPayload)
+          });
+
+          const tripResult = await tripResp.json();
+          console.log('✅ Trip save result:', tripResult);
+
+          bar.style.background = '#0f5132'; bar.style.color = '#d1e7dd'; bar.querySelector('#accid-save').textContent = 'Saved!';
+          setTimeout(() => location.reload(), 600);
+        } catch (e) {
+          console.error('❌ Save failed:', e);
+          alert('Save failed: ' + e);
+        }
+      }
+
+      document.getElementById('accid-save').addEventListener('click', saveAll);
+
+
+  // Extract subdomain before ".localhost"
+  const host = window.location.hostname; // e.g., "gallery12.localhost"
+  const subdomain = host.split(".")[0];  // -> "gallery12"
+
+  document.getElementById('accid-back-to-project-view').addEventListener('click', () => {
+    window.location.href = `http://localhost:9847/project/${subdomain}`;
+  });
+
+      //document.getElementById('accid-cancel').addEventListener('click', () => history.back());
+
+      // Trip Settings Popup Handlers
+      document.getElementById('edit-trip-settings').onclick = async function() {
+        // Load current data and populate popup
+        const data = await loadData();
+        const trip = data.trip || {};
+        const overallPoint = trip["overall-point"] || "";
+
+        document.getElementById('countrySelectPopup').value = overallPoint;
+        document.getElementById('countryStatus').textContent = overallPoint
+          ? `Saved Main Location: ${getCountryDisplayName(overallPoint)}`
+          : 'Please Select A Main Location:';
+
+        // Show modal
+        document.getElementById('trip-settings-overlay').style.display = 'flex';
+      };
+
+      document.getElementById('trip-settings-close').onclick = function() {
+        document.getElementById('trip-settings-overlay').style.display = 'none';
+      };
+
+      document.getElementById('trip-settings-save').onclick = async function() {
+        const overallPoint = document.getElementById('countrySelectPopup').value;
+        const dev_project = (location.hostname.split('.')[0] || '').toLowerCase();
+
+        if (!overallPoint) {
+          alert('Please select a main location');
+          return;
+        }
+
+        try {
+          // Map country to map URL
+          // Save the country selection - maps are now rendered dynamically
+          const response = await fetch(`/api/gallery/${dev_project}/trip/update`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              trip: {
+                "overall-point": overallPoint
+              }
+            })
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            currentCountry = overallPoint;
+            document.getElementById('countryStatus').textContent = `Saved Main Location: ${getCountryDisplayName(overallPoint)}`;
+            document.getElementById('trip-settings-overlay').style.display = 'none';
+            alert(`✅ Main location saved: ${getCountryDisplayName(overallPoint)}`);
+          } else {
+            alert('❌ Failed to save: ' + (result.error || 'Unknown error'));
+          }
+        } catch (error) {
+          console.error('Error saving overall point:', error);
+          alert('❌ Error saving main location: ' + error.message);
+        }
+      };
+
+    }
+
+    // Universal Grid System Functions
+    let currentLocations = [];
+    let currentMapImage = '';
+    let currentCountry = '';
+    let editingCard = null;
+
+    async function openLocationEditor(button) {
+      editingCard = button.closest('.card');
+      const overlay = document.getElementById('gridOverlay');
+      const mapContainer = document.getElementById('mapContainer');
+
+      // Load saved trip data to get the current country
+      const data = await loadData();
+      const savedCountry = data.trip?.["overall-point"] || '';
+
+      // Load the appropriate country based on saved data or selected country from popup
+      const countrySelectPopup = document.getElementById('countrySelectPopup');
+      const selectedCountry = countrySelectPopup.value || savedCountry || currentCountry || 'italy';
+
+      currentCountry = selectedCountry;
+
+      // Create a background div for the map so we don't destroy the universalGrid
+      const mapBackground = document.createElement('div');
+      mapBackground.id = 'mapBackground';
+      mapBackground.style.position = 'absolute';
+      mapBackground.style.top = '0';
+      mapBackground.style.left = '0';
+      mapBackground.style.width = '100%';
+      mapBackground.style.height = '100%';
+      mapBackground.style.zIndex = '1';
+
+      // Clear any existing background
+      const existingBg = mapContainer.querySelector('#mapBackground');
+      if (existingBg) existingBg.remove();
+
+      // Insert background before the universalGrid
+      const universalGrid = mapContainer.querySelector('#universalGrid');
+      mapContainer.insertBefore(mapBackground, universalGrid);
+
+      // Render the country map in the background div using the same approach as location page
+      const country = getCountry(selectedCountry);
+      if (country && country.normalized) {
+        console.log('🗺️ Rendering country:', country.name);
+
+        mapBackground.innerHTML = `
+          <svg viewBox="${country.normalized.viewBox}" xmlns="http://www.w3.org/2000/svg"
+               style="width: 100%; height: 100%;"
+               preserveAspectRatio="xMidYMid meet"
+               overflow="visible">
+            <g transform="${country.normalized.transform}">
+              <path d="${country.path}"
+                    fill="rgba(100, 150, 255, 0.3)"
+                    stroke="rgba(255, 255, 255, 0.8)"
+                    stroke-width="${country.normalized.strokeWidth}"
+                    vector-effect="non-scaling-stroke"
+                    style="filter: drop-shadow(0 0 10px rgba(100, 150, 255, 0.4));" />
+            </g>
+          </svg>
+        `;
+      } else {
+        console.error('Country not found or not normalized:', selectedCountry);
+        mapBackground.innerHTML = '<div style="color: white; text-align: center; padding: 2rem;">Map not available</div>';
+      }
+
+      // Ensure universalGrid is on top
+      if (universalGrid) {
+        universalGrid.style.zIndex = '10';
+      }
+
+
+
+      // Show overlay first
+      overlay.style.display = 'flex';
+
+      // Load existing locations from trip data, then generate grid
+      await loadExistingLocations();
+
+      // Generate grid after locations are loaded
+      generateUniversalGrid();
+    }
+
+    function closeLocationEditor() {
+      document.getElementById('gridOverlay').style.display = 'none';
+      // Refresh all location dropdowns to ensure they show current locations
+      updateAllLocationDropdowns();
+      //editingCard = null;
+    }
+
+    async function loadExistingLocations() {
+      try {
+        const data = await loadData();
+        currentLocations = (data.trip && data.trip["sub-points"]) || [];
+        console.log('🗺️ loadExistingLocations loaded:', currentLocations);
+        updateLocationList();
+        updateAllLocationDropdowns();
+      } catch (e) {
+        console.error('Failed to load locations:', e);
+        currentLocations = [];
+      }
+    }
+
+    function generateUniversalGrid() {
+      const grid = document.getElementById('universalGrid');
+      if (!grid) {
+        console.error('universalGrid element not found');
+        return;
+      }
+      const mapContainer = grid.parentElement;
+      grid.innerHTML = '';
+
+      // Remove grid cells - now just a click overlay
+      grid.style.display = 'block';
+      grid.style.cursor = 'crosshair';
+
+      // Add click handler to capture percentage position
+      grid.onclick = (e) => {
+        const rect = mapContainer.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const xPercent = (x / rect.width) * 100;
+        const yPercent = (y / rect.height) * 100;
+
+        addLocationAtPosition(xPercent, yPercent);
+      };
+
+      // Render existing location dots
+      renderLocationDots();
+    }
+
+    function renderLocationDots() {
+      const grid = document.getElementById('universalGrid');
+
+      // Clear existing dots
+      grid.querySelectorAll('.location-dot').forEach(dot => dot.remove());
+
+      // Render dots for each location
+      currentLocations.forEach((loc, index) => {
+        const dot = document.createElement('div');
+        dot.className = 'location-dot';
+        dot.style.position = 'absolute';
+        dot.style.left = `${loc.xPercent}%`;
+        dot.style.top = `${loc.yPercent}%`;
+        dot.style.transform = 'translate(-50%, -50%)';
+        dot.style.width = '20px';
+        dot.style.height = '20px';
+        dot.style.borderRadius = '50%';
+        dot.style.background = 'rgba(40, 167, 69, 0.8)';
+        dot.style.border = '2px solid white';
+        dot.style.cursor = 'pointer';
+        dot.style.zIndex = '10';
+        dot.title = loc.name;
+
+        // Click to remove
+        dot.onclick = (e) => {
+          e.stopPropagation();
+          if (confirm(`Remove location "${loc.name}"?`)) {
+            currentLocations.splice(index, 1);
+            renderLocationDots();
+            updateLocationList();
+          }
+        };
+
+        grid.appendChild(dot);
+      });
+    }
+
+    function addLocationAtPosition(xPercent, yPercent) {
+      const locationName = prompt(`Enter name for this location:`);
+      if (locationName && locationName.trim()) {
+        currentLocations.push({
+          name: locationName.trim(),
+          xPercent: xPercent,
+          yPercent: yPercent,
+          gridPosition: `${xPercent.toFixed(1)}%, ${yPercent.toFixed(1)}%` // For display
+        });
+
+        renderLocationDots();
+        updateLocationList();
+      }
+    }
+
+
+
+    function updateLocationList() {
+      const list = document.getElementById('locationList');
+      if (currentLocations.length === 0) {
+        list.innerHTML = '<p class="no-locations-message">No locations set. Click on the map grid to add locations.</p>';
+        return;
+      }
+
+      list.innerHTML = currentLocations.map((loc, index) => `
+        <div class="location-item">
+          <span><strong>${loc.gridPosition}:</strong> ${loc.name}</span>
+          <button class="delete-location" onclick="deleteLocation(${index})">🗑️</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteLocation(index) {
+      const location = currentLocations[index];
+      currentLocations.splice(index, 1);
+
+      // Remove visual indicator from grid
+      const cell = document.querySelector(`[data-row="${location.row}"][data-col="${location.col}"]`);
+      if (cell) {
+        cell.classList.remove('occupied');
+        const dot = cell.querySelector('.location-dot');
+        if (dot) dot.remove();
+      }
+
+      updateLocationList();
+    }
+
+    async function clearAllLocations() {
+      if (!confirm('Clear all locations? This will also clear location assignments from all photos. This cannot be undone.')) {
+        return;
+      }
+
+      try {
+        // Clear the locations array
+        currentLocations = [];
+        generateUniversalGrid();
+        updateLocationList();
+
+        // Clear sub-point fields from ALL photos
+        const data = await loadData();
+        const dev_project = (location.hostname.split('.')[0] || '').toLowerCase();
+
+        if (data.photos && Array.isArray(data.photos)) {
+          // Build update payload to clear all sub-point fields from all photos
+          const updates = [];
+          data.photos.forEach(photo => {
+            updates.push({
+              filename: photo.filename,
+              fields: {
+                "sub-point-name": "",
+                "sub-point-position": "",
+                "sub-point-x": "",
+                "sub-point-y": ""
+              }
+            });
+          });
+
+          // Send batch update to clear all photo sub-point assignments
+          const response = await fetch(`/api/gallery/${dev_project}/photos/update`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ updates })
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            console.log('✅ Cleared sub-point assignments from all photos');
+            alert('✅ All locations cleared from map and photos!');
+          } else {
+            console.error('Failed to clear photo assignments:', result.error);
+            alert('⚠️ Locations cleared from map, but failed to update photos: ' + result.error);
+          }
+        }
+
+      } catch (error) {
+        console.error('Error clearing locations:', error);
+        alert('❌ Error clearing locations: ' + error.message);
+      }
+    }
+
+    async function saveLocations() {
+      const dev_project = (location.hostname.split('.')[0] || '').toLowerCase();
+
+      try {
+        const payload = {
+          trip: {
+            "sub-points": currentLocations,
+            mapImage: currentMapImage,
+            "overall-point": currentCountry
+          }
+        };
+
+        console.log('💾 Saving sub-points:', payload);
+
+        const resp = await fetch(`/api/gallery/${dev_project}/trip/update`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await resp.json();
+        console.log('✅ Save result:', result);
+        if (!result.success) throw new Error(result.error || 'Failed to save locations');
+
+        // Update all location dropdowns
+        updateAllLocationDropdowns();
+
+        closeLocationEditor();
+
+        // Debug the country conversion
+        const countryDisplayName = getCountryDisplayName(currentCountry);
+        console.log('🌍 Country conversion:', currentCountry, '->', countryDisplayName);
+
+        alert(`✅ Saved ${currentLocations.length} locations to ${countryDisplayName}!`);
+
+      } catch (e) {
+        console.error('Failed to save locations:', e);
+        alert('❌ Failed to save locations: ' + e.message);
+      }
+    }
+
+    function updateAllLocationDropdowns() {
+      console.log('🔄 Updating all location dropdowns with currentLocations:', currentLocations);
+
+      // Update all sub-point dropdowns in edit fields
+      document.querySelectorAll('.card').forEach(card => {
+        const select = card.querySelector('.ef-sub-point-name');
+        if (!select) return;
+
+        // Get the photo's saved sub-point value from the card's data
+        const filename = card.dataset.filename;
+        const savedValue = select.value; // Keep current selection
+
+        console.log('📝 Updating dropdown for card:', filename, 'saved value:', savedValue);
+
+        // Clear and rebuild options
+        select.innerHTML = '<option value="">Select Sub-Location...</option>';
+
+        currentLocations.forEach(loc => {
+          const option = document.createElement('option');
+          option.value = loc.name;
+          option.textContent = loc.name;
+          select.appendChild(option);
+        });
+
+        // Restore previous value if it still exists
+        if (savedValue && currentLocations.some(loc => loc.name === savedValue)) {
+          select.value = savedValue;
+          console.log('✅ Restored value:', savedValue, 'for card:', filename);
+        }
+      });
+    }
+
+    // Function to standardize row heights based on tallest photo in each row
+    function standardizeRowHeights() {
+      const grid = document.getElementById('grid');
+      if (!grid) return;
+
+      const cards = Array.from(grid.querySelectorAll('.card'));
+      if (cards.length === 0) return;
+
+      // Wait for images to load before calculating heights
+      const images = cards.map(card => card.querySelector('img')).filter(img => img);
+      let loadedCount = 0;
+
+      function checkAllLoaded() {
+        loadedCount++;
+        if (loadedCount === images.length) {
+          calculateRowHeights();
+        }
+      }
+
+      // Listen for image load events
+      images.forEach(img => {
+        if (img.complete) {
+          checkAllLoaded();
+        } else {
+          img.addEventListener('load', checkAllLoaded);
+          img.addEventListener('error', checkAllLoaded); // Handle broken images
+        }
+      });
+
+      function calculateRowHeights() {
+        // Get computed grid styles to determine columns per row
+        const gridStyle = getComputedStyle(grid);
+        const columns = gridStyle.gridTemplateColumns.split(' ').length;
+
+        // Group cards into rows
+        const rows = [];
+        for (let i = 0; i < cards.length; i += columns) {
+          rows.push(cards.slice(i, i + columns));
+        }
+
+        // For each row, find the tallest image and set all images to that height
+        rows.forEach(rowCards => {
+          let maxHeight = 0;
+
+          // First pass: find the tallest natural image height in this row
+          rowCards.forEach(card => {
+            const img = card.querySelector('img');
+            if (img && img.complete) {
+              const naturalHeight = (img.naturalHeight / img.naturalWidth) * img.offsetWidth;
+              maxHeight = Math.max(maxHeight, naturalHeight);
+            }
+          });
+
+          // Second pass: set all images in this row to the max height
+          if (maxHeight > 0) {
+            rowCards.forEach(card => {
+              const img = card.querySelector('img');
+              if (img) {
+                img.style.height = `${maxHeight}px`;
+                img.style.objectFit = 'contain';
+                img.style.objectPosition = 'center';
+              }
+            });
+          }
+        });
+      }
+    }
+
+    // Emoji picker functions
+    function toggleEmojiPicker(button) {
+      const categories = button.nextElementSibling;
+      const isVisible = categories.classList.contains('show');
+
+      // Close all other emoji pickers
+      document.querySelectorAll('.emoji-categories.show').forEach(el => {
+        el.classList.remove('show');
+      });
+
+      // Toggle this one
+      if (!isVisible) {
+        categories.classList.add('show');
+        button.textContent = 'Close';
+      } else {
+        categories.classList.remove('show');
+        button.textContent = 'Choose Emoji';
+      }
+    }
+
+    function selectEmoji(button, emoji) {
+      // Find the emoji input field in the same card
+      const card = button.closest('.card');
+      const emojiInput = card.querySelector('.ef-emoji');
+
+      if (emojiInput) {
+        emojiInput.value = emoji;
+        // Close the picker
+        const categories = button.closest('.emoji-categories');
+        const toggleBtn = categories.previousElementSibling;
+        categories.classList.remove('show');
+        toggleBtn.textContent = 'Choose Emoji';
+      }
+    }
+
+    // Close emoji pickers when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.emoji-picker')) {
+        document.querySelectorAll('.emoji-categories.show').forEach(el => {
+          el.classList.remove('show');
+          const toggleBtn = el.previousElementSibling;
+          if (toggleBtn) toggleBtn.textContent = 'Choose Emoji';
+        });
+      }
+    });
+
+    // Initialize location dropdowns when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(loadExistingLocations, 100); // Small delay to ensure DOM is ready
+    });
+
+    // Populate country dropdowns with all available countries
+    function populateCountryDropdowns() {
+      const dropdowns = document.querySelectorAll('#countrySelectPopup, #countrySelect');
+
+      dropdowns.forEach(dropdown => {
+        if (!dropdown) return;
+
+        // Clear existing options except the first one
+        const firstOption = dropdown.querySelector('option[value=""]');
+        dropdown.innerHTML = '';
+        if (firstOption) {
+          dropdown.appendChild(firstOption);
+        } else {
+          dropdown.innerHTML = '<option value="">Choose A Main Location...</option>';
+        }
+
+        // Add all countries from countryPaths - sorted alphabetically
+        const sortedCountries = Object.entries(countryPaths)
+          .sort((a, b) => a[1].name.localeCompare(b[1].name));
+
+        sortedCountries.forEach(([code, country]) => {
+          const option = document.createElement('option');
+          option.value = code;
+          option.textContent = `${country.name}`;
+          dropdown.appendChild(option);
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Wait for country-paths.js to load, then populate dropdowns
+      if (typeof countryPaths !== 'undefined') {
+        populateCountryDropdowns();
+      } else {
+        // Retry after a short delay if countryPaths isn't loaded yet
+        setTimeout(() => {
+          if (typeof countryPaths !== 'undefined') {
+            populateCountryDropdowns();
+          }
+        }, 100);
+      }
+
+      init();
+    });
+  </script>
+
+  <script>
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("edit") === "1") {
+    document.body.classList.add("edit-mode");
+  }
+</script>
+
+  <script src="../maps/country-paths.js?v=2"></script>
+  <script src="../gallery-editor.js"></script>
+
+  <!-- ACCID Flashback.js -->
+  <script>
+  (function(){
+      fetch('/accid_dropper.json', { cache: 'no-cache' })
+          .then(r => r.ok ? r.json() : {})
+          .then(config => {
+              window.accidDropper = {
+                  flashbackEnabled: config.flashback?.enabled || false,
+                  flashbackInterval: config.flashback?.interval || 1000,
+                  flashbackVisualFeedback: config.flashback?.visualFeedback || true,
+                  flashbackShowStatus: config.flashback?.showStatus || true
+              };
+              if (window.accidDropper.flashbackEnabled) {
+                  const script = document.createElement('script');
+                  script.src = '/static/flashback.js';
+                  script.async = true;
+                  document.head.appendChild(script);
+              }
+          })
+          .catch(() => {});
+  })();
+  </script>
+
+  <!-- Hello World Module (Always Present) -->
+  <div id="hello-world-module" style="margin: 2rem 0; padding: 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: none;">
+    <h3 id="hello-world-text">Hello World - I am here!</h3>
+  </div>
+
+  <!-- Idle Polling System -->
+  <script id="idle-polling-system">
+  (function(){
+      let lastActivity = Date.now();
+
+      // Track user activity
+      ['mousedown', 'mousemove', 'keydown', 'scroll', 'touchstart'].forEach(event => {
+          document.addEventListener(event, () => {
+              lastActivity = Date.now();
+          });
+      });
+
+      function checkConfig() {
+          const timeSinceActivity = Date.now() - lastActivity;
+
+          if (timeSinceActivity > 1000) { // 1 second of no activity
+              fetch('../accid_dropper.json', { cache: 'no-cache' })
+                  .then(r => r.json())
+                  .then(config => {
+                      const moduleConfig = config.site_modules?.['hello-world'];
+                      const isEnabled = moduleConfig?.enabled;
+                      const module = document.getElementById('hello-world-module');
+                      const textElement = document.getElementById('hello-world-text');
+
+                      if (module) {
+                          // Update text
+                          if (textElement && moduleConfig?.text) {
+                              textElement.textContent = moduleConfig.text;
+                          }
+
+                          // Show/hide module
+                          if (isEnabled && module.style.display === 'none') {
+                              module.style.display = 'block';
+                              console.log('✅ Hello World module enabled (Grid)');
+
+                          } else if (!isEnabled && module.style.display !== 'none') {
+                              module.style.display = 'none';
+                              console.log('🗑️ Hello World module disabled (Grid)');
+                          }
+                      }
+                  })
+                  .catch(err => {
+                      console.warn('Could not check config:', err);
+                  });
+          }
+      }
+
+      // Start polling
+      setInterval(checkConfig, 500);
+
+      // Initial check
+      setTimeout(checkConfig, 100);
+
+  })();
+  </script>
+
+  <!-- Admin Modules -->
+
+  <!-- Hello World Module -->
+  <div id="hello-world-mount"></div>
+  <script id="hello-world-loader">
+  (function(){
+      const mount = document.getElementById('hello-world-mount');
+      const self = document.getElementById('hello-world-loader');
+      const destroy = () => {
+          if (mount?.parentNode) mount.parentNode.removeChild(mount);
+          if (self?.parentNode) self.parentNode.removeChild(self);
+      };
+      async function init() {
+          if (localStorage.getItem('accid-module-hello-world-disabled') === 'true') { destroy(); return; }
+          try {
+              const dropper = await fetch('../accid_dropper.json', { cache: 'no-cache' }).then(r => r.json());
+              if (!dropper.admin_modules?.['hello-world']?.enabled) { destroy(); return; }
+              const response = await fetch('../admin-panels/hello-world.html', { cache: 'no-cache' });
+              const html = await response.text();
+              mount.innerHTML = html;
+              mount.querySelectorAll('script').forEach(oldScript => {
+                  const newScript = document.createElement('script');
+                  Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                  newScript.textContent = oldScript.textContent;
+                  oldScript.parentNode.replaceChild(newScript, oldScript);
+              });
+          } catch (e) {}
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+  })();
+  </script>
+
+  <!-- Module Manager Module -->
+  <div id="module-manager-mount"></div>
+  <script id="module-manager-loader">
+  (function(){
+      const mount = document.getElementById('module-manager-mount');
+      const self = document.getElementById('module-manager-loader');
+      const destroy = () => {
+          if (mount?.parentNode) mount.parentNode.removeChild(mount);
+          if (self?.parentNode) self.parentNode.removeChild(self);
+      };
+      async function init() {
+          if (localStorage.getItem('accid-module-module-manager-disabled') === 'true') { destroy(); return; }
+          try {
+              const dropper = await fetch('../accid_dropper.json', { cache: 'no-cache' }).then(r => r.json());
+              if (!dropper.admin_modules?.['module-manager']?.enabled) { destroy(); return; }
+              const response = await fetch('../admin-panels/module-manager.html', { cache: 'no-cache' });
+              const html = await response.text();
+              mount.innerHTML = html;
+              mount.querySelectorAll('script').forEach(oldScript => {
+                  const newScript = document.createElement('script');
+                  Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                  newScript.textContent = oldScript.textContent;
+                  oldScript.parentNode.replaceChild(newScript, oldScript);
+              });
+          } catch (e) {}
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+  })();
+  </script>
+
+  <!-- Drunk Compass Module -->
+  <script id="drunk-compass-loader">
+  (function(){
+      const self = document.getElementById('drunk-compass-loader');
+      const destroy = () => {
+          if (self?.parentNode) self.parentNode.removeChild(self);
+          const compass = document.getElementById('drunk-compass');
+          if (compass?.parentNode) compass.parentNode.removeChild(compass);
+      };
+      async function init() {
+          if (localStorage.getItem('accid-module-drunk-compass-disabled') === 'true') { destroy(); return; }
+          try {
+              const dropper = await fetch('../accid_dropper.json', { cache: 'no-cache' }).then(r => r.json());
+              if (!dropper.admin_modules?.['drunk-compass']?.enabled) { destroy(); return; }
+              const script = document.createElement('script');
+              script.src = '../admin-panels/drunk-compass.js?_=' + Date.now();
+              document.body.appendChild(script);
+          } catch (e) {}
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+  })();
+  </script>
+
+</body>
+
+</html>

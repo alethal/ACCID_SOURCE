@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCID Unified Dashboard - Complete System</title>
+    <style>
+        /* Basic styling for the unified dashboard */
+        .accid-unified-dashboard { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .project-manager-header { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .project-selector { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+        .project-dropdown { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        .btn { padding: 8px 16px; background: #007cba; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .btn:hover { background: #005a8b; }
+        .btn-new { background: #28a745; }
+        .btn-refresh { background: #6c757d; }
+        .btn-secondary { background: #6c757d; }
+        .btn-small { padding: 4px 8px; font-size: 0.85em; }
+
+        .tab-navigation { display: flex; border-bottom: 2px solid #dee2e6; margin-bottom: 20px; }
+        .tab-btn { padding: 12px 24px; background: none; border: none; cursor: pointer; border-bottom: 3px solid transparent; }
+        .tab-btn.active { border-bottom-color: #007cba; background: #f8f9fa; }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-help { font-size: 0.85em; color: #666; margin-top: 5px; }
+        .required { color: red; }
+        fieldset { border: 1px solid #ddd; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        legend { font-weight: bold; padding: 0 10px; }
+        input, textarea, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .project-card { border: 1px solid #ddd; padding: 15px; border-radius: 8px; background: white; }
+        .project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .project-actions { display: flex; gap: 10px; margin-top: 15px; }
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .result-card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: #f8f9fa; }
+
+        .loading { text-align: center; padding: 40px; color: #666; }
+        .empty-state { text-align: center; padding: 40px; }
+        .current-project-info { background: #e8f5e8; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+
+        /* Auto-tagging visual feedback */
+        .accid-tagged { position: relative; }
+        .accid-test-highlight { background: yellow !important; border: 2px solid red !important; }
+    </style>
+
+
+<script>
+
+
+// ============================================================================
+// COMPLETE PROJECT MANAGEMENT FUNCTIONS FOR accid_taker.html
+// Add this entire section to your existing <script> section
+// ============================================================================
+
+// ============================================================================
+// PROJECT MANAGER - SIMPLE & CLEAN
+// ============================================================================
+
+class SimpleProjectManager {
+    constructor() {
+        this.projects = [];
+        this.currentProject = null;
+        this.accordionExpanded = false;
+
+        this.init();
+    }
+
+    async init() {
+        console.log('🚀 Loading Project Manager...');
+        await this.loadProjects();
+        await this.detectCurrentProject();
+        this.render();
+    }
+
+    async loadProjects() {
+        try {
+            const response = await fetch('dashboard/private/accid_storage.json');
+            if (response.ok) {
+                const data = await response.json();
+                this.projects = data.projects || [];
+                this.showStatus(`✅ Loaded ${this.projects.length} projects`, 'success');
+            } else {
+                this.showStatus('No projects found. Create your first project!', 'info');
+            }
+        } catch (error) {
+            this.showStatus('Could not load projects', 'error');
+        }
+    }
+
+    async detectCurrentProject() {
+        try {
+            const response = await fetch('dashboard/private/.accid_blotter.json');
+            if (response.ok) {
+                const config = await response.json();
+                const currentName = config.DEV_PROJECT;
+                this.currentProject = this.projects.find(p => p.name === currentName);
+            }
+        } catch (error) {
+            console.log('No current project detected');
+        }
+    }
+
+    render() {
+        this.renderDropdown();
+        this.renderProjectList();
+    }
+
+    renderDropdown() {
+        const dropdown = document.getElementById('projectDropdown');
+        if (!dropdown) return;
+
+        dropdown.innerHTML = '<option value="">-- Select Project to Load --</option>';
+
+        const sorted = [...this.projects].sort((a, b) =>
+            new Date(b.lastModified) - new Date(a.lastModified)
+        );
+
+        sorted.forEach(project => {
+            const option = document.createElement('option');
+            option.value = project.name;
+            option.textContent = `${project.type === 'react' ? '⚛️' : '🌐'} ${project.name} (${this.formatDate(project.lastModified)})`;
+            dropdown.appendChild(option);
+        });
+
+        // Set current project as selected
+        if (this.currentProject) {
+            dropdown.value = this.currentProject.name;
+        }
+    }
+
+    renderProjectList() {
+        const titleDiv = document.getElementById('accordionTitle');
+        const contentDiv = document.getElementById('projectListContent');
+
+        if (titleDiv) {
+            titleDiv.textContent = `📂 All Projects (${this.projects.length})`;
+        }
+
+        if (!contentDiv) return;
+
+        if (this.projects.length === 0) {
+            contentDiv.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">No projects found.</div>';
+            return;
+        }
+
+        const sorted = [...this.projects].sort((a, b) =>
+            new Date(b.lastModified) - new Date(a.lastModified)
+        );
+
+        contentDiv.innerHTML = sorted.map(project => {
+            const isCurrent = this.currentProject && project.name === this.currentProject.name;
+
+            return `
+
+
+
+
+                <div class="project-item ${isCurrent ? 'current' : ''}">
+                    <div class="project-header">
+                           <div class="project-meta">
+                        <div>📅 ${this.formatDate(project.lastModified)}</div>
+                        <div>${project.type === 'react' ? '⚛️ React Project' : '🌐 HTML Project'}</div>
+                        <div>📝 ${project.description || 'No description'}</div>
+                    </div>
+
+                        <div class="project-name ${isCurrent ? 'current' : ''}">
+                            ${isCurrent ? '🚀' : '🟢'} ${project.name} ${project.type === 'react' ? '⚛️' : '🌐'} ${isCurrent ? '(CURRENT)' : ''}
+                        </div>
+
+                        </div>
+                         <div class="project-actions">
+                            <button class="btn btn-export btn-small" onclick="exportProject('${project.name}')">📦 Export</button>
+                            <button class="btn btn-remove btn-small" onclick="removeProject('${project.name}')">🗑️ Remove</button>
+                        </div>
+
+
+                </div>
+            `;
+        }).join('');
+    }
+
+    formatDate(dateString) {
+        if (!dateString) return 'Unknown';
+        try {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffDays = Math.ceil((now - date) / (1000 * 60 * 60 * 24));
+
+            if (diffDays === 1) return 'Today';
+            if (diffDays === 2) return 'Yesterday';
+            if (diffDays <= 7) return `${diffDays - 1} days ago`;
+
+            return date.toLocaleDateString();
+        } catch {
+            return dateString;
+        }
+    }
+
+    showStatus(message, type = 'info') {
+        const status = document.getElementById('projectStatus');
+        if (!status) return;
+
+        status.style.display = 'block';
+        status.textContent = message;
+        status.className = `status-display status-${type}`;
+
+        if (type !== 'error') {
+            setTimeout(() => status.style.display = 'none', 4000);
+        }
+    }
+}
+
+// ============================================================================
+// GLOBAL FUNCTIONS
+// ============================================================================
+
+let projectManager;
+
+// Initialize when page loads (MODIFY YOUR EXISTING DOMContentLoaded)
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Initializing ACCID with Project Manager...');
+
+    // Initialize project manager
+    projectManager = new SimpleProjectManager();
+
+    // Your existing initialization code...
+    loadExistingConfig();
+    attachFormHandler();
+    // ... etc
+});
+
+// Handle dropdown change - THE MAGIC!
+async function handleProjectChange() {
+    const dropdown = document.getElementById('projectDropdown');
+    const projectName = dropdown.value;
+
+    if (!projectName) return;
+
+    try {
+        projectManager.showStatus(`Loading ${projectName}...`, 'info');
+
+        // Load project config directly from archived blotter
+        const response = await fetch(`dashboard/private/accid_storage/${projectName}_accid_blotter.json`);
+        if (!response.ok) throw new Error('Config not found');
+
+        const config = await response.json();
+
+        // Use your existing form population function
+        populateFormFromLoadedConfig(config);
+
+        projectManager.showStatus(`✅ Loaded ${projectName} into form!`, 'success');
+
+        // Update highlighting
+        projectManager.currentProject = projectManager.projects.find(p => p.name === projectName);
+        projectManager.renderProjectList();
+
+    } catch (error) {
+        projectManager.showStatus(`❌ Failed to load ${projectName}`, 'error');
+        dropdown.value = '';
+    }
+}
+
+
+
+// Create new project - clears form
+function createNewProject() {
+    const dropdown = document.getElementById('projectDropdown');
+    dropdown.value = '';
+
+    // Use your existing clear form function
+    if (typeof clearForm === 'function') {
+        clearForm();
+    }
+
+    projectManager.currentProject = null;
+    projectManager.renderProjectList();
+    projectManager.showStatus('🆕 Form cleared for new project', 'info');
+}
+
+// Refresh projects
+async function refreshProjects() {
+    await projectManager.loadProjects();
+    await projectManager.detectCurrentProject();
+    projectManager.render();
+}
+
+// Toggle project list
+function toggleProjectList() {
+    const header = document.querySelector('.accordion-header');
+    const content = document.getElementById('accordionContent');
+    const icon = document.getElementById('accordionIcon');
+    const btn = document.querySelector('.btn-show');
+
+    projectManager.accordionExpanded = !projectManager.accordionExpanded;
+
+    if (projectManager.accordionExpanded) {
+        header.classList.add('expanded');
+        content.classList.add('expanded');
+        icon.classList.add('expanded');
+        btn.textContent = '📊 Hide All';
+    } else {
+        header.classList.remove('expanded');
+        content.classList.remove('expanded');
+        icon.classList.remove('expanded');
+        btn.textContent = '📊 Show All';
+    }
+}
+
+// Export project (placeholder - implement with your server API)
+async function exportProject(projectName) {
+    projectManager.showStatus(`📦 Export ${projectName} - implement with your API`, 'info');
+    // TODO: Implement with your /api/export-project endpoint
+}
+
+// Remove project (placeholder - implement with your server API)
+async function removeProject(projectName) {
+    if (confirm(`Remove "${projectName}"?`)) {
+        projectManager.showStatus(`🗑️ Remove ${projectName} - implement with your API`, 'info');
+        // TODO: Implement with your /api/remove-project endpoint
+    }
+}
+// ============================================================================
+// FIXED PROJECT APPLICATION - ADD THIS TO YOUR EXISTING SCRIPT
+// ============================================================================
+
+// Enhanced form population function (ADD THIS FUNCTION)
+function populateFormFromLoadedConfig(config) {
+    console.log('📖 Populating form with loaded config:', config);
+
+    try {
+        // Git configuration
+        if (config.GITLAB_HOST && config.GITLAB_PATH && config.DEV_PROJECT) {
+            const GIT_REMOTE = `git@${config.GITLAB_HOST}:${config.GITLAB_PATH}/${config.DEV_PROJECT}.git`;
+            setFieldValue('GIT_REMOTE', GIT_REMOTE);
+        }
+
+        setFieldValue('GITLAB_USER', config.GITLAB_USER || '');
+        setFieldValue('GITLAB_GROUP', config.GITLAB_GROUP || '');
+        setSelectValue('GITLAB_HOST', config.GITLAB_HOST || 'gitlab.com');
+
+        // Set repo type based on whether there's a group
+        setRadioValue('repoType', config.GITLAB_GROUP ? 'group' : 'personal');
+
+        // Project configuration
+        setFieldValue('DEV_PROJECT', config.DEV_PROJECT || '');
+        setFieldValue('STAGING_PROJECT', config.STAGING_PROJECT || '');
+        setFieldValue('PROD_PROJECT', config.PROD_PROJECT || '');
+        setFieldValue('STAGING_URL', config.STAGING_URL || '');
+        setFieldValue('PROD_URL', config.PROD_URL || '');
+
+        // Localhost.run configuration
+        setFieldValue('LHRUN_CUSTOM_DOMAIN', config.LHRUN_CUSTOM_DOMAIN || '');
+        setFieldValue('LHRUN_SUB_DOMAIN', config.LHRUN_SUB_DOMAIN || '');
+
+        // Project type and build settings
+        const PROJECT_TYPE = config.PROJECT_TYPE || 'standard';
+        setFieldValue('PROJECT_TYPE', PROJECT_TYPE);
+        selectPROJECT_TYPE(PROJECT_TYPE);
+        setSelectValue('NODE_VERSION', config.NODE_VERSION || '18');
+        setSelectValue('PACKAGE_MANAGER', config.PACKAGE_MANAGER || 'npm');
+
+        // Trigger git remote parsing to update verification display
+        const GIT_REMOTEField = document.getElementById('GIT_REMOTE');
+        if (GIT_REMOTEField) {
+            GIT_REMOTEField.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+
+        console.log('✅ Form populated with project configuration');
+
+    } catch (error) {
+        console.error('❌ Error populating form:', error);
+        projectManager.showStatus('⚠️ Loaded project but some fields may not have populated correctly', 'warning');
+    }
+}
+
+// UPDATED handleProjectChange function (REPLACE YOUR EXISTING ONE)
+async function handleProjectChange() {
+    const dropdown = document.getElementById('projectDropdown');
+    const projectName = dropdown.value;
+
+    if (!projectName) {
+        // Clear form when no project selected
+        if (typeof clearForm === 'function') {
+            clearForm();
+        }
+        projectManager.currentProject = null;
+        projectManager.renderProjectList();
+        return;
+    }
+
+    try {
+        projectManager.showStatus(`Loading ${projectName}...`, 'info');
+
+        // Load project config directly from archived blotter
+        const response = await fetch(`dashboard/private/accid_storage/${projectName}_accid_blotter.json`);
+        if (!response.ok) throw new Error('Config not found');
+
+        const config = await response.json();
+        console.log('📄 Loaded config:', config);
+
+        // Populate the form with loaded config
+        populateFormFromLoadedConfig(config);
+
+        projectManager.showStatus(`✅ Loaded ${projectName} into form!`, 'success');
+
+        // Update highlighting
+        projectManager.currentProject = projectManager.projects.find(p => p.name === projectName);
+        projectManager.renderProjectList();
+
+        // Scroll to form so user can see the populated fields
+        const configForm = document.getElementById('configForm');
+        if (configForm) {
+            configForm.scrollIntoView({ behavior: 'smooth' });
+        }
+
+    } catch (error) {
+        console.error('❌ Failed to load project:', error);
+        projectManager.showStatus(`❌ Failed to load ${projectName}: ${error.message}`, 'error');
+        dropdown.value = '';
+        projectManager.currentProject = null;
+        projectManager.renderProjectList();
+    }
+}
+
+// Helper functions that should already exist in your code (ADD IF MISSING)
+function setFieldValue(id, value) {
+    const field = document.getElementById(id);
+    if (field) {
+        field.value = value;
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+        field.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+    }
+    console.warn(`Field not found: ${id}`);
+    return false;
+}
+
+function setRadioValue(name, value) {
+    const radio = document.querySelector(`input[name="${name}"][value="${value}"]`);
+    if (radio) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+    }
+    console.warn(`Radio not found: ${name}=${value}`);
+    return false;
+}
+
+function setSelectValue(id, value) {
+    const select = document.getElementById(id);
+    if (select) {
+        const option = select.querySelector(`option[value="${value}"]`);
+        if (option) {
+            select.value = value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            return true;
+        }
+        console.warn(`Option not found: ${id}=${value}`);
+    }
+    console.warn(`Select not found: ${id}`);
+    return false;
+}
+
+// Enhanced createNewProject function (REPLACE YOUR EXISTING ONE)
+function createNewProject() {
+    const dropdown = document.getElementById('projectDropdown');
+    dropdown.value = '';
+
+    // Use your existing clear form function
+    if (typeof clearForm === 'function') {
+        clearForm();
+    } else {
+        // Fallback form clearing if clearForm doesn't exist
+        const form = document.getElementById('configForm');
+        if (form) {
+            form.reset();
+            // Reset project type to default
+            if (typeof selectPROJECT_TYPE === 'function') {
+                selectPROJECT_TYPE('standard');
+            }
+        }
+    }
+
+    projectManager.currentProject = null;
+    projectManager.renderProjectList();
+    projectManager.showStatus('🆕 Form cleared for new project', 'info');
+}
+
+// Test function to verify everything is working (OPTIONAL - for debugging)
+function testProjectApplication() {
+    console.log('🧪 Testing project application...');
+    console.log('Available functions:');
+    console.log('- populateFormFromLoadedConfig:', typeof populateFormFromLoadedConfig);
+    console.log('- clearForm:', typeof clearForm);
+    console.log('- selectPROJECT_TYPE:', typeof selectPROJECT_TYPE);
+    console.log('- setFieldValue:', typeof setFieldValue);
+    console.log('- projectManager:', projectManager ? 'initialized' : 'not initialized');
+
+    if (projectManager && projectManager.projects.length > 0) {
+        console.log('📋 Available projects:', projectManager.projects.map(p => p.name));
+    }
+}
+// ============================================================================
+// GLOBAL FUNCTION EXPORTS (for HTML onclick handlers)
+// ============================================================================
+
+window.applyProjectConfig = applyProjectConfig;
+window.clearForm = clearForm;
+window.reloadProjectList = reloadProjectList;
+window.showProjectInfo = showProjectInfo;
+window.loadAvailableProjects = loadAvailableProjects;
+
+console.log('✅ Project management functions loaded and ready!');
+
+
+
+
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  fetch('/.demo_mode', { method: 'HEAD' })
+    .then(response => {
+      if (response.ok) {
+        document.getElementById('site-demo-banner').style.display = 'block';
+        document.getElementById('accid-project-manager-console').style.display = 'none';
+      }
+    })
+    .catch(err => {
+      console.error('Demo‐mode check failed:', err);
+    });
+});
+</script>
+
+
+</head>
+<body>
+
+<div id="accid-dashboard" class="accid-unified-dashboard">
+    <h1>🚀 ACCID Unified Dashboard</h1>
+    <p>Complete project management, configuration, and results in one interface.</p>
+</div>
+
+<script>
+// ============================================================================
+// ACCID AUTO-TAGGING SYSTEM - Complete Implementation
+// ============================================================================
+
+class AccidAutoTagger {
+    constructor() {
+        this.taggedElements = new Set();
+        this.elementCounters = new Map();
+        this.config = {
+            prefix: 'accid',
+            addLevelTags: true,
+            addTypeTags: true,
+            addIndexTags: true,
+            addIdTags: true
+        };
+    }
+
+    tagPage() {
+        console.log('🏷️ Auto-tagging page elements...');
+
+        this.elementCounters.clear();
+
+        document.querySelectorAll('*').forEach(element => {
+            if (!this.taggedElements.has(element)) {
+                this.tagElement(element);
+                this.taggedElements.add(element);
+            }
+        });
+
+        console.log(`✅ Tagged ${this.taggedElements.size} elements`);
+    }
+
+    tagElement(element) {
+        const tagName = element.tagName.toLowerCase();
+
+        // TYPE TAG
+        if (this.config.addTypeTags) {
+            element.setAttribute(`data-${this.config.prefix}-type`, tagName);
+        }
+
+        // INDEX TAG
+        if (this.config.addIndexTags) {
+            const typeCount = this.elementCounters.get(tagName) || 0;
+            this.elementCounters.set(tagName, typeCount + 1);
+            element.setAttribute(`data-${this.config.prefix}-index`, typeCount + 1);
+            element.classList.add(`${this.config.prefix}-${tagName}-${typeCount + 1}`);
+        }
+
+        // LEVEL TAG
+        if (this.config.addLevelTags) {
+            const level = this.getDOMLevel(element);
+            element.setAttribute(`data-${this.config.prefix}-level`, level);
+            element.classList.add(`${this.config.prefix}-level-${level}`);
+        }
+
+        // FORM ELEMENT TAGGING
+        if (this.isFormElement(element)) {
+            this.tagFormElement(element);
+        }
+
+        element.classList.add('accid-tagged');
+    }
+
+    getDOMLevel(element) {
+        let level = 0;
+        let parent = element.parentElement;
+        while (parent) {
+            level++;
+            parent = parent.parentElement;
+        }
+        return level;
+    }
+
+    isFormElement(element) {
+        return ['input', 'select', 'textarea', 'button', 'form', 'fieldset', 'legend', 'label'].includes(element.tagName.toLowerCase());
+    }
+
+    tagFormElement(element) {
+        const tagName = element.tagName.toLowerCase();
+        element.classList.add(`${this.config.prefix}-form-${tagName}`);
+
+        if (element.name) {
+            element.classList.add(`${this.config.prefix}-field-${element.name.toLowerCase()}`);
+        }
+    }
+
+    startObserver() {
+        const observer = new MutationObserver(mutations => {
+            mutations.forEach(mutation => {
+                mutation.addedNodes.forEach(node => {
+                    if (node.nodeType === Node.ELEMENT_NODE) {
+                        this.tagElement(node);
+                        node.querySelectorAll('*').forEach(child => this.tagElement(child));
+                    }
+                });
+            });
+        });
+
+        observer.observe(document.body, { childList: true, subtree: true });
+        console.log('🔍 Auto-tagger observer started');
+    }
+}
+
+// ============================================================================
+// CSS TARGETING HELPER - Complete Implementation
+// ============================================================================
+
+class AccidTargeter {
+    constructor(prefix = 'accid') {
+        this.prefix = prefix;
+    }
+
+    generateCSS(rule) {
+        let css = '';
+
+        if (rule.match(/(\w+)\[(\d+)\]/)) {
+            const [, type, index] = rule.match(/(\w+)\[(\d+)\]/);
+            css = `.${this.prefix}-${type}-${index}`;
+        }
+        else if (rule.match(/level-(\d+)/)) {
+            const [, level] = rule.match(/level-(\d+)/);
+            css = `.${this.prefix}-level-${level}`;
+        }
+        else if (rule.match(/form-(\w+)/)) {
+            const [, type] = rule.match(/form-(\w+)/);
+            css = `.${this.prefix}-form-${type}`;
+        }
+        else if (rule.match(/field-(\w+)/)) {
+            const [, name] = rule.match(/field-(\w+)/);
+            css = `.${this.prefix}-field-${name}`;
+        }
+
+        return css;
+    }
+
+    test(rule, styles = { background: 'yellow', border: '2px solid red' }) {
+        const selector = this.generateCSS(rule);
+        if (!selector) {
+            console.warn(`Could not generate selector for rule: ${rule}`);
+            return;
+        }
+
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(el => {
+            el.classList.add('accid-test-highlight');
+            Object.assign(el.style, styles);
+        });
+
+        console.log(`🎯 Applied styles to ${elements.length} elements with rule: ${rule}`);
+        console.log('Selector used:', selector);
+
+        setTimeout(() => {
+            elements.forEach(el => {
+                el.classList.remove('accid-test-highlight');
+                Object.keys(styles).forEach(prop => {
+                    el.style[prop] = '';
+                });
+            });
+        }, 3000);
+    }
+}
+
+// ============================================================================
+// UNIFIED DASHBOARD SYSTEM - Complete Implementation
+// ============================================================================
+
+class AccidUnifiedDashboard {
+    constructor() {
+        this.currentTab = 'manage';
+        this.projects = [];
+        this.currentProject = null;
+        this.autoTagger = new AccidAutoTagger();
+        this.targeter = new AccidTargeter();
+
+        this.init();
+    }
+
+    init() {
+        this.createTabSystem();
+        this.loadProjectManager();
+        this.loadFormProcessor();
+
+        // Start auto-tagging
+        this.autoTagger.tagPage();
+        this.autoTagger.startObserver();
+
+        // Load initial data
+        this.refreshProjects();
+    }
+
+    createTabSystem() {
+        const dashboard = document.getElementById('accid-dashboard');
+
+        const tabSystemHTML = `
+
+
+
+
+
+
+
+
+<!-- *********************
+ PROJECT MANAGEMENT SECTION
+ ***************************-->
+
+
+<!-- ADD THIS RIGHT AFTER YOUR HEADER AND BEFORE THE FORM -->
+<!-- PROJECT MANAGER COMPONENT -->
+  <div id="accid-project-manager-console" class="accid-project-manager"> <h3 style="color: #1976D2; margin-bottom: 15px;">📁 Project Manager</h3>
+  <!-- Simple Dropdown + Buttons -->
+  <div class="project-selector">
+    <select id="projectDropdown" class="project-dropdown" onchange="handleProjectChange()">
+      <option value="">-- Select Project to Load --</option>
+    </select>
+    <button class="btn btn-new" onclick="createNewProject()">🆕 Create New</button>
+    <button class="btn btn-refresh" onclick="refreshProjects()">🔄 Refresh</button>
+    <button class="btn btn-show" onclick="toggleProjectList()">📊 Show All</button>
+  </div>
+  <!-- Collapsible Project List -->
+  <div class="project-accordion">
+    <div class="accordion-header" onclick="toggleProjectList()">
+      <div id="accordionTitle" style="font-weight: bold;">📂 All Projects (0)</div>
+      <div id="accordionIcon" class="accordion-icon">▼</div>
+    </div>
+    <div id="accordionContent" class="accordion-content">
+      <div
+        id="projectListContent"><!-- Projects populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+  <!-- Status Display -->
+  <div id="projectStatus" class="status-display" style="display: none;"></div>
+</div>
+
+
+
+
+
+
+
+<!-- ****** END PROJECT MANAGEMENT SECTION *********-->
+
+
+
+            <div class="project-manager-header">
+                <h3 data-accid-type="h3" data-accid-index="1">📁 Project Manager</h3>
+                <div class="project-selector">
+                    <select id="projectDropdown" class="project-dropdown" onchange="window.unifiedDashboard.handleProjectChange()">
+                        <option value="">-- Select Project to Load --</option>
+                    </select>
+                    <button class="btn btn-new" onclick="window.unifiedDashboard.createNewProject()">🆕 New</button>
+                    <button class="btn btn-refresh" onclick="window.unifiedDashboard.refreshProjects()">🔄 Refresh</button>
+                </div>
+            </div>
+
+            <div class="tab-navigation">
+                <button class="tab-btn active" onclick="window.unifiedDashboard.switchTab('manage')">
+                    ⚙️ Manage
+                </button>
+                <button class="tab-btn" onclick="window.unifiedDashboard.switchTab('form')">
+                    📝 Configure
+                </button>
+                <button class="tab-btn" onclick="window.unifiedDashboard.switchTab('results')">
+                    📊 Results
+                </button>
+            </div>
+
+            <div class="tab-content">
+                <div id="manage-tab" class="tab-panel active">
+                    <h2 data-accid-type="h2" data-accid-index="1">📋 Project Management</h2>
+                    <div id="project-list-container"></div>
+                </div>
+
+                <div id="form-tab" class="tab-panel">
+                    <h2 data-accid-type="h2" data-accid-index="2">📝 Project Configuration</h2>
+                    <div id="form-container"></div>
+                </div>
+
+                <div id="results-tab" class="tab-panel">
+                    <h2 data-accid-type="h2" data-accid-index="3">📊 Project Results</h2>
+                    <div id="results-container">
+                        <div class="results-grid">
+                            <div class="result-card">
+                                <h3 data-accid-type="h3" data-accid-index="2">🔑 SSH Keys</h3>
+                                <div id="ssh-keys-status">No project loaded</div>
+                            </div>
+                            <div class="result-card">
+                                <h3 data-accid-type="h3" data-accid-index="3">🌐 URLs</h3>
+                                <div id="urls-status">No project loaded</div>
+                            </div>
+                            <div class="result-card">
+                                <h3 data-accid-type="h3" data-accid-index="4">📦 Backups</h3>
+                                <div id="backup-status">No project loaded</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        dashboard.innerHTML = tabSystemHTML;
+    }
+
+    switchTab(tabName) {
+        // Update tab buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`[onclick="window.unifiedDashboard.switchTab('${tabName}')"]`).classList.add('active');
+
+        // Update tab panels
+        document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+        document.getElementById(`${tabName}-tab`).classList.add('active');
+
+        this.currentTab = tabName;
+
+        // Re-tag new content
+        setTimeout(() => this.autoTagger.tagPage(), 100);
+    }
+
+    async handleProjectChange() {
+        const dropdown = document.getElementById('projectDropdown');
+        const projectName = dropdown.value;
+
+        if (!projectName) {
+            this.clearAllTabs();
+            return;
+        }
+
+        try {
+            console.log(`🔄 Loading project: ${projectName}`);
+
+            // Simulate loading project config (replace with real API call)
+            await this.simulateDelay(500);
+
+            const config = this.generateMockProjectData(projectName);
+            this.currentProject = config;
+
+            // Update all tabs with project data
+            this.populateManageTab(config);
+            this.populateFormTab(config);
+            this.populateResultsTab(config);
+
+            console.log(`✅ Loaded project: ${projectName}`);
+
+        } catch (error) {
+            console.error(`❌ Failed to load project: ${projectName}`, error);
+            alert(`Failed to load project: ${projectName}`);
+        }
+    }
+
+    createNewProject() {
+        document.getElementById('projectDropdown').value = '';
+        this.switchTab('form');
+        this.clearForm();
+        this.currentProject = null;
+        console.log('🆕 Ready for new project');
+    }
+
+    async refreshProjects() {
+        try {
+            console.log('🔄 Refreshing projects...');
+
+            // Simulate API call
+            await this.simulateDelay(300);
+
+            // Generate mock projects
+            this.projects = this.generateMockProjects();
+
+            this.updateProjectDropdown(this.projects);
+            this.loadProjectList(this.projects);
+
+            console.log(`✅ Refreshed ${this.projects.length} projects`);
+
+        } catch (error) {
+            console.error('Failed to refresh projects:', error);
+        }
+    }
+
+    updateProjectDropdown(projects) {
+        const dropdown = document.getElementById('projectDropdown');
+        dropdown.innerHTML = '<option value="">-- Select Project to Load --</option>';
+
+        projects.forEach(project => {
+            const option = document.createElement('option');
+            option.value = project.name;
+            option.textContent = `${project.type === 'react' ? '⚛️' : '🌐'} ${project.name}`;
+            dropdown.appendChild(option);
+        });
+    }
+
+    loadProjectManager() {
+        const container = document.getElementById('project-list-container');
+        if (!container) return;
+
+        container.innerHTML = '<div class="loading">🔄 Loading projects...</div>';
+        this.refreshProjects();
+    }
+
+    loadProjectList(projects) {
+        const container = document.getElementById('project-list-container');
+        if (!container) return;
+
+        if (projects.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h3>No Projects Found</h3>
+                    <p>Create your first project to get started!</p>
+                    <button class="btn" onclick="window.unifiedDashboard.createNewProject()">
+                        🆕 Create First Project
+                    </button>
+                </div>
+            `;
+            return;
+        }
+
+        const projectCards = projects.map(project => `
+            <div class="project-card" data-accid-type="project-card" data-accid-project="${project.name}">
+                <div class="project-header">
+                    <h4 data-accid-type="h4">${project.type === 'react' ? '⚛️' : '🌐'} ${project.name}</h4>
+                    <span class="project-type">${project.type}</span>
+                </div>
+                <div class="project-meta">
+                    <div>📅 ${this.formatDate(project.lastModified)}</div>
+                    <div>📝 ${project.description || 'No description'}</div>
+                </div>
+                <div class="project-actions">
+                    <button class="btn btn-small" onclick="window.unifiedDashboard.loadProject('${project.name}')">
+                        📂 Load
+                    </button>
+                    <button class="btn btn-small btn-secondary" onclick="window.unifiedDashboard.exportProject('${project.name}')">
+                        📦 Export
+                    </button>
+                </div>
+            </div>
+        `).join('');
+
+        container.innerHTML = `<div class="projects-grid">${projectCards}</div>`;
+        setTimeout(() => this.autoTagger.tagPage(), 100);
+    }
+
+    loadFormProcessor() {
+        const container = document.getElementById('form-container');
+        if (!container) return;
+
+        container.innerHTML = `
+        <!--- THIS IS FOR THE FORM -->
+
+
+
+
+
+
+<!-- ============================================================================
+CLEAN HTML FORM - No Magic Attributes, Just Standard HTML
+============================================================================ -->
+<form id="unified-accid-form" class="accid-form">
+<!--form id="accid-form" class="accid-form"-->
+    <h2>🚀 ACCID Project Configuration</h2>
+
+    <!-- BASIC PROJECT INFO -->
+    <fieldset>
+        <legend>🎯 Project Basics</legend>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="DEV_PROJECT">Project Name <span class="required">*</span></label>
+                <input type="text" id="DEV_PROJECT" name="DEV_PROJECT" required placeholder="my-awesome-project">
+                <div class="form-help">Your main project name</div>
+            </div>
+
+            <div class="form-group">
+                <label for="PROJECT_TYPE">Project Type</label>
+                <select id="PROJECT_TYPE" name="PROJECT_TYPE">
+                    <option value="standard" selected>🌐 HTML/CSS/JS</option>
+                    <option value="react">⚛️ React App</option>
+                </select>
+                <div class="form-help">Choose your project type</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="PROJECT_NOTES">Project Notes</label>
+            <textarea id="PROJECT_NOTES" name="PROJECT_NOTES" rows="3" placeholder="Describe your project..."></textarea>
+            <div class="form-help">Optional notes about your project</div>
+        </div>
+    </fieldset>
+
+    <!-- GITLAB CONFIG -->
+    <fieldset>
+        <legend>🦊 GitLab Configuration</legend>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="GITLAB_USER">GitLab Username <span class="required">*</span></label>
+                <input type="text" id="GITLAB_USER" name="GITLAB_USER" required placeholder="your-username">
+                <div class="form-help">Your GitLab username</div>
+            </div>
+
+            <div class="form-group">
+                <label for="GITLAB_GROUP">GitLab Group (Optional)</label>
+                <input type="text" id="GITLAB_GROUP" name="GITLAB_GROUP" placeholder="company-name">
+                <div class="form-help">Leave empty for personal repos</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="GITLAB_HOST">GitLab Host</label>
+            <select id="GITLAB_HOST" name="GITLAB_HOST">
+                <option value="gitlab.com" selected>gitlab.com</option>
+                <option value="other">Custom GitLab</option>
+            </select>
+            <div class="form-help">Choose your GitLab instance</div>
+        </div>
+    </fieldset>
+
+    <!-- ENVIRONMENTS -->
+    <fieldset>
+        <legend>🌐 Environments</legend>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="STAGING_PROJECT">Staging Project</label>
+                <input type="text" id="STAGING_PROJECT" name="STAGING_PROJECT" placeholder="my-project-stage">
+                <div class="form-help">Optional staging environment</div>
+            </div>
+
+            <div class="form-group">
+                <label for="STAGING_URL">Staging URL</label>
+                <input type="url" id="STAGING_URL" name="STAGING_URL" placeholder="https://staging.myproject.com">
+                <div class="form-help">URL for staging environment</div>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="PROD_PROJECT">Production Project</label>
+                <input type="text" id="PROD_PROJECT" name="PROD_PROJECT" placeholder="my-project-prod">
+                <div class="form-help">Optional production environment</div>
+            </div>
+
+            <div class="form-group">
+                <label for="PROD_URL">Production URL</label>
+                <input type="url" id="PROD_URL" name="PROD_URL" placeholder="https://myproject.com">
+                <div class="form-help">URL for production environment</div>
+            </div>
+        </div>
+    </fieldset>
+
+    <!-- TUNNELING -->
+    <fieldset>
+        <legend>🌍 Localhost.run Tunneling</legend>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="LHRUN_CUSTOM_DOMAIN">Custom Domain</label>
+                <input type="text" id="LHRUN_CUSTOM_DOMAIN" name="LHRUN_CUSTOM_DOMAIN" placeholder="mydomain.com">
+                <div class="form-help">Your registered domain in localhost.run</div>
+            </div>
+
+            <div class="form-group">
+                <label for="LHRUN_SUB_DOMAIN">Subdomain</label>
+                <input type="text" id="LHRUN_SUB_DOMAIN" name="LHRUN_SUB_DOMAIN" placeholder="myproject">
+                <div class="form-help">Creates: myproject.mydomain.com</div>
+            </div>
+        </div>
+    </fieldset>
+
+    <!-- REACT SETTINGS (hidden by default) -->
+    <fieldset id="react-settings" style="display: none;">
+        <legend>⚛️ React Settings</legend>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="NODE_VERSION">Node.js Version</label>
+                <select id="NODE_VERSION" name="NODE_VERSION">
+                    <option value="16">Node 16</option>
+                    <option value="18" selected>Node 18 (Recommended)</option>
+                    <option value="20">Node 20</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="PACKAGE_MANAGER">Package Manager</label>
+                <select id="PACKAGE_MANAGER" name="PACKAGE_MANAGER">
+                    <option value="npm" selected>npm</option>
+                    <option value="yarn">Yarn</option>
+                    <option value="pnpm">pnpm</option>
+                </select>
+            </div>
+        </div>
+    </fieldset>
+
+    <!-- BACKUP -->
+    <fieldset>
+        <legend>💾 Backup</legend>
+
+        <div class="form-group">
+            <label for="OFFSITE_BACKUP_URL">Backup Location (Optional)</label>
+            <input type="url" id="OFFSITE_BACKUP_URL" name="OFFSITE_BACKUP_URL" placeholder="https://dropbox.com/my-backups">
+            <div class="form-help">Where you store project backups</div>
+        </div>
+    </fieldset>
+
+    <!-- CUSTOM FIELDS SECTION -->
+    <fieldset>
+        <legend>⚙️ Custom Fields</legend>
+        <p style="color: #666; font-size: 0.9em;">Add your own fields to store any project data you need.</p>
+
+        <div id="custom-fields-container">
+            <!-- Custom fields will be added here -->
+        </div>
+
+        <button type="button" onclick="addCustomField()" class="btn btn-secondary">
+            ➕ Add Custom Field
+        </button>
+    </fieldset>
+
+    <!-- SUBMIT BUTTON -->
+    <button type="submit" class="btn">
+        🚀 Generate ACCID Configuration
+    </button>
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <!-- END OF THE FORM -->
+        `;
+
+        document.getElementById('unified-accid-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.saveFormData();
+        });
+
+        setTimeout(() => this.autoTagger.tagPage(), 100);
+    }
+
+    // Data population methods
+    populateManageTab(config) {
+        const container = document.getElementById('project-list-container');
+        if (container) {
+            container.innerHTML = `
+                <div class="current-project-info">
+                    <h3 data-accid-type="h3">📂 Current Project: ${config.DEV_PROJECT}</h3>
+                    <div class="project-details">
+                        <div><strong>Type:</strong> ${config.PROJECT_TYPE}</div>
+                        <div><strong>GitLab User:</strong> ${config.GITLAB_USER}</div>
+                        <div><strong>Last Updated:</strong> ${config.LAST_UPDATE_DATE}</div>
+                        <div><strong>Notes:</strong> ${config.PROJECT_NOTES || 'None'}</div>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    populateFormTab(config) {
+        Object.entries(config).forEach(([key, value]) => {
+            const field = document.getElementById(key);
+            if (field) {
+                field.value = value || '';
+            }
+        });
+    }
+
+    populateResultsTab(config) {
+        const sshStatus = document.getElementById('ssh-keys-status');
+        const urlsStatus = document.getElementById('urls-status');
+        const backupStatus = document.getElementById('backup-status');
+
+        if (sshStatus) {
+            sshStatus.innerHTML = `
+                <div>✅ SSH Keys Generated</div>
+                <div>📁 Location: ${config.SSH_DIR || config.DEV_PROJECT + '/.accid_keys'}</div>
+                <div>🔑 Keys: Personal, Deploy, Server</div>
+            `;
+        }
+
+        if (urlsStatus) {
+            urlsStatus.innerHTML = `
+                <div>🌐 Development: ${config.DEV_PROJECT}</div>
+                <div>🏠 Staging: ${config.STAGING_URL || 'Not configured'}</div>
+                <div>🏭 Production: ${config.PROD_URL || 'Not configured'}</div>
+            `;
+        }
+
+        if (backupStatus) {
+            backupStatus.innerHTML = `
+                <div>💾 Auto-backup: Enabled</div>
+                <div>📦 Latest: ${config.DEV_PROJECT}-latest.zip</div>
+                <div>☁️ Offsite: ${config.OFFSITE_BACKUP_URL || 'Not configured'}</div>
+            `;
+        }
+    }
+
+    clearAllTabs() {
+        this.clearForm();
+        document.getElementById('project-list-container').innerHTML = '<p>No project selected</p>';
+        document.getElementById('ssh-keys-status').innerHTML = '<p>No project loaded</p>';
+        document.getElementById('urls-status').innerHTML = '<p>No project loaded</p>';
+        document.getElementById('backup-status').innerHTML = '<p>No project loaded</p>';
+    }
+
+    clearForm() {
+        const form = document.getElementById('unified-accid-form');
+        if (form) form.reset();
+    }
+
+    saveFormData() {
+        const form = document.getElementById('unified-accid-form');
+        const formData = new FormData(form);
+        const config = {};
+
+        for (const [key, value] of formData.entries()) {
+            config[key] = value;
+        }
+
+        config.LAST_UPDATE_DATE = new Date().toISOString();
+
+        console.log('💾 Saving configuration:', config);
+        this.downloadConfig(config);
+
+        // Update current project
+        this.currentProject = config;
+        this.populateResultsTab(config);
+    }
+
+    downloadConfig(config) {
+        const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'accid_blotter.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+    }
+
+    loadProject(projectName) {
+        document.getElementById('projectDropdown').value = projectName;
+        this.handleProjectChange();
+    }
+
+    exportProject(projectName) {
+        console.log(`📦 Exporting project: ${projectName}`);
+        alert(`Export feature for ${projectName} - would create downloadable ZIP`);
+    }
+
+    // Helper methods
+    formatDate(dateString) {
+        return new Date(dateString).toLocaleDateString();
+    }
+
+    async simulateDelay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    generateMockProjects() {
+        return [
+            {
+                name: 'my-react-app',
+                type: 'react',
+                description: 'Modern React application with TypeScript',
+                lastModified: new Date(Date.now() - 86400000).toISOString() // 1 day ago
+            },
+            {
+                name: 'company-website',
+                type: 'standard',
+                description: 'Corporate website with HTML/CSS/JS',
+                lastModified: new Date(Date.now() - 172800000).toISOString() // 2 days ago
+            },
+            {
+                name: 'portfolio-site',
+                type: 'standard',
+                description: 'Personal portfolio showcase',
+                lastModified: new Date(Date.now() - 259200000).toISOString() // 3 days ago
+            }
+        ];
+    }
+
+    generateMockProjectData(projectName) {
+        const mockData = {
+            'my-react-app': {
+                DEV_PROJECT: 'my-react-app',
+                PROJECT_TYPE: 'react',
+                PROJECT_NOTES: 'Modern React app with TypeScript and Vite',
+                GITLAB_USER: 'developer123',
+                GITLAB_GROUP: 'my-company',
+                STAGING_URL: 'https://staging.myreactapp.com',
+                PROD_URL: 'https://myreactapp.com',
+                SSH_DIR: 'my-react-app/.accid_keys',
+                OFFSITE_BACKUP_URL: 'https://dropbox.com/backups/react-app',
+                LAST_UPDATE_DATE: new Date().toISOString()
+            },
+            'company-website': {
+                DEV_PROJECT: 'company-website',
+                PROJECT_TYPE: 'standard',
+                PROJECT_NOTES: 'Corporate website with modern design',
+                GITLAB_USER: 'webdev',
+                GITLAB_GROUP: 'company-web',
+                STAGING_URL: 'https://staging.company.com',
+                PROD_URL: 'https://company.com',
+                SSH_DIR: 'company-website/.accid_keys',
+                LAST_UPDATE_DATE: new Date().toISOString()
+            },
+            'portfolio-site': {
+                DEV_PROJECT: 'portfolio-site',
+                PROJECT_TYPE: 'standard',
+                PROJECT_NOTES: 'Personal portfolio with animations',
+                GITLAB_USER: 'designer',
+                GITLAB_GROUP: '',
+                STAGING_URL: '',
+                PROD_URL: 'https://myportfolio.dev',
+                SSH_DIR: 'portfolio-site/.accid_keys',
+                LAST_UPDATE_DATE: new Date().toISOString()
+            }
+        };
+
+        return mockData[projectName] || {
+            DEV_PROJECT: projectName,
+            PROJECT_TYPE: 'standard',
+            PROJECT_NOTES: 'Generated mock project data',
+            GITLAB_USER: 'user',
+            GITLAB_GROUP: '',
+            SSH_DIR: `${projectName}/.accid_keys`,
+            LAST_UPDATE_DATE: new Date().toISOString()
+        };
+    }
+}
+
+// ============================================================================
+// INITIALIZE EVERYTHING
+// ============================================================================
+
+// Create global instances
+window.accidAutoTagger = new AccidAutoTagger();
+window.accidTargeter = new AccidTargeter();
+window.unifiedDashboard = new AccidUnifiedDashboard();
+
+// Helper functions for console testing
+window.tagPage = () => window.accidAutoTagger.tagPage();
+window.testTarget = (rule, styles) => window.accidTargeter.test(rule, styles);
+
+console.log('🎉 ACCID Complete Unified System Ready!');
+console.log('');
+console.log('🧪 Try these commands in console:');
+console.log('  testTarget("h2[1]") - Highlight first h2');
+console.log('  testTarget("h3[2]") - Highlight second h3');
+console.log('  testTarget("level-5") - Highlight all level-5 elements');
+console.log('  testTarget("form-input") - Highlight all form inputs');
+console.log('  testTarget("field-dev_project") - Highlight project name field');
+console.log('');
+console.log('📋 Features:');
+console.log('  ✅ Auto-tagging on all elements');
+console.log('  ✅ Working project manager with mock data');
+console.log('  ✅ Unified tabs: Manage | Configure | Results');
+console.log('  ✅ Form that populates when projects are loaded');
+console.log('  ✅ CSS targeting system for easy styling');
+</script>
+
+
+
+
+
+
+<!-- ============================================================================
+SIMPLE JAVASCRIPT - Just Handle Loading/Saving
+============================================================================ -->
+
+<script>
+// ============================================================================
+// SIMPLE FORM PROCESSOR - No Magic, Just Standard Form Handling
+// ============================================================================
+
+class SimpleFormProcessor {
+    constructor() {
+        this.form = document.getElementById('accid-form');
+        this.configFile = 'accid_blotter.json';
+        this.data = {};
+
+        this.init();
+    }
+
+    init() {
+        this.loadExistingData();
+        this.attachHandlers();
+    }
+
+    async loadExistingData() {
+        try {
+            const response = await fetch(`dashboard/private/.${this.configFile}`);
+            if (response.ok) {
+                this.data = await response.json();
+                this.populateForm();
+            }
+        } catch (error) {
+            console.log('No existing config found - starting fresh');
+        }
+    }
+
+    populateForm() {
+        // Populate standard form fields
+        Object.entries(this.data).forEach(([key, value]) => {
+            const field = document.getElementById(key);
+            if (field) {
+                field.value = value;
+            }
+        });
+
+        // Handle project type change
+        this.updatePROJECT_TYPEDisplay();
+
+        // Restore custom fields
+        if (this.data.CUSTOM_FIELDS) {
+            this.restoreCustomFields(this.data.CUSTOM_FIELDS);
+        }
+
+        console.log('✅ Form populated from existing config');
+    }
+
+    attachHandlers() {
+        // Form submission
+        this.form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.saveConfig();
+        });
+
+        // Project type change handler
+        document.getElementById('PROJECT_TYPE').addEventListener('change', () => {
+            this.updatePROJECT_TYPEDisplay();
+        });
+    }
+
+    updatePROJECT_TYPEDisplay() {
+        const PROJECT_TYPE = document.getElementById('PROJECT_TYPE').value;
+        const reactSettings = document.getElementById('react-settings');
+
+        if (PROJECT_TYPE === 'react') {
+            reactSettings.style.display = 'block';
+        } else {
+            reactSettings.style.display = 'none';
+        }
+    }
+
+    saveConfig() {
+        // Collect all form data
+        const formData = new FormData(this.form);
+        const config = {};
+
+        for (const [key, value] of formData.entries()) {
+            config[key] = value;
+        }
+
+        // Add metadata
+        config.LAST_UPDATE_DATE = new Date().toISOString();
+        config.ACCID_DIR = window.location.origin;
+
+        // Store custom field definitions
+        config.CUSTOM_FIELDS = this.getCustomFieldDefinitions();
+
+        // Download the config file
+        this.downloadConfig(config);
+
+        console.log('✅ Configuration saved:', config);
+    }
+
+    getCustomFieldDefinitions() {
+        const customFields = [];
+        const customFieldRows = document.querySelectorAll('.custom-field-row');
+
+        customFieldRows.forEach(row => {
+            const id = row.id.split('-')[2];
+            const nameInput = document.getElementById(`custom-name-${id}`);
+            const typeSelect = document.getElementById(`custom-type-${id}`);
+            const labelInput = document.getElementById(`custom-label-${id}`);
+            const helpInput = document.getElementById(`custom-help-${id}`);
+
+            if (nameInput && nameInput.value) {
+                customFields.push({
+                    name: nameInput.value,
+                    type: typeSelect.value,
+                    label: labelInput.value || nameInput.value,
+                    help: helpInput.value || ''
+                });
+            }
+        });
+
+        return customFields;
+    }
+
+    restoreCustomFields(customFields) {
+        customFields.forEach(fieldDef => {
+            addCustomField();
+
+            const currentId = customFieldCounter;
+            document.getElementById(`custom-name-${currentId}`).value = fieldDef.name;
+            document.getElementById(`custom-type-${currentId}`).value = fieldDef.type;
+            document.getElementById(`custom-label-${currentId}`).value = fieldDef.label;
+            document.getElementById(`custom-help-${currentId}`).value = fieldDef.help;
+
+            updateCustomFieldName(currentId);
+            updateCustomFieldType(currentId);
+
+            const valueField = document.querySelector(`[name="${fieldDef.name}"]`);
+            if (valueField && this.data[fieldDef.name]) {
+                valueField.value = this.data[fieldDef.name];
+            }
+        });
+    }
+
+    downloadConfig(config) {
+        const blob = new Blob([JSON.stringify(config, null, 2)], {
+            type: 'application/json'
+        });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = this.configFile;
+        a.click();
+        URL.revokeObjectURL(a.href);
+    }
+}
+
+
+// ============================================================================
+// CUSTOM FIELD MANAGEMENT - Simple & Clean
+// ============================================================================
+
+let customFieldCounter = 0;
+
+function addCustomField() {
+    customFieldCounter++;
+    const container = document.getElementById('custom-fields-container');
+
+    const fieldHtml = `
+        <div class="custom-field-row" id="custom-field-${customFieldCounter}">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="custom-name-${customFieldCounter}">Field Name</label>
+                    <input type="text"
+                           id="custom-name-${customFieldCounter}"
+                           placeholder="MY_CUSTOM_FIELD"
+                           onblur="updateCustomFieldName(${customFieldCounter})"
+                           style="font-family: monospace;">
+                    <div class="form-help">Use UPPERCASE_WITH_UNDERSCORES format</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="custom-type-${customFieldCounter}">Field Type</label>
+                    <select id="custom-type-${customFieldCounter}" onchange="updateCustomFieldType(${customFieldCounter})">
+                        <option value="text">Text Input</option>
+                        <option value="textarea">Text Area</option>
+                        <option value="url">URL</option>
+                        <option value="email">Email</option>
+                        <option value="number">Number</option>
+                        <option value="date">Date</option>
+                        <option value="checkbox">Checkbox</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="custom-label-${customFieldCounter}">Display Label</label>
+                    <input type="text"
+                           id="custom-label-${customFieldCounter}"
+                           placeholder="My Custom Field">
+                </div>
+
+                <div class="form-group">
+                    <label for="custom-help-${customFieldCounter}">Help Text (Optional)</label>
+                    <input type="text"
+                           id="custom-help-${customFieldCounter}"
+                           placeholder="Description of what this field is for">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="custom-value-${customFieldCounter}">Field Value</label>
+                <input type="text"
+                       id="custom-value-${customFieldCounter}"
+                       name="CUSTOM_FIELD_${customFieldCounter}"
+                       placeholder="Enter the value for this field">
+            </div>
+
+            <button type="button" onclick="removeCustomField(${customFieldCounter})"
+                    class="btn btn-small btn-danger">
+                🗑️ Remove Field
+            </button>
+
+            <hr style="margin: 20px 0; border: 1px solid #eee;">
+        </div>
+    `;
+
+    container.insertAdjacentHTML('beforeend', fieldHtml);
+}
+
+function removeCustomField(fieldId) {
+    const field = document.getElementById(`custom-field-${fieldId}`);
+    if (field) field.remove();
+}
+
+function updateCustomFieldName(fieldId) {
+    const nameInput = document.getElementById(`custom-name-${fieldId}`);
+    const valueInput = document.getElementById(`custom-value-${fieldId}`);
+
+    if (nameInput.value) {
+        const cleanName = nameInput.value.toUpperCase().replace(/[^A-Z0-9_]/g, '_');
+        nameInput.value = cleanName;
+        valueInput.name = cleanName;
+        valueInput.placeholder = `Enter value for ${cleanName}`;
+    }
+}
+
+function updateCustomFieldType(fieldId) {
+    const typeSelect = document.getElementById(`custom-type-${fieldId}`);
+    const valueInput = document.getElementById(`custom-value-${fieldId}`);
+
+    valueInput.type = typeSelect.value === 'textarea' ? 'text' : typeSelect.value;
+
+    if (typeSelect.value === 'textarea') {
+        const textarea = document.createElement('textarea');
+        textarea.name = valueInput.name;
+        textarea.placeholder = valueInput.placeholder;
+        textarea.id = valueInput.id;
+        textarea.rows = 3;
+        valueInput.parentNode.replaceChild(textarea, valueInput);
+    }
+}
+
+// ============================================================================
+// INITIALIZE
+// ============================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    new SimpleFormProcessor();
+    console.log('✅ ACCID Form Template ready!');
+});
+</script>
+
+
+</body>
+</html>

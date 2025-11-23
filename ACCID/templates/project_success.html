@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project Created - ACCID</title>
+  <link rel="icon" href="/static/img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+     <link rel="stylesheet" href="/static/css/project_success.css">
+  <style>
+    /* Import your systematic color palette
+    :root {
+       Core 6 colors from your system
+      --c1: #FF0066; --c2: #FF6600; --c3: #66FF00;
+      --c4: #00FF66; --c5: #0066FF; --c6: #6600FF;
+
+      Variants
+      --c1-75: #ff4d94; --c1-50: #ff99c2; --c1-a20: rgba(255, 0, 102, 0.20);
+      --c5-75: #4d94ff; --c5-50: #99c2ff; --c5-a20: rgba(0, 102, 255, 0.20);
+
+       Semantic mappings
+      --brand: var(--c1);
+      --accent: var(--c5);
+      --success: var(--c4);
+      --warning: var(--c2);
+      --info: var(--c5);
+
+       Neutral system
+      --neutral-0: #ffffff;
+      --neutral-100: #f7f7f8;
+      --neutral-200: #e3e6ea;
+      --neutral-600: #5a6470;
+      --neutral-800: #2b323b;
+      --neutral-900: #151a1f;
+    }
+*/
+
+.bg-brand { background: var(--brand); }
+.tab-content { background: var(--neutral-100); }
+.nav-btn:hover { text-decoration:none;}
+
+  </style>
+</head>
+<body id="projectDashboardPage" style="margin: 0; padding: 0;">
+  <!-- Header Include -->
+    <div id="header-mount" style="border-bottom: 1px solid #ffffff;"></div>
+    <script>
+    (function(){
+        const ensureOnce = () => {
+            const mount = document.getElementById('header-mount');
+            if (!mount || mount.dataset.loaded) return;
+            fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+                .then(r => r.ok ? r.text() : '')
+                .then(html => {
+                    if (!html) return;
+                    mount.innerHTML = html;
+                    mount.dataset.loaded = '1';
+                    if (!document.getElementById('accid-header-css')) {
+                        const link = document.createElement('link');
+                        link.id = 'accid-header-css';
+                        link.rel = 'stylesheet';
+                        link.href = '/static/components/header_logo_nav.css';
+                        document.head.appendChild(link);
+                    }
+                    /*if (!document.getElementById('accid-pm-js')) {
+                        const s = document.createElement('script');
+                        s.id = 'accid-pm-js';
+                        s.src = '/static/components/project-manager.js';
+                        document.body.appendChild(s);
+                    }*/
+                })
+                .catch(()=>{});
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', ensureOnce);
+        } else {
+            ensureOnce();
+        }
+    })();
+    </script>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">🎉 {{ project.project_name }} Created!</h1>
+      <p class="hero-subtitle">Your {{ project.project_type|title }} project is ready for development and deployment</p>
+
+      <div class="quick-actions">
+        <a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/" class="action-btn bg-primary">
+           <span class="blk-text-shadow">🚀 Open Preview</span>
+        </a>
+        <button onclick="backupNow()" class="action-btn">
+          <span class="blk-text-shadow">💾 Backup Now</span>
+        </button>
+        <button onclick="scrollToSection('next-steps')" class="action-btn">
+         <span class="blk-text-shadow">✨ Next Steps</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="main-container">
+    <!-- Main Dashboard -->
+    <div class="dashboard-grid">
+
+
+
+
+
+
+
+
+
+
+
+      <!-- Primary Info Card -->
+      <div class="dashboard-card">
+        <div class="card-header">
+
+          <div>
+            <h2>📁 Project Overview <div class="status-indicator" style="display:inline-block;">
+              <div style="animation: pulse 2s infinite; display:inline-block;">●</div>
+              {{ project.status|title }} & Ready
+            </div></h2>
+
+          </div>
+        </div>
+
+
+
+        <!-- update / access -->
+<div class="dashboard-card">
+  <div class="card-header">
+
+    <h2>🧑‍💻 Edit / View '{{ project.project_name }}'</h2>
+
+  </div>
+  <div class="info-item">
+
+
+    {% if project.project_type == "react" %}
+
+    Check out the React Site Build Preview at: <a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/" target="_blank">http://{{ project.dev_project }}.localhost:{{ accid_port }}/</a>
+<h4  style="width: 100%; margin-top: 1rem;">React Dev Steps</h2>
+  <h6 style="width: 100%; margin-top: 0rem;">Start React Dev Server</h6>
+  <code style="display: block; width: 100%; font-size: 12px;">
+                      cd /data/{{ project.dev_project }}/source/src<br>
+                      npm install
+                      </code>
+  <h6 style="width: 100%; margin-top: 1rem;">Preview Production Build</h6>
+  <code style="display: block; width: 100%; font-size: 12px;">npm run build</code>
+  <a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/" target="_blank"
+    class="btn btn-sm bg-warning color-0" style="font-size:12px;">Build Preview</a>
+
+  <h6 style="width: 100%; margin-top: 1rem;">Live Code Preview</h6>
+  <code style="display: block; width: 100%; font-size: 12px;">
+                  npm run dev
+                      </code>
+  <a href="http://{{ project.dev_project }}.localhost:5173/" target="_blank" class="btn btn-sm bg-warning color-0"
+    style="font-size:12px;">Live Code Preview</a>
+
+
+
+    {% elif project.project_type == "html" %}
+    <div class="upac-grid-container">
+      <div class="upac-grid-item"><strong>📝 PREVIEW + HTML BUILDER:</strong></div>
+      <div class="upac-grid-item"><a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/"
+          target="_blank">http://{{
+          project.dev_project }}.localhost:{{ accid_port }}/</a><br>
+      </div>
+      <div class="upac-grid-item"><strong>BUILD:</strong></div>
+      <div class="upac-grid-item">/data/{{ project.dev_project }}_trip/ <br>Be sure to get a token below<br>
+      </div>
+      <div class="upac-grid-item"><strong>EDIT:</strong></strong></div>
+      <div class="upac-grid-item">
+        <div class="info-value-explain">(edit files in /data/{{ project.dev_project }}_trip/ for immediate updates)
+        </div>
+      </div>
+
+
+
+      {% elif project.project_type == "tutorial" %}
+      <div class="upac-grid-container">
+        <div class="upac-grid-item"><strong>EDITOR:</strong></div>
+        <div class="upac-grid-item"><a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/creator?edit=1"
+            target="_blank">http://{{
+            project.dev_project }}.localhost:{{ accid_port }}/creator?edit=1</a><br>
+        </div>
+        <div class="upac-grid-item"><strong>VIEW:</strong></strong></div>
+        <div class="upac-grid-item"><a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/spatial"
+            target="_blank">http://{{
+            project.dev_project }}.localhost:{{ accid_port }}/spatial</a></div>
+      </div>
+
+      {% elif project.project_type == "gallery" %}
+
+      <div class="upac-grid-container">
+        <div class="upac-grid-item"><strong>📝 Gallery Editor:</strong></div>
+        <div class="upac-grid-item"><a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/creator?edit=1" target="_blank">http://{{
+          project.dev_project }}.localhost:{{ accid_port }}/creator?edit=1</a><br>
+        </div>
+        <div class="upac-grid-item"><strong>Galleries:</strong></div>
+        <div class="upac-grid-item"><a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/location/" target="_blank">http://{{
+          project.dev_project }}.localhost:{{ accid_port }}/location/</a>
+          <p>
+            <a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/grid/" target="_blank">http://{{
+              project.dev_project }}.localhost:{{ accid_port }}/grid/</a></p>
+              <p>
+                <a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/timeline/" target="_blank">http://{{
+                  project.dev_project }}.localhost:{{ accid_port }}/timeline/</a></p>
+                  <p>
+                    <a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/mystery/" target="_blank">http://{{
+                      project.dev_project }}.localhost:{{ accid_port }}/mystery/</a></p>
+
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+
+
+
+
+<div class="info-grid">
+
+
+  <div class="info-item">
+    <div class="info-label">Project Name</div>
+    <div class="info-value">{{ project.project_name }}</div>
+  </div>
+  <div class="info-item">
+    <div class="info-label">Type</div>
+    <div class="info-value">{{ project.project_type|title }}</div>
+  </div>
+  <div class="info-item">
+    <div class="info-label">Development Name</div>
+    <div class="info-value">
+      {{ project.dev_project }}
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-label">Preview Folder</div>
+    <div class="info-value">{{ project.dev_project }}_trip/</div>
+  </div>
+
+</div>
+
+
+
+  </div>
+</div>
+<!--end update access -->
+
+
+
+
+
+<!-- Publish Tab (HTML Projects Only) -->
+{% if project.project_type == "html" %}
+
+<div
+  style="margin: 2rem 0; padding: 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+  <h3 style="color: white; margin-top: 0; display: flex; align-items: center; gap: 0.5rem;">🔐 Generate Edit Token</h3>
+  <p style="font-size: 0.9rem; color: #fff; margin-bottom: .25rem;">
+    Create a secure token to enable live editing after publishing
+  </p>
+  <div class="info-item">
+
+    <!-- Edit Token Generator -->
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+      <div>
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Passphrase</label>
+        <input type="password" id="edit-passphrase" placeholder="Strong passphrase"
+          style="width: 100%; padding: 0.5rem; border: 1px solid var(--neutral-200); border-radius: 4px;">
+      </div>
+      <div>
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Expires In (days)</label>
+        <input type="number" id="edit-expires" value="30" min="1"
+          style="width: 100%; padding: 0.5rem; border: 1px solid var(--neutral-200); border-radius: 4px;">
+      </div>
+    </div>
+
+    <button onclick="generateEditToken()" class="action-btn" style="width: 100%;">
+      <span class="blk-text-shadow">🔑 Generate Token</span>
+    </button>
+
+    <div id="token-result" style="margin-top: 1rem; display: none;">
+      <div style="background: white; padding: 1rem; border-radius: 4px; border: 2px solid var(--success);">
+        <p style="font-weight: 600; margin-bottom: 0.5rem;">✅ Token Generated! Save this:</p>
+        <div
+          style="background: var(--neutral-100); padding: 0.75rem; border-radius: 4px; font-family: monospace; word-break: break-all; margin-bottom: 0.5rem;"
+          id="token-display"></div>
+        <button onclick="copyToClipboard(document.getElementById('token-display').textContent)" class="copy-btn">Copy
+          Token</button>
+        <p style="font-size: 0.85rem; color: var(--danger); margin-top: 0.5rem;">
+          ⚠️ This token cannot be retrieved later. Save it securely!
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+
+
+
+      {% if project.project_type == "html" %}
+      <!-- Panel Manager Tab -->
+    <div
+      style="margin: 2rem 0; padding: 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+        <h3 style="color: white; margin-top: 0; display: flex; align-items: center; gap: 0.5rem;">⚙️ Admin Panel Manager</h3>
+        <p style="color: var(--muted); margin-bottom: 1.5rem; color: #ffffff;">Add professional admin panels to your HTML project with one
+          click. No coding required!</p>
+
+        <!-- Active Panels Section -->
+        <div style="background: var(--neutral-100); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem;">
+          <h4 style="margin: 0 0 1rem 0;">📊 Currently Active Panels</h4>
+          <div id="active-panels-list">
+            <div style="padding: 1rem; text-align: center; color: var(--muted);">
+              Loading active panels...
+            </div>
+          </div>
+        </div>
+
+        <!-- Add New Panel Section -->
+        <div style="background: white; border: 2px solid var(--border); border-radius: 8px; padding: 1.5rem;">
+          <h4 style="margin: 0 0 1rem 0;">➕ Add Admin Panel</h4>
+
+          <div style="display: grid; gap: 1rem;">
+            <div>
+              <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Select Panel:</label>
+              <select id="panel-selector"
+                style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem;">
+                <option value="">-- Choose a panel --</option>
+                <option value="accid-health">🔍 ACCID System Health - Complete validation dashboard</option>
+                <option value="accid-health-helper">🔧 ACCID Self-Service Helper - Fix problems yourself</option>
+                <option value="folder-size">📊 Folder Size Analyzer - Track project storage</option>
+                <option value="seo-analyzer">🔍 SEO Keyword Analyzer - Optimize for search engines</option>
+                <option value="dropbox-connector">📦 Dropbox Connector - Manage Dropbox integration</option>
+              </select>
+            </div>
+
+            <div id="panel-preview"
+              style="display: none; padding: 1rem; background: var(--neutral-100); border-radius: 6px; border-left: 4px solid var(--primary);">
+              <div id="panel-preview-content"></div>
+            </div>
+
+            <button onclick="addAdminPanel()" class="action-btn" style="width: 100%;">
+              <span>✨ Add Panel to Project</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="margin-top: 1.5rem; padding: 1rem; background: #e3f2fd; border-left: 4px solid #0a84ff; border-radius: 4px;">
+          <strong>💡 How it works:</strong>
+          <ul style="margin: 0.5rem 0 0 0; padding-left: 1.5rem;">
+            <li>Select a panel from the dropdown</li>
+            <li>Click "Add Panel to Project"</li>
+            <li>Panel code is automatically injected into your index.html</li>
+            <li>Refresh your preview to see the panel</li>
+            <li>Remove anytime by clicking the [Remove] button</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+      {% endif %}
+
+
+
+
+
+      <!-- Security/Actions Sidebar -->
+      <div class="dashboard-card">
+
+<div class="card-header">
+
+  <h2>🚨 Site Updates / Security</h2>
+
+</div>
+
+
+<!-- FTP Publishing (HTML Projects Only) - PROMINENT SECTION -->
+{% if project.project_type == "html" %}
+
+
+  <h3>🌐 Update Your Site Code</h3>
+
+
+
+
+<!-- Step 2: Publish to FTP -->
+<div
+  style="margin: 2rem 0; padding: 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+  <h3 style="color: white; margin-top: 0; display: flex; align-items: center; gap: 0.5rem;">
+    📦 Step 1: Export Static Site
+  </h3>
+  <p style="color: rgba(255,255,255,0.9); margin-bottom: 1.5rem;">
+    Build your static HTML files with all images downloaded and ready for upload
+  </p>
+
+  <div style="background: rgba(255,255,255,0.95); padding: 1.5rem; border-radius: 8px;">
+    <div style="margin-bottom: 1rem;">
+      <strong>What this does:</strong>
+      <ul style="margin: 0.5rem 0; padding-left: 1.5rem; color: #666;">
+        <li>✅ Extracts all pages as static HTML</li>
+        <li>✅ Downloads ImgBB and external images</li>
+        <li>✅ Rewrites image URLs to local paths</li>
+        <li>✅ Copies CSS and JavaScript files</li>
+        <li>✅ Saves everything to /data/{{
+          project.dev_project }}/<code>upload-to-live/</code> folder</li>
+      </ul>
+    </div>
+
+    <div id="export-status" style="display: none; padding: 12px; border-radius: 6px; margin-bottom: 1rem;"></div>
+
+    <button type="button" onclick="exportStaticSite()" class="action-btn"
+      style="width: 100%;  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+      <span style="color: white; font-weight: 700;">📦 Export Static Site</span>
+    </button>
+  </div>
+  <h3 style="color: white; margin-top: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+    🚀 Step 2: Publish to Production
+  </h3>
+  <p style="color: rgba(255,255,255,0.9); margin-bottom: 1rem;">
+    Upload your static site to your live server with FTP/SFTP
+  </p>
+  <div
+    style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; border-left: 4px solid #ffd700;">
+    <strong style="color: white;">⚠️ Important:</strong>
+    <span style="color: rgba(255,255,255,0.95); display: block; margin-top: 0.25rem;">
+      You must complete <strong>Step 1: Export Static Site</strong> before publishing. The export creates the files that
+      will be uploaded.
+    </span>
+  </div>
+
+  <div style="background: rgba(255,255,255,0.95); padding: 1.5rem; border-radius: 8px;">
+    <form onsubmit="return false;" autocomplete="off">
+
+      <!-- Protocol Selection -->
+      <div style="margin-bottom: 1.5rem;">
+        <label style="display: block; margin-bottom: 0.75rem; font-weight: 600;">Connection Type</label>
+        <div style="display: flex; gap: 1rem;">
+          <label
+            style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; padding: 0.75rem 1.5rem; border: 2px solid #ddd; border-radius: 6px; background: white; flex: 1;">
+            <input type="radio" name="prod-protocol" value="ftp" checked onchange="toggleProtocol('prod')">
+            <div>
+              <div style="font-weight: 600;">FTP</div>
+              <div style="font-size: 0.75rem; color: #999;">Port 21 (Standard)</div>
+            </div>
+          </label>
+          <label
+            style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; padding: 0.75rem 1.5rem; border: 2px solid #4CAF50; border-radius: 6px; background: white; flex: 1;">
+            <input type="radio" name="prod-protocol" value="sftp" onchange="toggleProtocol('prod')">
+            <div>
+              <div style="font-weight: 600;">SFTP 🔒</div>
+              <div style="font-size: 0.75rem; color: #999;">Port 22 (Secure)</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+        <div>
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Host</label>
+          <input type="text" id="prod-ftp-host" placeholder="yoursite.com or 123.45.67.89"
+            style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+        </div>
+        <div>
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Port</label>
+          <input type="number" id="prod-ftp-port" value="21"
+            style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+        <div>
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Username</label>
+          <input type="text" id="prod-ftp-username" placeholder="your-username" autocomplete="username"
+            style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+        </div>
+        <div>
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Password</label>
+          <div style="position: relative;">
+            <input type="password" id="prod-ftp-password" placeholder="••••••••" autocomplete="current-password"
+              style="width: 100%; padding: 0.6rem 2.5rem 0.6rem 0.6rem; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+            <button type="button" onclick="togglePasswordVisibility('prod-ftp-password', this)"
+              style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; padding: 4px; font-size: 18px;"
+              title="Show/hide password">
+              👁️
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1.5rem;">
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Remote Path</label>
+        <input type="text" id="prod-remote-path" placeholder="/public_html/mysite"
+          style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; font-family: monospace;">
+        <div style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">
+          ℹ️ Full path where files should be uploaded on your server.<br>
+          <strong>Examples:</strong>
+          <ul style="margin: 0.5rem 0 0 1.5rem; padding: 0;">
+            <li><code>/public_html</code> - Root of your domain</li>
+            <li><code>/home/user/www</code> - Custom web root</li>
+            <li><code>/public_html/subdomain</code> - Subdomain or subfolder</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1.5rem;">
+        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Production URL</label>
+        <input type="url" id="prod-url" placeholder="https://testsite.yoursite.com"
+          style="width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+        <div style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">
+          🌐 The public URL where your site will be accessible
+        </div>
+      </div>
+
+      <!-- SFTP SSH Key Section (hidden by default) -->
+      <div id="prod-sftp-key-section"
+        style="margin-bottom: 1.5rem; display: none; padding: 1rem; background: #f0f9ff; border: 2px solid #4CAF50; border-radius: 8px;">
+        <div style="display: flex; align-items: start; gap: 0.75rem; margin-bottom: 1rem;">
+          <div style="font-size: 24px;">🔑</div>
+          <div style="flex: 1;">
+            <div style="font-weight: 600; margin-bottom: 0.5rem;">SSH Public Key</div>
+            <div style="font-size: 0.85rem; color: #666; margin-bottom: 0.75rem;">
+              Copy this key and add it to your server's <code>~/.ssh/authorized_keys</code> file
+            </div>
+            <textarea id="prod-sftp-public-key" readonly
+              style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-family: monospace; font-size: 11px; min-height: 80px; background: white; resize: vertical;"></textarea>
+            <button type="button" onclick="copySFTPKey('prod')" class="copy-btn" style="margin-top: 0.5rem;">
+              📋 Copy Key
+            </button>
+          </div>
+        </div>
+        <div style="font-size: 0.8rem; color: #666; padding: 0.75rem; background: white; border-radius: 4px;">
+          ℹ️ This key allows secure, password-free connection. Your private key stays on this machine and is never
+          uploaded.
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem;">
+        <button type="button" onclick="saveFTPConfig('prod')" class="action-sub-btn" style="flex: 1; padding: 0.75rem;">
+          <span>💾 Save Config</span>
+        </button>
+        <button type="button" onclick="publishToServer('prod')" class="action-btn"
+          style="flex: 2; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+          <span style="color: white; font-weight: 700;">🚀 Publish Now</span>
+        </button>
+      </div>
+    </form>
+
+    <div id="prod-publish-status" style="margin-top: 1rem; padding: 0.75rem; border-radius: 4px; display: none;"></div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Feature Tabs -->
+
+
+
+
+
+
+
+
+        <div class="card-header">
+
+            <h2>🔐 Security Mode</h2>
+
+        </div>
+
+        {% set has_keys = project.get('ssh_keys_generated') %}
+
+        {% if has_keys %}
+        <!-- SSH MODE - After keys are generated -->
+        <div style="text-align: center; padding: 1.5rem 0;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🔑</div>
+          <h3 style="color: var(--c1); margin-bottom: 0.5rem;">SSH Mode Active</h3>
+          <p style="color: var(--neutral-600); font-size: 0.9rem;">
+            Advanced features enabled. Your SSH keys are ready for GitLab integration.
+          </p>
+        </div>
+
+        <div class="ssh-keys-panel">
+          <h3>🔑 GitLab SSH Keys Setup</h3>
+          <p>Copy these keys to GitLab for automatic deployment across all environments:</p>
+
+          <!-- Personal Key (shared across all environments) -->
+          <div style="margin: 1rem 0; padding: 0.75rem; background: #f8f9fa; border-radius: 8px;">
+            <h4 style="margin: 0 0 0.5rem 0;">👤 Personal Key (Your GitLab Profile)</h4>
+            <div class="row">
+              <a href="/files/{{ project.dev_project }}/keys/status/accid_{{ project.dev_project }}_personal_pub.txt"
+                target="_blank" class="button action-sub-btn bg-primary">
+                <span class="blk-text-shadow color-0">🔑 GET PERSONAL KEY</span>
+              </a>
+              <a href="https://{{ project.gitlab_host }}/-/user_settings/ssh_keys" target="_blank" class="button action-sub-btn bg-brand">
+                <span class="blk-text-shadow color-0">⚙️ ADD TO GITLAB PROFILE</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Development Environment -->
+          <div style="margin-bottom: 1rem; padding: 0.75rem; background: #f8f9fa; border-radius: 8px;">
+            <h4 style="margin: 0 0 0.5rem 0;">🚀 Development Environment <br><small><a
+                  href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/" class="sshkeyurl" target="_blank">http://{{ project.dev_project }}.localhost:{{ accid_port }}/</a></small></h4>
+
+            <div class="row">
+              <a href="/files/{{ project.dev_project }}/keys/status/accid_{{ project.dev_project }}_deploy_pub.txt" target="_blank" class="button button action-sub-btn bg-primary">
+                <span class="blk-text-shadow color-0">
+                🔑 GET DEV DEPLOY KEY</span>
+              </a>
+              <a href="https://{{ project.gitlab_host }}/{{ project.gitlab_path }}/{{ project.dev_project }}/-/settings/repository#js-deploy-keys-settings" target="_blank"  class="button action-sub-btn bg-brand">
+                <span class="blk-text-shadow color-0">
+                ⚙️ ADD TO DEV REPOSITORY</span>
+              </a>
+            </div>
+          </div>
+
+          {% if project.staging_project %}
+          <!-- Staging Environment -->
+          <div style="margin-bottom: 1rem; padding: 0.75rem; background: #f8f9fa; border-radius: 8px;">
+            <h4 style="margin: 0 0 0.5rem 0;">🎭 Staging Environment {% if project.get('staging_url') %}<br><small> <a
+                  href="{{ project.staging_url }}" class="sshkeyurl" target="_blank">{{ project.staging_url }}</a></small>{% endif %}</h4>
+            <div class="row" style="margin-bottom: 0.5rem;">
+              <a href="/files/{{ project.dev_project }}/keys/status/accid_{{ project.staging_project }}_personal_pub.txt"
+                target="_blank" class="button action-sub-btn bg-primary">
+                <span class="blk-text-shadow color-0">
+                🔑 GET STAGING PERSONAL KEY</span>
+              </a>
+              <a href="https://{{ project.gitlab_host }}/-/user_settings/ssh_keys" target="_blank" class="button action-sub-btn bg-brand">
+                <span class="blk-text-shadow color-0">
+                ⚙️ ADD TO GITLAB PROFILE</span>
+              </a>
+            </div>
+            <div style="margin-bottom: 0.5rem;" class="row"><hr style="max-width: 75%; margin: 0 auto;"></div>
+            <div class="row" style="margin-bottom: 0.5rem;">
+              <a href="/files/{{ project.dev_project }}/keys/status/accid_{{ project.staging_project }}_deploy_pub.txt"
+                target="_blank" class="button action-sub-btn bg-primary">
+                <span class="blk-text-shadow color-0">
+                🔑 GET STAGING DEPLOY KEY</span>
+              </a>
+              <a href="https://{{ project.gitlab_host }}/{{ project.gitlab_path }}/{{ project.staging_project }}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="button action-sub-btn bg-brand">
+                <span class="blk-text-shadow color-0">
+                ⚙️ ADD TO STAGING REPOSITORY</span>
+              </a>
+            </div>
+          <div style="margin-bottom: 0.5rem;" class="row"><hr style="max-width: 75%; margin: 0 auto;"></div>
+            <div class="row">
+              <a href="/files/{{ project.dev_project }}/keys/status/accid_{{ project.staging_project }}_server_pub.txt"
+                target="_blank" class="button action-sub-btn bg-primary">
+                <span class="blk-text-shadow color-0">
+                🔑 GET STAGING SERVER KEY</span>
+              </a>
+              <a href="https://{{ project.gitlab_host }}/{{ project.gitlab_path }}/{{ project.staging_project }}/-/settings/ci_cd#js-cicd-variables-settings" target="_blank" class="button action-sub-btn bg-brand">
+                <span class="blk-text-shadow color-0">
+                ⚙️ ADD TO STAGING CI/CD VARIABLES</span>
+              </a>
+            </div>
+          </div>
+          {% endif %}
+
+          {% if project.prod_project %}
+          <!-- Production Environment -->
+          <div style="margin-bottom: 1rem; padding: 0.75rem; background: #f8f9fa; border-radius: 8px;">
+            <h4 style="margin: 0 0 0.5rem 0;">🏭 Production Environment {% if project.get('prod_url') %}<br><small> <a
+                  href="{{ project.prod_url }}" target="_blank" class="sshkeyurl">{{ project.prod_url }}</a></small>{% endif %}</h4>
+            <div class="row" style="margin-bottom: 0.5rem;">
+              <a href="/files/{{ project.dev_project }}/keys/status/accid_{{ project.prod_project }}_personal_pub.txt"
+                target="_blank" class="button button action-sub-btn bg-primary">
+                <span class="blk-text-shadow color-0">
+                🔑 GET PROD PERSONAL KEY</span>
+              </a>
+              <a href="https://{{ project.gitlab_host }}/-/user_settings/ssh_keys" target="_blank" class="button action-sub-btn bg-brand">
+                <span class="blk-text-shadow color-0">
+                ⚙️ ADD TO GITLAB PROFILE</span>
+              </a>
+            </div>
+            <div style="margin-bottom: 0.5rem;" class="row"><hr style="max-width: 75%; margin: 0 auto;"></div>
+            <div class="row" style="margin-bottom: 0.5rem;">
+              <a href="/files/{{ project.dev_project }}/keys/status/accid_{{ project.prod_project }}_deploy_pub.txt"
+                target="_blank" class="button button action-sub-btn bg-primary">
+                <span class="blk-text-shadow color-0">
+                🔑 GET PROD DEPLOY KEY</span>
+              </a>
+              <a href="https://{{ project.gitlab_host }}/{{ project.gitlab_path }}/{{ project.prod_project }}/-/settings/repository#js-deploy-keys-settings"  target="_blank" class="button action-sub-btn bg-brand">
+                <span class="blk-text-shadow color-0">
+                ⚙️ ADD TO PROD REPOSITORY</span>
+              </a>
+            </div>
+            <div style="margin-bottom: 0.5rem;" class="row"><hr style="max-width: 75%; margin: 0 auto;"></div>
+            <div class="row">
+              <a href="/files/{{ project.dev_project }}/keys/status/accid_{{ project.prod_project }}_server_pub.txt"
+                target="_blank" class="button button action-sub-btn bg-primary">
+                <span class="blk-text-shadow color-0">
+                🔑 GET PROD SERVER KEY</span>
+              </a>
+              <a href="https://{{ project.gitlab_host }}/{{ project.gitlab_path }}/{{ project.prod_project }}/-/settings/ci_cd#js-cicd-variables-settings"
+                target="_blank"class="button action-sub-btn bg-brand">
+                <span class="blk-text-shadow color-0">
+                ⚙️ ADD TO PROD CI/CD VARIABLES</span>
+              </a>
+            </div>
+          </div>
+          {% endif %}
+
+          <p style="color: var(--neutral-600); font-size: 0.9rem; margin-top: 1rem;">
+            All keys are available as .txt files for easy copying. Both public and private keys are shown since this is your local machine.
+          </p>
+        </div>
+
+        {% else %}
+        <!-- KEYLESS MODE - Before keys are generated -->
+        <div style="text-align: center; padding: 0 0 1rem 0;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🛡️</div>
+          <h3 style="color: var(--success); margin-bottom: 0.5rem;">Keyless Mode</h3>
+          <p style="color: var(--neutral-600); font-size: 0.9rem; margin-bottom: 1.5rem;">
+            Recommended for 95% of users. Maximum security with zero key management.
+          </p>
+        </div>
+
+        <div class="advanced-panel">
+          <h3>🔑 Advanced Features</h3>
+          <p>Need staging/production deployment, team collaboration, or advanced Git workflows?</p>
+
+          <button class="toggle-btn" onclick="toggleAdvanced()">
+            <span>Upgrade to SSH Keys</span>
+          </button>
+
+          <div id="advanced-options" class="collapsible-content">
+            <select id="upgrade-reason" style="width: 100%; padding: 0.75rem; margin: 1rem 0; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3);">
+              <option value="">Select your need...</option>
+              <option value="deploy_to_staging">Deploy to Staging</option>
+              <option value="deploy_to_production">Deploy to Production</option>
+              <option value="team_collaboration">Team Collaboration</option>
+              <option value="advanced_git_workflow">Advanced Git Workflow</option>
+            </select>
+
+            <button onclick="upgradeToSSH()" class="action-btn" style="width: 100%; background: var(--c1);">
+             <span>Generate SSH Keys</span>
+            </button>
+          </div>
+        </div>
+        {% endif %}
+
+
+
+
+
+
+
+
+
+          </div>
+        </div>
+
+
+
+        <!-- feautres tab -->
+<div class="feature-tabs">
+  <button class="tab-btn active" onclick="switchTab('preview')">🖥️ Preview</button>
+  <button class="tab-btn" onclick="switchTab('sharing')">🌐 Sharing</button>
+  <button class="tab-btn" onclick="switchTab('time-machine')">🕰️ Time Machine</button>
+  <button class="tab-btn" onclick="switchTab('backups')">💾 Backups</button>
+  <button class="tab-btn" onclick="switchTab('project-size')">📊 Project Size</button>
+  <button class="tab-btn" onclick="switchTab('seo-analysis')">🔍 SEO Analysis</button>
+</div>
+
+
+<!-- Preview Tab -->
+<div id="preview-tab" class="tab-content active">
+{% if project.project_type == "gallery" %}
+  <h3>Gallery Editor</h3>
+
+  <a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/creator?edit=1" target="_blank">http://{{ project.dev_project }}.localhost:{{ accid_port }}/creator?edit=1</a>
+  {% elif project.project_type == "tutorial" %}
+  <!-- Preview Tab -->
+    <h3>Local Development</h3>
+  <a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/creator?edit=1" target="_blank">http://{{
+    project.dev_project }}.localhost:{{ accid_port }}/creator?edit=1</a>
+    {% elif project.project_type == "html" %}
+    <!-- Preview Tab -->
+      <h3>Local Development</h3>
+      <div class="command-block">
+        <code>http://{{ project.dev_project }}.localhost:{{ accid_port }}/</code>
+        <button class="copy-btn"
+          onclick="copyToClipboard('http://{{ project.dev_project }}.localhost:{{ accid_port }}/')">Copy</button>
+      </div>
+      {% elif project.project_type == "react" %}
+        <div class="tool-card" style="margin: 1rem 0;">
+          <h4>🔧 Build System</h4>
+          <p>Compile and deploy your project</p>
+          <div style="margin: 1rem 0;">
+            <button onclick="buildProject()" class="action-btn" style="width: 100%;"><span class="blk-text-shadow">Build &amp;Update</span></button>
+          </div>
+
+
+
+        <h4>React Development Commands</h4>
+        <div class="command-block">
+          <code>cd data/{{ project.dev_project }}/source/
+npm install
+npm run dev</code>
+          <button class="copy-btn"
+            onclick="copyCommands('cd data/{{ project.dev_project }}/source/\nnpm install\nnpm run dev')">Copy</button>
+        </div>
+      </div>
+        {% endif %}
+      </div>
+
+      <!-- Sharing Tab -->
+      <div id="sharing-tab" class="tab-content">
+        {% if project.lhrun_live_command %}
+        <h3>🔴 Live Development Sharing (via localhost.run)</h3>
+        <div class="command-block">
+          <code>{{ project.lhrun_live_command }}</code>
+          <button class="copy-btn" onclick="copyToClipboard('{{ project.lhrun_live_command }}')">Copy</button>
+        </div>
+        {% elif project.lhrun_built_command %}
+        <h3>✅ Built Version Sharing</h3>
+        <div class="command-block">
+          <code>{{ project.lhrun_built_command }}</code>
+          <button class="copy-btn" onclick="copyToClipboard('{{ project.lhrun_built_command }}')">Copy</button>
+        </div>
+        {% else %}
+        <p>Sharing not configured for this project. To enable:</p>
+        <div class="command-block">
+          <code>ssh -R 80:localhost:{{ accid_port }} nokey@localhost.run</code>
+          <button class="copy-btn"
+            onclick="copyToClipboard('ssh -R 80:localhost:{{ accid_port }} nokey@localhost.run')">Copy</button>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Tools Tab -->
+      <div id="time-machine-tab" class="tab-content">
+        <h3>🕰️ {{ project.dev_project }} Time Machine</h3>
+        <div class="time-machine-grid">
+
+          <div class="time-machine-card">
+            <p>{{ project.dev_project }}Version control and snapshots</p>
+            <div style="margin-top: 1rem;">
+              <div class="info-grid">
+                <div class="info-item" style="background: transparent; border: none;">
+                  <button id="tm-snapshot" type="button" class="action-btn" style="width: 100%;"><span
+                      class="blk-text-shadow">Create {{ project.dev_project }}Snapshot</span></button>
+                </div>
+                <div class="info-item" style="background: transparent; border: none;">
+
+                  <button type="button" class="action-btn bg-primary color-0" id="tm-compare"
+                    style="width: 100%;"><span>Compare Last Two {{ project.dev_project }} Snapshots</span></button>
+                </div>
+              </div><!-- info-grid -->
+
+              <button type="button" class="action-sub-btn bg-warning color-900" id="tm-undo"
+                style="display:none;"><span>Undo Last {{ project.dev_project }} Restore</span></button>
+              <div id="tm-snaps" class="muted" style="margin-top:.5rem;"></div>
+              <div id="tm-results" class="muted" style="margin-top: 0.5rem;"></div>
+              <div id="tm-files" style="margin-top: 0.5rem;"></div>
+              <div style="display: block; width: 100%; text-align: center; margin-top: 1rem;">
+                <button type="button" class="action-sub-btn bg-danger  color-0" id="tm-prune"><span>Prune (keep last {{
+                    project.dev_project }} 10)</span></button>
+
+                <button type="button" class="action-sub-btn bg-success color-900" id="tm-save-report"><span>Save {{
+                    project.dev_project }} Report</span></button>
+              </div>
+
+              <p style="color: #333; font-size: 0.85rem; font-weight: bold; margin: 1rem 0;">
+                Change tracking and backups are stored locally on your machine for security <em>(no remote keys
+                  needed)</em>. These files are excluded from git as they can grow large over time. You have full
+                control - modify .gitignore if you want to version them.</p>
+
+            </div>
+
+
+          </div>
+
+
+
+        </div>
+      </div>
+
+      <!-- Backups Tab -->
+      <div id="backups-tab" class="tab-content">
+        <h3>💾 Locally SavedBackup Management</h3>
+
+
+        <div id="backup-list">
+          <div style="padding: 2rem; background: var(--neutral-100); border-radius: 8px; text-align: center;">
+            <p style="color: var(--neutral-600); margin: 0;">Loading backup history...</p>
+          </div>
+        </div>
+
+        <div class="tool-card" style="margin: 1rem 0;">
+          <h4>💾 Locally Saved Backup Management</h4>
+          <p>Create, download, and restore project backups</p>
+          <div style="margin-top: 1rem;">
+            <button onclick="backupNow()" class="action-btn" style="width: 100%; margin-bottom: 0.5rem;"><span
+                class="blk-text-shadow">Create Backup</span></button>
+            <button onclick="showExportDialog()" class="action-btn"
+              style="width: 100%; margin-bottom: 0.5rem; background: #007bff;"><span class="blk-text-shadow">📦 Export
+                Project</span></button>
+          </div>
+          <p style="color: var(--danger); font-weight: bold; margin: 1rem 0;">
+            Warning: Change tracking files are excluded from git by default. They can grow very large if
+            left on for extended periods. If you need to version these files, modify .gitignore before
+            committing.</p>
+        </div>
+
+      </div>
+
+
+
+      <!-- Project Size Tab -->
+      <div id="project-size-tab" class="tab-content">
+        <h3>📊 Project Size Analysis</h3>
+        <p style="color: var(--muted); margin-bottom: 1rem;">Identify large folders to manage project bloat and optimize
+          storage.</p>
+
+        <button onclick="loadFolderSizes()" class="action-btn" style="margin-bottom: 1rem;">
+          <span>🔍 Analyze Folder Sizes</span>
+        </button>
+
+        <div id="folder-sizes-results" style="margin-top: 1rem;">
+          <div style="padding: 2rem; background: var(--neutral-100); border-radius: 8px; text-align: center;">
+            <p style="color: var(--neutral-600); margin: 0;">Click "Analyze Folder Sizes" to see storage breakdown</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEO Analysis Tab -->
+      <div id="seo-analysis-tab" class="tab-content">
+        <h3>🔍 SEO Keyword Analysis</h3>
+        <p style="color: var(--muted); margin-bottom: 1rem;">Analyze your project for SEO optimization before
+          deployment.</p>
+
+        <button onclick="loadSeoAnalysis()" class="action-btn" style="margin-bottom: 1rem;">
+          <span>🔍 Analyze SEO</span>
+        </button>
+
+        <div id="seo-results" style="margin-top: 1rem;">
+          <div style="padding: 2rem; background: var(--neutral-100); border-radius: 8px; text-align: center;">
+            <p style="color: var(--neutral-600); margin: 0;">Click "Analyze SEO" to scan your project for keywords and
+              meta tags</p>
+          </div>
+        </div>
+      </div>
+
+
+        <!-- end features tab -->
+
+
+    <!-- Next Steps Section -->
+    <section id="next-steps" class="next-steps">
+      <h2>✨ Next Steps</h2>
+      <div class="step-list">
+{% if project.project_type == "gallery" or project.project_type == "tutorial" or project.project_type == "html" %}
+<div class="card" style="margin: 1rem 0;">
+  <h3 class="subh3"><img src="/static/img/dropbox_icon.png" width="50" height="50" style="vertical-align: middle; margin-right: 5px;">Your Dropbox {% if project.project_type == "tutorial" %}Backgrounds{% else %}Photos{% endif %} + Connection Status</h3>
+
+    <div class="info-grid">
+      <div class="info-item">
+
+    <a class="action-btn" id="dropbox-connect-btn" type="button" href="/auth/dropbox/start/{{ current_dev_project }}" style="display: none;"><span><img src="/static/img/dropbox_icon.png" width="25" height="25" style="vertical-align: middle; margin-right: 5px;"> Connect Dropbox</span></a>
+    <button class="action-btn bg-black" id="dropbox-disconnect-btn" onclick="disconnectDropbox()" style="display: none; background: var(--red);"><span><img src="/static/img/dropbox_icon.png" width="25" height="25" style="vertical-align: middle; margin-right: 5px;"> Disconnect Dropbox</span></button>
+     <div id="dropbox-status" style="margin: 1rem 0 1.5rem 0;">
+    <p style="color: var(--muted);">Checking Dropbox connection...</p>
+  </div>
+
+  <!-- Dropbox Key Info Banner -->
+  <div id="dropbox-key-info" style="display: none; background: #e3f2fd; border-left: 4px solid #0a84ff; padding: 12px; margin: 0 0 16px 0; border-radius: 4px; font-size: 14px; color: #555;">
+    <strong>ℹ️ Using Shared Dropbox Key</strong><br>
+    <span id="dropbox-limit-text">Limited to <strong>{% if project.project_type == "tutorial" %}3 backgrounds per tutorial{% else %}12 photos per gallery{% endif %}</strong></span><br>
+    <small>For unlimited photos and full control, <a href="/static/Dropbox_Setup_Guide.md" target="_blank" style="color: #0a84ff; text-decoration: underline;">set up your own Dropbox app</a> (5 min, free).</small>
+  </div>
+
+  <!-- Personal Key Info Banner -->
+  <div id="dropbox-personal-key-info" style="display: none; background: #e8f5e8; border-left: 4px solid #28a745; padding: 12px; margin: 0 0 16px 0; border-radius: 4px; font-size: 14px; color: #555;">
+    <strong>✅ Using Personal Dropbox Key</strong><br>
+    <span style="color: #28a745; font-weight: 600;">Add up to 999 {% if project.project_type == "tutorial" %}backgrounds{% else %}photos{% endif %} - personal key accepted</span><br>
+    <small>You have full control with your own Dropbox app.</small>
+  </div>
+
+    <!-- Dropbox File Browser (shown when connected) -->
+  <div id="dropbox-browser" style="display: none; margin-top: 1rem;">
+      <button class="button action-sub-btn bg-primary" type="button" onclick="loadDropboxFiles()"><span>💼 Browse Dropbox Photo Folders</span></button>
+      <p style="color: var(--muted);"><small>Click "Browse Photos" to see your available Dropbox folders.</small></p>
+
+      <div id="dropbox-files" style="margin-top: 1rem;"></div>
+
+  <h4 class="subh4" style="margin-top: 10px;">📁 .json File with all current photo metadata</h4>
+    <a class="button action-sub-btn bg-primary" style="margin: 20px 0 10px 0; display: block; max-width: 200px;"
+      target="_blank" href="/files/{{ current_pid }}/source/gallery-data.json"><span class="blk-text-shadow color-0">📁 gallery-data.json</span></a>
+  </div>
+
+</div><!-- info-item -->
+
+<div class="info-item">
+  <h3 class="h3">Edit / Preview Gallery Templates:</h3>
+    <h4 class="subh4" style="margin-top: 10px;">Edit your galleries / photo metadata</h4>
+    <a class="button action-sub-btn bg-primary" href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/creator?edit=1" target="_blank"><span class="blk-text-shadow color-0">🎨 Gallery Editor</span></a>
+      <h4 class="subh4" style="margin-top: 10px;">Preview the Gallery Templates</h4>
+        <a class="button action-sub-btn bg-brand" target="_blank" href="http://{{ current_pid }}.localhost:9847/location/"><span class="blk-text-shadow color-0">📍 Location</a></span><br>
+    <a class="button action-sub-btn bg-brand" target="_blank" href="http://{{ current_pid }}.localhost:9847/timeline/"><span class="blk-text-shadow color-0">⏱️ Timeline</a></span><br>
+    <a class="button action-sub-btn bg-brand" target="_blank" href="http://{{ current_pid }}.localhost:9847/mystery/"><span class="blk-text-shadow color-0">🔮 Mystery Dots</a></span><br>
+    <a class="button action-sub-btn bg-brand" target="_blank" href="http://{{ current_pid }}.localhost:9847/grid/"><span class="blk-text-shadow color-0">📱 Grid</span></a>
+  </div>
+
+
+  </div>
+</div>
+{% endif %}
+
+
+
+        {% if project.project_type == "react" %}
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div>
+          ≈≈≈≈
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div>
+            <strong>Start Development</strong><br>
+            <code>npm run dev</code><br>
+            <small>(live code preview of src <a href="http://localhost:5173/" style="color: #0066ff; text-decoration: underline; overflow-wrap: break-word;">http://localhost:5173/</a>)</small>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <div>
+            <strong>Build for Production</strong><br>
+            <code>npm run build</code>
+            <small>(working code preview of build files <a href="http://{{ project.dev_project }}.localhost:{{ accid_port }}/" style="color: #0066ff; text-decoration: underline; overflow-wrap: break-word;" target="_blank">http://{{ project.dev_project }}.localhost:{{ accid_port }}/</a>)</small>
+          </div>
+        </div>
+        {% else %}
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div>
+            <strong>Edit Your Files</strong><br>
+            Make changes in <code>data/{{ project.dev_project }}/source/src/</code>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div>
+            <strong>Update Preview</strong><br>
+            Use the "Build & Update" button to publish changes
+          </div>
+        </div>
+        {% endif %}
+
+      </div>
+    </section>
+
+
+  <div class="dashboard-card">
+<h3>🔍 ACCID System Health</h3>
+<p style="color: var(--muted); margin-bottom: 1rem;">Real-time validation of your ACCID installation. Click each
+  panel to see detailed checks.</p>
+
+<button onclick="runValidation()" class="action-btn" style="margin-bottom: 1rem;">
+  <span>🔄 Run System Validation</span>
+</button>
+
+<div id="validation-overall-score" style="margin: 1rem 0;"></div>
+
+<!-- 6 Validation Panels -->
+<div id="validation-panel-system" class="validation-category-panel" style="margin-bottom: 1rem;"></div>
+<div id="validation-panel-architecture" class="validation-category-panel" style="margin-bottom: 1rem;"></div>
+<div id="validation-panel-templates" class="validation-category-panel" style="margin-bottom: 1rem;"></div>
+<div id="validation-panel-structure" class="validation-category-panel" style="margin-bottom: 1rem;"></div>
+<div id="validation-panel-ssh" class="validation-category-panel" style="margin-bottom: 1rem;"></div>
+<div id="validation-panel-node" class="validation-category-panel" style="margin-bottom: 1rem;"></div>
+</div>
+
+
+
+  </div>
+
+  <!-- Floating Navigation -->
+  <nav class="floating-nav">
+    <div class="nav-dot active" onclick="scrollToSection('hero')" title="Overview"></div>
+    <div class="nav-dot" onclick="scrollToSection('dashboard')" title="Dashboard"></div>
+    <div class="nav-dot" onclick="scrollToSection('next-steps')" title="Next Steps"></div>
+  </nav>
+
+
+    <!-- Footer with project info -->
+  <div class="projectfooter">
+    <div class="projectfooter-info"><strong>A.C.C.I.D. Development Portal</strong> • Project: {{ project.project_name }} • Type: {{ project.project_type|title }}
+    </div>
+    <p><a href="/" class="action-btn bg-brand" style="text-decoration: none; display: block;
+    max-width: 350px;
+    margin: 0 auto; color: #fff;"><span class="blk-text-shadow">← Create Another Project</span></a></p>
+  </div>
+
+
+
+
+
+<!--
+   <div id="quick_git_commands" class="gitlab-quick-commands">
+            <div class="subh3">🕺 Some Quick Git Commands</h3>
+            <div class="subh4">project was created in gitlab so now you need to set up git locally</div>
+            <div class="command-line"> git init</div>
+            <div class="subh4">head up to the gitlab repo - and grab your origin call to set up your remote origin</div>
+            <div class="command-line"> git remote add origin git@${GITLAB_HOST}:${GITLAB_PATH}/${DEV_PROJECT}.git</div>
+            <div class="subh4">be sure to change the branch name to main (if it is master) for modern gitlab</div>
+            <div class="command-line"> git branch -m master main</div>
+            <div class="subh4">auto add all files</div>
+            <div class="command-line">git add .</div>
+           <div class="subh4">setup commit and commit message</div>
+            <div class="command-line"> git commit -m 'initial push project'</div>
+            <div class="subh4">[main (root-commit) 4ac1985] initial push project XX files changed, XXXX insertions(+)</div>
+            <div class="subh4">(this will show you all the files added / changed)</div>
+            <div class="subh4">check status just to be sure</div>
+            <div class="command-line">git status</div>
+            <div class="subh4"></div>On branch main</div>
+            <div class="subh4"></div>nothing to commit, working tree clean</div>
+           <div class="subh4">we set up git / told it what origin to use / fixed branch name / added all files / committed changes</div>
+           <div class="subh4">now we can push to gitlab</div>
+            <div class="command-line">git push -u origin main</div>
+            </div>
+        </div>
+      -->
+
+
+
+  <!-- Footer Include -->
+  <div id="footer-mount"></div>
+  <script>
+  (function(){
+    const ensureOnce=()=>{
+      const m=document.getElementById('footer-mount');
+      if(!m||m.dataset.loaded) return;
+      fetch('/static/components/footer.html',{cache:'no-cache'})
+        .then(r=>r.ok?r.text():'')
+        .then(html=>{ if(!html) return; m.innerHTML=html; m.dataset.loaded='1'; })
+        .catch(()=>{});
+    };
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ensureOnce); else ensureOnce();
+  })();
+  </script>
+
+
+  <script>
+    const dev_project = "{{ project.dev_project }}";
+    const accid_port = "{{ accid_port }}";
+
+    // Tab switching
+    function switchTab(tabName) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Show selected tab
+      document.getElementById(tabName + '-tab').classList.add('active');
+      event.target.classList.add('active');
+
+      // Load backup history when backup tab is opened
+      if (tabName === 'backups') {
+        loadBackupHistory();
+      }
+
+      // Load validation when system-health tab is opened
+      if (tabName === 'system-health') {
+        runValidation();
+      }
+
+      // Load active panels when panel-manager tab is opened
+      if (tabName === 'panel-manager') {
+        loadActivePanels();
+      }
+    }
+
+    // Advanced panel toggle
+    function toggleAdvanced() {
+      const panel = document.getElementById('advanced-options');
+      panel.classList.toggle('active');
+
+      const btn = event.target;
+      btn.textContent = panel.classList.contains('active') ?
+        'Cancel SSH Upgrade' : 'Upgrade to SSH Keys';
+    }
+
+    // Copy to clipboard
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showNotification('✅ Copied to clipboard!');
+      } catch (err) {
+        console.error('Failed to copy:', err);
+        showNotification('❌ Failed to copy');
+      }
+    }
+
+
+    // Smooth scrolling
+    function scrollToSection(sectionId) {
+      const section = sectionId === 'hero' ?
+        document.querySelector('.hero-section') :
+        document.getElementById(sectionId) || document.querySelector('.dashboard-grid');
+
+      section.scrollIntoView({ behavior: 'smooth' });
+
+      // Update nav dots
+      document.querySelectorAll('.nav-dot').forEach(dot => dot.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // API Functions
+    async function backupNow() {
+      try {
+        showNotification('🔄 Creating backup...', 'info');
+        const response = await fetch(`/api/project/${dev_project}/create-backup`, {
+          method: 'POST'
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          showNotification('✅ Backup completed successfully!');
+          // Refresh backup history if backup tab is currently open
+          if (document.getElementById('backups-tab').classList.contains('active')) {
+            loadBackupHistory();
+          }
+        } else {
+          showNotification('❌ Backup failed: ' + result.error, 'error');
+        }
+      } catch (error) {
+        showNotification('❌ Backup error: ' + error.message, 'error');
+      }
+    }
+
+    async function upgradeToSSH() {
+      const reason = document.getElementById('upgrade-reason').value;
+      if (!reason) {
+        showNotification('Please select why you need SSH keys', 'warning');
+        return;
+      }
+
+      if (!confirm('⚠️ This will generate SSH keys for advanced features.\n\nAre you sure you need: ' + reason.replace(/_/g, ' ') + '?')) {
+        return;
+      }
+
+      try {
+        showNotification('🔄 Generating SSH keys...', 'info');
+        const formData = new FormData();
+        formData.append('trigger_reason', reason);
+
+        const response = await fetch(`/api/project/${dev_project}/upgrade-to-ssh`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          showNotification('🔑 SSH Upgrade Complete! ' + result.message);
+          // Update UI to show SSH mode
+          location.reload(); // Refresh to show new SSH interface
+        } else {
+          showNotification('❌ SSH upgrade failed: ' + result.error, 'error');
+        }
+      } catch (error) {
+        showNotification('❌ Upgrade error: ' + error.message, 'error');
+      }
+    }
+
+
+// Dropbox
+
+
+        // Dropbox Integration Functions
+        async function checkDropboxStatus() {
+            // Support gallery, tutorial, and html projects
+            if ('{{ project.project_type }}' !== 'gallery' && '{{ project.project_type }}' !== 'tutorial' && '{{ project.project_type }}' !== 'html') return;
+
+            const statusEl = document.getElementById('dropbox-status');
+            const connectBtn = document.getElementById('dropbox-connect-btn');
+            const disconnectBtn = document.getElementById('dropbox-disconnect-btn');
+            const browserEl = document.getElementById('dropbox-browser');
+            const keyInfoEl = document.getElementById('dropbox-key-info');
+
+            // Safety checks for elements
+            if (!statusEl || !connectBtn || !disconnectBtn || !browserEl) {
+                console.warn('Dropbox UI elements not found');
+                return;
+            }
+
+            try {
+                // Check Dropbox connection status (different endpoints for different project types)
+                const projectType = '{{ project.project_type }}';
+                const apiEndpoint = projectType === 'tutorial'
+                    ? `/api/tutorial/{{ current_pid }}/dropbox/status`
+                    : `/api/project/{{ current_pid }}/dropbox/status`;
+
+                const response = await fetch(apiEndpoint);
+                const data = await response.json();
+
+                // Both tutorial and gallery APIs return connected boolean
+                const isConnected = data.connected;
+
+                if (isConnected) {
+                    const contentType = projectType === 'tutorial' ? 'backgrounds' : 'photos';
+                    statusEl.innerHTML = `<p style="color: var(--green);">✅ Dropbox connected - your ${contentType} are ready!</p>`;
+                    connectBtn.style.display = 'none';
+                    disconnectBtn.style.display = 'inline-block';
+                    browserEl.style.display = 'block';
+                } else {
+                    const contentType = projectType === 'tutorial' ? 'backgrounds' : 'photos';
+                    statusEl.innerHTML = `<p style="color: var(--orange);">📦 Connect your Dropbox to manage ${contentType}</p>`;
+                    connectBtn.style.display = 'inline-block';
+                    disconnectBtn.style.display = 'none';
+                    browserEl.style.display = 'none';
+                }
+
+                // Check Dropbox key info and show appropriate banner
+                try {
+                    const keyEndpoint = projectType === 'tutorial'
+                        ? `/api/tutorial/{{ current_pid }}/dropbox/key-info`
+                        : `/api/project/{{ current_pid }}/dropbox/key-info`;
+                    const keyResponse = await fetch(keyEndpoint);
+                    const keyData = await keyResponse.json();
+
+                    const sharedKeyInfoEl = document.getElementById('dropbox-key-info');
+                    const personalKeyInfoEl = document.getElementById('dropbox-personal-key-info');
+                    const limitTextEl = document.getElementById('dropbox-limit-text');
+
+                    if (keyData.success) {
+                        if (keyData.using_shared_key) {
+                            // Show shared key banner with current usage
+                            if (sharedKeyInfoEl && limitTextEl) {
+                                if (projectType === 'tutorial') {
+                                    const currentBackgrounds = keyData.current_backgrounds || 0;
+                                    const maxBackgrounds = keyData.max_backgrounds || 3;
+                                    limitTextEl.innerHTML = `<strong>${currentBackgrounds}/${maxBackgrounds} backgrounds used</strong> - Limited to <strong>3 backgrounds per tutorial</strong>`;
+                                } else {
+                                    const currentPhotos = keyData.current_photos || 0;
+                                    const maxPhotos = keyData.max_photos || 12;
+                                    limitTextEl.innerHTML = `<strong>${currentPhotos}/${maxPhotos} photos used</strong> - Limited to <strong>12 photos per gallery</strong>`;
+                                }
+                                sharedKeyInfoEl.style.display = 'block';
+                            }
+                            if (personalKeyInfoEl) personalKeyInfoEl.style.display = 'none';
+                        } else {
+                            // Show personal key banner
+                            if (personalKeyInfoEl) personalKeyInfoEl.style.display = 'block';
+                            if (sharedKeyInfoEl) sharedKeyInfoEl.style.display = 'none';
+                        }
+                    }
+                } catch (keyError) {
+                    // If can't check key info, assume shared key and show banner
+                    const sharedKeyInfoEl = document.getElementById('dropbox-key-info');
+                    if (sharedKeyInfoEl) {
+                        sharedKeyInfoEl.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                statusEl.innerHTML = '<p style="color: #ff0066;">❌ Could not check Dropbox status</p>';
+                console.log('Dropbox status error:', error);
+            }
+        }
+
+        async function loadDropboxFiles() {
+            const filesEl = document.getElementById('dropbox-files');
+            if (!filesEl) {
+                console.warn('dropbox-files element not found');
+                return;
+            }
+            filesEl.innerHTML = '<p style="color: var(--muted);">Loading your Dropbox folders...</p>';
+
+            try {
+                // For tutorials, we might not need file browsing, but keep it functional
+                const projectType = '{{ project.project_type }}';
+                const listEndpoint = projectType === 'tutorial'
+                    ? `/api/project/{{ current_pid }}/dropbox/list?path=/`  // Use gallery endpoint for now
+                    : `/api/project/{{ current_pid }}/dropbox/list?path=/`;
+
+                const response = await fetch(listEndpoint);
+                const data = await response.json();
+
+                if (data.success && data.folders) {
+                    let html = '';
+                    const folders = data.folders;
+
+                    if (folders.length > 0) {
+                        html = '<div style="margin-top: 1rem;"><h4 style="margin-bottom: 0.5rem;">📁 Photo Folders in Your Dropbox:</h4>';
+                        html += '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.5rem;">';
+                        folders.forEach(folder => {
+                            const currentFolder = data.current_folder === folder.path;
+                            const borderStyle = currentFolder ? 'border: 2px solid var(--green);' : 'border: 1px solid var(--bd);';
+                            const bgStyle = currentFolder ? 'background: rgba(0, 255, 102, 0.1);' : '';
+                            html += `
+                                <div style="${borderStyle} ${bgStyle} border-radius: 4px; padding: 0.75rem; text-align: center;">
+                                    <div style="font-size: 2.5rem; margin-bottom: 0.25rem;">📁</div>
+                                    <div style="font-size: 0.85rem; font-weight: bold; margin-bottom: 0.25rem;">${folder.name}</div>
+                                    <div style="font-size: 0.75rem; color: var(--muted);">${folder.file_count} photos</div>
+                                    ${currentFolder ? '<div style="color: var(--green); font-size: 0.75rem; margin-top: 0.25rem;">✓ Selected</div>' : ''}
+                                </div>
+                            `;
+                        });
+                        html += '</div>';
+                        html += `<p style="margin-top: 0.75rem; color: var(--muted); font-size: 0.85rem;">💡 Tip: Select a folder in the gallery editor to import photos</p>`;
+                        html += '</div>';
+                    } else {
+                        html = '<p style="color: var(--orange);">📁 No photo folders found in your Dropbox root. Create a folder and add photos!</p>';
+                    }
+
+                    filesEl.innerHTML = html;
+                } else {
+                    filesEl.innerHTML = '<p style="color: #ff0066;">❌ Could not load Dropbox folders: ' + (data.error || 'Unknown error') + '</p>';
+                }
+            } catch (error) {
+                filesEl.innerHTML = '<p style="color: var(--red);">❌ Failed to load Dropbox data</p>';
+                console.error('Dropbox files error:', error);
+            }
+        }
+
+        async function disconnectDropbox() {
+            const projectType = '{{ project.project_type }}';
+            const contentType = projectType === 'tutorial' ? 'background data' : 'photo data';
+
+            if (!confirm(`⚠️ Disconnect Dropbox?\n\nThis will remove the connection but keep your imported ${contentType}.\n\nYou can reconnect anytime.`)) {
+                return;
+            }
+
+            try {
+                const disconnectEndpoint = projectType === 'tutorial'
+                    ? `/api/tutorial/{{ current_pid }}/dropbox/disconnect`
+                    : `/api/project/{{ current_pid }}/dropbox/disconnect`;
+
+                const response = await fetch(disconnectEndpoint, {
+                    method: 'POST'
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('✅ Dropbox disconnected successfully!\n\nYou can reconnect by clicking "Connect Dropbox" below.');
+                    // Refresh the page to update UI
+                    location.reload();
+                } else {
+                    alert('❌ Failed to disconnect: ' + (result.error || 'Unknown error'));
+                }
+            } catch (error) {
+                alert('❌ Error disconnecting Dropbox: ' + error.message);
+            }
+        }
+
+        // Load functions when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            checkDropboxStatus();
+        });
+
+// Time Machine
+
+    async function createSnapshot() {
+      try {
+        showNotification('📸 Creating snapshot...', 'info');
+        const response = await fetch(`/api/project/${dev_project}/time-machine/snapshot`, {
+          method: 'POST'
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          showNotification('✅ Snapshot created: ' + result.id);
+        } else {
+          showNotification('❌ Snapshot failed: ' + result.error, 'error');
+        }
+      } catch (error) {
+        showNotification('❌ Snapshot error: ' + error.message, 'error');
+      }
+    }
+
+    async function buildProject() {
+      try {
+        showNotification('🔧 Building project...', 'info');
+        // Add your build API endpoint here
+        showNotification('✅ Build completed!');
+      } catch (error) {
+        showNotification('❌ Build error: ' + error.message, 'error');
+      }
+    }
+
+    async function restoreBackup(version) {
+      if (!confirm(`⚠️ This will restore your project to version ${version}.\n\nCurrent work will be auto-backed up first. Continue?`)) {
+        return;
+      }
+
+      try {
+        showNotification('🔄 Restoring backup (auto-backup in progress)...', 'info');
+        const response = await fetch(`/api/project/${dev_project}/restore/${version}`, {
+          method: 'POST'
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          showNotification('✅ Backup restored successfully! Auto-backup: ' + result.auto_backup_created);
+          // Reload the page to show updated content
+          setTimeout(() => location.reload(), 2000);
+        } else {
+          showNotification('❌ Restore failed: ' + (result.errors ? result.errors.join(', ') : result.error), 'error');
+        }
+      } catch (error) {
+        showNotification('❌ Restore error: ' + error.message, 'error');
+      }
+    }
+
+    // Load backup history
+    async function loadBackupHistory() {
+      try {
+        const response = await fetch(`/api/project/${dev_project}/backup-history`);
+        const result = await response.json();
+
+        if (result.success) {
+          displayBackupHistory(result.backups);
+        } else {
+          document.getElementById('backup-list').innerHTML = `
+            <div style="padding: 2rem; background: var(--neutral-100); border-radius: 8px; text-align: center;">
+              <p style="color: var(--neutral-600); margin: 0;">No backups yet. Create your first backup!</p>
+            </div>
+          `;
+        }
+      } catch (error) {
+        document.getElementById('backup-list').innerHTML = `
+          <div style="padding: 2rem; background: var(--neutral-100); border-radius: 8px; text-align: center;">
+            <p style="color: var(--c1); margin: 0;">Error loading backup history</p>
+          </div>
+        `;
+      }
+    }
+
+    // Display backup history
+    function displayBackupHistory(backups) {
+      const backupList = document.getElementById('backup-list');
+
+      if (!backups || backups.length === 0) {
+        backupList.innerHTML = `
+          <div style="padding: 2rem; background: var(--neutral-100); border-radius: 8px; text-align: center;">
+            <p style="color: var(--neutral-600); margin: 0;">No backups yet. Create your first backup!</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+
+      backups.forEach((backup, index) => {
+        const isLatest = index === 0;
+        const sizeKB = Math.round(backup.size / 1024);
+        const date = new Date(backup.date).toLocaleDateString();
+
+        html += `
+          <div style="border: 1px solid var(--neutral-200); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; ${isLatest ? 'background: rgba(152, 251, 152, 0.1);' : ''}">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <strong>${backup.version} ${isLatest ? '(Latest)' : ''}</strong>
+              <span style="color: var(--neutral-600); font-size: 0.9rem;">${backup.files_count} files • ${sizeKB}KB</span>
+            </div>
+            <div style="color: var(--neutral-600); font-size: 0.85rem; margin-bottom: 1rem;">
+              Created: ${date}
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <a href="http://${dev_project}.localhost:${accid_port}/${backup.zip_file}"
+                 target="_blank" class="action-sub-btn bg-primary" style="text-decoration: none;">
+                <span>⬇️ Download ZIP</span>
+              </a>
+              <button onclick="restoreBackup('${backup.version}')" class="action-sub-btn bg-warning">
+                <span>🔄 Restore</span>
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      backupList.innerHTML = html;
+    }
+
+    // Notification system
+    function showNotification(message, type = 'success') {
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        background: ${type === 'error' ? 'var(--c1)' : type === 'warning' ? 'var(--c2)' : type === 'info' ? 'var(--c5)' : 'var(--c4)'};
+        color: #000;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        z-index: 10000;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        transform: translateX(400px);
+        transition: transform 0.3s ease;
+      `;
+      notification.textContent = message;
+      document.body.appendChild(notification);
+
+      // Animate in
+      setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+      }, 100);
+
+      // Auto remove
+      setTimeout(() => {
+        notification.style.transform = 'translateX(400px)';
+        setTimeout(() => notification.remove(), 300);
+      }, 4000);
+    }
+
+  // Simple cookie helpers
+  function setCookie(name, value, days) {
+    const expires = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toUTCString();
+    document.cookie = `${name}=${value}; expires=${expires}; path=/`;
+  }
+
+  function getCookie(name) {
+    return document.cookie.split('; ').find(row => row.startsWith(name + '='))?.split('=')[1];
+  }
+
+  // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      // Add scroll spy for floating nav
+      const sections = ['hero', 'dashboard', 'next-steps'];
+      const navDots = document.querySelectorAll('.nav-dot');
+
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+          const element = section === 'hero' ?
+            document.querySelector('.hero-section') :
+            section === 'dashboard' ? document.querySelector('.dashboard-grid') :
+            document.getElementById(section);
+
+          if (element) {
+            const rect = element.getBoundingClientRect();
+            if (rect.top <= 100 && rect.bottom >= 100) {
+              current = section;
+            }
+          }
+        });
+
+        navDots.forEach((dot, index) => {
+          dot.classList.toggle('active', sections[index] === current);
+        });
+      });
+
+      const cookieName = `project_created_{{ project.dev_project }}`;
+
+      // Initialize with success message
+   if (!getCookie(cookieName)) {
+        setTimeout(() => {
+          showNotification(`🎉  {{ project.project_name }} created successfully!`);
+          setCookie(cookieName, 'true', 60); // 7 days validity
+        }, 1000);
+      }
+    });
+
+    // Pulse animation for status indicator
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+  <script>
+    // System Health Validation
+    async function runValidation() {
+      const scoreDiv = document.getElementById('validation-overall-score');
+      scoreDiv.innerHTML = '<div style="padding: 1rem; text-align: center;"><p style="color: var(--muted);">Running validation checks...</p></div>';
+
+      try {
+        const response = await fetch('/api/validation/run');
+        const data = await response.json();
+
+        // Define the 6 categories with their panel IDs and matching logic
+        const categoryConfig = [
+          {
+            name: 'System Requirements',
+            panelId: 'validation-panel-system',
+            matcher: (name) => name.includes('system') || name.includes('python') || name.includes('platform') || name.includes('command')
+          },
+          {
+            name: 'Architecture',
+            panelId: 'validation-panel-architecture',
+            matcher: (name) => name.includes('architecture') || name.includes('app.py') || name.includes('static')
+          },
+          {
+            name: 'Templates',
+            panelId: 'validation-panel-templates',
+            matcher: (name) => name.includes('template')
+          },
+          {
+            name: 'Project Structure',
+            panelId: 'validation-panel-structure',
+            matcher: (name) => name.includes('project') || name.includes('data') || name.includes('folder')
+          },
+          {
+            name: 'SSH Configuration',
+            panelId: 'validation-panel-ssh',
+            matcher: (name) => name.includes('ssh') || name.includes('key')
+          },
+          {
+            name: 'Node.js Environment',
+            panelId: 'validation-panel-node',
+            matcher: (name) => name.includes('node') || name.includes('npm')
+          }
+        ];
+
+        // Categorize results
+        const categories = {};
+        categoryConfig.forEach(cat => categories[cat.name] = []);
+
+        data.results.forEach(result => {
+          const resultName = result.name.toLowerCase();
+          for (const cat of categoryConfig) {
+            if (cat.matcher(resultName)) {
+              categories[cat.name].push(result);
+              break;
+            }
+          }
+        });
+
+        // Overall score display
+        const scoreEmoji = data.score >= 90 ? '✅' : data.score >= 70 ? '👍' : data.score >= 50 ? '⚠️' : '❌';
+        scoreDiv.innerHTML = `
+          <div style="background: var(--neutral-100); border-radius: 8px; padding: 1.5rem; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">${scoreEmoji}</div>
+            <h3 style="margin: 0 0 0.5rem 0; color: var(--text);">${data.score}% System Health</h3>
+            <p style="margin: 0; color: var(--muted);">${data.passed_checks}/${data.total_checks} checks passed</p>
+          </div>
+        `;
+
+        // Render each of the 6 panels
+        categoryConfig.forEach(cat => {
+          const panelDiv = document.getElementById(cat.panelId);
+          const results = categories[cat.name];
+
+          if (results.length === 0) {
+            panelDiv.innerHTML = '';
+            return;
+          }
+
+          const passed = results.filter(r => r.passed).length;
+          const total = results.length;
+          const icon = passed === total ? '✅' : passed > 0 ? '⚠️' : '❌';
+          const bgColor = passed === total ? '#d4edda' : passed > 0 ? '#fff3cd' : '#f8d7da';
+          const borderColor = passed === total ? '#28a745' : passed > 0 ? '#ffc107' : '#dc3545';
+
+          panelDiv.innerHTML = `
+            <div style="border-radius: 8px; overflow: hidden; border: 2px solid ${borderColor};">
+              <div onclick="toggleValidationPanel('${cat.panelId}-body')"
+                   style="background: ${bgColor}; padding: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <span style="font-size: 1.3rem; margin-right: 0.75rem;">${icon}</span>
+                  <strong style="font-size: 1.1rem;">${cat.name}</strong>
+                </div>
+                <div style="text-align: right;">
+                  <div style="font-weight: 600; color: ${borderColor};">${passed}/${total} ${passed === total ? 'passed' : 'checks passed'}</div>
+                  <div style="font-size: 0.85rem; color: var(--muted);">Click to ${passed === total ? 'view' : 'see details'}</div>
+                </div>
+              </div>
+              <div id="${cat.panelId}-body" style="display: none; padding: 1rem; background: white;">
+                ${results.map(r => `
+                  <div style="padding: 0.75rem; margin-bottom: 0.5rem; border-radius: 6px; background: ${r.passed ? '#d4edda' : '#f8d7da'}; border-left: 4px solid ${r.passed ? '#28a745' : '#dc3545'};">
+                    <div style="display: flex; align-items: start;">
+                      <span style="font-size: 1.1rem; margin-right: 0.75rem;">${r.passed ? '✅' : '❌'}</span>
+                      <div style="flex: 1;">
+                        <div style="font-weight: 600; margin-bottom: 0.25rem;">${r.name}</div>
+                        <div style="color: #555; font-size: 0.9rem;">${r.message}</div>
+                        ${r.details ? `<div style="margin-top: 0.5rem; padding: 0.5rem; background: rgba(0,0,0,0.05); border-radius: 4px; font-size: 0.85rem; font-family: monospace;">${r.details}</div>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        });
+
+      } catch (error) {
+        scoreDiv.innerHTML = `
+          <div style="padding: 2rem; background: #f8d7da; border-radius: 8px; text-align: center;">
+            <p style="color: #dc3545; margin: 0;">❌ Failed to load validation results: ${error.message}</p>
+          </div>
+        `;
+      }
+    }
+
+    function toggleValidationPanel(panelId) {
+      const panel = document.getElementById(panelId);
+      if (panel) {
+        panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+      }
+    }
+
+    // Folder Size Analysis
+    async function loadFolderSizes() {
+      const resultsDiv = document.getElementById('folder-sizes-results');
+      resultsDiv.innerHTML = '<div style="padding: 2rem; text-align: center;"><p style="color: var(--muted);">Analyzing folder sizes...</p></div>';
+
+      try {
+        const response = await fetch(`/api/project/{{ current_pid }}/folder-sizes?top=10`);
+        const data = await response.json();
+
+        if (!data.success) {
+          resultsDiv.innerHTML = `<div style="padding: 2rem; background: var(--danger-bg, #f8d7da); border-radius: 8px;"><p style="color: var(--danger);">❌ ${data.error}</p></div>`;
+          return;
+        }
+
+        let html = `
+          <div style="background: var(--neutral-100); border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <div>
+                <strong style="font-size: 1.1rem;">Total Project Size:</strong>
+                <span style="font-size: 1.3rem; color: var(--primary); margin-left: 0.5rem;">${data.total_size_human}</span>
+              </div>
+              <div style="color: var(--muted);">
+                ${data.total_folders} folders scanned
+              </div>
+            </div>
+          </div>
+
+          <h4 style="margin-bottom: 1rem;">📁 Top 10 Largest Folders</h4>
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+              <thead>
+                <tr style="background: var(--neutral-100); text-align: left;">
+                  <th style="padding: 0.75rem; border-bottom: 2px solid var(--border);">Rank</th>
+                  <th style="padding: 0.75rem; border-bottom: 2px solid var(--border);">Folder Path</th>
+                  <th style="padding: 0.75rem; border-bottom: 2px solid var(--border); text-align: right;">Size</th>
+                  <th style="padding: 0.75rem; border-bottom: 2px solid var(--border); text-align: right;">% of Total</th>
+                </tr>
+              </thead>
+              <tbody>
+        `;
+
+        data.top_folders.forEach((folder, i) => {
+          const percent = data.total_size_bytes > 0 ? ((folder.size_bytes / data.total_size_bytes) * 100).toFixed(1) : 0;
+          const bgColor = i % 2 === 0 ? 'transparent' : 'var(--neutral-100)';
+          html += `
+            <tr style="background: ${bgColor};">
+              <td style="padding: 0.75rem; border-bottom: 1px solid var(--border);">${i + 1}</td>
+              <td style="padding: 0.75rem; border-bottom: 1px solid var(--border);"><code>${folder.path}</code></td>
+              <td style="padding: 0.75rem; border-bottom: 1px solid var(--border); text-align: right; font-weight: 600;">${folder.size_human}</td>
+              <td style="padding: 0.75rem; border-bottom: 1px solid var(--border); text-align: right;">${percent}%</td>
+            </tr>
+          `;
+        });
+
+        html += `
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        resultsDiv.innerHTML = html;
+      } catch (error) {
+        resultsDiv.innerHTML = `
+          <div style="padding: 2rem; background: var(--danger-bg, #f8d7da); border-radius: 8px; text-align: center;">
+            <p style="color: var(--danger, #dc3545); margin: 0;">❌ Failed to load folder sizes: ${error.message}</p>
+          </div>
+        `;
+      }
+    }
+
+    // Panel Manager Functions
+    const PANEL_INFO = {
+      'accid-health': {
+        name: 'ACCID System Health',
+        icon: '🔍',
+        description: 'Complete ACCID validation with 6 expandable categories: System Requirements, Architecture, Templates, Project Structure, SSH Configuration, and Node.js Environment.'
+      },
+      'accid-health-helper': {
+        name: 'ACCID Self-Service Helper',
+        icon: '🔧',
+        description: 'Fix-it-yourself guide! Every validation check explained in plain English with "What it is", "Why you need it", current status, and copy-paste fix commands for broken items.'
+      },
+      'folder-size': {
+        name: 'Folder Size Analyzer',
+        icon: '📊',
+        description: 'Shows top 10 largest folders in your project to help identify bloat and manage storage efficiently.'
+      },
+      'seo-analyzer': {
+        name: 'SEO Keyword Analyzer',
+        icon: '🔍',
+        description: 'Analyzes SEO meta tags, title tags, and keyword frequency across project files with a 0-100 score.'
+      },
+      'dropbox-connector': {
+        name: 'Dropbox Connector',
+        icon: '📦',
+        description: 'Manage Dropbox integration - connect, sync, and manage cloud storage with usage limits and personal key setup.'
+      }
+    };
+
+    async function loadActivePanels() {
+      const listDiv = document.getElementById('active-panels-list');
+      if (!listDiv) return;
+
+      try {
+        const response = await fetch(`/api/project/{{ current_pid }}/admin-panels/active`);
+        const data = await response.json();
+
+        if (data.panels && data.panels.length > 0) {
+          let html = '';
+          data.panels.forEach(panelType => {
+            const info = PANEL_INFO[panelType];
+            if (!info) return;
+
+            html += `
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: white; border-radius: 6px; margin-bottom: 0.75rem; border: 1px solid var(--border);">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                  <span style="font-size: 2rem;">${info.icon}</span>
+                  <div>
+                    <div style="font-weight: 600; margin-bottom: 0.25rem;">${info.name}</div>
+                    <div style="font-size: 0.85rem; color: var(--muted);">${info.description}</div>
+                  </div>
+                </div>
+                <button onclick="removeAdminPanel('${panelType}')" class="action-sub-btn bg-danger" style="white-space: nowrap;">
+                  <span>Remove</span>
+                </button>
+              </div>
+            `;
+          });
+          listDiv.innerHTML = html;
+        } else {
+          listDiv.innerHTML = '<div style="padding: 1rem; text-align: center; color: var(--muted);">No admin panels added yet. Select one below to get started!</div>';
+        }
+      } catch (error) {
+        listDiv.innerHTML = '<div style="padding: 1rem; color: var(--danger);">Error loading panels</div>';
+      }
+    }
+
+    async function addAdminPanel() {
+      const selector = document.getElementById('panel-selector');
+      const panelType = selector.value;
+
+      if (!panelType) {
+        alert('Please select a panel to add');
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/project/{{ current_pid }}/admin-panels/add`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({panel_type: panelType})
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          alert(`✅ ${PANEL_INFO[panelType].name} added to your project!\n\nRefresh your preview to see it in action.`);
+          selector.value = '';
+          document.getElementById('panel-preview').style.display = 'none';
+          loadActivePanels();
+        } else {
+          alert(`❌ Error: ${data.error}`);
+        }
+      } catch (error) {
+        alert(`❌ Failed to add panel: ${error.message}`);
+      }
+    }
+
+    async function removeAdminPanel(panelType) {
+      if (!confirm(`Remove ${PANEL_INFO[panelType].name} from your project?`)) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/project/{{ current_pid }}/admin-panels/remove`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({panel_type: panelType})
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          alert(`✅ ${PANEL_INFO[panelType].name} removed from your project!`);
+          loadActivePanels();
+        } else {
+          alert(`❌ Error: ${data.error}`);
+        }
+      } catch (error) {
+        alert(`❌ Failed to remove panel: ${error.message}`);
+      }
+    }
+
+    // Show panel preview on selection
+    document.addEventListener('DOMContentLoaded', () => {
+      const selector = document.getElementById('panel-selector');
+      if (selector) {
+        selector.addEventListener('change', (e) => {
+          const preview = document.getElementById('panel-preview');
+          const content = document.getElementById('panel-preview-content');
+          const panelType = e.target.value;
+
+          if (panelType && PANEL_INFO[panelType]) {
+            const info = PANEL_INFO[panelType];
+            content.innerHTML = `
+              <div style="display: flex; align-items: start; gap: 1rem;">
+                <span style="font-size: 2.5rem;">${info.icon}</span>
+                <div>
+                  <strong style="font-size: 1.1rem;">${info.name}</strong>
+                  <p style="margin: 0.5rem 0 0 0; color: var(--muted);">${info.description}</p>
+                </div>
+              </div>
+            `;
+            preview.style.display = 'block';
+          } else {
+            preview.style.display = 'none';
+          }
+        });
+      }
+    });
+
+    // SEO Analysis
+    async function loadSeoAnalysis() {
+      const resultsDiv = document.getElementById('seo-results');
+      resultsDiv.innerHTML = '<div style="padding: 2rem; text-align: center;"><p style="color: var(--muted);">Analyzing SEO...</p></div>';
+
+      try {
+        const response = await fetch(`/api/project/{{ current_pid }}/seo-analysis`);
+        const data = await response.json();
+
+        if (data.error) {
+          resultsDiv.innerHTML = `<div style="padding: 2rem; background: var(--danger-bg, #f8d7da); border-radius: 8px;"><p style="color: var(--danger);">❌ ${data.error}</p></div>`;
+          return;
+        }
+
+        // Calculate SEO score display
+        const scoreEmoji = data.seo_score >= 70 ? '✅' : data.seo_score >= 40 ? '⚠️' : '❌';
+        const scoreColor = data.seo_score >= 70 ? 'var(--success, #28a745)' : data.seo_score >= 40 ? 'var(--warning, #ffc107)' : 'var(--danger, #dc3545)';
+
+        let html = `
+          <div style="background: var(--neutral-100); border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">${scoreEmoji}</div>
+            <h3 style="margin: 0 0 0.5rem 0;">SEO Score: <span style="color: ${scoreColor};">${data.seo_score}/100</span></h3>
+            <p style="margin: 0; color: var(--muted);">${data.files_scanned} files scanned</p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="background: ${data.has_title ? 'var(--success-bg, #d4edda)' : 'var(--danger-bg, #f8d7da)'}; padding: 1rem; border-radius: 8px;">
+              <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">${data.has_title ? '✅' : '❌'}</div>
+              <strong>Title Tags</strong>
+              <p style="margin: 0.25rem 0 0 0; font-size: 0.9rem; color: var(--muted);">${data.has_title ? 'Found' : 'Missing'}</p>
+            </div>
+            <div style="background: ${data.has_description ? 'var(--success-bg, #d4edda)' : 'var(--danger-bg, #f8d7da)'}; padding: 1rem; border-radius: 8px;">
+              <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">${data.has_description ? '✅' : '❌'}</div>
+              <strong>Meta Description</strong>
+              <p style="margin: 0.25rem 0 0 0; font-size: 0.9rem; color: var(--muted);">${data.has_description ? 'Found' : 'Missing'}</p>
+            </div>
+          </div>
+        `;
+
+        // Show top keywords
+        if (data.top_keywords && data.top_keywords.length > 0) {
+          html += `
+            <h4 style="margin-bottom: 1rem;">🔑 Top 20 Keywords</h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+              ${data.top_keywords.map(kw => `
+                <div style="background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 20px; display: flex; align-items: center; gap: 0.5rem;">
+                  <span>${kw.word}</span>
+                  <span style="background: rgba(255,255,255,0.3); padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.8rem;">${kw.count}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        // Show meta tags found
+        if (data.meta_tags.title && data.meta_tags.title.length > 0) {
+          html += `
+            <div style="margin-top: 1rem; padding: 1rem; background: var(--neutral-100); border-radius: 8px;">
+              <strong>📄 Title Tags Found:</strong>
+              <ul style="margin: 0.5rem 0 0 0; padding-left: 1.5rem;">
+                ${data.meta_tags.title.slice(0, 5).map(t => `<li>${t}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+
+        if (data.meta_tags.description && data.meta_tags.description.length > 0) {
+          html += `
+            <div style="margin-top: 1rem; padding: 1rem; background: var(--neutral-100); border-radius: 8px;">
+              <strong>📝 Meta Descriptions Found:</strong>
+              <ul style="margin: 0.5rem 0 0 0; padding-left: 1.5rem;">
+                ${data.meta_tags.description.slice(0, 3).map(d => `<li>${d}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+
+        resultsDiv.innerHTML = html;
+      } catch (error) {
+        resultsDiv.innerHTML = `
+          <div style="padding: 2rem; background: var(--danger-bg, #f8d7da); border-radius: 8px; text-align: center;">
+            <p style="color: var(--danger, #dc3545); margin: 0;">❌ Failed to load SEO analysis: ${error.message}</p>
+          </div>
+        `;
+      }
+    }
+  </script>
+
+  <script>
+    const btnLocal = document.getElementById('btn-local');
+    const btnPath = document.getElementById('btn-path');
+
+    // --- Time Machine UI Handlers ---
+    const tmResults = document.getElementById('tm-results');
+    const tmFiles = document.getElementById('tm-files');
+    const btnTmSnap = document.getElementById('tm-snapshot');
+    const btnTmCompare = document.getElementById('tm-compare');
+
+    async function tmSnapshotNow() {
+      try {
+        const resp = await fetch(`/api/project/${dev_project}/time-machine/snapshot`, { method: 'POST' });
+        const data = await resp.json();
+        if (data.success) {
+          tmResults.textContent = `✅ Snapshot created: ${data.id}`;
+          refreshSnapshotList();
+        } else {
+          tmResults.textContent = `❌ Snapshot failed: ${data.error || 'Unknown'}`;
+        }
+      } catch (e) {
+        tmResults.textContent = `❌ Snapshot error: ${e.message}`;
+      }
+    }
+
+    // Render a grouped summary (Table of Contents-style) of changes
+    function renderSummary(before, after, payload) {
+      const { modified = [], modified_details = [], added = [], removed = [] } = payload || {};
+      const detailMap = new Map((modified_details || []).map(d => [d.path, d]));
+
+      const header = `
+          <div class="muted" style="margin-bottom:.5rem;">Comparing ${before} → ${after}</div>
+          <div class="row" style="gap:.5rem; flex-wrap:wrap; margin-bottom:.5rem;">
+            <span class="chip">Modified: ${modified.length}</span>
+            <span class="chip" style="background:#d1fae5; color:#065f46;">Added: ${added.length}</span>
+            <span class="chip" style="background:#fee2e2; color:#7f1d1d;">Removed: ${removed.length}</span>
+          </div>`;
+
+      const rowHtml = (p, opts = {}) => {
+        const d = detailMap.get(p) || { changes: 0, added: 0, removed: 0, hunks: 0 };
+        const enc = encodeURIComponent(p);
+        const diffLink = `/api/project/${dev_project}/time-machine/diff-file?before=${before}&after=${after}&path=${enc}`;
+        const chip = opts.kind === 'modified'
+          ? `<span class="chip" title="${d.added} added, ${d.removed} removed, ${d.hunks} hunks">${d.changes} changes</span>`
+          : (opts.kind === 'added'
+            ? `<span class="chip" style="background:#d1fae5; color:#065f46;">new</span>`
+            : `<span class="chip" style="background:#fee2e2; color:#7f1d1d;">deleted</span>`);
+        const restoreBtn = (opts.canRestore)
+          ? ` <div style="display:block; width: 100%; text-align: center;"><button class="button  action-btn"  style="background:#0ea5e9; color:#fff; display: inline-block; text-decoration: none; font-size: 1.25rem; padding: 8px 24px; margin: 20px 0;" onclick="tmRestore('${before}', '${enc}')">Restore</button></div>`
+          : '';
+        return `<div class="row" style="align-items:center; gap:.5rem; margin:.25rem 0;">
+            <code style="flex:1;">${p}</code>
+            ${chip}
+            <div style="display:block; width: 100%; text-align: center;"><a class="button action-btn bg-accent color-0" style="color:#fff; display: inline-block; text-decoration: none; font-size: 1.25rem; padding: 8px 24px; margin: 20px 0 5px 0;" target="_blank" href="${diffLink}">View Diff</a></div>
+            ${restoreBtn}
+          </div>`;
+      };
+
+      const group = (title, list, kind, canRestore) => {
+        if (!list || list.length === 0) return '';
+        const rows = list.map(p => rowHtml(p, { kind, canRestore })).join('');
+        return `<div style="margin:.5rem 0;">
+            <h4 style="margin:.25rem 0;">${title} (${list.length})</div>
+            ${rows}
+          </div>`;
+      };
+
+      const html = [
+        header,
+        group('Modified', modified, 'modified', true),
+        group('Added', added, 'added', false),
+        group('Removed', removed, 'removed', true),
+      ].join('');
+
+      if (!modified.length && !added.length && !removed.length) {
+        tmFiles.innerHTML = '<p class="muted">No changes between last two snapshots.</p>';
+      } else {
+        tmFiles.innerHTML = html;
+      }
+    }
+
+    async function tmCompareLastTwo() {
+      try {
+        const resp = await fetch(`/api/project/${dev_project}/time-machine/compare-last-two`, { method: 'POST' });
+        const data = await resp.json();
+        if (data.success) {
+          tmResults.textContent = `🔎 Modified: ${data.modified.length}, Added: ${data.added.length}, Removed: ${data.removed.length}`;
+          renderSummary(data.before, data.after, data);
+        } else {
+          tmResults.textContent = `❌ Compare failed: ${data.error || 'Unknown'}`;
+          tmFiles.innerHTML = '';
+        }
+      } catch (e) {
+        tmResults.textContent = `❌ Compare error: ${e.message}`;
+        tmFiles.innerHTML = '';
+      }
+    }
+
+
+    if (btnTmSnap) btnTmSnap.addEventListener('click', tmSnapshotNow);
+
+    const btnTmPrune = document.getElementById('tm-prune');
+
+
+    const btnTmSave = document.getElementById('tm-save-report');
+    async function tmSaveReport() {
+      try {
+        const resp = await fetch(`/api/project/${dev_project}/time-machine/save-report-last-two`, { method: 'POST' });
+        const data = await resp.json();
+        if (data.success) {
+          tmResults.innerHTML = `📄 Report saved: <a href="${data.report_url}" target="_blank">open</a>`;
+        } else {
+          tmResults.textContent = `❌ Save report failed: ${data.error || 'Unknown'}`;
+        }
+      } catch (e) {
+        tmResults.textContent = `❌ Save report error: ${e.message}`;
+      }
+    }
+
+    const btnTmUndo = document.getElementById('tm-undo');
+    let lastRestoredPath = null;
+
+    function relTime(iso) {
+      const t = new Date(iso);
+      const seconds = Math.floor((Date.now() - t.getTime()) / 1000);
+      const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+      const map = [
+        [60, 'second'],
+        [60, 'minute'],
+        [24, 'hour'],
+        [7, 'day'],
+        [4.345, 'week'],
+        [12, 'month'],
+        [Number.POSITIVE_INFINITY, 'year']
+      ];
+      let unit = 'second';
+      let value = -seconds;
+      let acc = 1;
+      for (const [step, name] of map) {
+        if (Math.abs(value) < acc * step) { unit = name; break; }
+        value = value / step; acc *= step;
+      }
+      return rtf.format(Math.round(value), unit);
+    }
+
+    // Milestone/delete/prune helpers
+    async function tmMark(snapshotId, mark = true) {
+      const form = new URLSearchParams();
+      form.append('snapshotId', snapshotId);
+      const url = mark ? `/api/project/${dev_project}/time-machine/milestone/mark` : `/api/project/${dev_project}/time-machine/milestone/unmark`;
+      await fetch(url, { method: 'POST', body: form });
+      await refreshSnapshotList();
+    }
+
+    async function tmDelete(snapshotId) {
+      if (!confirm(`Delete snapshot ${snapshotId}?`)) return;
+      const form = new URLSearchParams();
+      form.append('snapshotId', snapshotId);
+      const resp = await fetch(`/api/project/${dev_project}/time-machine/delete-snapshot`, { method: 'POST', body: form });
+      const j = await resp.json();
+      if (!j.success) alert('❌ ' + (j.error || 'Delete failed'));
+      await refreshSnapshotList();
+    }
+
+    async function tmPrune(keep = 10) {
+      const form = new URLSearchParams();
+      form.append('keepLast', String(keep));
+      const resp = await fetch(`/api/project/${dev_project}/time-machine/prune`, { method: 'POST', body: form });
+      const j = await resp.json();
+      if (!j.success) alert('❌ ' + (j.error || 'Prune failed'));
+      await refreshSnapshotList();
+    }
+
+    async function refreshSnapshotList() {
+      try {
+        const resp = await fetch(`/api/project/${dev_project}/time-machine/snapshots`);
+        const data = await resp.json();
+        if (data.success) {
+          const items = (data.snapshots || []).slice(0, 8).map(s => {
+            const star = s.milestone ? '⭐' : '☆';
+            const starTitle = s.milestone ? 'Unmark milestone' : 'Mark as milestone';
+            const delBtn = s.milestone ? '' : `<button class="button" style="background:#ef4444; color:#fff;" onclick="tmDelete('${s.id}')">Delete</button>`;
+            return `<li style="display:flex; align-items:center; gap:.5rem;">
+                <button class="button" title="${starTitle}" onclick="tmMark('${s.id}', ${!s.milestone})" style="padding:.2rem .4rem;">${star}</button>
+                <code style="flex:1;">${s.id}</code>
+                <span class="muted">(${relTime(s.timestamp)})</span>
+                ${delBtn}
+              </li>`;
+          }).join('');
+          document.getElementById('tm-snaps').innerHTML = `<ul style="padding-left:1rem; margin:.25rem 0;">${items}</ul>`;
+        }
+
+        if (btnTmPrune) btnTmPrune.addEventListener('click', () => tmPrune(10));
+
+      } catch (e) { /* ignore */ }
+    }
+
+    async function tmRestore(snapshotId, encPath) {
+      const path = decodeURIComponent(encPath);
+      if (!confirm(`Restore this file from ${snapshotId}?\n${path}\n\nCurrent version will be backed up as .backup`)) return;
+      const form = new FormData();
+      form.append('snapshotId', snapshotId);
+      form.append('filePath', path);
+      try {
+        const resp = await fetch(`/api/project/${dev_project}/time-machine/restore-file`, { method: 'POST', body: form });
+        const data = await resp.json();
+        if (data.success) {
+          lastRestoredPath = path;
+          tmResults.textContent = data.backup ? `⏪ Restored ${path}. Current file backed up to ${data.backup}` : `⏪ Restored ${path}.`;
+          if (btnTmUndo) btnTmUndo.style.display = 'inline-block';
+        } else {
+          alert('❌ Restore failed: ' + (data.error || 'Unknown'));
+        }
+      } catch (e) {
+        alert('❌ Restore error: ' + e.message);
+      }
+    }
+
+    async function tmUndo() {
+      if (!lastRestoredPath) return;
+      const form = new FormData();
+      form.append('filePath', lastRestoredPath);
+      try {
+        const resp = await fetch(`/api/project/${dev_project}/time-machine/undo-last-restore`, { method: 'POST', body: form });
+        const data = await resp.json();
+        if (data.success) {
+          alert('↩️ Undo complete for ' + lastRestoredPath);
+          btnTmUndo.style.display = 'none';
+          lastRestoredPath = null;
+        } else {
+          alert('❌ Undo failed: ' + (data.error || 'Unknown'));
+        }
+      } catch (e) {
+        alert('❌ Undo error: ' + e.message);
+      }
+    }
+
+    if (btnTmUndo) btnTmUndo.addEventListener('click', tmUndo);
+
+    // Initial snapshot list
+    refreshSnapshotList();
+    if (btnTmSave) btnTmSave.addEventListener('click', tmSaveReport);
+
+    if (btnTmCompare) btnTmCompare.addEventListener('click', tmCompareLastTwo);
+
+    const btnCopy = document.getElementById('btn-copy-pub');
+    const btnDl = document.getElementById('btn-dl-pub');
+
+
+    const ACCID_PORT = "{{ accid_port }}";
+    const PROJECT_TYPE = "{{ project.project_type }}";
+
+    // For gallery projects, add /creator?edit=1 to the local preview
+    if (btnLocal) {
+      if (PROJECT_TYPE === 'gallery') {
+        btnLocal.href = `http://${dev_project}.localhost:${ACCID_PORT}/creator?edit=1`;
+      } else {
+        btnLocal.href = `http://${dev_project}.localhost:${ACCID_PORT}/`;
+      }
+    }
+    if (btnPath) btnPath.href = PATH_PREVIEW;
+
+    const btnShareStart = document.getElementById('btn-share-start');
+    const btnShareStop = document.getElementById('btn-share-stop');
+    const btnShareOpen = document.getElementById('btn-share-open');
+    const shareHint = document.getElementById('share-hint');
+
+    async function refreshShare() {
+      if (!btnShareStart) return;
+      try {
+        const r = await fetch('/api/share/status');
+        const j = await r.json();
+        if (j.ok && j.url) {
+          btnShareOpen.href = `${j.url}${PATH_PREVIEW}`;
+          btnShareOpen.style.display = 'inline-block';
+          btnShareStop.disabled = false;
+          shareHint.textContent = 'Public link is ready.';
+        } else {
+          btnShareOpen.style.display = 'none';
+          btnShareStop.disabled = true;
+          shareHint.textContent = 'Click “Start Public Preview” to generate a temporary link.';
+        }
+      } catch (_) { }
+    }
+
+    if (btnShareStart) {
+      btnShareStart.onclick = async () => {
+        btnShareStart.disabled = true;
+        await fetch('/api/share/start', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+        setTimeout(() => { btnShareStart.disabled = false; refreshShare(); }, 1200);
+      };
+      btnShareStop.onclick = async () => {
+        btnShareStop.disabled = true;
+        await fetch('/api/share/stop', { method: 'POST' });
+        setTimeout(() => { btnShareStop.disabled = false; refreshShare(); }, 600);
+      };
+      refreshShare();
+    }
+    if (btnDl) btnDl.href = PUBKEY_DL;
+    if (btnCopy) btnCopy.onclick = async () => {
+      try {
+        const r = await fetch(PUBKEY_API);
+        if (!r.ok) throw new Error('no key');
+        const text = await r.text();
+        await navigator.clipboard.writeText(text);
+        btnCopy.textContent = 'Copied!';
+        setTimeout(() => btnCopy.textContent = 'Copy Public Key', 1200);
+      } catch {
+        window.open(PUBKEY_DL, '_blank');
+      }
+    };
+
+    // Export Dialog Functions
+    function showExportDialog() {
+      const dialogUrl = '/api/admin-panels/export-dialog';
+      const dialogWindow = window.open(
+        dialogUrl,
+        'exportDialog',
+        'width=700,height=600,scrollbars=yes,resizable=yes,centerscreen=yes'
+      );
+
+      // Listen for export options from dialog
+      window.addEventListener('message', handleExportOptions);
+    }
+
+    async function handleExportOptions(event) {
+      if (event.data.type === 'admin-panel-export-options') {
+        const option = event.data.option;
+
+        try {
+          showNotification('📦 Starting export with admin panel settings...', 'info');
+
+          // Call export API with admin panel option
+          const response = await fetch(`/api/project/{{ current_pid }}/export-and-backup`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              admin_panel_option: option
+            })
+          });
+
+          const result = await response.json();
+
+          if (result.overall_success || result.success) {
+            showNotification('✅ Project exported successfully!', 'success');
+
+            // Refresh backup list if export included backup
+            if (typeof refreshBackupList === 'function') {
+              refreshBackupList();
+            }
+          } else {
+            const errors = result.errors || [result.error || 'Unknown error'];
+            showNotification(`❌ Export failed: ${errors.join(', ')}`, 'error');
+          }
+
+        } catch (error) {
+          showNotification(`❌ Export failed: ${error.message}`, 'error');
+        }
+
+        // Remove event listener
+        window.removeEventListener('message', handleExportOptions);
+      }
+    }
+
+    // ============================================================================
+    // FTP PUBLISH FUNCTIONS
+    // ============================================================================
+
+    // ACCID backend URL (where the API endpoints live)
+    const ACCID_URL = `http://localhost:{{ accid_port }}`;
+
+    // Toggle password visibility
+    function togglePasswordVisibility(inputId, button) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        button.innerHTML = '👁️‍🗨️';
+        button.title = 'Hide password';
+      } else {
+        input.type = 'password';
+        button.innerHTML = '👁️';
+        button.title = 'Show password';
+      }
+    }
+
+    // Toggle between FTP and SFTP
+    async function toggleProtocol(env) {
+      const protocol = document.querySelector(`input[name="${env}-protocol"]:checked`).value;
+      const portInput = document.getElementById(`${env}-ftp-port`);
+      const sftpKeySection = document.getElementById(`${env}-sftp-key-section`);
+      const passwordField = document.getElementById(`${env}-ftp-password`).closest('div').closest('div');
+
+      if (protocol === 'sftp') {
+        // Switch to SFTP mode
+        portInput.value = 22;
+        sftpKeySection.style.display = 'block';
+        passwordField.style.display = 'none';
+
+        // Load/generate SSH key
+        try {
+          const response = await fetch(`${ACCID_URL}/api/project/${dev_project}/sftp-public-key/${env}`);
+          const result = await response.json();
+          if (result.success) {
+            document.getElementById(`${env}-sftp-public-key`).value = result.public_key;
+          }
+        } catch (error) {
+          console.error('Failed to load SFTP key:', error);
+        }
+      } else {
+        // Switch to FTP mode
+        portInput.value = 21;
+        sftpKeySection.style.display = 'none';
+        passwordField.style.display = 'block';
+      }
+    }
+
+    // Copy SFTP public key
+    function copySFTPKey(env) {
+      const keyTextarea = document.getElementById(`${env}-sftp-public-key`);
+      keyTextarea.select();
+      document.execCommand('copy');
+      showNotification('✅ SSH key copied to clipboard!', 'success');
+    }
+
+    async function exportStaticSite() {
+      const statusDiv = document.getElementById('export-status');
+      statusDiv.style.display = 'block';
+      statusDiv.style.background = '#e3f2fd';
+      statusDiv.style.color = '#1976d2';
+      statusDiv.innerHTML = '⏳ Exporting static site...';
+
+      try {
+        const response = await fetch(`${ACCID_URL}/api/html-builder/${dev_project}/export-static`, {
+          method: 'POST'
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          statusDiv.style.background = '#d4edda';
+          statusDiv.style.color = '#155724';
+          statusDiv.innerHTML = `
+            ✅ Export successful!<br>
+            <small>
+              • ${result.pages_created} pages created<br>
+              • ${result.images_downloaded} images downloaded<br>
+              • Files saved to: <code>upload-to-live/</code>
+            </small>
+          `;
+          showNotification('✅ Static site exported! Ready to publish.', 'success');
+        } else {
+          throw new Error(result.error || 'Export failed');
+        }
+
+      } catch (error) {
+        statusDiv.style.background = '#f8d7da';
+        statusDiv.style.color = '#721c24';
+        statusDiv.innerHTML = `❌ Export failed: ${error.message}`;
+      }
+    }
+
+    async function saveFTPConfig(env) {
+      const host = document.getElementById(`${env}-ftp-host`).value;
+      const port = document.getElementById(`${env}-ftp-port`).value;
+      const username = document.getElementById(`${env}-ftp-username`).value;
+      const password = document.getElementById(`${env}-ftp-password`).value;
+      const remotePath = document.getElementById(`${env}-remote-path`)?.value || '/';
+      const protocol = document.querySelector(`input[name="${env}-protocol"]:checked`).value;
+      const prodUrl = document.getElementById(`${env}-url`)?.value || '';
+
+      // Validation
+      if (!host || !username) {
+        alert('Please fill in host and username');
+        return;
+      }
+
+      if (protocol === 'ftp' && !password) {
+        alert('Password is required for FTP');
+        return;
+      }
+
+      try {
+        const response = await fetch(`${ACCID_URL}/api/project/${dev_project}/ftp-credentials/${env}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            protocol,
+            host,
+            port: parseInt(port),
+            username,
+            password: password || null,
+            remote_path: remotePath,
+            prod_url: prodUrl
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          const protocolName = protocol.toUpperCase();
+          showNotification(`✅ ${env.toUpperCase()} ${protocolName} credentials saved!`, 'success');
+        } else {
+          alert(`Failed to save FTP config: ${result.error}`);
+        }
+      } catch (error) {
+        alert(`Error saving FTP config: ${error.message}`);
+      }
+    }
+
+    async function publishToServer(env) {
+      const statusDiv = document.getElementById(`${env}-publish-status`);
+      statusDiv.style.display = 'block';
+      statusDiv.style.background = 'var(--c5-a20)';
+      statusDiv.style.color = 'var(--neutral-900)';
+      statusDiv.innerHTML = '⏳ Preparing to publish...';
+
+      try {
+        const projectType = '{{ project.project_type }}';
+
+        // Check if production URL is set and ask about image consolidation
+        const prodUrl = document.getElementById(`${env}-url`)?.value;
+        let consolidateImages = false;
+
+        if (prodUrl && prodUrl.trim()) {
+          const userChoice = confirm(
+            `🎯 Image Consolidation\n\n` +
+            `We found external images (ImgBB, Dropbox, etc.) in your project.\n\n` +
+            `Would you like to download all external images to your server at:\n` +
+            `${prodUrl}/images/\n\n` +
+            `This makes your site independent of external services.\n\n` +
+            `Click OK to download images, or Cancel to keep external URLs.`
+          );
+          consolidateImages = userChoice;
+        }
+
+        // Step 1: Build the project first (only for non-HTML projects)
+        if (projectType !== 'html') {
+          statusDiv.innerHTML = '🔨 Building project...';
+          const buildResponse = await fetch(`${ACCID_URL}/api/project/${dev_project}/build`, {
+            method: 'POST'
+          });
+
+          if (!buildResponse.ok) {
+            throw new Error('Build failed');
+          }
+        }
+
+        // Step 2: Publish to server with optional consolidation
+        statusDiv.innerHTML = consolidateImages ?
+          '🎯 Publishing and consolidating images...' :
+          '🚀 Publishing to production...';
+
+        const publishResponse = await fetch(`${ACCID_URL}/api/project/${dev_project}/publish/${env}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ consolidate_images: consolidateImages })
+        });
+
+        const result = await publishResponse.json();
+
+        if (result.success) {
+          statusDiv.style.background = 'var(--success)';
+          statusDiv.style.color = 'white';
+          statusDiv.innerHTML = `✅ Successfully published!<br>` +
+            `<small>Published at: ${new Date().toLocaleString()}</small>`;
+          showNotification(`✅ Published to production!`, 'success');
+        } else {
+          throw new Error(result.error || 'Publish failed');
+        }
+
+      } catch (error) {
+        statusDiv.style.background = 'var(--danger)';
+        statusDiv.style.color = 'white';
+        statusDiv.innerHTML = `❌ Publish failed: ${error.message}`;
+      }
+    }
+
+    async function generateEditToken() {
+      const passphrase = document.getElementById('edit-passphrase').value;
+      const expiresInDays = parseInt(document.getElementById('edit-expires').value);
+
+      if (!passphrase || passphrase.length < 8) {
+        alert('Please enter a strong passphrase (at least 8 characters)');
+        return;
+      }
+
+      if (expiresInDays < 1) {
+        alert('Expiration must be at least 1 day');
+        return;
+      }
+
+      try {
+        const response = await fetch(`${ACCID_URL}/api/project/${dev_project}/generate-edit-token`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            passphrase,
+            expires_in_days: expiresInDays
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          document.getElementById('token-display').textContent = result.token;
+          document.getElementById('token-result').style.display = 'block';
+          showNotification('✅ Edit token generated!', 'success');
+        } else {
+          alert(`Failed to generate token: ${result.error}`);
+        }
+      } catch (error) {
+        alert(`Error generating token: ${error.message}`);
+      }
+    }
+
+    // Load existing FTP configs on page load
+    async function loadFTPConfigs() {
+      try {
+        const response = await fetch(`${ACCID_URL}/api/project/${dev_project}/ftp-credentials/prod`);
+        const result = await response.json();
+
+        if (result.has_credentials) {
+          document.getElementById('prod-ftp-host').value = result.host || '';
+          document.getElementById('prod-ftp-port').value = result.port || 21;
+          document.getElementById('prod-ftp-username').value = result.username || '';
+
+          // Set protocol radio button
+          const protocol = result.protocol || 'ftp';
+          const protocolRadio = document.querySelector(`input[name="prod-protocol"][value="${protocol}"]`);
+          if (protocolRadio) {
+            protocolRadio.checked = true;
+            // Trigger protocol toggle to show/hide appropriate fields
+            await toggleProtocol('prod');
+          }
+
+          // Load remote path if exists
+          if (result.remote_path) {
+            document.getElementById('prod-remote-path').value = result.remote_path;
+          }
+
+          // Load production URL if exists
+          if (result.prod_url) {
+            document.getElementById('prod-url').value = result.prod_url;
+          }
+
+          // Don't load password for security
+        }
+      } catch (error) {
+        console.error('Error loading FTP config:', error);
+      }
+    }
+
+    // Load config when page loads
+    if (document.getElementById('prod-ftp-host')) {
+      loadFTPConfigs();
+    }
+
+  </script>
+
+
+<script src="/static/js/quitACCID.js"></script>
+
+</body>
+</html>

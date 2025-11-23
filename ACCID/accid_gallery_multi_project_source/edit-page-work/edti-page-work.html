@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - Grid</title>
+  <script src="../standalone-export.js"></script>
+  <link rel="stylesheet" href="../gallery-editor.css">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin:0; padding:20px; }
+    .template-nav { position: fixed; top: 20px; right: 20px; z-index: 100; }
+    .template-nav a { margin-left: 10px; padding: 8px 16px; background: #007bff; color:#fff; text-decoration: none; border-radius: 4px; }
+    .grid { display:grid; grid-template-columns: repeat(5, 1fr); gap: 16px; max-width:1200px; margin:80px auto 0; }
+    .card { border-radius: 12px; overflow:hidden; box-shadow: 0 4px 12px rgba(0,0,0,.15); background:#fff; }
+    .card img { width:100%; display:block; }
+    .info { padding:12px; }
+    .caption { font-weight:600; margin-bottom:4px; }
+    .location { color:#666; font-size:14px; }
+    .edit-fields { display:none; margin-top:8px; font-size:12px; color:#333; }
+    .edit-fields label { display:block; margin:6px 0 2px; }
+    .edit-fields input, .edit-fields textarea { width:100%; padding:6px; font-size:12px; border:1px solid #ddd; border-radius:6px; }
+    .edit-fields .half { display:grid; grid-template-columns: 1fr 1fr; gap:6px; }
+
+    /* SUPER PAGE SECTIONS */
+    .super-section {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 12px;
+      border: 2px solid #e9ecef;
+    }
+    .super-section h2 {
+      margin: 0 0 15px 0;
+      color: #495057;
+      font-size: 18px;
+    }
+
+    /* Tutorial Upload Form Styles */
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #333;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #ced4da;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .form-group textarea {
+      height: 80px;
+      resize: vertical;
+    }
+    .image-upload {
+      border: 2px dashed #ced4da;
+      border-radius: 8px;
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+    .image-upload:hover {
+      border-color: #007bff;
+    }
+    .image-upload.dragover {
+      border-color: #007bff;
+      background: #f0f8ff;
+    }
+    .uploaded-image {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: #007bff;
+      color: white;
+    }
+    .btn-primary:disabled {
+      background: #6c757d;
+      cursor: not-allowed;
+    }
+
+    /* Universal Grid System Styles */
+    .location-editor-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-left: 10px;
+    }
+    .location-editor-btn:hover { background: #218838; }
+
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.9);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grid-editor {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 90vw;
+      max-height: 90vh;
+      overflow: auto;
+      position: relative;
+    }
+
+    .grid-editor h2 {
+      margin: 0 0 20px 0;
+      color: #333;
+    }
+
+    .map-container {
+      position: relative;
+      display: inline-block;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .universal-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      pointer-events: none;
+    }
+
+    .grid-cell {
+      border: 1px solid rgba(255,255,255,0.3);
+      position: relative;
+      cursor: pointer;
+      pointer-events: all;
+      transition: background-color 0.2s;
+    }
+
+    .grid-cell:hover {
+      background-color: rgba(40, 167, 69, 0.3);
+    }
+
+    .grid-cell.occupied {
+      background-color: rgba(40, 167, 69, 0.5);
+    }
+
+    .grid-label {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.7);
+      font-weight: bold;
+      pointer-events: none;
+    }
+
+    .location-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      background: #ff6b00;
+      border: 2px solid white;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      pointer-events: none;
+    }
+
+    .grid-controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .grid-controls button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .save-locations { background: #28a745; color: white; }
+    .cancel-locations { background: #6c757d; color: white; }
+    .clear-locations { background: #dc3545; color: white; }
+
+    .location-list {
+      margin-top: 15px;
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    .location-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .location-item:last-child {
+      border-bottom: none;
+    }
+
+    .remove-location {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 2px 6px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="template-nav">
+    <a href="http://localhost:9847/galleries" target="_blank">All Galleries</a>
+    <a href="index.html" target="_blank">Grid</a>
+    <a href="../timeline/" target="_blank">Timeline</a>
+    <a href="../mystery/" target="_blank">Mystery</a>
+    <a href="?edit=1">✏️ Edit</a>
+  </div>
+  <div style="text-align:center; margin-top:20px;">
+    <h1 id="galleryTitle">SUPER PAGE - Gallery Editor</h1>
+    <h2 id="gallerySubtitle" style="opacity:.85"></h2>
+    <div id="galleryTags" class="tags" style="margin-top:6px; font:14px/1.2 -apple-system,BlinkMacSystemFont,sans-serif; color:#555;"></div>
+  </div>
+
+  <!-- TUTORIAL UPLOAD SECTION -->
+  <div class="super-section" id="tutorialSection">
+    <h2>📋 Tutorial Information</h2>
+
+    <div class="form-group">
+      <label for="tutorialTitle">Tutorial Title</label>
+      <input type="text" id="tutorialTitle" placeholder="e.g., How to Set Up ACCID Projects">
+    </div>
+
+    <div class="form-group">
+      <label for="tutorialDescription">Description</label>
+      <textarea id="tutorialDescription" placeholder="Brief description of what this tutorial covers..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="tutorialCategory">Category</label>
+      <input type="text" id="tutorialCategory" placeholder="e.g., ACCID Basics, Gallery, React">
+    </div>
+
+    <div class="form-group">
+      <label>Upload Tutorial Image</label>
+      <div class="image-upload" id="imageUpload">
+        <div>📁 Click to upload or drag & drop an image</div>
+        <div style="font-size: 12px; color: #666; margin-top: 8px;">
+          Screenshots, diagrams, interface mockups, etc.
+        </div>
+        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+      </div>
+      <img id="uploadedImage" class="uploaded-image" style="display: none;">
+    </div>
+
+    <button class="btn btn-primary" onclick="startGridEditor()" id="startEditorBtn">
+      🎯 Start Grid Editor
+    </button>
+  </div>
+
+  <!-- LOCATION EDITOR SECTION -->
+  <div class="super-section" id="locationSection">
+    <h2>📍 Location Editor</h2>
+    <p>Set up locations using the Universal Grid System for your gallery photos.</p>
+    <button class="location-editor-btn" onclick="openLocationEditor()">📍 Open Location Editor</button>
+  </div>
+
+  <!-- DROPBOX CONNECTION SECTION -->
+  <div class="super-section" id="dropboxSection">
+    <h2>📦 Dropbox Connection</h2>
+
+    <div id="dropbox-status" style="margin: 1rem 0;">
+      <p style="color: #6c757d;">Checking Dropbox connection...</p>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+      <a class="btn btn-primary" id="dropbox-connect-btn" href="#" style="display: none; text-decoration: none;">🔗 Connect Dropbox</a>
+      <button class="btn" id="dropbox-disconnect-btn" onclick="disconnectDropbox()" style="display: none; background: #dc3545; color: white;">🔒 Disconnect Dropbox</button>
+    </div>
+
+    <!-- Dropbox File Browser (shown when connected) -->
+    <div id="dropbox-browser" style="display: none;">
+      <h3 style="margin: 15px 0 10px 0; font-size: 16px;">📁 Your Dropbox Photos</h3>
+      <div id="dropbox-files" style="max-height: 200px; overflow-y: auto; border: 1px solid #ddd; border-radius: 8px; padding: 10px; background: white;">
+        <p style="color: #6c757d;">Click "Browse Photos" to see your Dropbox images</p>
+      </div>
+      <div style="margin-top: 10px; display: flex; gap: 10px;">
+        <button class="btn btn-primary" onclick="loadDropboxFiles()">💼 Browse Photos</button>
+        <button class="btn" onclick="showDropboxFolderSelector()" style="background: #28a745; color: white;">📁 Update from Dropbox</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="accid-next-steps_gallery"></div>
+  <div id="grid" class="grid"></div>
+
+  <!-- Universal Grid System Location Editor -->
+  <div id="gridOverlay" class="grid-overlay">
+    <div class="grid-editor">
+      <h2>📍 Edit Locations on Map</h2>
+      <div class="map-container">
+        <img id="mapImage" src="" alt="Map" style="max-width: 600px; max-height: 400px;">
+        <div class="universal-grid" id="universalGrid"></div>
+      </div>
+      <div class="grid-controls">
+        <button class="save-locations" onclick="saveLocations()">💾 Save Locations</button>
+        <button class="cancel-locations" onclick="closeLocationEditor()">❌ Cancel</button>
+        <button class="clear-locations" onclick="clearAllLocations()">🗑️ Clear All</button>
+      </div>
+      <div class="location-list" id="locationList"></div>
+    </div>
+  </div>
+
+  <script>
+    async function loadData(){
+      try {
+        const res = await fetch('../gallery-data.json', { cache: 'no-store' });
+        return await res.json();
+      } catch { return { photos: [] }; }
+    }
+
+    function cardFor(photo){
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.dataset.filename = photo.filename || '';
+      div.innerHTML = `
+        <img src="${photo.cloudUrl || photo.localPath}" alt="${photo.title || photo.filename}">
+        <div class="info">
+          <div class="caption">${photo.title || photo.filename}</div>
+          <div class="location">${photo.location || ''} Day ${photo.day || 0}</div>
+          <div class="edit-fields">
+            <label>Title</label>
+            <input class="ef-title" value="${photo.title || ''}">
+            <div class="half">
+              <div>
+                <label>Location</label>
+                <input class="ef-location" value="${photo.location || ''}">
+              </div>
+              <div>
+                <label>Day</label>
+                <input class="ef-day" type="number" value="${photo.day || 0}">
+              </div>
+            </div>
+            <label>Notes</label>
+            <textarea class="ef-notes">${photo.notes || ''}</textarea>
+            <label>Back of Photo</label>
+            <textarea class="ef-back">${photo.back_of_pic || ''}</textarea>
+            <div class="half">
+              <div>
+                <label>Emoji</label>
+                <input class="ef-emoji" value="${photo.emoji || ''}">
+              </div>
+              <div>
+                <label>Favorite</label>
+                <input class="ef-fav" type="checkbox" ${photo.favorite ? 'checked' : ''}>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      return div;
+    }
+
+    async function init(){
+      const data = await loadData();
+      bindTripInfo(data);
+      const grid = document.getElementById('grid');
+      (data.photos || []).forEach(p => grid.appendChild(cardFor(p)));
+
+      // Tiny Edit Overlay (activates with ?edit=1)
+      const params = new URLSearchParams(location.search);
+      if (!params.get('edit')) return;
+
+      const bar = document.createElement('div');
+      bar.style.cssText = 'position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9999;background:#111;color:#fff;padding:8px 12px;border-radius:8px;display:flex;gap:8px;align-items:center;font:14px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.25)';
+      bar.innerHTML = '<strong>EDIT</strong> <button id="accid-save" style="padding:6px 10px;border:0;border-radius:6px;background:#0a84ff;color:#fff;cursor:pointer;">Save</button> <button id="edit-trip" style="padding:6px 10px;border:0;border-radius:6px;background:#6f42c1;color:#fff;cursor:pointer;">Edit Gallery Info</button> <button id="dropbox-update" style="padding:6px 10px;border:0;border-radius:6px;background:#0066cc;color:#fff;cursor:pointer;">📁 Update from Dropbox</button> <button id="export-grid" style="padding:6px 10px;border:0;border-radius:6px;background:#28a745;color:#fff;cursor:pointer;">📦 Export Grid</button> <button id="accid-cancel" style="padding:6px 10px;border:0;border-radius:6px;background:#444;color:#fff;cursor:pointer;">Cancel</button>';
+      document.body.appendChild(bar);
+
+      // Add Dropbox update button event listener
+      // Bind title/subtitle/tags from trip
+      function bindTripInfo(data){
+        try{
+          const t = document.getElementById('galleryTitle');
+          const s = document.getElementById('gallerySubtitle');
+          const g = document.getElementById('galleryTags');
+          const trip = (data && data.trip) || {};
+          if (t) t.textContent = trip.title || 'Grid Gallery';
+          if (s) s.textContent = trip.subtitle || '';
+          if (g) {
+            const arr = Array.isArray(trip.travelers) ? trip.travelers : [];
+            g.textContent = arr.length ? arr.join(' • ') : '';
+          }
+        }catch(e){}
+      }
+
+      document.getElementById('dropbox-update').addEventListener('click', () => {
+        showDropboxFolderSelector();
+      });
+
+      // Add export button event listener
+      document.getElementById('export-grid').addEventListener('click', () => {
+        exportStandaloneGallery();
+      });
+
+      // Captions editable
+      document.querySelectorAll('.card .caption').forEach(el => { el.contentEditable='true'; el.style.outline='1px dashed rgba(0,0,0,.3)'; });
+
+      // Show edit fields in edit mode
+      document.querySelectorAll('.card .edit-fields').forEach(el => { el.style.display = 'block'; });
+
+      // Drag and reorder cards
+      const cards = Array.from(grid.querySelectorAll('.card'));
+      cards.forEach(card => {
+        card.draggable = true;
+        card.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', cards.indexOf(card)); card.style.opacity=.5; });
+        card.addEventListener('dragend',   e => { card.style.opacity=''; });
+        card.addEventListener('dragover',  e => e.preventDefault());
+        card.addEventListener('drop', e => {
+          e.preventDefault();
+          const from = +e.dataTransfer.getData('text/plain');
+          const to = cards.indexOf(card);
+          if (from === to || from < 0) return;
+          const moving = cards[from];
+          if (from < to) grid.insertBefore(moving, cards[to].nextSibling);
+          else grid.insertBefore(moving, cards[to]);
+        });
+      });
+
+
+      // Overlay for Edit Gallery Info (re-added)
+      function openTripOverlay(data){
+        const trip = (data && data.trip) || {};
+        const overlay = document.createElement('div');
+        overlay.id = 'trip-overlay';
+        overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:10000;';
+        overlay.innerHTML = `
+          <div style="background:#111;color:#fff;padding:16px;border-radius:10px;min-width:320px;max-width:90vw;font:14px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;">
+            <div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;\">
+              <strong>Edit Gallery Info</strong>
+              <button id=\"trip-close\" style=\"background:#444;color:#fff;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;\">✕</button>
+            </div>
+            <label>Title</label>
+            <input id="trip-title" style="width:100%;margin-bottom:8px" value="${trip.title||''}">
+            <label>Subtitle</label>
+            <input id="trip-subtitle" style="width:100%;margin-bottom:8px" value="${trip.subtitle||''}">
+            <label>Tags (comma-separated)</label>
+            <input id="trip-travelers" style="width:100%;margin-bottom:12px" value="${Array.isArray(trip.travelers)?trip.travelers.join(', '):''}">
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+              <button id="trip-save" style="padding:6px 10px;border:0;border-radius:6px;background:#0a84ff;color:#fff;cursor:pointer;">Save</button>
+            </div>
+          </div>`;
+        document.body.appendChild(overlay);
+        overlay.querySelector('#trip-close').onclick = ()=> overlay.remove();
+        overlay.querySelector('#trip-save').onclick = async ()=>{
+          const title = overlay.querySelector('#trip-title').value.trim();
+          const subtitle = overlay.querySelector('#trip-subtitle').value.trim();
+          const travelersStr = overlay.querySelector('#trip-travelers').value.trim();
+          const travelers = travelersStr ? travelersStr.split(',').map(s=>s.trim()).filter(Boolean) : [];
+          const dev_project = (location.hostname.split('.')[0] || '').toLowerCase();
+          try{
+            const resp = await fetch(`/api/gallery/${dev_project}/trip/update`,{
+              method:'PUT', headers:{'Content-Type':'application/json'},
+              body: JSON.stringify({ trip: { title, subtitle, travelers } })
+            });
+            const ok = await resp.json();
+            if (!ok.success) throw new Error(ok.error||'Failed');
+            bindTripInfo({ trip: { title, subtitle, travelers } });
+            overlay.remove();
+          }catch(e){ alert('Save failed: '+e); }
+        };
+      }
+
+      const editTripBtn = document.getElementById('edit-trip');
+      if (editTripBtn) editTripBtn.addEventListener('click', ()=> openTripOverlay(data));
+
+      function collect(){
+        const order=[]; const updates=[];
+        grid.querySelectorAll('.card').forEach(c => {
+          let fn = c.dataset.filename || '';
+          if (!fn) {
+            const img = c.querySelector('img');
+            if (img) fn = (img.getAttribute('src')||'').split('/').pop().split('?')[0];
+          }
+          if (fn) order.push(fn);
+          const cap = c.querySelector('.caption');
+          const fields = {};
+          if (cap) fields.caption = cap.textContent.trim();
+          const t = c.querySelector('.ef-title'); if (t) fields.title = t.value;
+          const loc = c.querySelector('.ef-location'); if (loc) fields.location = loc.value;
+          const day = c.querySelector('.ef-day'); if (day) fields.day = parseInt(day.value||0,10);
+          const notes = c.querySelector('.ef-notes'); if (notes) fields.notes = notes.value;
+
+
+          const back = c.querySelector('.ef-back'); if (back) fields.back_of_pic = back.value;
+          const emoji = c.querySelector('.ef-emoji'); if (emoji) fields.emoji = emoji.value;
+          const fav = c.querySelector('.ef-fav'); if (fav) fields.favorite = fav.checked;
+          if (fn) updates.push({ filename: fn, fields });
+        });
+        return { order, updates };
+      }
+
+      async function saveAll(){
+        const dev_project = (location.hostname.split('.')[0] || '').toLowerCase();
+        const { order, updates } = collect();
+        try{
+          if (order.length) await fetch(`/api/gallery/${dev_project}/photos/reorder`, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ photo_order: order }) });
+          if (updates.length) await fetch(`/api/gallery/${dev_project}/photos/update`, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ updates }) });
+          bar.style.background = '#0f5132'; bar.style.color = '#d1e7dd'; bar.querySelector('#accid-save').textContent='Saved!';
+          setTimeout(()=>location.reload(), 600);
+        }catch(e){ alert('Save failed: '+e); }
+      }
+
+      document.getElementById('accid-save').addEventListener('click', saveAll);
+      document.getElementById('accid-cancel').addEventListener('click', ()=>history.back());
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+
+    // SUPER PAGE FUNCTIONALITY
+
+    // Tutorial Upload Functions
+    let currentTutorial = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Tutorial image upload
+      const imageUpload = document.getElementById('imageUpload');
+      const imageInput = document.getElementById('imageInput');
+
+      imageUpload.addEventListener('click', () => imageInput.click());
+      imageInput.addEventListener('change', handleImageUpload);
+
+      // Drag and drop for image upload
+      imageUpload.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        imageUpload.classList.add('dragover');
+      });
+
+      imageUpload.addEventListener('dragleave', () => {
+        imageUpload.classList.remove('dragover');
+      });
+
+      imageUpload.addEventListener('drop', (e) => {
+        e.preventDefault();
+        imageUpload.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          handleImageFile(files[0]);
+        }
+      });
+
+      // Check Dropbox status
+      checkDropboxStatus();
+    });
+
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (file) {
+        handleImageFile(file);
+      }
+    }
+
+    function handleImageFile(file) {
+      if (!file.type.startsWith('image/')) {
+        alert('Please select an image file');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById('uploadedImage');
+        img.src = e.target.result;
+        img.style.display = 'block';
+
+        currentTutorial.image = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startGridEditor() {
+      // Get tutorial info
+      currentTutorial.title = document.getElementById('tutorialTitle').value.trim();
+      currentTutorial.description = document.getElementById('tutorialDescription').value.trim();
+      currentTutorial.category = document.getElementById('tutorialCategory').value.trim();
+
+      if (!currentTutorial.title) {
+        alert('Please enter a tutorial title');
+        return;
+      }
+
+      alert(`🎯 Tutorial "${currentTutorial.title}" ready!\n\nGrid editor functionality will be added next.`);
+    }
+
+    // Universal Grid System Functions
+    let currentLocations = [];
+    let currentMapImage = '';
+    let editingCard = null;
+
+    function openLocationEditor(cardElement = null) {
+      editingCard = cardElement;
+
+      // Use a default map image for now
+      currentMapImage = 'https://via.placeholder.com/600x400/e9ecef/495057?text=Map+Image';
+
+      const overlay = document.getElementById('gridOverlay');
+      const mapImg = document.getElementById('mapImage');
+
+      mapImg.src = currentMapImage;
+      overlay.style.display = 'flex';
+
+      generateUniversalGrid();
+    }
+
+    function closeLocationEditor() {
+      document.getElementById('gridOverlay').style.display = 'none';
+      editingCard = null;
+    }
+
+    function generateUniversalGrid() {
+      const grid = document.getElementById('universalGrid');
+      grid.innerHTML = '';
+
+      // Create 8x6 grid (48 cells)
+      for (let row = 0; row < 6; row++) {
+        for (let col = 0; col < 8; col++) {
+          const cell = document.createElement('div');
+          cell.className = 'grid-cell';
+          cell.dataset.row = row;
+          cell.dataset.col = col;
+
+          const label = document.createElement('div');
+          label.className = 'grid-label';
+          label.textContent = `${String.fromCharCode(65 + col)}${row + 1}`;
+          cell.appendChild(label);
+
+          // Check if this cell has a location
+          const existingLocation = currentLocations.find(loc =>
+            loc.gridPosition === `${String.fromCharCode(65 + col)}${row + 1}`
+          );
+
+          if (existingLocation) {
+            cell.classList.add('occupied');
+            const dot = document.createElement('div');
+            dot.className = 'location-dot';
+            cell.appendChild(dot);
+          }
+
+          cell.addEventListener('click', () => handleGridCellClick(cell));
+          grid.appendChild(cell);
+        }
+      }
+
+      updateLocationList();
+    }
+
+    function handleGridCellClick(cell) {
+      const gridPos = `${String.fromCharCode(65 + parseInt(cell.dataset.col))}${parseInt(cell.dataset.row) + 1}`;
+
+      if (cell.classList.contains('occupied')) {
+        // Remove location
+        currentLocations = currentLocations.filter(loc => loc.gridPosition !== gridPos);
+        cell.classList.remove('occupied');
+        const dot = cell.querySelector('.location-dot');
+        if (dot) dot.remove();
+      } else {
+        // Add location
+        const locationName = prompt(`Enter location name for ${gridPos}:`);
+        if (locationName) {
+          currentLocations.push({
+            gridPosition: gridPos,
+            name: locationName.trim()
+          });
+
+          cell.classList.add('occupied');
+          const dot = document.createElement('div');
+          dot.className = 'location-dot';
+          cell.appendChild(dot);
+        }
+      }
+
+      updateLocationList();
+    }
+
+    function updateLocationList() {
+      const list = document.getElementById('locationList');
+      if (currentLocations.length === 0) {
+        list.innerHTML = '<p style="color: #6c757d; font-style: italic;">No locations set. Click on grid cells to add locations.</p>';
+        return;
+      }
+
+      list.innerHTML = currentLocations.map(loc => `
+        <div class="location-item">
+          <span><strong>${loc.gridPosition}:</strong> ${loc.name}</span>
+          <button class="remove-location" onclick="removeLocation('${loc.gridPosition}')">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function removeLocation(gridPos) {
+      currentLocations = currentLocations.filter(loc => loc.gridPosition !== gridPos);
+      generateUniversalGrid();
+    }
+
+    function clearAllLocations() {
+      if (confirm('Clear all locations? This cannot be undone.')) {
+        currentLocations = [];
+        generateUniversalGrid();
+      }
+    }
+
+    function saveLocations() {
+      alert(`✅ Saved ${currentLocations.length} locations!\n\nLocations: ${currentLocations.map(l => `${l.gridPosition}: ${l.name}`).join(', ')}`);
+      closeLocationEditor();
+    }
+
+    // Dropbox Functions
+    async function checkDropboxStatus() {
+      const statusEl = document.getElementById('dropbox-status');
+      const connectBtn = document.getElementById('dropbox-connect-btn');
+      const disconnectBtn = document.getElementById('dropbox-disconnect-btn');
+      const browserEl = document.getElementById('dropbox-browser');
+
+      try {
+        const dev_project = (location.hostname.split('.')[0] || '').toLowerCase();
+        const response = await fetch(`/api/project/${dev_project}/dropbox/status`);
+        const data = await response.json();
+
+        if (data.connected) {
+          statusEl.innerHTML = '<p style="color: #28a745;">✅ Dropbox connected - your photos are ready!</p>';
+          connectBtn.style.display = 'none';
+          disconnectBtn.style.display = 'inline-block';
+          browserEl.style.display = 'block';
+
+          // Update connect button href
+          connectBtn.href = `/auth/dropbox/start/${dev_project}`;
+        } else {
+          statusEl.innerHTML = '<p style="color: #fd7e14;">📦 Connect your Dropbox to manage photos</p>';
+          connectBtn.style.display = 'inline-block';
+          disconnectBtn.style.display = 'none';
+          browserEl.style.display = 'none';
+
+          // Update connect button href
+          connectBtn.href = `/auth/dropbox/start/${dev_project}`;
+        }
+      } catch (error) {
+        statusEl.innerHTML = '<p style="color: #dc3545;">❌ Could not check Dropbox status</p>';
+        console.error('Dropbox status error:', error);
+      }
+    }
+
+    async function loadDropboxFiles() {
+      const filesEl = document.getElementById('dropbox-files');
+      filesEl.innerHTML = '<p style="color: #6c757d;">Loading your photos...</p>';
+
+      try {
+        const dev_project = (location.hostname.split('.')[0] || '').toLowerCase();
+        const response = await fetch(`/api/project/${dev_project}/dropbox/list?path=/`);
+        const data = await response.json();
+
+        if (data.success && data.items) {
+          let html = '';
+          const imageFiles = data.items.filter(item =>
+            item.name.toLowerCase().match(/\.(jpg|jpeg|png|gif|webp)$/i)
+          );
+
+          if (imageFiles.length > 0) {
+            html = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px;">';
+            imageFiles.slice(0, 12).forEach(file => {
+              html += `
+                <div style="text-align: center; padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px;">
+                  📷 ${file.name.length > 15 ? file.name.substring(0, 12) + '...' : file.name}
+                </div>
+              `;
+            });
+            html += '</div>';
+            html += `<p style="margin-top: 8px; color: #6c757d; font-size: 12px;">Found ${imageFiles.length} image files</p>`;
+          } else {
+            html = '<p style="color: #6c757d;">No image files found in your Dropbox root folder</p>';
+          }
+
+          filesEl.innerHTML = html;
+        } else {
+          filesEl.innerHTML = '<p style="color: #dc3545;">❌ Could not load Dropbox files: ' + (data.error || 'Unknown error') + '</p>';
+        }
+      } catch (error) {
+        filesEl.innerHTML = '<p style="color: #dc3545;">❌ Failed to load photos</p>';
+        console.error('Dropbox files error:', error);
+      }
+    }
+
+    function disconnectDropbox() {
+      alert('🔒 Dropbox disconnect not implemented yet.\n\nTo disconnect, remove the dropbox_tokens.json file from your project folder.');
+    }
+  </script>
+
+  <script src="../gallery-editor.js"></script>
+</body>
+</html>
+

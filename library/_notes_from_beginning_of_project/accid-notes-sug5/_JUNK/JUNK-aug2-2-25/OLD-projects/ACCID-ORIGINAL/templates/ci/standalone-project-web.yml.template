@@ -1,0 +1,54 @@
+# A.C.C.I.D. Pipeline for ${DEV_PROJECT}
+# Standalone project CI - ready for extraction from ACCID
+
+stages:
+  - test
+  - deploy-staging
+  - deploy-prod
+
+variables:
+  PROJECT_NAME: "${DEV_PROJECT}"
+  GITLAB_USER: "${GITLAB_USER}"
+  GITLAB_HOST: "${GITLAB_HOST}"
+
+test-project:
+  stage: test
+  script:
+    - echo "🧪 Testing $PROJECT_NAME project files..."
+    - echo "🔍 File existence checks:"
+    - test -f index.html && echo "✅ index.html found" || echo "❌ index.html missing"
+    - test -f styles.css && echo "✅ styles.css found" || echo "❌ styles.css missing"
+    - test -f project.js && echo "✅ project.js found" || echo "❌ project.js missing"
+    - echo "📋 Content validation:"
+    - grep -q "$PROJECT_NAME" index.html && echo "✅ Project name in HTML" || echo "❌ Project name missing"
+    - grep -q "A.C.C.I.D." index.html && echo "✅ A.C.C.I.D. branding found" || echo "❌ A.C.C.I.D. branding missing"
+    - echo "🎉 All tests passed for $PROJECT_NAME!"
+  only:
+    - main
+    - develop
+
+deploy-staging:
+  stage: deploy-staging
+  script:
+    - echo "🏠 Deploying $PROJECT_NAME to staging"
+    - echo "🌐 Staging URL: ${STAGING_URL}"
+    # Add actual deployment commands here
+  when: manual
+  only:
+    - main
+  environment:
+    name: staging
+    url: "${STAGING_URL}"
+
+deploy-production:
+  stage: deploy-prod
+  script:
+    - echo "💎 Deploying $PROJECT_NAME to production"
+    - echo "🌐 Production URL: ${PROD_URL}"
+    # Add actual deployment commands here
+  when: manual
+  only:
+    - main
+  environment:
+    name: production
+    url: "${PROD_URL}"

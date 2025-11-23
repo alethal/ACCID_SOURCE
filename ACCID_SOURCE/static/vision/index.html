@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACCID Tutorials - How-To Gallery</title>
+  <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+  <link rel="stylesheet" href="/static/css/accid-ui.css">
+  <style>
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif; 
+      margin: 0; 
+      padding: 20px; 
+      background: #f8f9fa;
+    }
+    
+    .tutorial-nav { 
+      position: fixed; 
+      top: 20px; 
+      right: 20px; 
+      z-index: 100; 
+    }
+    .tutorial-nav a { 
+      margin-left: 10px; 
+      padding: 8px 16px; 
+      background: #007bff; 
+      color: #fff; 
+      text-decoration: none; 
+      border-radius: 4px; 
+    }
+    
+    .tutorial-header {
+      text-align: center;
+      margin: 80px auto 40px;
+      max-width: 800px;
+    }
+    
+    .tutorial-header h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    
+    .tutorial-header p {
+      color: #666;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    
+    .tutorial-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+      gap: 24px; 
+      max-width: 1200px; 
+      margin: 0 auto; 
+    }
+    
+    .tutorial-card { 
+      border-radius: 12px; 
+      overflow: hidden; 
+      box-shadow: 0 4px 12px rgba(0,0,0,.15); 
+      background: #fff;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .tutorial-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+    
+    .tutorial-card img { 
+      width: 100%; 
+      height: 200px;
+      object-fit: cover;
+      display: block; 
+    }
+    
+    .tutorial-info { 
+      padding: 20px; 
+    }
+    
+    .tutorial-title { 
+      font-weight: 600; 
+      font-size: 18px;
+      margin-bottom: 8px; 
+      color: #333;
+    }
+    
+    .tutorial-description {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    
+    .tutorial-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #888;
+    }
+    
+    .tutorial-steps {
+      background: #e3f2fd;
+      color: #1976d2;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+    
+    .create-tutorial-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 16px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+      transition: all 0.2s;
+    }
+    
+    .create-tutorial-btn:hover {
+      background: #218838;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(40, 167, 69, 0.4);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #666;
+    }
+    
+    .empty-state h3 {
+      margin-bottom: 16px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Include -->
+  <div id="header-mount" style="margin-bottom: 1rem;"></div>
+  <script>
+  (function(){
+      const ensureOnce = () => {
+          const mount = document.getElementById('header-mount');
+          if (!mount || mount.dataset.loaded) return;
+          fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+              .then(r => r.ok ? r.text() : '')
+              .then(html => {
+                  if (!html) return;
+                  mount.innerHTML = html;
+                  mount.dataset.loaded = '1';
+                  if (!document.getElementById('accid-header-css')) {
+                      const link = document.createElement('link');
+                      link.id = 'accid-header-css';
+                      link.rel = 'stylesheet';
+                      link.href = '/static/components/header_logo_nav.css';
+                      document.head.appendChild(link);
+                  }
+              })
+              .catch(()=>{});
+      };
+      if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', ensureOnce);
+      } else {
+          ensureOnce();
+      }
+  })();
+  </script>
+
+  <div class="tutorial-nav">
+    <a href="/static/vision.html">📖 About ACCID</a>
+    <a href="editor.html">✏️ Create Tutorial</a>
+  </div>
+  
+  <div class="tutorial-header">
+    <h1>🎯 ACCID How-To Tutorials</h1>
+    <p>Interactive visual guides using our Universal Grid System. Click on any tutorial to explore step-by-step instructions with precise visual coordinates.</p>
+  </div>
+  
+  <div id="tutorialGrid" class="tutorial-grid">
+    <!-- Tutorials will be loaded here -->
+  </div>
+  
+  <div id="emptyState" class="empty-state" style="display: none;">
+    <h3>🚀 Ready to Create Your First Tutorial?</h3>
+    <p>Upload any image and use our Universal Grid System to create interactive how-to guides.</p>
+    <p>Perfect for software tutorials, repair guides, event planning, and more!</p>
+  </div>
+  
+  <button class="create-tutorial-btn" onclick="window.location.href='editor.html'">
+    ➕ Create Tutorial
+  </button>
+
+  <script>
+    // Sample tutorial data - will be replaced with dynamic loading
+    const sampleTutorials = [
+      {
+        id: 'accid-getting-started',
+        title: 'Getting Started with ACCID',
+        description: 'Learn how to create your first project in ACCID and navigate the dashboard.',
+        image: '/static/images/accid-dashboard-screenshot.jpg',
+        steps: 8,
+        category: 'ACCID Basics',
+        created: '2024-01-15'
+      },
+      {
+        id: 'gallery-setup',
+        title: 'Setting Up Gallery Projects',
+        description: 'Complete guide to creating and configuring gallery projects with Dropbox integration.',
+        image: '/static/images/gallery-setup-screenshot.jpg', 
+        steps: 12,
+        category: 'Gallery',
+        created: '2024-01-14'
+      },
+      {
+        id: 'react-deployment',
+        title: 'Deploying React Projects',
+        description: 'Step-by-step process for deploying React projects to staging and production.',
+        image: '/static/images/react-deploy-screenshot.jpg',
+        steps: 6,
+        category: 'React',
+        created: '2024-01-13'
+      }
+    ];
+
+    function renderTutorials(tutorials) {
+      const grid = document.getElementById('tutorialGrid');
+      const emptyState = document.getElementById('emptyState');
+      
+      if (tutorials.length === 0) {
+        grid.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+      
+      grid.style.display = 'grid';
+      emptyState.style.display = 'none';
+      
+      grid.innerHTML = tutorials.map(tutorial => `
+        <div class="tutorial-card" onclick="openTutorial('${tutorial.id}')">
+          <img src="${tutorial.image}" alt="${tutorial.title}" onerror="this.src='/static/images/placeholder-tutorial.jpg'">
+          <div class="tutorial-info">
+            <div class="tutorial-title">${tutorial.title}</div>
+            <div class="tutorial-description">${tutorial.description}</div>
+            <div class="tutorial-meta">
+              <span>${tutorial.category}</span>
+              <span class="tutorial-steps">${tutorial.steps} steps</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openTutorial(tutorialId) {
+      // For now, redirect to editor with tutorial ID
+      window.location.href = `editor.html?tutorial=${tutorialId}`;
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTutorials(sampleTutorials);
+    });
+  </script>
+
+  <!-- Footer Include -->
+  <div id="footer-mount" style="margin-top: 2rem;"></div>
+  <script>
+  (function(){
+    const ensureOnce=()=>{
+      const m=document.getElementById('footer-mount');
+      if(!m||m.dataset.loaded) return;
+      fetch('/static/components/footer.html',{cache:'no-cache'})
+        .then(r=>r.ok?r.text():'')
+        .then(html=>{ if(!html) return; m.innerHTML=html; m.dataset.loaded='1'; })
+        .catch(()=>{});
+    };
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ensureOnce); else ensureOnce();
+  })();
+  </script>
+</body>
+</html>

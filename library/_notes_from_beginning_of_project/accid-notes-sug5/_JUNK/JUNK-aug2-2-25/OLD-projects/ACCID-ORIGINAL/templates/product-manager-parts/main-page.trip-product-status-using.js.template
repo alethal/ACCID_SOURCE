@@ -1,0 +1,213 @@
+//  START * main-page.product-status-using-trip.js.template
+
+// ============================================================================
+// TRIP FILE SYSTEM - Multi-Page Current Project Management
+// ============================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('🚀 Initializing ACCID form…');
+
+  // Check for demo-mode flag first
+  fetch('/.demo_mode', { method: 'HEAD' })
+    .then(response => {
+      if (response.ok) {
+        loadDemoConfig();
+      } else {
+        loadCurrentProjectConfig();
+      }
+    })
+    .catch(err => {
+      console.error('Demo-mode check failed:', err);
+      loadCurrentProjectConfig();
+    });
+});
+
+// === CURRENT PROJECT CONFIG LOADER ===
+function loadCurrentProjectConfig() {
+  // Check for current project marker
+  fetch('/.trip')
+    .then(response => {
+      if (response.ok) {
+        return response.text();
+      }
+      throw new Error('No current project set');
+    })
+    .then(projectName => {
+      const currentProject = projectName.trim().toLowerCase();
+      console.log('🎯 Current project from .trip:', currentProject);
+
+      // Handle special states
+      if (currentProject === 'new' || currentProject === 'none' || currentProject === '') {
+        console.log('🆕 New project mode - clearing form');
+        showNewProjectMode();
+        return;
+      }
+
+      // Load config from existing project folder
+      return fetch(`projects/${currentProject}/.accid_blotter.json`);
+    })
+    .then(response => {
+      if (!response) return; // New project mode, already handled
+
+      if (response.ok) {
+        return response.json();
+      }
+      throw new Error('Project config not found');
+    })
+    .then(config => {
+      if (!config) return; // New project mode
+
+      console.log('📖 Loading current project config:', config);
+      populateFormFromConfig(config);
+
+      // Update page title/header with current project
+      updatePageWithCurrentProject(config.DEV_PROJECT);
+    })
+    .catch(error => {
+      console.log('⚠️ No current project found, using defaults:', error.message);
+      showNoCurrentProjectMessage();
+    });
+}
+
+// === DEMO CONFIG LOADER ===
+function loadDemoConfig() {
+  fetch('dashboard/private/.accid_demo_blotter.json')
+    .then(r => r.json())
+    .then(config => {
+      console.log('🎬 Loading demo config:', config);
+      populateFormFromConfig(config);
+      updatePageWithDemoMode();
+    })
+    .catch(() => {
+      console.log('⚠️ No demo config found, using defaults');
+    });
+}
+
+// === PROJECT MANAGER FUNCTIONS ===
+function setCurrentProject(projectName) {
+  // Write project name to .trip file
+  fetch('/.trip', {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: projectName
+  })
+  .then(response => {
+    if (response.ok) {
+      console.log(`✅ Set current project to: ${projectName}`);
+
+      // Reload page to show new current project
+      window.location.reload();
+    } else {
+      console.error('❌ Failed to set current project');
+    }
+  })
+  .catch(error => {
+    console.error('❌ Error setting current project:', error);
+  });
+}
+
+function setNewProjectMode() {
+  // Set .trip to 'NEW' for new project creation
+  setCurrentProject('NEW');
+}
+
+function clearCurrentProject() {
+  // Set to NONE instead of deleting file
+  setCurrentProject('NONE');
+}
+
+// === UI UPDATE FUNCTIONS ===
+function updatePageWithCurrentProject(projectName) {
+  // Update page elements to show current project
+  const indicators = document.querySelectorAll('.current-project-indicator');
+  indicators.forEach(indicator => {
+    indicator.textContent = projectName;
+    indicator.style.display = 'inline';
+  });
+
+  // Update page title
+  document.title = `ACCID - ${projectName}`;
+
+  // Show project-specific UI elements
+  document.body.classList.add('has-current-project');
+  document.body.classList.remove('no-current-project', 'new-project-mode');
+}
+
+function showNewProjectMode() {
+  // Clear form for new project
+  if (typeof clearForm === 'function') {
+    clearForm();
+  }
+
+  // Update UI for new project mode
+  const indicators = document.querySelectorAll('.current-project-indicator');
+  indicators.forEach(indicator => {
+    indicator.textContent = 'NEW PROJECT';
+    indicator.style.display = 'inline';
+  });
+
+  document.title = 'ACCID - New Project';
+  document.body.classList.add('new-project-mode');
+  document.body.classList.remove('has-current-project', 'no-current-project');
+
+  console.log('🆕 New project mode activated');
+}
+
+function updatePageWithDemoMode() {
+  // Show demo indicators
+  const demoIndicators = document.querySelectorAll('.demo-mode-indicator');
+  demoIndicators.forEach(indicator => {
+    indicator.style.display = 'inline';
+  });
+
+  document.title = 'ACCID - Demo Mode';
+  document.body.classList.add('demo-mode');
+}
+
+function showNoCurrentProjectMessage() {
+  // Show "no project selected" state
+  document.body.classList.add('no-current-project');
+  document.body.classList.remove('has-current-project', 'new-project-mode');
+
+  const noProjectMessage = document.getElementById('noCurrentProjectMessage');
+  if (noProjectMessage) {
+    noProjectMessage.style.display = 'block';
+  }
+}
+
+// === UTILITY FUNCTIONS ===
+async function getCurrentProjectName() {
+  try {
+    const response = await fetch('/.trip');
+    if (response.ok) {
+      return (await response.text()).trim();
+    }
+  } catch (error) {
+    console.log('No current project set');
+  }
+  return null;
+}
+
+async function getCurrentProjectConfig() {
+  const projectName = await getCurrentProjectName();
+  if (!projectName) return null;
+
+  try {
+    const response = await fetch(`projects/${projectName}/.accid_blotter.json`);
+    if (response.ok) {
+      return await response.json();
+    }
+  } catch (error) {
+    console.error('Error loading current project config:', error);
+  }
+  return null;
+}
+
+// === GLOBAL EXPORTS ===
+window.setCurrentProject = setCurrentProject;
+window.setNewProjectMode = setNewProjectMode;
+window.clearCurrentProject = clearCurrentProject;
+window.getCurrentProjectName = getCurrentProjectName;
+window.getCurrentProjectConfig = getCurrentProjectConfig;
+
+//  END * main-page.product-status-using-trip.js.template

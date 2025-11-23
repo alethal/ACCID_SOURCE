@@ -1,0 +1,60 @@
+<!-- ============================================================================
+ACCID SIMPLE NAVIGATION - Auto-updates with Magic Radio
+============================================================================ -->
+
+<div class="topnav">
+    <div class="nav-project-title">
+        <span id="nav-project-name">Loading...</span>:
+    </div>
+
+    <div class="accid-project-elements">
+        <a href="/accid_trip/index.html" class="accid-project">Dashboardd</a>
+        <a href="/accid_trip/project-switcher.html" class="accid-project">Project Switcher</a>
+        <!--<a href="project-switcher.html" class="accid-project">Switch Project</a>
+        <a href="#" id="live-project-link" class="accid-project">🌐 View Live</a>-->
+    </div>
+
+    <div class="accid-nav-elements">
+        <a href="/accid_trip/attuned-paths.html" class="accid-nav">Attuned Paths</a>
+        <a href="/accid_trip/tune-in.html" class="accid-nav">Tune-In</a>
+    </div>
+</div>
+
+<!-- Project Status Indicator (optional) -->
+<div class="project-status-bar" id="project-status-bar">
+    <div class="status-item">
+        <strong>Type:</strong> <span id="nav-project-type">Unknown</span>
+    </div>
+    <div class="status-item">
+        <strong>Live:</strong> <span id="nav-live-status">Checking...</span>
+    </div>
+    <div class="status-item">
+        <strong>Port:</strong> <span id="nav-dashboard-port">8000</span>
+    </div>
+</div>
+
+
+
+<!-- ============================================================================
+TEMPLATE INTEGRATION - For use in template_builder.sh
+============================================================================ -->
+<!--
+Usage in templates:
+
+${TEMPLATE_INCLUDE:components/accid_simple_nav.html.template}
+
+The navigation will:
+1. Auto-load project name from Magic Radio
+2. Show current project type (React/HTML)
+3. Display live status
+4. Update when projects are switched
+5. Provide keyboard shortcuts
+6. Work on any page
+
+Variables used from Magic Radio:
+- PROJECT_NAME (displays in nav title)
+- PROJECT_TYPE (shows React/HTML icon)
+- LIVE_PROJECT (shows online/offline status)
+- DASHBOARD_PORT (shows current port)
+- LIVE_URL (makes live link work)
+-->

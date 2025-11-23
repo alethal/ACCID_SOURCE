@@ -1,0 +1,134 @@
+
+.topnav {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-width:90%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.nav-project-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    min-width: 200px;
+}
+
+.accid-project-elements {
+    display: flex;
+    gap: 15px;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.accid-nav-elements {
+    display: flex;
+    gap: 15px;
+}
+
+.accid-project,
+.accid-nav {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    font-size: 0.9em;
+}
+
+.accid-project {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.accid-project:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.accid-nav {
+    background: rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.accid-nav:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+.project-status-bar {
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 8px 20px;
+    display: flex;
+    gap: 30px;
+    font-size: 0.85em;
+    color: #495057;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-item strong {
+    color: #495057;
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+    .topnav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .nav-project-title {
+        min-width: auto;
+        text-align: center;
+    }
+
+    .accid-project-elements,
+    .accid-nav-elements {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .project-status-bar {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+/* Active state for current page */
+.accid-project.active,
+.accid-nav.active {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.6;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Status indicators */
+.status-online { color: #28a745; }
+.status-offline { color: #dc3545; }
+.status-unknown { color: #6c757d; }
+

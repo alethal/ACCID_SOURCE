@@ -1,0 +1,32 @@
+<!-- Navigation -->
+<div class="learning-nav">
+    <input type="text" class="learning-search" id="learningSearch" placeholder="Search topics...">
+    <div class="learning-nav-buttons">
+        <a class="learning-nav-btn" href="index.html">Overview</a>
+        <a class="learning-nav-btn" href="glossary.html">Glossary</a>
+        <a class="learning-nav-btn" href="macos_guide.html">macOS Guide</a>
+        <a class="learning-nav-btn" href="pyinstaller.html">PyInstaller</a>
+        <a class="learning-nav-btn" href="code_signing.html">Code Signing</a>
+        <a class="learning-nav-btn" href="troubleshooting.html">Troubleshooting</a>
+    </div>
+</div>
+<!-- Navigation -->
+
+<script>
+
+    // Search functionality
+    const searchBox = document.getElementById('learningSearch');
+    searchBox.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        // Find all relevant elements in the main content area
+        const textElements = document.querySelectorAll('p, li, h2, h3, code');
+        textElements.forEach(element => {
+            const text = element.textContent.toLowerCase();
+            if (searchTerm && text.includes(searchTerm)) {
+                element.style.backgroundColor = '#fff3cd'; // highlight
+            } else {
+                element.style.backgroundColor = '';
+            }
+        });
+    });
+</script>

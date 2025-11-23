@@ -1,0 +1,12 @@
+Variable,Type,Status,Found_In,Why_Missing,Action
+SSH_USER,text,MISSING,server calls,Need SSH credentials,ADD_FIELD
+SSH_PASS,text,MISSING,server calls,Need SSH credentials,ADD_FIELD
+protocol,unknown,MISSING,JavaScript,Git protocol detection,ADD_OR_DELETE
+projectName,text,MISSING,JavaScript,Use PROJECT_NAME instead,STANDARDIZE
+gitRemoteField,unknown,MISSING,JavaScript,Use GIT_REMOTE instead,STANDARDIZE
+sshMatch,unknown,MISSING,JavaScript,Old parsing logic,DELETE_FROM_CODE
+https,unknown,MISSING,JavaScript,Protocol detection,DELETE_FROM_CODE
+found,unknown,MISSING,JavaScript,Search result variable,DELETE_FROM_CODE
+standard,unknown,MISSING,JavaScript,Use PROJECT_TYPE value,STANDARDIZE
+nameFields,unknown,MISSING,JavaScript,Dynamic field generation,DELETE_FROM_CODE
+valueFields,unknown,MISSING,JavaScript,Dynamic field generation,DELETE_FROM_CODE

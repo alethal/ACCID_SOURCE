@@ -1,0 +1,53 @@
+# ACCID Dashboard Private Folder Protection
+# Allows localhost access for ACCID functionality
+# Blocks external access for security
+
+# Default: Deny all access
+Order Deny,Allow
+Deny from all
+
+# Allow localhost access (for ACCID dashboard functionality)
+Allow from 127.0.0.1
+Allow from ::1
+Allow from localhost
+
+# Allow local network access (optional - for development)
+# Uncomment next line if you want local network access (192.168.x.x, 10.x.x.x)
+# Allow from 192.168 10
+
+# Special handling for specific ACCID files that dashboard needs
+<Files ".accid_master_config.sh">
+    # Allow localhost to read master config for smart form population
+    Order Deny,Allow
+    Deny from all
+    Allow from 127.0.0.1
+    Allow from ::1
+    Allow from localhost
+</Files>
+
+<Files "accid_config.json">
+    # Allow localhost to read original config
+    Order Deny,Allow
+    Deny from all
+    Allow from 127.0.0.1
+    Allow from ::1
+    Allow from localhost
+</Files>
+
+# Block everything else from external access
+<Files "*.key">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+<Files "*.pem">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# Additional security headers for allowed files
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>

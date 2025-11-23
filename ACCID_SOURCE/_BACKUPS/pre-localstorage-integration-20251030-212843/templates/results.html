@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSH Keys Generated - {{ project.project_name }}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <!-- A.C.C.I.D. Navigation -->
+    <div class="topnav">
+        <div class="accid-project-elements">
+            <a href="/" class="accid-project">🔑 SSH Generator</a>
+            <a href="/results/{{ pid }}" class="accid-project">{{ project.project_name }}</a>
+        </div>
+        <div class="accid-nav-elements">
+            <a href="#theme" class="accid-nav" onclick="toggleThemePanel()">🎨 Customize Theme</a>
+            <a href="#export" class="accid-nav">📁 Export Files</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Success Header -->
+        <div class="portable-info">
+            <h2>🎉 SSH Keys Generated Successfully!</h2>
+            <p>Project: <strong>{{ project.project_name }}</strong></p>
+            <p>ED25519 key pair generated for <strong>{{ project.owner_email }}</strong></p>
+            <p>Ready for GitLab at <strong>{{ project.gitlab_domain }}</strong></p>
+        </div>
+
+        <!-- Theme Customizer Panel (Hidden by default) -->
+        <div id="themePanel" class="card">
+            <h3>🎨 A.C.C.I.D. Color System</h3>
+            <p>Drag the dots to control HIGH/MID/LOW values. Mathematical relationships preserve your brand consistency.</p>
+            
+            <!-- Interactive Dot Controller -->
+            <div class="color-picker">
+                <label><strong>Drag to control HIGH/MID/LOW values:</strong></label>
+                <div id="ruleController"></div>
+                <div id="currentColor"></div>
+            </div>
+            
+            <!-- Monochromatic Variations -->
+            <div class="mono-controls-section">
+                <strong>Monochromatic Variations:</strong>
+                <div class="mono-controls">
+                    <button class="mono-button" id="mono-darker">Darker</button>
+                    <button class="mono-button" id="mono-lighter">Lighter</button>
+                    <button class="mono-button" id="mono-less-sat">Less Saturated</button>
+                    <button class="mono-button" id="mono-more-sat">More Saturated</button>
+                    <button class="mono-button active" id="mono-original">Original</button>
+                </div>
+            </div>
+
+            <!-- Generated Palettes -->
+            <div class="palette-preview">
+                <h4>🔧 Generated Palette</h4>
+                <div class="mini-palette" id="generatedPalette"></div>
+                
+                <h4>🔄 Alternative Palettes</h4>
+                <div class="palette-tabs">
+                    <button class="palette-tab active" data-palette="complementary">Complementary</button>
+                    <button class="palette-tab" data-palette="triadic">Triadic</button>
+                    <button class="palette-tab" data-palette="analogous">Analogous</button>
+                    <button class="palette-tab" data-palette="tetradic">Tetradic</button>
+                </div>
+                <div class="mini-palette" id="alternativePalette"></div>
+            </div>
+            
+            <!-- Rule Info -->
+            <div class="rule-info" id="ruleInfo"></div>
+            
+            <div class="theme-actions">
+                <button onclick="applyThemeToSSH()" class="btn-primary">✨ Apply to SSH Generator</button>
+                <button onclick="resetTheme()" class="btn-secondary">🔄 Reset to Default</button>
+                <button onclick="saveTheme()" class="btn-success">💾 Save to Files</button>
+            </div>
+        </div>
+
+    
+  <div class="card success">
+            <h3>🔑 Your SSH Key is Ready</h3>
+            
+            <!-- GitLab SSH Keys Setup - Inspired by multi-server system -->
+            <div class="gitlab-setup">
+                <h4>🔗 Direct GitLab Integration</h4>
+                <p>Click the buttons below to add your SSH key exactly where it needs to go:</p>
+                
+                <div class="key-section">
+                    <h5>👤 Personal SSH Key (Your GitLab Profile)</h5>
+                    <div class="key-links">
+                        <button id="copyKey" class="btn btn-primary">
+                            🔑 COPY PUBLIC KEY
+                        </button>
+                        <a href="https://{{ project.gitlab_domain }}/-/profile/keys" target="_blank" class="btn btn-success">
+                            ⚙️ ADD TO GITLAB PROFILE
+                        </a>
+                    </div>
+                    <small>This key will work for all your personal repositories</small>
+                </div>
+
+                {% if project.gitlab_group %}
+                <div class="key-section">
+                    <h5>🏢 Deploy Key (Group Repository Access)</h5>
+                    <div class="key-links">
+                        <a href="/download/{{ pid }}/public-key" download="id_ed25519.pub" class="btn btn-primary">
+                            💾 DOWNLOAD .PUB FILE
+                        </a>
+                        <a href="https://{{ project.gitlab_domain }}/{{ project.gitlab_group }}/-/settings/repository#js-deploy-keys-settings" target="_blank" class="btn btn-success">
+                            ⚙️ ADD TO GROUP DEPLOY KEYS
+                        </a>
+                    </div>
+                    <small>For automated deployments and CI/CD in {{ project.gitlab_group }}</small>
+                </div>
+                {% endif %}
+
+                <div class="key-section">
+                    <h5>🔍 Test Your Connection</h5>
+                    <div class="key-links">
+                        <button id="testConnection" class="btn btn-info">🔍 TEST SSH CONNECTION</button>
+                        <a href="https://{{ project.gitlab_domain }}/{{ project.gitlab_group or project.gitlab_user }}" target="_blank" class="btn btn-secondary">
+                            🦊 VIEW YOUR GITLAB
+                        </a>
+                    </div>
+                    <small>Verify your SSH key is working correctly</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📋 Quick Setup Steps</h3>
+            <ol class="setup-steps">
+                <li>
+                    <strong>Copy your public key</strong> (click button above)
+                </li>
+                <li>
+                    <strong>Open GitLab SSH Keys</strong> → 
+                    <a href="https://{{ project.gitlab_domain }}/-/profile/keys" target="_blank">{{ project.gitlab_domain }}/-/profile/keys</a>
+                </li>
+                <li>
+                    <strong>Paste the key</strong> and give it a title: "{{ project.project_name }}"
+                </li>
+                <li>
+                    <strong>Test connection:</strong>
+                    <code>ssh -T git@{{ project.gitlab_domain }}</code>
+                </li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <h3>📁 Generated Files</h3>
+            <div class="file-list">
+                <div class="file-item">
+                    <span class="file-icon">🔐</span>
+                    <span class="file-name">Private Key</span>
+                    <span class="file-path">{{ project.files.private_key }}</span>
+                    <span class="file-note">Keep secure! Never share.</span>
+                </div>
+                
+                <div class="file-item">
+                    <span class="file-icon">🔑</span>
+                    <span class="file-name">Public Key</span>
+                    <span class="file-path">{{ project.files.public_key }}</span>
+                    <a href="/download/{{ pid }}/public-key" download class="file-action">Download</a>
+                </div>
+                
+                <div class="file-item">
+                    <span class="file-icon">⚙️</span>
+                    <span class="file-name">SSH Config</span>
+                    <span class="file-path">{{ project.files.ssh_config }}</span>
+                    <a href="/files/{{ pid }}/config/ssh_config" target="_blank" class="file-action">View</a>
+                </div>
+                
+                <div class="file-item">
+                    <span class="file-icon">📄</span>
+                    <span class="file-name">Environment (.sh)</span>
+                    <span class="file-path">{{ project.files.env_sh }}</span>
+                    <a href="/files/{{ pid }}/config/env_{{ pid }}.sh" target="_blank" class="file-action">View</a>
+                </div>
+                
+                <div class="file-item">
+                    <span class="file-icon">📄</span>
+                    <span class="file-name">Environment (.json)</span>
+                    <span class="file-path">{{ project.files.env_json }}</span>
+                    <a href="/files/{{ pid }}/config/env_{{ pid }}.json" target="_blank" class="file-action">View</a>
+                </div>
+                
+                <div class="file-item">
+                    <span class="file-icon">📋</span>
+                    <span class="file-name">Setup Instructions</span>
+                    <span class="file-path">{{ project.files.instructions }}</span>
+                    <a href="/files/{{ pid }}/config/SETUP_INSTRUCTIONS.md" target="_blank" class="file-action">View</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🚀 Next Steps</h3>
+            <div class="next-steps">
+                <p><strong>Clone a repository:</strong></p>
+                <code>git clone git@{{ project.gitlab_domain }}:{% if project.gitlab_group %}{{ project.gitlab_group }}{% else %}{{ project.gitlab_user }}{% endif %}/your-repo.git</code>
+                
+                <p><strong>Or update existing repository:</strong></p>
+                <code>git remote set-url origin git@{{ project.gitlab_domain }}:{% if project.gitlab_group %}{{ project.gitlab_group }}{% else %}{{ project.gitlab_user }}{% endif %}/your-repo.git</code>
+                
+                <p><strong>Test SSH connection:</strong></p>
+                <code>ssh -T git@{{ project.gitlab_domain }}</code>
+                <small>You should see: "Welcome to GitLab, @{{ project.gitlab_user }}!"</small>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="/" class="btn-secondary">🔑 Generate Another Key</a>
+            <button id="testConnection" class="btn-primary">🔍 Test SSH Connection</button>
+        </div>
+
+        <footer>
+            <p>🔒 Your private key is stored locally at: <code>{{ project.files.private_key }}</code></p>
+            <p>💡 Keep your private key secure and back it up safely!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Theme Management
+        function toggleThemePanel() {
+            const panel = document.getElementById('themePanel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function applyTheme() {
+            const primaryColor = document.getElementById('primaryColor').value;
+            const successColor = document.getElementById('successColor').value;
+            const accentColor = document.getElementById('accentColor').value;
+            
+            // Calculate darker versions
+            const primaryDark = adjustBrightness(primaryColor, -20);
+            const darkPrimary = adjustBrightness(primaryColor, -40);
+            
+            // Apply CSS variables
+            const root = document.documentElement;
+            root.style.setProperty('--primary', primaryColor);
+            root.style.setProperty('--primary-dark', primaryDark);
+            root.style.setProperty('--dk-primary', darkPrimary);
+            root.style.setProperty('--success', successColor);
+            root.style.setProperty('--warning', accentColor);
+            
+            // Show success message
+            showMessage('✅ Theme applied! Colors updated instantly.');
+        }
+
+        function resetTheme() {
+            // Reset to default colors
+            document.getElementById('primaryColor').value = '#3b82f6';
+            document.getElementById('successColor').value = '#10b981';
+            document.getElementById('accentColor').value = '#f59e0b';
+            
+            // Apply defaults
+            const root = document.documentElement;
+            root.style.setProperty('--primary', '#3b82f6');
+            root.style.setProperty('--primary-dark', '#2563eb');
+            root.style.setProperty('--dk-primary', '#1e40af');
+            root.style.setProperty('--success', '#10b981');
+            root.style.setProperty('--warning', '#f59e0b');
+            
+            showMessage('🔄 Theme reset to defaults.');
+        }
+
+        async function saveTheme() {
+            const themeData = {
+                primary: document.getElementById('primaryColor').value,
+                success: document.getElementById('successColor').value,
+                accent: document.getElementById('accentColor').value,
+                primaryDark: adjustBrightness(document.getElementById('primaryColor').value, -20),
+                darkPrimary: adjustBrightness(document.getElementById('primaryColor').value, -40)
+            };
+            
+            try {
+                const response = await fetch('/api/save-theme', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(themeData)
+                });
+                
+                if (response.ok) {
+                    showMessage('💾 Theme saved to styles.css successfully!');
+                } else {
+                    throw new Error('Failed to save theme');
+                }
+            } catch (error) {
+                showMessage('❌ Error saving theme: ' + error.message);
+            }
+        }
+
+        function adjustBrightness(color, percent) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+        }
+
+        function showMessage(text) {
+            const msg = document.createElement('div');
+            msg.className = 'success-message';
+            msg.textContent = text;
+            document.querySelector('.container').appendChild(msg);
+            setTimeout(() => msg.remove(), 3000);
+        }
+
+        // Copy public key functionality
+        document.getElementById('copyKey').addEventListener('click', async () => {
+            try {
+                const response = await fetch('/download/{{ pid }}/public-key');
+                const publicKey = await response.text();
+                
+                await navigator.clipboard.writeText(publicKey);
+                
+                const button = document.getElementById('copyKey');
+                const originalText = button.textContent;
+                button.textContent = '✅ Copied!';
+                button.style.backgroundColor = 'var(--success)';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.backgroundColor = '';
+                }, 2000);
+                
+            } catch (error) {
+                alert('Failed to copy key: ' + error.message);
+            }
+        });
+
+        // Test SSH connection
+        document.getElementById('testConnection').addEventListener('click', () => {
+            const instructions = `
+To test your SSH connection, run this command in your terminal:
+
+ssh -T git@{{ project.gitlab_domain }}
+
+You should see:
+"Welcome to GitLab, @{{ project.gitlab_user }}!"
+
+If you see this message, your SSH key is working correctly!
+            `.trim();
+            
+            alert(instructions);
+        });
+
+        // Auto-scroll to top
+        window.scrollTo(0, 0);
+    </script>
+</body>
+</html> 

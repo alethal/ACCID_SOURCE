@@ -1,0 +1,62 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import { existsSync } from 'fs'
+import { resolve } from 'path'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+
+  // Smart base path detection - NO user intervention needed!
+  base: (() => {
+    // Force standalone for built-in-preview builds
+    if (process.env.BUILD_TARGET === 'standalone' || process.env.BUILD_TARGET === 'preview') {
+      return '/'
+    }
+
+    // Check if we're in an ACCID environment by looking for dashboard
+    const accidDashboard = resolve(process.cwd(), '../dashboard')
+    const accidBlotter = resolve(process.cwd(), '../dashboard/private/.accid_blotter.json')
+
+    // If ACCID files exist, we're in subfolder mode
+    if (existsSync(accidDashboard) || existsSync(accidBlotter)) {
+      return '/${DEV_PROJECT}/'
+    }
+
+    // Otherwise, standalone mode
+    return '/'
+  })(),
+
+  server: {
+    port: ${PROJECT_DEV_SERVER_PORT},
+    host: '0.0.0.0', // Allow external connections
+
+    allowedHosts: [
+      'localhost',
+      '127.0.0.1',
+      '${LHRUN_CUSTOM_DOMAIN}',
+      '${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}'
+    ],
+
+    hmr: {
+      clientPort: ${PROJECT_DEV_SERVER_PORT}
+    }
+  },
+
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    assetsDir: 'assets',
+  },
+
+  // Make ACCID variables available in your React app
+  define: {
+    __ACCID_DASHBOARD_PORT__: '"${ACCID_DASHBOARD_PORT}"',
+    __PROJECT_DEV_SERVER_PORT__: '"${PROJECT_DEV_SERVER_PORT}"',
+    __LHRUN_CUSTOM_DOMAIN__: '"${LHRUN_CUSTOM_DOMAIN}"',
+    __LHRUN_SUB_DOMAIN__: '"${LHRUN_SUB_DOMAIN}"',
+    __PROJECT_URL__: '"https://${LHRUN_SUB_DOMAIN}.${LHRUN_CUSTOM_DOMAIN}"',
+    __DASHBOARD_URL__: '"https://${LHRUN_CUSTOM_DOMAIN}"',
+    __IS_ACCID_ENV__: existsSync(resolve(process.cwd(), '../dashboard')) ? 'true' : 'false'
+  }
+})

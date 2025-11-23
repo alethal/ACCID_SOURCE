@@ -1,0 +1,6 @@
+# A.C.C.I.D. Production Server for ${PROD_PROJECT}
+Host ${PROD_HOST}
+    HostName ${PROD_HOST}
+    User deploy
+    IdentityFile ${PROD_SERVER_KEY_PATH}
+    IdentitiesOnly yes

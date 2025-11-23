@@ -1,0 +1,40 @@
+
+
+currentConfig.PROJECT_NAME = document.getElementById('PROJECT_NAME').value;
+currentConfig.PROJECT_NOTE = document.getElementById('PROJECT_NOTE').value;
+currentConfig.PROJECT_TYPE = document.getElementById('PROJECT_TYPE').value;
+currentConfig.GITLAB_HOST = document.getElementById('GITLAB_HOST').value;
+currentConfig.GITLAB_USER = document.getElementById('GITLAB_USER').value;
+currentConfig.GITLAB_GROUP = document.getElementById('GITLAB_GROUP').value;
+currentConfig.GIT_REMOTE = document.getElementById('GIT_REMOTE').value;
+currentConfig.GITLAB_REPO_TYPE = document.getElementById('GITLAB_REPO_TYPE').value;
+currentConfig.DEV_PROJECT_DIR = document.getElementById('DEV_PROJECT_DIR').value;
+currentConfig.STAGE_PROJECT_DIR = document.getElementById('STAGE_PROJECT_DIR').value;
+currentConfig.PROD_PROJECT_DIR = document.getElementById('PROD_PROJECT_DIR').value;
+currentConfig.STAGE_URL = document.getElementById('STAGE_URL').value;
+currentConfig.PROD_URL = document.getElementById('PROD_URL').value;
+currentConfig.BLOTTER_DIR = document.getElementById('BLOTTER_DIR').value;
+currentConfig.ACCID_DIR = document.getElementById('ACCID_DIR').value;
+const SSH_ENABLED_radio = document.querySelector('input[name=\SSH_ENABLED\"]:checked'); currentConfig.SSH_ENABLED = SSH_ENABLED_radio ? SSH_ENABLED_radio.value : 'N';
+currentConfig.NODE_VERSION = document.getElementById('NODE_VERSION').value;
+currentConfig.LAUNCHER_VERSION = document.getElementById('LAUNCHER_VERSION').value;
+currentConfig.CREATED_DATE = document.getElementById('CREATED_DATE').value;
+currentConfig.LAST_MODIFIED = document.getElementById('LAST_MODIFIED').value;
+currentConfig.PACKAGE_MANAGER = document.getElementById('PACKAGE_MANAGER').value;
+currentConfig.OFFSITE_BACKUP_URL = document.getElementById('OFFSITE_BACKUP_URL').value;
+currentConfig.LHRUN_SUB_DOMAIN = document.getElementById('LHRUN_SUB_DOMAIN').value;
+currentConfig.DEV_PROJECT_GITLAB_ID = document.getElementById('DEV_PROJECT_GITLAB_ID').value;
+currentConfig.STAGE_PROJECT_GITLAB_ID = document.getElementById('STAGE_PROJECT_GITLAB_ID').value;
+currentConfig.PROD_PROJECT_GITLAB_ID = document.getElementById('PROD_PROJECT_GITLAB_ID').value;
+currentConfig.PROJECT_GROUP_NAME = document.getElementById('PROJECT_GROUP_NAME').value;
+currentConfig.PROJECT_GROUP_NOTE = document.getElementById('PROJECT_GROUP_NOTE').value;
+
+
+# ADDED
+
+currentConfig.LHRUN_CUSTOM_DOMAIN = document.getElementById('LHRUN_CUSTOM_DOMAIN').value;
+
+
+SSH_USER
+SSH_PASS
+protocol

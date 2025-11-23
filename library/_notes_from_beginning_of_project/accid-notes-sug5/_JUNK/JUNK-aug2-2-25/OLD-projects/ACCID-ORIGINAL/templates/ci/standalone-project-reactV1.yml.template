@@ -1,0 +1,149 @@
+# ========================================
+# STANDALONE PROJECT TEMPLATE (React)
+# ========================================
+# A.C.C.I.D. React Pipeline for ${DEV_PROJECT}
+# Standalone project CI - ready for extraction from ACCID
+
+stages:
+  - install
+  - test
+  - build
+  - deploy-staging
+  - deploy-prod
+
+variables:
+  PROJECT_NAME: "${DEV_PROJECT}"
+  GITLAB_USER: "${GITLAB_USER}"
+  GITLAB_HOST: "${GITLAB_HOST}"
+  NODE_VERSION: "${NODE_VERSION}"
+  PACKAGE_MANAGER: "${PACKAGE_MANAGER}"
+  STAGING_URL: "${STAGING_URL}"
+  PROD_URL: "${PROD_URL}"
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  CYPRESS_CACHE_FOLDER: "$CI_PROJECT_DIR/cache/Cypress"
+
+cache:
+  paths:
+    - .npm/
+    - cache/Cypress/
+    - node_modules/
+
+install-dependencies:
+  stage: install
+  image: node:$NODE_VERSION
+  script:
+    - echo "📦 Installing dependencies for $PROJECT_NAME using ${PACKAGE_MANAGER}..."
+    - ${INSTALL_COMMAND}
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 hour
+  only:
+    - main
+    - develop
+    - merge_requests
+
+test-react:
+  stage: test
+  image: node:$NODE_VERSION
+  dependencies:
+    - install-dependencies
+  script:
+    - echo "🧪 Testing React application $PROJECT_NAME..."
+    - echo "🔍 File structure validation:"
+    - test -f package.json && echo "✅ package.json found" || echo "❌ package.json missing"
+    - test -d src && echo "✅ src/ directory found" || echo "❌ src/ directory missing"
+    - test -f src/App.jsx && echo "✅ App.jsx found" || (test -f src/App.js && echo "✅ App.js found") || echo "❌ App component missing"
+    - test -f index.html && echo "✅ index.html found" || echo "❌ index.html missing"
+    - test -f vite.config.js && echo "✅ vite.config.js found" || echo "❌ vite.config.js missing"
+    - echo "📊 Running tests..."
+    - ${TEST_COMMAND}
+    - echo "🔍 Linting code..."
+    - ${LINT_COMMAND}
+  coverage: '/Lines\s*:\s*(\d+\.\d+)%/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+    paths:
+      - coverage/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+    - merge_requests
+
+build-react:
+  stage: build
+  image: node:$NODE_VERSION
+  dependencies:
+    - install-dependencies
+  script:
+    - echo "🏗️ Building React production bundle for $PROJECT_NAME..."
+    - echo "🌐 Production URL: $PROD_URL"
+    - echo "🌐 Staging URL: $STAGING_URL"
+    - echo "⚙️ Build configuration:"
+    - echo "   - Node version: $(node --version)"
+    - echo "   - Package Manager: ${PACKAGE_MANAGER}"
+    - echo "   - Vite build target: production"
+    - echo "🔨 Running production build..."
+    - NODE_ENV=production ${BUILD_COMMAND}
+    - echo "📊 Build statistics:"
+    - test -d dist && du -sh dist/ || echo "⚠️ dist directory not found"
+    - test -d dist && find dist/ -name "*.js" -o -name "*.css" | wc -l | xargs echo "   - Assets created:" || echo "   - No assets found"
+    - echo "🔍 Build verification:"
+    - test -f dist/index.html && echo "✅ index.html generated" || echo "❌ index.html missing"
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+
+deploy-staging:
+  stage: deploy-staging
+  image: alpine:latest
+  dependencies:
+    - build-react
+  before_script:
+    - apk add --no-cache openssh-client rsync
+  script:
+    - echo "🏠 Deploying $PROJECT_NAME to staging..."
+    - echo "🌐 Staging URL: $STAGING_URL"
+    - test -d dist && ls -la dist/ || echo "❌ No dist directory found"
+    - echo "📁 Deployment ready - build artifacts prepared for: $STAGING_URL"
+    # Add actual deployment commands here
+    # rsync -av --delete dist/ user@staging-server:/var/www/html/
+  environment:
+    name: staging
+    url: "$STAGING_URL"
+  when: manual
+  only:
+    - main
+
+deploy-production:
+  stage: deploy-prod
+  image: alpine:latest
+  dependencies:
+    - build-react
+  before_script:
+    - apk add --no-cache openssh-client rsync
+  script:
+    - echo "💎 Deploying $PROJECT_NAME to production..."
+    - echo "🌐 Production URL: $PROD_URL"
+    - echo "✅ Same build that was tested in staging"
+    - test -d dist && ls -la dist/ || echo "❌ No dist directory found"
+    - echo "📁 Deployment ready - build artifacts prepared for: $PROD_URL"
+    # Add actual deployment commands here
+    # rsync -av --delete dist/ user@prod-server:/var/www/html/
+  environment:
+    name: production
+    url: "$PROD_URL"
+  when: manual
+  needs:
+    - job: deploy-staging
+      artifacts: true
+  only:
+    - main

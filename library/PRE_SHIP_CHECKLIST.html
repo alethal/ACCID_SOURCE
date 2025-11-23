@@ -1,0 +1,426 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+<title>PRE_SHIP_CHECKLIST</title>
+</head>
+<body><h1 id='accid-pre-ship-checklist'>ACCID Pre-Ship Checklist</h1>
+<h2 id='⚠️-common-mistakes-dont-do-these'>⚠️ Common Mistakes (Don&#39;t Do These!)</h2>
+<h3 id='❌-mistake-1-building-in-same-folder'>❌ MISTAKE #1: Building in same folder</h3>
+<p><strong>WRONG</strong> - overwrites previous build:</p>
+<pre><code class='language-shell' lang='shell'># This deletes dist_mac!
+bash build_mac.sh
+bash build_linux.sh
+</code></pre>
+<p><strong>✅ CORRECT</strong> – Use separate folders:</p>
+<pre><code class='language-shell' lang='shell'># Each platform has its own folder
+# build_mac_executable.sh → executables/mac/
+# build_linux_executable.sh → executables/linux/
+# build_windows_executable.bat → executables/windows/
+</code></pre>
+<hr />
+<h3 id='❌-mistake-2-forgetting-port-check'>❌ MISTAKE #2: Forgetting port check</h3>
+<p><strong>WRONG</strong> - crashes if already running:</p>
+<pre><code class='language-python' lang='python'># This imports app.py which initializes WaypointUniverse!
+if is_port_in_use(PORT):
+    print(&quot;Already running&quot;)
+    return
+
+# But app.py already loaded above - TOO LATE!
+</code></pre>
+<p><strong>✅ CORRECT</strong> – Check BEFORE importing:</p>
+<pre><code class='language-python' lang='python'># RIGHT - check port FIRST
+if is_port_in_use(PORT):
+    print(&quot;Already running&quot;)
+    webbrowser.open(f&quot;http://localhost:{PORT}&quot;)
+    return
+
+# THEN import app
+import uvicorn
+from app import app
+uvicorn.run(app, ...)
+</code></pre>
+<p><strong>Why this matters:</strong></p>
+<ul>
+<li>Importing <code>app.py</code> initializes WaypointUniverse</li>
+<li>WaypointUniverse creates data structures</li>
+<li>If ACCID is already running, this causes conflicts</li>
+<li><strong>Always check port BEFORE any imports!</strong></li>
+
+</ul>
+<hr />
+<h3 id='❌-mistake-3-forgetting-security-fixes'>❌ MISTAKE #3: Forgetting security fixes</h3>
+<p><strong>WRONG</strong> - Mac users get quarantine errors:</p>
+<pre><code class='language-shell' lang='shell'># Just bundle the app, no security handling
+</code></pre>
+<p><strong>✅ CORRECT</strong> – Add security fixes:</p>
+<p><strong>Mac:</strong></p>
+<pre><code class='language-shell' lang='shell'># Remove quarantine on startup
+xattr -dr com.apple.quarantine &quot;$ACCID_ROOT&quot; 2&gt;/dev/null || true
+</code></pre>
+<p><strong>Linux:</strong></p>
+<pre><code class='language-shell' lang='shell'># Ensure executable permissions
+chmod +x executables/linux/ACCID/ACCID
+find executables/linux/ACCID -type f -name &quot;*.so*&quot; -exec chmod +x {} \;
+</code></pre>
+<p><strong>Windows:</strong></p>
+<pre><code class='language-bat' lang='bat'>REM Remove Zone.Identifier (download restriction)
+del /f /q &quot;executables\windows\ACCID\ACCID.exe:Zone.Identifier&quot; 2&gt;nul
+</code></pre>
+<hr />
+<h2 id='📋-pre-ship-checklist'>📋 Pre-Ship Checklist</h2>
+<h3 id='development--code'>Development &amp; Code</h3>
+<ul>
+<li><input type='checkbox' /><p><strong>Code changes committed to git</strong></p>
+<ul>
+<li>All changes pushed to repository</li>
+<li>No uncommitted work-in-progress code</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Version number updated</strong></p>
+<ul>
+<li>Update in <code>Info.plist</code> (Mac)</li>
+<li>Update in documentation</li>
+<li>Update any version strings in code</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>All Python dependencies in requirements.txt</strong></p>
+<ul>
+<li>Run <code>pip freeze &gt; requirements.txt</code></li>
+<li>Test fresh venv install: <code>pip install -r requirements.txt</code></li>
+
+</ul>
+</li>
+
+</ul>
+<hr />
+<h3 id='platform-builds'>Platform Builds</h3>
+<h4 id='mac'>Mac</h4>
+<ul>
+<li><input type='checkbox' /><p><strong>Mac executable builds without errors</strong></p>
+<ul>
+<li>Run <code>./platform_builds/build_mac_executable.sh</code></li>
+<li>Check <code>executables/mac/ACCID/</code> exists</li>
+<li>No Python errors during build</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Mac launcher created</strong></p>
+<ul>
+<li>Run <code>./platform_builds/user_launchers/create_macos_launcher.sh</code></li>
+<li><code>ACCID.app</code> exists in root</li>
+<li>Rename to <code>_MACos_User_START_HERE.app</code> (optional)</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Mac app opens without quarantine errors</strong></p>
+<ul>
+<li>Double-click <code>ACCID.app</code></li>
+<li>No &quot;unidentified developer&quot; errors (quarantine removed)</li>
+<li>Browser opens automatically</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Mac app signed</strong> (if distributing)</p>
+<ul>
+<li>Run <code>./_sign_ACCID_app_reminder.sh</code></li>
+<li>Verify signature: <code>codesign --verify --deep --strict ACCID.app</code></li>
+<li>Check: <code>spctl --assess --verbose ACCID.app</code></li>
+
+</ul>
+</li>
+
+</ul>
+<h4 id='windows'>Windows</h4>
+<ul>
+<li><input type='checkbox' /><p><strong>Windows executable builds without errors</strong></p>
+<ul>
+<li>Run <code>platform_builds\build_windows_executable.bat</code></li>
+<li>Check <code>executables\windows\ACCID\</code> exists</li>
+<li>No Python errors during build</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Windows launcher created</strong></p>
+<ul>
+<li>Run <code>platform_builds\user_launchers\create_windows_launcher.bat</code></li>
+<li><code>_Windows_User_START_HERE.bat</code> exists</li>
+<li>Double-click works without errors</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Windows exe runs without console errors</strong></p>
+<ul>
+<li>Start <code>_Windows_User_START_HERE.bat</code></li>
+<li>No Windows Defender warnings (Zone.Identifier removed)</li>
+<li>Browser opens automatically</li>
+
+</ul>
+</li>
+
+</ul>
+<h4 id='linux'>Linux</h4>
+<ul>
+<li><input type='checkbox' /><p><strong>Linux executable builds without errors</strong></p>
+<ul>
+<li>Run <code>./platform_builds/build_linux_executable.sh</code></li>
+<li>Check <code>executables/linux/ACCID/</code> exists</li>
+<li>No Python errors during build</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Linux launcher created</strong></p>
+<ul>
+<li>Run <code>./platform_builds/user_launchers/create_linux_launcher.sh</code></li>
+<li><code>_Linux_User_START_HERE.sh</code> exists</li>
+<li>Executable permissions set correctly</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Linux executable has proper permissions</strong></p>
+<ul>
+<li><code>chmod +x _Linux_User_START_HERE.sh</code></li>
+<li>All <code>.so</code> files have correct permissions</li>
+<li>No permission denied errors</li>
+
+</ul>
+</li>
+
+</ul>
+<hr />
+<h3 id='functionality-testing'>Functionality Testing</h3>
+<ul>
+<li><input type='checkbox' /><p><strong>Port checking works (test 2 instances)</strong></p>
+<ul>
+<li>Start ACCID once</li>
+<li>Try to start again - should detect running instance</li>
+<li><strong>Should open browser to existing instance, not crash</strong></li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Browser opens automatically</strong></p>
+<ul>
+<li>Mac: Safari/Chrome opens</li>
+<li>Windows: Default browser opens</li>
+<li>Linux: xdg-open/firefox/chrome works</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>All 4 project types work</strong></p>
+<ul>
+<li>Gallery/Map project creates successfully</li>
+<li>HTML/Waypoint project creates successfully</li>
+<li>React project creates successfully</li>
+<li>Tutorial project creates successfully</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>No Python errors in console</strong></p>
+<ul>
+<li>Check Mac launcher logs: <code>~/accid_app_launch.log</code></li>
+<li>Check Windows console output</li>
+<li>Check Linux terminal output</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Server starts on correct port</strong></p>
+<ul>
+<li>Verify <a href='http://localhost:9847' target='_blank' class='url'>http://localhost:9847</a> works</li>
+<li>Dashboard loads: <a href='http://localhost:9847/dashboard' target='_blank' class='url'>http://localhost:9847/dashboard</a></li>
+<li>No port conflicts</li>
+
+</ul>
+</li>
+
+</ul>
+<hr />
+<h3 id='distribution-package'>Distribution Package</h3>
+<ul>
+<li><input type='checkbox' /><p><strong>Sync to Distribution completed</strong></p>
+<ul>
+<li>Run <code>./sync_to_distribution.sh</code></li>
+<li>All executables copied</li>
+<li>All source projects copied</li>
+<li>.venv copied (86MB)</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>User launchers in Distribution root</strong></p>
+<ul>
+<li>Mac: <code>_MACos_User_START_HERE.app</code></li>
+<li>Windows: <code>_Windows_User_START_HERE.bat</code></li>
+<li>Linux: <code>_Linux_User_START_HERE.sh</code></li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>No dev files in Distribution</strong></p>
+<ul>
+<li>No <code>.env</code> with personal tokens</li>
+<li>No <code>linear_vault/</code>, <code>webhook/</code>, etc.</li>
+<li>No <code>_OLD_FILES_BACKUP/</code></li>
+<li>No dev launcher scripts</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Security folders set up correctly</strong></p>
+<ul>
+<li><code>.accid/security/dropbox_app_key.txt</code> exists</li>
+<li><code>security/</code> folder empty (for user&#39;s imgBB key)</li>
+<li><code>.env.template</code> exists (not .env)</li>
+
+</ul>
+</li>
+
+</ul>
+<hr />
+<h3 id='platform-specific-testing'>Platform-Specific Testing</h3>
+<ul>
+<li><input type='checkbox' /><p><strong>Tested on at least 2 machines per platform</strong></p>
+<ul>
+<li>Mac: Different macOS versions (10.13+)</li>
+<li>Windows: Windows 10 &amp; 11</li>
+<li>Linux: Ubuntu/Debian and Fedora/RHEL</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Fresh install test (no Python installed)</strong></p>
+<ul>
+<li>Verify .venv includes all dependencies</li>
+<li>No &quot;module not found&quot; errors</li>
+<li>Users don&#39;t need pip or Python</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Quarantine/Download restrictions removed</strong></p>
+<ul>
+<li>Mac: No &quot;from unidentified developer&quot; error</li>
+<li>Windows: No SmartScreen blocking</li>
+<li>Linux: No permission issues</li>
+
+</ul>
+</li>
+
+</ul>
+<hr />
+<h3 id='documentation'>Documentation</h3>
+<ul>
+<li><input type='checkbox' /><p><strong>README updated with current instructions</strong></p>
+<ul>
+<li>Installation steps accurate</li>
+<li>Platform-specific notes included</li>
+<li>Known issues documented</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Version in documentation matches build</strong></p>
+<ul>
+<li>All references to version number updated</li>
+<li>Changelog includes latest changes</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Platform build documentation accurate</strong></p>
+<ul>
+<li><code>PLATFORM_BUILD_SYSTEM.md</code> reflects current structure</li>
+<li>Build instructions tested and working</li>
+
+</ul>
+</li>
+
+</ul>
+<hr />
+<h3 id='final-checks'>Final Checks</h3>
+<ul>
+<li><input type='checkbox' /><p><strong>File sizes reasonable</strong></p>
+<ul>
+<li>Distribution package size acceptable</li>
+<li>No unnecessarily large files</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>No sensitive data in distribution</strong></p>
+<ul>
+<li>No API keys</li>
+<li>No passwords</li>
+<li>No personal tokens</li>
+<li>No SSH keys</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Clean shutdown works</strong></p>
+<ul>
+<li>Ctrl+C cleanly stops server</li>
+<li>No orphaned processes</li>
+<li>PID files cleaned up</li>
+
+</ul>
+</li>
+<li><input type='checkbox' /><p><strong>Logs are in appropriate locations</strong></p>
+<ul>
+<li>Mac: <code>~/accid_app_launch.log</code>, <code>~/accid_server_output.log</code></li>
+<li>Windows: Console output visible</li>
+<li>Linux: Terminal output visible</li>
+
+</ul>
+</li>
+
+</ul>
+<hr />
+<h2 id='🚀-ready-to-ship-checklist'>🚀 Ready to Ship Checklist</h2>
+<p>Before distributing to users:</p>
+<ul>
+<li><input type='checkbox' /><p>All checkboxes above are complete</p>
+</li>
+<li><input type='checkbox' /><p>Tested on multiple machines per platform</p>
+</li>
+<li><input type='checkbox' /><p>No blocking bugs</p>
+</li>
+<li><input type='checkbox' /><p>Performance is acceptable</p>
+</li>
+<li><input type='checkbox' /><p>Security fixes in place</p>
+</li>
+<li><input type='checkbox' /><p>Code signed (Mac)</p>
+</li>
+<li><input type='checkbox' /><p>Documentation complete</p>
+</li>
+<li><input type='checkbox' /><p>Version tagged in git</p>
+</li>
+<li><input type='checkbox' /><p>Release notes written</p>
+</li>
+
+</ul>
+<hr />
+<h2 id='🐛-quick-troubleshooting'>🐛 Quick Troubleshooting</h2>
+<h3 id='port-already-in-use'>Port Already in Use</h3>
+<pre><code class='language-shell' lang='shell'># Check what&#39;s using the port
+Mac/Linux: lsof -i :9847
+Windows: netstat -ano | findstr :9847
+
+# Kill existing ACCID
+Mac/Linux: kill $(lsof -t -i :9847)
+Windows: taskkill /F /PID [PID from above]
+</code></pre>
+<h3 id='quarantine-issues-mac'>Quarantine Issues (Mac)</h3>
+<pre><code class='language-shell' lang='shell'># Remove quarantine from entire app
+xattr -cr /path/to/ACCID.app
+
+# Check quarantine status
+xattr -l /path/to/ACCID.app | grep quarantine
+</code></pre>
+<h3 id='permission-issues-linux'>Permission Issues (Linux)</h3>
+<pre><code class='language-shell' lang='shell'># Fix executable permissions
+chmod +x _Linux_User_START_HERE.sh
+chmod +x executables/linux/ACCID/ACCID
+find executables/linux/ACCID -name &quot;*.so*&quot; -exec chmod +x {} \;
+</code></pre>
+<h3 id='zoneidentifier-windows'>Zone.Identifier (Windows)</h3>
+<pre><code class='language-bat' lang='bat'>REM Remove download restriction
+del /f /q &quot;ACCID.exe:Zone.Identifier&quot;
+</code></pre>
+<hr />
+<p><strong>Last Updated:</strong> October 30, 2024
+<strong>System Version:</strong> v1.0</p>
+</body>
+</html>

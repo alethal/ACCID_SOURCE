@@ -1,0 +1,28 @@
+<h2>Rebuilding on Windows?</h2>
+<p><strong>Yes! Windows locks running executables. You need to:</strong></p>
+<p><strong>1. Kill any running ACCID processes first:</strong></p>
+<p>batch</p>
+<pre><code class='language-batch' lang='batch'>taskkill /F /IM ACCID.exe
+</code></pre>
+<p>Or open Task Manager (Ctrl+Shift+Esc), find <code>ACCID.exe</code>, right-click → End Task</p>
+<p><strong>2. Delete the old build:</strong></p>
+<p>batch</p>
+<pre><code class='language-batch' lang='batch'>cd \path\to\ACCID_Distribution
+rmdir /S /Q executables\windows
+</code></pre>
+<p><strong>3. Now rebuild:</strong></p>
+<p>batch</p>
+<pre><code class='language-batch' lang='batch'>build_windows.bat
+</code></pre>
+<p><strong>If you still get &quot;Access Denied&quot;:</strong></p>
+<ul>
+<li><strong>Antivirus might be scanning it</strong> - add the folder to exclusions temporarily</li>
+<li><strong>File is open in another program</strong> - close any terminals/editors that might have it open</li>
+<li><strong>Reboot</strong> - last resort, Windows sometimes just needs a reboot to release file locks</li>
+
+</ul>
+<p><strong>Quick check - what&#39;s running:</strong></p>
+<p>batch</p>
+<pre><code class='language-batch' lang='batch'>tasklist | findstr ACCID
+</code></pre>
+<p>If you see any ACCID processes, kill them all before rebuilding.</p>

@@ -1,0 +1,19 @@
+bash#!/bin/bash
+# 5_package_windows.sh
+
+RELEASE_NAME="$1"
+LAUNCHER_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )/ACCID_LAUNCHER"
+
+echo "Creating clean Windows ZIP (no Mac metadata)..."
+
+cd "$LAUNCHER_DIR/ACCID_FURTHER"
+
+# CRITICAL: Use zip with exclusions, NOT ditto (ditto is Mac-only)
+zip -r "../ACCID_${RELEASE_NAME}_WINDOWS.zip" . \
+  -x "*.DS_Store" \
+  -x "__MACOSX/*" \
+  -x "*.pyc" \
+  -x "__pycache__/*" \
+  -x ".venv/*"
+
+echo "✓ Clean Windows ZIP created"

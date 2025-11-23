@@ -1,0 +1,15 @@
+# Simple React .htaccess - No subfolder bullshit needed!
+RewriteEngine On
+
+# Block sensitive directories
+RewriteRule ^(node_modules|\.git|\.env)/ - [R=404,L]
+
+# Simple SPA routing
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$
+RewriteRule ^(.*)$ index.html [QSA,L]
+
+# Security headers
+Header always set X-Content-Type-Options nosniff
+Header always set Access-Control-Allow-Origin "*"

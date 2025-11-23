@@ -1,0 +1,466 @@
+<!-- ============================================================================ -->
+<!-- ADD THIS HTML TO YOUR DASHBOARD -->
+<!-- ============================================================================ -->
+
+<!-- Update your dashboard actions to include sectional controller buttons -->
+<div class="actions">
+    <a href="/" class="btn btn-primary">➕ Create New Project</a>
+    <a href="/validation" class="btn btn-warning">🔍 System Validation</a>
+    <button onclick="refreshDashboard()" class="btn btn-success">🔄 Refresh</button>
+    <button onclick="clearCurrentProject()" class="btn btn-warning">🚫 Clear Current Project</button>
+
+    <!-- Sectional Controller Buttons -->
+    <button onclick="changeAccidSectionalController('trash')" class="btn btn-secondary">🗑️ Trash</button>
+    <button onclick="changeAccidSectionalController('export')" class="btn btn-warning">📦 Export</button>
+    <button onclick="changeAccidSectionalController('switcher')" class="btn btn-primary">🔄 Switch</button>
+    <button onclick="changeAccidSectionalController('deploy')" class="btn btn-success">🚀 Deploy</button>
+
+    <button onclick="deployAllProjects()" class="btn btn-success">🚀 Deploy All Projects</button>
+</div>
+
+<!-- Universal Control Section (add after your projects grid) -->
+<div id="accid-control-section" class="control-section" style="display: none;">
+    <div class="control-header">
+        <h3 id="control-title">🔧 Controls</h3>
+        <div class="control-actions" id="control-actions">
+            <!-- Buttons get populated dynamically -->
+        </div>
+    </div>
+    <div id="control-content" class="control-content">
+        Loading...
+    </div>
+</div>
+
+<!-- ============================================================================ -->
+<!-- ADD THIS CSS TO YOUR DASHBOARD -->
+<!-- ============================================================================ -->
+
+<style>
+/* Base control section styles */
+.control-section {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    transition: all 0.3s ease;
+}
+
+/* Mode-specific styling */
+.control-section.trash-mode {
+    background: #fef3f2;
+    border: 2px solid #fecaca;
+}
+
+.control-section.export-mode {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+}
+
+.control-section.switcher-mode {
+    background: #eff6ff;
+    border: 2px solid #bfdbfe;
+}
+
+.control-section.deploy-mode {
+    background: #fdf4ff;
+    border: 2px solid #e9d5ff;
+}
+
+.control-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.control-header h3 {
+    margin: 0;
+    color: #374151;
+}
+
+.control-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.control-content {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.control-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.control-item-info {
+    flex-grow: 1;
+}
+
+.control-item-title {
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.25rem;
+}
+
+.control-item-meta {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.control-item-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.control-empty {
+    text-align: center;
+    padding: 2rem;
+    color: #6b7280;
+}
+</style>
+
+<!-- ============================================================================ -->
+<!-- ADD THIS JAVASCRIPT TO YOUR DASHBOARD -->
+<!-- ============================================================================ -->
+
+<script>
+// ============================================================================
+// SECTIONAL CONTROLLER CONFIGURATION
+// ============================================================================
+
+const sectional_settings = {
+    "trash": {
+        "title": "🗑️ Trash",
+        "title-dynamic": "🗑️ Trash (<span id='trash-count'>0</span> items)",
+        "css-mode": "trash-mode",
+        "background": "#fef3f2",
+        "border": "#fecaca",
+        "api-endpoint": "/api/projects/trashed",
+        "sectionbutton": [
+            {"label": "🧹 Empty All", "function": "emptyAllTrash()", "class": "btn-danger"},
+            {"label": "✕ Hide", "function": "hideControls()", "class": "btn-secondary"}
+        ]
+    },
+    "export": {
+        "title": "📦 Export Projects",
+        "css-mode": "export-mode",
+        "background": "#f0fdf4",
+        "border": "#bbf7d0",
+        "api-endpoint": "/api/projects/exportable",
+        "sectionbutton": [
+            {"label": "📦 Export Selected", "function": "exportSelected()", "class": "btn-success"},
+            {"label": "✕ Hide", "function": "hideControls()", "class": "btn-secondary"}
+        ]
+    },
+    "switcher": {
+        "title": "🔄 Switch Project",
+        "css-mode": "switcher-mode",
+        "background": "#eff6ff",
+        "border": "#bfdbfe",
+        "api-endpoint": "/api/projects/active",
+        "sectionbutton": [
+            {"label": "✕ Hide", "function": "hideControls()", "class": "btn-secondary"}
+        ]
+    },
+    "deploy": {
+        "title": "🚀 Deploy Projects",
+        "css-mode": "deploy-mode",
+        "background": "#fdf4ff",
+        "border": "#e9d5ff",
+        "api-endpoint": "/api/projects/deployable",
+        "sectionbutton": [
+            {"label": "🚀 Deploy All", "function": "deployAll()", "class": "btn-success"},
+            {"label": "⚙️ Settings", "function": "deploySettings()", "class": "btn-warning"},
+            {"label": "✕ Hide", "function": "hideControls()", "class": "btn-secondary"}
+        ]
+    }
+};
+
+// ============================================================================
+// MAIN SECTIONAL CONTROLLER FUNCTION
+// ============================================================================
+
+async function changeAccidSectionalController(controlSectionSetting) {
+    // Get DOM elements
+    const section = document.getElementById('accid-control-section');
+    const title = document.getElementById('control-title');
+    const actions = document.getElementById('control-actions');
+    const content = document.getElementById('control-content');
+
+    const sectional_setting = sectional_settings[controlSectionSetting];
+
+    if (!sectional_setting) {
+        console.error(`No configuration found for: ${controlSectionSetting}`);
+        return;
+    }
+
+    // Apply CSS mode
+    section.className = `control-section ${sectional_setting['css-mode']}`;
+
+    // Set title
+    title.innerHTML = sectional_setting['title-dynamic'] || sectional_setting.title;
+
+    // Generate buttons
+    actions.innerHTML = sectional_setting.sectionbutton.map(action =>
+        `<button onclick="${action.function}" class="btn btn-sm ${action.class}">${action.label}</button>`
+    ).join('');
+
+    // Show the section
+    section.style.display = 'block';
+
+    // Load content based on type
+    content.innerHTML = '<div class="control-empty">Loading...</div>';
+
+    try {
+        const response = await fetch(sectional_setting['api-endpoint']);
+        const data = await response.json();
+
+        if (controlSectionSetting === 'trash') {
+            populateTrashContent(data.trash_items || []);
+        } else if (controlSectionSetting === 'export') {
+            populateExportContent(data.projects || []);
+        } else if (controlSectionSetting === 'switcher') {
+            populateSwitcherContent(data.projects || []);
+        } else if (controlSectionSetting === 'deploy') {
+            populateDeployContent(data.projects || []);
+        }
+
+        // Update count in title if it exists
+        updateSectionCount(controlSectionSetting, data);
+
+    } catch (error) {
+        content.innerHTML = `<div class="control-empty" style="color: #ef4444;">❌ Error loading data: ${error.message}</div>`;
+    }
+
+    // Scroll to section
+    section.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ============================================================================
+// CONTENT POPULATION FUNCTIONS
+// ============================================================================
+
+function populateTrashContent(trashItems) {
+    const content = document.getElementById('control-content');
+
+    if (trashItems.length === 0) {
+        content.innerHTML = `
+            <div class="control-empty">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🗑️</div>
+                <div>Trash is empty</div>
+            </div>
+        `;
+        return;
+    }
+
+    content.innerHTML = trashItems.map(item => {
+        const trashedDate = item.trashed_at !== 'unknown' ?
+            new Date(item.trashed_at).toLocaleDateString() :
+            'Unknown date';
+
+        return `
+            <div class="control-item">
+                <div class="control-item-info">
+                    <div class="control-item-title">${item.project_name}</div>
+                    <div class="control-item-meta">
+                        ${item.project_type} • PID: ${item.pid} • Trashed: ${trashedDate}
+                    </div>
+                </div>
+                <div class="control-item-actions">
+                    <button onclick="restoreProject('${item.pid}')" class="btn btn-success btn-sm">
+                        ♻️ Restore
+                    </button>
+                    <button onclick="permanentlyDelete('${item.pid}')" class="btn btn-danger btn-sm">
+                        💀 Delete Forever
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function populateExportContent(projects) {
+    const content = document.getElementById('control-content');
+
+    if (projects.length === 0) {
+        content.innerHTML = `<div class="control-empty">No exportable projects found</div>`;
+        return;
+    }
+
+    content.innerHTML = projects.map(project => `
+        <div class="control-item">
+            <div class="control-item-info">
+                <div class="control-item-title">${project.project_name}</div>
+                <div class="control-item-meta">
+                    ${project.project_type} • PID: ${project.pid} • ${project.folder_size_mb || 0} MB
+                </div>
+            </div>
+            <div class="control-item-actions">
+                <button onclick="exportProject('${project.pid}')" class="btn btn-success btn-sm">
+                    📦 Export
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function populateSwitcherContent(projects) {
+    const content = document.getElementById('control-content');
+
+    if (projects.length === 0) {
+        content.innerHTML = `<div class="control-empty">No active projects found</div>`;
+        return;
+    }
+
+    content.innerHTML = projects.map(project => `
+        <div class="control-item">
+            <div class="control-item-info">
+                <div class="control-item-title">${project.project_name}</div>
+                <div class="control-item-meta">
+                    ${project.project_type} • PID: ${project.pid}
+                </div>
+            </div>
+            <div class="control-item-actions">
+                <button onclick="switchToProject('${project.pid}')" class="btn btn-primary btn-sm">
+                    🔄 Switch
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function populateDeployContent(projects) {
+    const content = document.getElementById('control-content');
+
+    if (projects.length === 0) {
+        content.innerHTML = `<div class="control-empty">No deployable projects found</div>`;
+        return;
+    }
+
+    content.innerHTML = projects.map(project => `
+        <div class="control-item">
+            <div class="control-item-info">
+                <div class="control-item-title">${project.project_name}</div>
+                <div class="control-item-meta">
+                    ${project.project_type} • PID: ${project.pid} • ${project.has_trip ? 'Ready' : 'No trip'}
+                </div>
+            </div>
+            <div class="control-item-actions">
+                <button onclick="deployProject('${project.pid}')" class="btn btn-success btn-sm">
+                    🚀 Deploy
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============================================================================
+// UTILITY FUNCTIONS
+// ============================================================================
+
+function updateSectionCount(sectionType, data) {
+    if (sectionType === 'trash') {
+        const countSpan = document.getElementById('trash-count');
+        if (countSpan) {
+            countSpan.textContent = data.trash_items ? data.trash_items.length : 0;
+        }
+    }
+}
+
+function hideControls() {
+    const section = document.getElementById('accid-control-section');
+    section.style.display = 'none';
+}
+
+// ============================================================================
+// ACTION FUNCTIONS (add these if you don't have them)
+// ============================================================================
+
+async function emptyAllTrash() {
+    if (!confirm('EMPTY ALL TRASH?\n\n⚠️ This will PERMANENTLY DELETE all trashed projects!')) return;
+
+    try {
+        const response = await fetch('/api/trash/empty', { method: 'DELETE' });
+        const data = await response.json();
+
+        if (data.success) {
+            showStatus(`🧹 Trash emptied - ${data.deleted_count} projects deleted`, 'success');
+            changeAccidSectionalController('trash'); // Refresh
+        } else {
+            throw new Error(data.error || 'Empty failed');
+        }
+    } catch (error) {
+        showStatus(`❌ Failed to empty trash: ${error.message}`, 'error');
+    }
+}
+
+async function restoreProject(pid) {
+    try {
+        const response = await fetch(`/api/project/${pid}/restore`, { method: 'POST' });
+        const data = await response.json();
+
+        if (data.success) {
+            showStatus(`♻️ Project "${data.pid}" restored successfully`, 'success');
+            changeAccidSectionalController('trash'); // Refresh
+            updateStatsCounters(); // Update dashboard stats
+        } else {
+            throw new Error(data.error || 'Restore failed');
+        }
+    } catch (error) {
+        showStatus(`❌ Failed to restore: ${error.message}`, 'error');
+    }
+}
+
+async function permanentlyDelete(pid) {
+    if (!confirm(`PERMANENTLY DELETE "${pid}"?\n\n⚠️ This action CANNOT be undone!`)) return;
+
+    try {
+        const response = await fetch(`/api/project/${pid}/permanent`, { method: 'DELETE' });
+        const data = await response.json();
+
+        if (data.success) {
+            showStatus(`💀 Project "${data.pid}" permanently deleted`, 'success');
+            changeAccidSectionalController('trash'); // Refresh
+            updateStatsCounters(); // Update dashboard stats
+        } else {
+            throw new Error(data.error || 'Deletion failed');
+        }
+    } catch (error) {
+        showStatus(`❌ Failed to delete: ${error.message}`, 'error');
+    }
+}
+
+function exportProject(pid) {
+    // TODO: Implement export functionality
+    showStatus(`📦 Export for ${pid} - coming soon!`, 'info');
+}
+
+function deployProject(pid) {
+    // TODO: Implement deploy functionality
+    showStatus(`🚀 Deploy for ${pid} - coming soon!`, 'info');
+}
+
+function deployAll() {
+    // TODO: Implement deploy all functionality
+    showStatus(`🚀 Deploy All - coming soon!`, 'info');
+}
+
+function deploySettings() {
+    // TODO: Implement deploy settings
+    showStatus(`⚙️ Deploy Settings - coming soon!`, 'info');
+}
+
+function exportSelected() {
+    // TODO: Implement export selected
+    showStatus(`📦 Export Selected - coming soon!`, 'info');
+}
+</script>

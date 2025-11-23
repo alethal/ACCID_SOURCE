@@ -1,0 +1,48 @@
+
+<div id="setup-terminal" style="display:block;">
+    <h2>🔧 Setup Terminal - Manual Execution</h2>
+    
+    <div style="background: #f0f8ff; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+        <h3>📋 Instructions:</h3>
+        <ol>
+            <li><strong>Copy this command:</strong> 
+                <code id="setup-command" style="background: #e6e6e6; padding: 5px;">
+                    ./dashboard/private/setup_accid_script.sh PROJECT_NAME
+                </code>
+                <button onclick="copySetupCommand()">📋 Copy</button>
+            </li>
+            <li><strong>Paste it in the terminal below</strong></li>
+            <li><strong>Press Enter</strong> to start setup</li>
+            <li><strong>Answer Y/N</strong> to any prompts that appear</li>
+            <li><strong>Wait for "Setup Complete!"</strong> message</li>
+        </ol>
+    </div>
+    
+    <!-- Terminal iframe -->
+    <iframe src="http://localhost:8888" 
+            width="100%" 
+            height="500px" 
+            style="border: 2px solid #ccc; border-radius: 8px; display: block;">
+    </iframe>
+    
+    <div style="margin-top: 10px; text-align: center;">
+        <button onclick="checkSetupComplete()" style="padding: 10px 20px;">
+            ✅ Setup Complete - Continue
+        </button>
+    </div>
+</div>
+
+<script>
+function copySetupCommand() {
+    const command = document.getElementById('setup-command').textContent;
+    navigator.clipboard.writeText(command.trim());
+    alert('Command copied! Paste it in the terminal below.');
+}
+
+function checkSetupComplete() {
+    // Hide terminal and show next step
+    document.getElementById('setup-terminal').style.display = 'none';
+    alert('🎉 Setup complete! Your project is ready.');
+    // Continue to next phase...
+}
+</script>

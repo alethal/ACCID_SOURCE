@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCID Admin Panel Manager</title>
+    <style>
+        /* Admin Panel Manager Styles */
+        .admin-panel-manager {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .admin-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .admin-panel-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #212529;
+            margin: 0;
+        }
+        
+        .admin-panel-toggle {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+        
+        .admin-panel-toggle:hover {
+            background: #0056b3;
+        }
+        
+        .admin-panel-content {
+            display: none;
+        }
+        
+        .admin-panel-content.active {
+            display: block;
+        }
+        
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .panel-card {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 1rem;
+            transition: box-shadow 0.2s;
+        }
+        
+        .panel-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .panel-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #495057;
+            font-size: 1rem;
+        }
+        
+        .panel-card p {
+            margin: 0 0 1rem 0;
+            color: #6c757d;
+            font-size: 0.875rem;
+            line-height: 1.4;
+        }
+        
+        .panel-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .panel-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .panel-btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .panel-btn-primary:hover {
+            background: #0056b3;
+        }
+        
+        .panel-btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .panel-btn-secondary:hover {
+            background: #545b62;
+        }
+        
+        .panel-btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .panel-btn-success:hover {
+            background: #1e7e34;
+        }
+        
+        .panel-btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .panel-btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .panel-status {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .panel-status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .panel-status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-panel-manager">
+        <div class="admin-panel-header">
+            <h3 class="admin-panel-title">⚙️ ACCID Admin Panels</h3>
+            <button class="admin-panel-toggle" onclick="toggleAdminPanels()">
+                <span id="toggle-text">Show Panels</span>
+            </button>
+        </div>
+        
+        <div class="admin-panel-content" id="admin-panel-content">
+            <p style="color: #6c757d; margin-bottom: 1.5rem;">
+                Professional admin tools for your project. Click to open panels in new tabs.
+            </p>
+            
+            <div class="panel-grid" id="panel-grid">
+                <!-- Panels will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get current project name from URL or set default
+        const getCurrentProject = () => {
+            const hostname = window.location.hostname;
+            if (hostname.includes('.localhost')) {
+                return hostname.split('.')[0];
+            }
+            return 'CURRENT_PROJECT'; // Fallback
+        };
+
+        const DEV_PROJECT = getCurrentProject();
+        const ACCID_PORT = '9847'; // Default ACCID port
+
+        // Panel definitions
+        const ADMIN_PANELS = [
+            {
+                id: 'accid-health',
+                name: '🔍 ACCID System Health',
+                description: 'Complete validation dashboard - check system status, dependencies, and configuration',
+                file: 'accid-health.html',
+                category: 'system'
+            },
+            {
+                id: 'accid-health-helper',
+                name: '🔧 ACCID Self-Service Helper',
+                description: 'Fix common problems yourself - automated troubleshooting and repair tools',
+                file: 'accid-health-helper.html',
+                category: 'tools'
+            },
+            {
+                id: 'folder-size',
+                name: '📊 Folder Size Analyzer',
+                description: 'Track project storage usage - monitor disk space and identify large files',
+                file: 'folder-size.html',
+                category: 'analysis'
+            },
+            {
+                id: 'seo-analyzer',
+                name: '🔍 SEO Keyword Analyzer',
+                description: 'Optimize for search engines - analyze keywords, meta tags, and SEO performance',
+                file: 'seo-analyzer.html',
+                category: 'marketing'
+            },
+            {
+                id: 'dropbox-connector',
+                name: '📦 Dropbox Connector',
+                description: 'Manage Dropbox integration - connect, sync, and manage cloud storage',
+                file: 'dropbox-connector.html',
+                category: 'integration'
+            }
+        ];
+
+        // Toggle panel visibility
+        function toggleAdminPanels() {
+            const content = document.getElementById('admin-panel-content');
+            const toggleText = document.getElementById('toggle-text');
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                toggleText.textContent = 'Show Panels';
+            } else {
+                content.classList.add('active');
+                toggleText.textContent = 'Hide Panels';
+                loadPanels();
+            }
+        }
+
+        // Load and display panels
+        function loadPanels() {
+            const grid = document.getElementById('panel-grid');
+            
+            let html = '';
+            ADMIN_PANELS.forEach(panel => {
+                const panelUrl = `http://localhost:${ACCID_PORT}/static/admin-panels/${panel.file}?project=${DEV_PROJECT}`;
+                
+                html += `
+                    <div class="panel-card">
+                        <h4>${panel.name}</h4>
+                        <p>${panel.description}</p>
+                        <div class="panel-actions">
+                            <a href="${panelUrl}" target="_blank" class="panel-btn panel-btn-primary">
+                                Open Panel
+                            </a>
+                            <button onclick="addToProject('${panel.id}')" class="panel-btn panel-btn-success">
+                                Add to Project
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = html;
+        }
+
+        // Add panel to project (writes to accid_blotter.json)
+        async function addToProject(panelId) {
+            try {
+                const response = await fetch(`http://localhost:${ACCID_PORT}/api/project/${DEV_PROJECT}/admin-panels/add`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        panel_type: panelId
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    const panel = ADMIN_PANELS.find(p => p.id === panelId);
+                    alert(`✅ ${panel.name} added to your project!\n\nRefresh your page to see it integrated.`);
+                } else {
+                    alert(`❌ Failed to add panel: ${result.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                alert(`❌ Error adding panel: ${error.message}`);
+            }
+        }
+
+        // Auto-show panels if URL has ?panels=show
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('panels') === 'show') {
+                toggleAdminPanels();
+            }
+        });
+    </script>
+</body>
+</html>

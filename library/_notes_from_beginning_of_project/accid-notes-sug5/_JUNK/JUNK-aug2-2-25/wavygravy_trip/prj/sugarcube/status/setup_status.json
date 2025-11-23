@@ -1,0 +1,76 @@
+{
+  "project": "prj",
+  "accid_version": "1.0.0",
+  "last_build": "2025-07-31 19:13:24",
+  "last_update": "2025-07-31 19:13:24",
+  "config": {
+    "gitlab": {
+      "host": "gitlab.com",
+      "path": "spiffy",
+      "user": "spiffy",
+      "group": "",
+      "repo_url": "https://gitlab.com/spiffy/prj"
+    },
+    "local": {
+      "folder": "prj",
+      "project_dir": "prj",
+      "accid_dir": "/Volumes/SpiffyMagic/ACCID"
+    },
+    "urls": {
+      "dev_tunnel": "",
+      "staging": "",
+      "production": ""
+    }
+  },
+  "system": {
+    "user": "spiffy",
+    "os": "Darwin",
+    "python_server": true,
+    "port": 8000
+  },
+  "status": {
+    "setup_complete": true,
+    "ssh_keys_generated": true,
+    "templates_built": true,
+    "server_ready": true
+  },
+  "deployment": {
+    "environments": {
+      "development": {
+        "url": "http://localhost:8000/prj/",
+        "status": "active",
+        "last_deploy": "2025-07-31 19:13:24"
+      },
+      "staging": {
+        "url": "",
+        "status": "configured",
+        "last_deploy": null
+      },
+      "production": {
+        "url": "",
+        "status": "configured",
+        "last_deploy": null
+      }
+    }
+  },
+  "health": {
+    "status": "healthy",
+    "checks": {
+      "templates": "ok",
+      "ssh_keys": "ok",
+      "project_files": "ok",
+      "server": "ok"
+    }
+  },
+  "stats": {
+    "total_builds": 1,
+    "files_generated": [
+      "index.html",
+      "prj/index.html",
+      "prj/styles.css",
+      "prj/app.js",
+      ".htaccess",
+      "prj/.htaccess"
+    ]
+  }
+}

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D Learning Center</title>
+    <link rel="stylesheet" href="/static/css/accid-complete-palette.css">
+    <link rel="stylesheet" href="/static/css/accid-ui.css">
+    <link rel="stylesheet" href="/static/css/prism.css">
+    <script src="/static/js/prism.js"></script>
+
+    <link rel="stylesheet" href="/static/css/learning_center.css">
+
+</head>
+
+<body id="learningPage" style="margin: 0; padding: 0;">
+    <!-- Header Include -->
+    <div id="header-mount" style="margin-bottom: 1rem;"></div>
+    <script>
+        (function () {
+            const ensureOnce = () => {
+                const mount = document.getElementById('header-mount');
+                if (!mount || mount.dataset.loaded) return;
+                fetch('/static/components/header_logo_nav.html', { cache: 'no-cache' })
+                    .then(r => r.ok ? r.text() : '')
+                    .then(html => {
+                        if (!html) return;
+                        mount.innerHTML = html;
+                        mount.dataset.loaded = '1';
+                        if (!document.getElementById('accid-header-css')) {
+                            const link = document.createElement('link');
+                            link.id = 'accid-header-css';
+                            link.rel = 'stylesheet';
+                            link.href = '/static/components/header_logo_nav.css';
+                            document.head.appendChild(link);
+                        }
+                    })
+                    .catch(() => { });
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', ensureOnce);
+            } else {
+                ensureOnce();
+            }
+        })();
+    </script>
+
+
+
+    <div class="container">
+
+        <!-- Navigation -->
+        <!-- Learn Nav Include -->
+        <div id="learning-nav-mount" style="margin-top: 0rem;"></div>
+        <script>
+            (function () {
+                const ensureOnce = () => {
+                    const m = document.getElementById('learning-nav-mount');
+                    if (!m || m.dataset.loaded) return;
+                    fetch('/static/components/learning_center_nav.html', { cache: 'no-cache' })
+                        .then(r => r.ok ? r.text() : '')
+                        .then(html => { if (!html) return; m.innerHTML = html; m.dataset.loaded = '1'; })
+                        .catch(() => { });
+                };
+                if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOnce); else ensureOnce();
+            })();
+        </script>
+
+
+
+        <!-- Overview Section -->
+        <div class="learning-content active" id="overview">
+    <h1 id='pyinstaller-for-macos-complete-guide'>PyInstaller for macOS</h1>
+<h2 id='table-of-contents'>Table of Contents</h2>
+<ol start='' >
+<li><a href='#understanding-pyinstaller'>Understanding PyInstaller</a></li>
+<li><a href='#path-resolution'>Path Resolution with sys._MEIPASS</a></li>
+<li><a href='#building-mac-apps'>Building Mac Applications</a></li>
+
+
+</ol>
+<hr />
+<h2 id='understanding-pyinstaller'>Understanding PyInstaller {#understanding-pyinstaller}</h2>
+<h3 id='what-is-pyinstaller'>What is PyInstaller?</h3>
+<p>PyInstaller converts Python applications into standalone executables that users can run without installing Python.</p>
+<h3 id='two-build-modes'>Two Build Modes</h3>
+<p><strong>Onedir Mode</strong> (<code>--onedir</code>)</p>
+<pre><code>MyApp/
+├── MyApp (executable)
+└── _internal/
+    ├── Python runtime (~50MB)
+    └── All dependencies
+</code></pre>
+<ul>
+<li><strong>Pros:</strong> Faster startup, easier debugging</li>
+<li><strong>Cons:</strong> Multiple files, larger folder</li>
+<li><strong>Use when:</strong> Development, or when users need to see/modify resources</li>
+
+</ul>
+<p><strong>Onefile Mode</strong> (<code>--onefile</code>)</p>
+<pre><code>MyApp (single 150MB executable)
+</code></pre>
+<ul>
+<li><strong>Pros:</strong> Single file, cleaner distribution</li>
+<li><strong>Cons:</strong> Slower first launch (unpacks to temp), harder to debug</li>
+<li><strong>Use when:</strong> Final distribution, you want simplicity</li>
+
+</ul>
+<h3 id='how-onefile-works'>How Onefile Works</h3>
+<ol start='' >
+<li>User runs executable</li>
+<li>PyInstaller unpacks to <code>/tmp/_MEIxxxxxx/</code></li>
+<li>Runs Python code from temp directory</li>
+<li>On exit, cleans up temp files</li>
+
+</ol>
+<p><strong>This is why path resolution is critical!</strong></p>
+<hr />
+<h2 id='path-resolution-with-sysmeipass'>Path Resolution with sys._MEIPASS {#path-resolution}</h2>
+<h3 id='the-problem'>The Problem</h3>
+<p>Your code needs to find <code>templates/</code> and <code>static/</code> folders:</p>
+<pre><code class='language-python' lang='python'># ❌ WRONG - Breaks when frozen
+TEMPLATES = Path(&quot;templates&quot;)
+
+# ❌ WRONG - Points to user&#39;s cwd, not your app
+TEMPLATES = Path.cwd() / &quot;templates&quot;
+
+# ❌ WRONG - Points to script location (works for .py, breaks when frozen)
+TEMPLATES = Path(__file__).parent / &quot;templates&quot;
+</code></pre>
+<h3 id='the-solution-sysmeipass'>The Solution: sys._MEIPASS</h3>
+<pre><code class='language-python' lang='python'>import sys
+from pathlib import Path
+
+def get_code_root() -&gt; Path:
+    &quot;&quot;&quot;Where app code lives (templates, static, executables)&quot;&quot;&quot;
+    if getattr(sys, &#39;frozen&#39;, False):
+        # Running as compiled executable
+        return Path(sys._MEIPASS)
+    else:
+        # Running as .py script
+        return Path(__file__).parent.resolve()
+
+# Now use it
+CODE_ROOT = get_code_root()
+TEMPLATES = CODE_ROOT / &quot;templates&quot;
+STATIC = CODE_ROOT / &quot;static&quot;
+</code></pre>
+<h3 id='why-this-works'>Why This Works</h3>
+<ul>
+<li><strong>When running as .py:</strong> <code>__file__</code> gives script location</li>
+<li><strong>When frozen:</strong> <code>sys._MEIPASS</code> gives temp extraction directory</li>
+<li><strong>Universal:</strong> Works in development and production</li>
+
+</ul>
+<h3 id='common-mistakes'>Common Mistakes</h3>
+<pre><code class='language-python' lang='python'># ❌ Only checks frozen, doesn&#39;t handle script mode
+if getattr(sys, &#39;frozen&#39;, False):
+    BASE = sys._MEIPASS
+# Missing else clause!
+
+# ❌ Uses cwd instead of _MEIPASS
+if getattr(sys, &#39;frozen&#39;, False):
+    BASE = Path.cwd()  # Wrong! User&#39;s working directory
+
+# ✅ CORRECT
+if getattr(sys, &#39;frozen&#39;, False):
+    BASE = Path(sys._MEIPASS)
+else:
+    BASE = Path(__file__).parent
+</code></pre>
+<hr />
+<h2 id='building-mac-applications'>Building Mac Applications {#building-mac-apps}</h2>
+<h3 id='directory-structure'>Directory Structure</h3>
+<pre><code>ACCID/
+├── app.py (with sys._MEIPASS fix)
+├── ACCID.spec (PyInstaller config)
+├── build_for_dmg.sh (build script)
+├── requirements.txt (must include pyinstaller&gt;=6.16.0)
+├── templates/
+├── static/
+└── AppIcon.icns (Mac icon)
+</code></pre>
+<h3 id='step-1-create-accidspec'>Step 1: Create ACCID.spec</h3>
+<pre><code class='language-python' lang='python'># -*- mode: python ; coding: utf-8 -*-
+
+a = Analysis(
+    [&#39;app.py&#39;],
+    pathex=[],
+    binaries=[],
+    datas=[
+        (&#39;templates&#39;, &#39;templates&#39;),  # Bundle templates
+        (&#39;static&#39;, &#39;static&#39;),        # Bundle static files
+    ],
+    hiddenimports=[],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    noarchive=False,
+    optimize=0,
+)
+
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    a.binaries,  # Include in single file
+    a.datas,     # Include in single file
+    [],
+    name=&#39;ACCID&#39;,
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,  # Compress with UPX
+    upx_exclude=[],
+    runtime_tmpdir=None,
+    console=False,  # CRITICAL: GUI app, not console
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+    icon=&#39;AppIcon.icns&#39;,  # Mac icon
+)
+</code></pre>
+<p><strong>Key settings:</strong></p>
+<ul>
+<li><code>console=False</code> → GUI app (required for double-click launch)</li>
+<li><code>a.binaries</code> and <code>a.datas</code> in EXE() → Creates onefile</li>
+<li><code>icon=&#39;AppIcon.icns&#39;</code> → Sets app icon</li>
+
+</ul>
+<h3 id='step-2-create-build-script'>Step 2: Create Build Script</h3>
+<pre><code class='language-shell' lang='shell'>#!/bin/bash
+set -e
+
+echo &quot;🍎 Building ACCID for Mac&quot;
+
+# Clean old builds
+rm -rf dist/ build/ ACCID.app
+
+# Create fresh venv
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Build with PyInstaller
+pyinstaller ACCID.spec --clean --noconfirm
+
+# Verify executable exists
+if [ ! -f &quot;dist/ACCID&quot; ]; then
+    echo &quot;❌ Build failed&quot;
+    exit 1
+fi
+
+echo &quot;✅ Build complete: dist/ACCID&quot;
+</code></pre>
+<h3 id='step-3-create-app-bundle'>Step 3: Create .app Bundle</h3>
+<p>macOS apps aren&#39;t just executables - they&#39;re folders with a specific structure:</p>
+<pre><code>ACCID.app/
+└── Contents/
+    ├── MacOS/
+    │   ├── ACCID (launcher script)
+    │   └── ACCID_bin (actual executable)
+    ├── Resources/
+    │   └── AppIcon.icns
+    └── Info.plist
+</code></pre>
+<p><strong>Why the launcher script?</strong>
+macOS applies &quot;quarantine&quot; flags to downloaded apps. The launcher removes these flags on first run.</p>
+<pre><code class='language-shell' lang='shell'># Create .app structure
+mkdir -p ACCID.app/Contents/MacOS
+mkdir -p ACCID.app/Contents/Resources
+
+# Copy executable
+cp dist/ACCID ACCID.app/Contents/MacOS/ACCID_bin
+
+# Create launcher script
+cat &gt; ACCID.app/Contents/MacOS/ACCID &lt;&lt;&#39;EOF&#39;
+#!/bin/zsh
+set -euo pipefail
+
+DIR=&quot;$(cd -- &quot;$(dirname -- &quot;$0&quot;)&quot; &amp;&amp; pwd)&quot;
+APP_BUNDLE=&quot;$(cd -- &quot;$DIR/../..&quot; &amp;&amp; pwd)&quot;
+
+# Remove quarantine flags on first run
+if /usr/bin/xattr -p com.apple.quarantine &quot;$APP_BUNDLE&quot; &gt;/dev/null 2&gt;&amp;1; then
+  /usr/bin/xattr -dr com.apple.quarantine &quot;$APP_BUNDLE&quot; &quot;$DIR&quot; || true
+  /usr/bin/osascript -e &#39;display dialog &quot;Security flags cleared.\nPlease reopen the app.&quot;&#39;
+  exit 0
+fi
+
+# Launch actual app
+&quot;$DIR/ACCID_bin&quot; &quot;$@&quot;
+EOF
+
+chmod +x ACCID.app/Contents/MacOS/ACCID
+
+# Copy icon
+cp AppIcon.icns ACCID.app/Contents/Resources/
+
+# Create Info.plist
+cat &gt; ACCID.app/Contents/Info.plist &lt;&lt; &#39;EOF&#39;
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot;
+  &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
+&lt;plist version=&quot;1.0&quot;&gt;
+&lt;dict&gt;
+    &lt;key&gt;CFBundleExecutable&lt;/key&gt;
+    &lt;string&gt;ACCID&lt;/string&gt;
+    &lt;key&gt;CFBundleName&lt;/key&gt;
+    &lt;string&gt;ACCID&lt;/string&gt;
+    &lt;key&gt;CFBundleIdentifier&lt;/key&gt;
+    &lt;string&gt;com.yourcompany.accid&lt;/string&gt;
+    &lt;key&gt;CFBundleVersion&lt;/key&gt;
+    &lt;string&gt;1.0.0&lt;/string&gt;
+    &lt;key&gt;CFBundleIconFile&lt;/key&gt;
+    &lt;string&gt;AppIcon.icns&lt;/string&gt;
+    &lt;key&gt;CFBundlePackageType&lt;/key&gt;
+    &lt;string&gt;APPL&lt;/string&gt;
+    &lt;key&gt;NSHighResolutionCapable&lt;/key&gt;
+    &lt;true/&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;
+EOF
+</code></pre>
+<h3 id='step-4-test'>Step 4: Test</h3>
+<pre><code class='language-shell' lang='shell'># Test from terminal
+open ACCID.app
+
+# Or run directly
+./ACCID.app/Contents/MacOS/ACCID
+</code></pre>
+<p><strong>What to check:</strong></p>
+<ul>
+<li>App launches without errors</li>
+<li>Browser opens automatically</li>
+<li>Icon appears in dock</li>
+<li>Server starts on expected port</li>
+
+</ul>
+
+
+<h3 id='practical-do-this-checklist-for-pyinstaller-apps'><strong>Practical “do this” checklist for PyInstaller
+        apps</strong></h3>
+<ul>
+    <li>Build on the same arch you’re targeting (your wheels are macosx_11_0_arm64 → <strong>Apple silicon on macOS 11+
+            only</strong>).</li>
+    <li><strong>Sign every binary</strong> in the bundle with --options runtime (hardened runtime) and your
+        <strong>Developer ID Application</strong> cert.
+    </li>
+    <li>Verify with codesign --verify --deep --strict -v=2.</li>
+    <li><strong>Notarize</strong> (submit) and then <strong>staple</strong> the <strong>.app</strong> (or DMG) you’re
+        actually shipping.</li>
+    <li>Make sure users run the stapled app <strong>after moving to /Applications</strong> (avoids translocation
+        surprises).</li>
+
+</ul>
+
+<h2 id='dmf-with-drop-target'>DMF with Drop Target</h2>
+<p>Totally doable. The “drop target” in a macOS DMG is just a shortcut to <strong>/Applications</strong> plus some
+    Finder window dressing. The DMG doesn’t <em>install</em> anything—it’s a read-only container. Users <strong>drag
+        your .app into /Applications</strong> (or anywhere else). You can strongly nudge them to /Applications, but you
+    can’t force it.</p>
+<p>&nbsp;</p>
+<p>Here’s the cleanest way to make that drag-to-install window:</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h1 id='option-a-----easiest-create-dmg'><strong>Option A — Easiest (create-dmg)</strong></h1>
+<p>&nbsp;</p>
+<pre><code>brew install create-dmg
+
+# Put your signed + stapled app in a staging folder
+mkdir -p dist/dmg-src
+cp -R &quot;dist/MyApp.app&quot; &quot;dist/dmg-src/&quot;
+
+# Build the DMG with an Applications drop link
+create-dmg \
+  --volume-name &quot;MyApp Installer&quot; \
+  --volicon &quot;dist/MyApp.app/Contents/Resources/AppIcon.icns&quot; \
+  --background &quot;installer-bg.png&quot; \
+  --window-pos 200 120 --window-size 600 400 \
+  --icon-size 128 \
+  --icon &quot;MyApp.app&quot; 140 200 \
+  --app-drop-link 460 200 \
+  &quot;MyApp-1.0.0.dmg&quot; \
+  &quot;dist/dmg-src/&quot;
+</code></pre>
+<p>--app-drop-link adds the <strong>Applications</strong> target. The background image is optional but nice.</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h1 id='option-b-----pure-python-dmgbuild'><strong>Option B — Pure Python (dmgbuild)</strong></h1>
+<p>&nbsp;</p>
+<pre><code>pip install dmgbuild
+
+# settings.py
+volume_name = &quot;MyApp Installer&quot;
+background = &quot;installer-bg.png&quot;
+icon_locations = { &quot;MyApp.app&quot;: (140, 200), &quot;Applications&quot;: (460, 200) }
+symlinks = { &quot;Applications&quot;: &quot;/Applications&quot; }   # &lt;- the drop target
+format = &quot;ULFO&quot;  # modern compression
+
+# Run:
+# make a source folder containing MyApp.app
+dmgbuild -s settings.py &quot;MyApp 1.0.0&quot; MyApp-1.0.0.dmg dist/dmg-src
+</code></pre>
+<p>&nbsp;</p>
+<h1 id='if-you-want-to-do-it-manually'><strong>If you want to do it manually</strong></h1>
+<ol>
+    <li>Make a staging folder with your app.</li>
+    <li>Add the drop target:</li>
+
+</ol>
+<p>&nbsp;</p>
+<pre><code>ln -s /Applications &quot;dist/dmg-src/Applications&quot;
+</code></pre>
+<p>&nbsp;</p>
+<ol>
+    <li>Create and compress with hdiutil (background + layout requires some finicky Finder scripting—tools above handle
+        that).</li>
+
+</ol>
+<p>&nbsp;</p>
+<h2 id='key-points-about-installing'><strong>Key points about “installing”</strong></h2>
+<p>&nbsp;</p>
+<ul>
+    <li>A <strong>DMG is not an installer</strong>. Users can run an app right from the DMG (not recommended) or copy it
+        <strong>anywhere</strong>. The Applications alias just guides them.
+    </li>
+    <li>Best practice: sign + <strong>notarize</strong> your <strong>.app</strong>, then build the DMG, then
+        <strong>notarize and staple the DMG</strong> too. Ship the stapled DMG.
+    </li>
+    <li>Running from a DMG or Downloads can trigger <strong>App Translocation</strong> and weird paths. Dragging to
+        <strong>/Applications</strong> avoids that.
+    </li>
+
+</ul>
+<p>&nbsp;</p>
+
+<h3>Build Script Windows (build_for_windows.bat)</h3>
+<pre><code class="language-javascript">
+@echo off
+REM ACCID Windows Build for Distribution
+REM Location: ACCID_SOURCE/build_for_windows.bat
+REM
+REM This uses ACCID.spec which bundles templates/static INTO the executable
+REM Creates a self-contained .exe
+
+echo Building ACCID for Windows Distribution
+echo ==========================================
+
+REM Clean old builds
+echo Cleaning old builds...
+if exist &quot;dist\&quot; rmdir /s /q dist
+if exist &quot;build\&quot; rmdir /s /q build
+
+REM Remove old venv if exists
+if exist &quot;.venv\&quot; (
+rmdir /s /q .venv
+echo Removing old venv
+)
+
+REM remove .DS_store mac junk
+del /s /q /a .DS_Store 2&gt;nul
+del /s /q /a ._* 2&gt;nul
+
+REM Create new venv
+python -m venv .venv
+call .venv\Scripts\activate.bat
+
+REM Install dependencies
+pip install -r requirements.txt
+
+REM Build with PyInstaller using ACCID.spec
+echo Running PyInstaller with ACCID.spec...
+echo (This bundles templates/ and static/ into the executable)
+pyinstaller ACCID.spec --clean --noconfirm
+
+REM Verify build
+if not exist &quot;dist\ACCID.exe&quot; (
+echo Build failed - executable not found!
+pause
+exit /b 1
+)
+
+echo.
+echo ========================================
+echo BUILD COMPLETE!
+echo ========================================
+echo.
+echo Self-contained executable: dist\ACCID.exe
+echo.
+echo TO TEST:
+echo dist\ACCID.exe
+echo.
+echo TO DISTRIBUTE:
+echo 1. Test locally first
+echo 2. Create ZIP: Compress dist\ACCID.exe
+echo 3. Optional: Use Inno Setup or similar for installer
+echo.
+pause
+</code></pre>
+
+<h3>Build Script Linux (build_for_linux.sh)</h3>
+<pre><code class="language-javascript">
+#!/bin/bash
+# ACCID Linux Build for Distribution
+# Location: ACCID_SOURCE/build_for_linux.sh
+#
+# This uses ACCID.spec which bundles templates/static INTO the executable
+# Creates a self-contained binary
+
+set -e
+
+echo &quot;&#x1F427; Building ACCID for Linux Distribution&quot;
+echo &quot;==========================================&quot;
+
+# If old venv - remove
+if [ -d &quot;.venv&quot; ]; then
+rm -rf .venv
+echo &quot;&#x1F4E6; Removing Venv&quot;
+fi
+
+# Clean old builds
+echo &quot;&#x1F9F9; Cleaning old builds...&quot;
+rm -rf dist/ build/
+find . -name &quot;.DS_Store&quot; -delete
+find . -name &quot;._*&quot; -delete
+
+# Create new venv
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Build with PyInstaller using ACCID.spec
+echo &quot;&#x1F528; Running PyInstaller with ACCID.spec...&quot;
+echo &quot; (This bundles templates/ and static/ into the executable)&quot;
+pyinstaller ACCID.spec --clean --noconfirm
+
+# Verify build
+if [ ! -f &quot;dist/ACCID&quot; ]; then
+echo &quot;&#x274C; Build failed - executable not found!&quot;
+exit 1
+fi
+
+# Make executable
+chmod +x dist/ACCID
+
+echo &quot;&quot;
+echo &quot;&#x2705; BUILD COMPLETE!&quot;
+echo &quot;====================&quot;
+echo &quot;&quot;
+echo &quot;&#x1F4E6; Self-contained executable: dist/ACCID&quot;
+echo &quot;&quot;
+echo &quot;&#x1F9EA; TO TEST:&quot;
+echo &quot; ./dist/ACCID&quot;
+echo &quot;&quot;
+echo &quot;&#x1F4E6; TO DISTRIBUTE:&quot;
+echo &quot; 1. Test locally first&quot;
+echo &quot; 2. Create archive: tar -czf ACCID_Linux.tar.gz -C dist ACCID&quot;
+echo &quot; 3. Optional: Create .deb or .rpm package&quot;
+echo &quot;&quot;
+
+</code></pre>
+
+<hr />
+<p><em>This guide documents the build process used for ACCID v1.0.0</em></p>
+</div>
+</div><!-- container -->
+
+<!-- Footer Include -->
+<div id="footer-mount" style="margin-top: 2rem;"></div>
+<script>
+    (function () {
+        const ensureOnce = () => {
+            const m = document.getElementById('footer-mount');
+            if (!m || m.dataset.loaded) return;
+            fetch('/static/components/footer.html', { cache: 'no-cache' })
+                .then(r => r.ok ? r.text() : '')
+                .then(html => { if (!html) return; m.innerHTML = html; m.dataset.loaded = '1'; })
+                .catch(() => { });
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOnce); else ensureOnce();
+    })();
+</script>
+
+<script src="/static/js/quitACCID.js"></script>
+</body>
+
+</html>

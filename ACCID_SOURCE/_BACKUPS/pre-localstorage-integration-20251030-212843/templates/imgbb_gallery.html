@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImgBB Gallery Manager - ACCID</title>
+    <link rel="stylesheet" href="/static/components/imgbb-uploader.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .stats {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-icon {
+            font-size: 32px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .gallery-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            min-height: 400px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .gallery-item-info {
+            padding: 15px;
+        }
+
+        .gallery-item-url {
+            background: #f3f4f6;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #374151;
+            word-break: break-all;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item-url:hover {
+            background: #e5e7eb;
+        }
+
+        .copy-tooltip {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2937;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .gallery-item-url.copied .copy-tooltip {
+            opacity: 1;
+        }
+
+        .gallery-item-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 10px;
+        }
+
+        .gallery-item-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn-copy {
+            background: #10b981;
+            color: white;
+        }
+
+        .action-btn-copy:hover {
+            background: #059669;
+        }
+
+        .action-btn-delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .action-btn-delete:hover {
+            background: #dc2626;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9ca3af;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            color: #6b7280;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Back to Dashboard</a>
+
+        <div class="header">
+            <h1>📤 ImgBB Gallery Manager</h1>
+            <p>Upload images to ImgBB CDN and manage your image library</p>
+
+            <div class="toolbar">
+                <button class="btn btn-primary" id="uploadBtn">
+                    📤 Upload New Image
+                </button>
+                <button class="btn btn-secondary" id="refreshBtn">
+                    🔄 Refresh Gallery
+                </button>
+                <button class="btn btn-danger" id="clearAllBtn">
+                    🗑️ Clear All Images
+                </button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-icon">🖼️</div>
+                <div>
+                    <div class="stat-label">Total Images</div>
+                    <div class="stat-value" id="totalImages">0</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">☁️</div>
+                <div>
+                    <div class="stat-label">CDN Hosted</div>
+                    <div class="stat-value">ImgBB</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-container">
+            <h2>Your Uploaded Images</h2>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery items render here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox for full-size image view -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
+        <img id="lightboxImage" src="" alt="">
+    </div>
+
+    <script src="/static/components/imgbb-uploader.js"></script>
+    <script>
+        // Storage key for uploaded images
+        const STORAGE_KEY = 'accid_imgbb_gallery';
+
+        // Load gallery from localStorage
+        function loadGallery() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        // Save gallery to localStorage
+        function saveGallery(gallery) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(gallery));
+        }
+
+        // Add image to gallery
+        function addImage(url) {
+            const gallery = loadGallery();
+            const newImage = {
+                id: Date.now(),
+                url: url,
+                uploadedAt: new Date().toISOString(),
+                filename: url.split('/').pop()
+            };
+            gallery.unshift(newImage); // Add to beginning
+            saveGallery(gallery);
+            renderGallery();
+        }
+
+        // Delete image from gallery
+        function deleteImage(id) {
+            if (!confirm('Are you sure you want to remove this image from the gallery?')) {
+                return;
+            }
+            const gallery = loadGallery();
+            const filtered = gallery.filter(img => img.id !== id);
+            saveGallery(filtered);
+            renderGallery();
+        }
+
+        // Copy URL to clipboard
+        function copyUrl(url, element) {
+            navigator.clipboard.writeText(url).then(() => {
+                element.classList.add('copied');
+                setTimeout(() => {
+                    element.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Render gallery grid
+        function renderGallery() {
+            const gallery = loadGallery();
+            const grid = document.getElementById('galleryGrid');
+
+            // Update stats
+            document.getElementById('totalImages').textContent = gallery.length;
+
+            if (gallery.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">📭</div>
+                        <h3>No Images Yet</h3>
+                        <p>Click "Upload New Image" to get started</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = gallery.map(img => {
+                const uploadDate = new Date(img.uploadedAt);
+                const dateStr = uploadDate.toLocaleDateString() + ' ' + uploadDate.toLocaleTimeString();
+
+                return `
+                    <div class="gallery-item">
+                        <img src="${img.url}" alt="${img.filename}" onclick="openLightbox('${img.url}')">
+                        <div class="gallery-item-info">
+                            <div class="gallery-item-meta">
+                                <span>📅 ${dateStr}</span>
+                            </div>
+                            <div class="gallery-item-url" onclick="copyUrl('${img.url}', this)">
+                                <span class="copy-tooltip">Copied! ✓</span>
+                                ${img.url}
+                            </div>
+                            <div class="gallery-item-actions">
+                                <button class="action-btn action-btn-copy" onclick="copyUrl('${img.url}', this.parentElement)">
+                                    📋 Copy URL
+                                </button>
+                                <button class="action-btn action-btn-delete" onclick="deleteImage(${img.id})">
+                                    🗑️ Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Open lightbox
+        function openLightbox(url) {
+            document.getElementById('lightboxImage').src = url;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        // Close lightbox
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Upload button handler
+        document.getElementById('uploadBtn').addEventListener('click', () => {
+            window.accidImageUploader.show({
+                allowDropbox: false,
+                onSelect: (imageUrl) => {
+                    console.log('📤 Image uploaded:', imageUrl);
+                    addImage(imageUrl);
+                }
+            });
+        });
+
+        // Refresh button
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            renderGallery();
+        });
+
+        // Clear all button
+        document.getElementById('clearAllBtn').addEventListener('click', () => {
+            if (confirm('⚠️ Are you sure you want to clear ALL images from the gallery? This cannot be undone!')) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderGallery();
+            }
+        });
+
+        // Close lightbox on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Initial render
+        renderGallery();
+
+        console.log('✅ ImgBB Gallery Manager loaded');
+    </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# ROOT .htaccess - Just protect build files
+RewriteRule ^build_files/ - [R=404,L]
+# Let dashboard/private/.htaccess handle its own protection
+
+# Handle project built-in-previews (static files)
+RewriteCond %{REQUEST_URI} ^/([^/]+)-built-in-preview/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^/]+)-built-in-preview/(.*)$ $1-built-in-preview/index.html [QSA,L]
+

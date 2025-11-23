@@ -1,0 +1,27 @@
+# ============================================================================
+# ACCID SSH Configuration - Generated Sat Jul 26 10:25:51 PDT 2025
+# Project: flap-dev
+# ============================================================================
+
+# A.C.C.I.D. GitLab Configuration for flap-dev
+Host spiffydesign.com
+    HostName spiffydesign.com
+    User git
+    IdentityFile /Volumes/Grey1TB/ACCID/ssh_keys/flap-dev_personal
+    IdentitiesOnly yes
+
+
+# A.C.C.I.D. Staging Server for flap-stage
+Host 192.168.1.44
+    HostName 192.168.1.44
+    User deploy
+    IdentityFile /Volumes/Grey1TB/ACCID/ssh_keys/flap-stage_server
+    IdentitiesOnly yes
+
+# A.C.C.I.D. Production Server for flap-prod
+Host 45.132.241.65
+    HostName 45.132.241.65
+    User deploy
+    IdentityFile /Volumes/Grey1TB/ACCID/ssh_keys/flap-prod_server
+    IdentitiesOnly yes
+

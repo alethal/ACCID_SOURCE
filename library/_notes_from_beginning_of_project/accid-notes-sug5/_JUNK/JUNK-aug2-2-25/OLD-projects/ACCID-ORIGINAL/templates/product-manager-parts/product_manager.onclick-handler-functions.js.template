@@ -1,0 +1,16 @@
+
+// START * product_manager.onclick-handler-functions.js.template
+
+// ============================================================================
+// GLOBAL FUNCTION EXPORTS (for HTML onclick handlers)
+// ============================================================================
+
+window.applyProjectConfig = applyProjectConfig;
+window.clearForm = clearForm;
+window.reloadProjectList = reloadProjectList;
+window.showProjectInfo = showProjectInfo;
+window.loadAvailableProjects = loadAvailableProjects;
+
+console.log('✅ Project management functions loaded and ready!');
+
+// END  * product_manager.onclick-handler-functions.js.template

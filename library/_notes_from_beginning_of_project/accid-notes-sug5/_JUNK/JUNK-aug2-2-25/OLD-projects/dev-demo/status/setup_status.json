@@ -1,0 +1,76 @@
+{
+  "project": "dev-demo",
+  "accid_version": "1.0.0",
+  "last_build": "2025-07-29 18:14:00",
+  "last_update": "2025-07-29 18:14:00",
+  "config": {
+    "gitlab": {
+      "host": "other",
+      "path": "demo-user-gitlab",
+      "user": "demo-user-gitlab",
+      "group": "",
+      "repo_url": "https://other/demo-user-gitlab/dev-demo"
+    },
+    "local": {
+      "folder": "dev-demo",
+      "project_dir": "/Volumes/SpiffyMagic/ACCID/dev-demo",
+      "accid_dir": "/Volumes/SpiffyMagic/ACCID"
+    },
+    "urls": {
+      "dev_tunnel": "",
+      "staging": "",
+      "production": ""
+    }
+  },
+  "system": {
+    "user": "spiffy",
+    "os": "Darwin",
+    "python_server": true,
+    "port": 8000
+  },
+  "status": {
+    "setup_complete": true,
+    "ssh_keys_generated": true,
+    "templates_built": true,
+    "server_ready": true
+  },
+  "deployment": {
+    "environments": {
+      "development": {
+        "url": "http://localhost:8000/dev-demo/",
+        "status": "active",
+        "last_deploy": "2025-07-29 18:14:00"
+      },
+      "staging": {
+        "url": "",
+        "status": "configured",
+        "last_deploy": null
+      },
+      "production": {
+        "url": "",
+        "status": "configured",
+        "last_deploy": null
+      }
+    }
+  },
+  "health": {
+    "status": "healthy",
+    "checks": {
+      "templates": "ok",
+      "ssh_keys": "ok",
+      "project_files": "ok",
+      "server": "ok"
+    }
+  },
+  "stats": {
+    "total_builds": 1,
+    "files_generated": [
+      "index.html",
+      "dev-demo/index.html",
+      "dev-demo/styles.css",
+      "dev-demo/app.js",
+      ".htaccess",
+      "dev-demo/.htaccess"
+    ]
+  }
+}

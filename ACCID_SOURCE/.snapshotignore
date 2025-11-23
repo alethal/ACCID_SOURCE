@@ -1,0 +1,142 @@
+# ============================================================================
+# SNAPSHOT IGNORE - Like .gitignore but for ACCID snapshots
+# ============================================================================
+# This file controls what gets excluded from project and system snapshots
+# to prevent massive duplication and keep snapshots focused
+
+# ============================================================================
+# PROJECT SNAPSHOT EXCLUSIONS
+# ============================================================================
+
+# Change tracking (prevents recursive backup of snapshots)
+change_tracking/
+*/change_tracking/
+
+# Backup directories (already backed up elsewhere)
+backup/
+*/backup/
+backup_history.json
+
+# Large generated files
+node_modules/
+dist/
+build/
+.next/
+__pycache__/
+
+# System files
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
+# macOS System Directories (CRITICAL - NEVER INCLUDE)
+.Trashes/
+.Spotlight-V100/
+.fseventsd/
+.DocumentRevisions-V100/
+.TemporaryItems/
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Keys and tokens (security)
+keys/
+*/keys/
+tokens/
+*/tokens/
+.accid/security/
+
+# Large media files (should be in Dropbox)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.m4v
+
+# Large images (over 5MB typically)
+*.psd
+*.ai
+*.eps
+*.tiff
+*.tif
+
+# Development files
+*.log
+*.pid
+*.swp
+*.swo
+*~
+
+# ============================================================================
+# SYSTEM SNAPSHOT EXCLUSIONS (Additional to project exclusions)
+# ============================================================================
+
+# Entire data directory (projects manage their own backups)
+data/
+
+# Change tracking system (prevents recursive backup)
+change_tracking/
+
+# System backup directory (just in case)
+backup/
+
+# Tutorial builder standalone (separate deployment)
+tutorial_builder_standalone/
+
+# USER-SPECIFIC DIRECTORIES (exclude from snapshots)
+linear_vault/
+webhook/
+.augment/
+.claude/
+
+# MASSIVE FILES (400MB+ directories)
+static/fonts/
+
+# VIRTUAL ENVIRONMENTS & BUILD ARTIFACTS
+.venv/
+.ropeproject/
+
+# VERSION CONTROL (no .git in releases)
+.git/
+*.git
+
+# USER-SPECIFIC FILES
+🍎_MACos_Builder_click_me.command
+
+# SOURCE PROJECT TEMPLATES (but exclude heavy stuff within them)
+accid_gallery_multi_project_source/node_modules/
+accid_gallery_multi_project_source/backup/
+accid_gallery_multi_project_source/change_tracking/
+accid_html_project_source/node_modules/
+accid_html_project_source/backup/
+accid_html_project_source/change_tracking/
+accid_react_project_source/node_modules/
+accid_react_project_source/backup/
+accid_react_project_source/change_tracking/
+
+# Large documentation
+docs/images/
+docs/videos/
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# ============================================================================
+# NOTES
+# ============================================================================
+#
+# PHILOSOPHY:
+# - System snapshots: Core ACCID files only
+# - Project snapshots: Source code only, no generated/backup files
+# - Users responsible for project backups via project time machine
+# - Prevents exponential growth of snapshot storage
+#
+# BENEFITS:
+# - Faster snapshots
+# - Smaller storage footprint
+# - No recursive backup loops
+# - Clear separation of concerns
+#

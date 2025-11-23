@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.C.C.I.D. Development Portal</title>
+    <link rel="icon" type="image/svg+xml" href="/accid_trip/favicon.svg">
+    <link rel="icon" type="image/png" href="/accid_trip/favicon.png" sizes="32x32">
+    <link rel="icon" href="/accid_trip/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/accid_trip/style.css">
+        <link rel="stylesheet" href="/accid_trip/mainnav.css">
+
+</head>
+<body>
+
+    <!-- Example: templates/components/simple_switcher.html.template -->
+
+<!-- ============================================================================
+COMPONENT: Simple Project Switcher
+Self-contained: HTML + CSS + JavaScript
+Usage: ${TEMPLATE_INCLUDE:components/simple_switcher.html.template}
+============================================================================ -->
+
+<div class="simple-switcher">
+    <h3>🎯 Project Switcher</h3>
+
+    <div class="current-project">
+        <strong>Currently Live:</strong>
+        <span id="live-project-name">Loading...</span>
+        <a href="/" target="_blank" class="live-link">🌐 View Live</a>
+    </div>
+
+    <div class="project-list">
+        <h4>Available Projects:</h4>
+        <div id="projects-container">
+            <!-- Projects loaded here -->
+        </div>
+    </div>
+
+    <div id="switcher-status" class="status-messages"></div>
+</div>
+
+<!-- ============================================================================
+COMPONENT STYLES - Scoped to .simple-switcher
+============================================================================ -->
+<style>
+.simple-switcher {
+    background: #f5f5f5;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    font-family: Arial, sans-serif;
+}
+
+.simple-switcher .current-project {
+    background: #e8f5e8;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #4CAF50;
+}
+
+.simple-switcher .live-link {
+    margin-left: 10px;
+    text-decoration: none;
+    background: #4CAF50;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+.simple-switcher .project-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.simple-switcher .switch-button {
+    background: #2196F3;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* More styles... */
+</style>
+
+<!-- ============================================================================
+COMPONENT JAVASCRIPT - Self-contained logic
+============================================================================ -->
+<script>
+(function() {
+    'use strict';
+
+    class SimpleProjectSwitcher {
+        constructor() {
+            this.projects = [];
+            this.currentLive = null;
+            this.init();
+        }
+
+        async init() {
+            // Component initialization
+            await this.loadProjects();
+            this.renderProjects();
+        }
+
+        async loadProjects() {
+            try {
+                const response = await fetch('/dashboard/private/accid_storage.json');
+                const data = await response.json();
+                this.projects = data.projects || [];
+            } catch (error) {
+                console.error('Failed to load projects:', error);
+            }
+        }
+
+        // More methods...
+    }
+
+    // Auto-initialize when component loads
+    document.addEventListener('DOMContentLoaded', function() {
+        if (document.querySelector('.simple-switcher')) {
+            new SimpleProjectSwitcher();
+        }
+    });
+
+})();
+</script>
+
+<!-- ============================================================================
+COMPONENT VARIABLES - Can use template variables
+============================================================================ -->
+<!-- Example using ACCID variables: -->
+<div class="accid-info">
+    <p>Dashboard Port: 8888</p>
+    <p>Current Project: dev-demo</p>
+</div>
